@@ -1,0 +1,26 @@
+{
+  "all_reviewed_non_pv": {
+    "cores": 336,
+    "original_false_positive_pixels": 76454,
+    "retained_original_false_positive_pixels": 1414,
+    "removed_fraction": 0.9815052188243911,
+    "whole_core_new_prediction_m2": 296.8264001044131,
+    "cores_still_predicted_ge_1m2": 10
+  },
+  "local_test_non_pv": {
+    "cores": 43,
+    "original_false_positive_pixels": 4193,
+    "retained_original_false_positive_pixels": 0,
+    "removed_fraction": 1.0,
+    "whole_core_new_prediction_m2": 1.3703253212958038,
+    "cores_still_predicted_ge_1m2": 1
+  },
+  "local_test_blue_covers": {
+    "cores": 17,
+    "original_false_positive_pixels": 2538,
+    "retained_original_false_positive_pixels": 0,
+    "removed_fraction": 1.0,
+    "whole_core_new_prediction_m2": 1.3703253212958038,
+    "cores_still_predicted_ge_1m2": 1
+  }
+}

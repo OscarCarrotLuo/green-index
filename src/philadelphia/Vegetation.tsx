@@ -28,7 +28,8 @@ const signed=(n:number|null|undefined,d=1)=>n==null||!Number.isFinite(n)?'—':`
 const ordinal=(n:number)=>`${n}${[,'st','nd','rd'][n%100>10&&n%100<14?0:n%10]||'th'}`;
 const field=(metric:Metric,source:Source)=>source==='difference'?`difference_${metric}_pp`:`${source}_${metric}_pct`;
 function quantileBreaks(values:number[]){
- const sorted=[...values].sort((a,b)=>a-b),out:number[]=[];
+ const sorted=values.filter(Number.isFinite).sort((a,b)=>a-b),out:number[]=[];
+ if(!sorted.length)return out;
  for(const q of [.2,.4,.6,.8]){const v=Math.round(sorted[Math.round(q*(sorted.length-1))]);if(!out.length||v>out[out.length-1])out.push(v)}
  return out;
 }
@@ -43,11 +44,20 @@ export function useVegetation(active:boolean){
  const [metric,setMetric]=useState<Metric>('vegetation'),[source,setSource]=useState<Source>('official'),[pixels,setPixels]=useState(false);
  const [selected,setSelected]=useState(''),[hovered,setHovered]=useState(''),[tab,setTab]=useState<Tab>('districts');
  const [example,setExample]=useState(0),[exampleModel,setExampleModel]=useState<'unet'|'random_forest'>('unet');
- const loaded=!!summary&&!!districts;
- useEffect(()=>{if(!active||loaded)return;const abort=new AbortController();setError('');
-  Promise.all(['summary.json','districts.geojson','test_report.json'].map(file=>fetch(`${base}/${file}`,{signal:abort.signal}).then(r=>{if(!r.ok)throw Error(file);return r.json()})))
-   .then(([s,d,r])=>{setSummary(s);setDistricts(d);setReport(r)}).catch(e=>{if(e.name!=='AbortError')setError('The vegetation results could not load. Check the connection and try again.')});
-  return()=>abort.abort()},[active,loaded,retry]);
+ const [summaryError,setSummaryError]=useState(false);
+ useEffect(()=>{if(!active||districts)return;const abort=new AbortController();setError('');
+  fetch(`${base}/districts.geojson`,{signal:abort.signal}).then(r=>{if(!r.ok)throw Error();return r.json()})
+   .then(d=>{if(!abort.signal.aborted)setDistricts(d)}).catch(e=>{if(e.name!=='AbortError')setError('District data could not load.')});
+  return()=>abort.abort()},[active,districts,retry]);
+ useEffect(()=>{if(!active||summary)return;const abort=new AbortController();setSummaryError(false);
+  fetch(`${base}/summary.json`,{signal:abort.signal}).then(r=>{if(!r.ok)throw Error();return r.json()})
+   .then(s=>{if(!abort.signal.aborted)setSummary(s)}).catch(e=>{if(e.name!=='AbortError')setSummaryError(true)});
+  return()=>abort.abort()},[active,summary,retry]);
+ // The confusion matrix is supplementary; its availability must not gate the map.
+ useEffect(()=>{if(!active||tab!=='model'||report)return;const abort=new AbortController();
+  fetch(`${base}/test_report.json`,{signal:abort.signal}).then(r=>{if(!r.ok)throw Error();return r.json()})
+   .then(r=>{if(!abort.signal.aborted)setReport(r)}).catch(()=>{});
+  return()=>abort.abort()},[active,tab,report,retry]);
  const key=field(metric,source),features=districts?.features??[];
  // Official and U-Net maps share one classification so the two can be compared.
  const breaks=useMemo(()=>quantileBreaks(features.map(f=>Number(f.properties[`official_${metric}_pct`]))),[districts,metric]);
@@ -61,7 +71,7 @@ export function useVegetation(active:boolean){
  const city=districts?.metadata.citywide;
  const cityValue=!city?null:source==='difference'?city.model[`${metric}_pct`]-city.official[`${metric}_pct`]:city[source][`${metric}_pct`];
  const changeSource=(s:Source)=>{setSource(s);if(s!=='model')setPixels(false)};
- return {summary,districts,report,error,setRetry,metric,setMetric,source,changeSource,pixels,setPixels:(on:boolean)=>setPixels(on),selected,setSelected,hovered,setHovered,tab,setTab,example,setExample,exampleModel,setExampleModel,fill,cuts,palette,valueOf,colorOf,ranked,district,cityValue};
+ return {summary,summaryError,districts,report,error,setRetry,metric,setMetric,source,changeSource,pixels,setPixels:(on:boolean)=>setPixels(on),selected,setSelected,hovered,setHovered,tab,setTab,example,setExample,exampleModel,setExampleModel,fill,cuts,palette,valueOf,colorOf,ranked,district,cityValue};
 }
 export type VegetationState=ReturnType<typeof useVegetation>;
 
@@ -88,41 +98,45 @@ export function VegetationLegend({v}:{v:VegetationState}){
   {diff&&<div className="phl-legend-ends"><span>U-Net lower</span><span>U-Net higher</span></div>}</div>;
 }
 
-function Segmented<T extends string>({label,value,options,onChange}:{label:string;value:T;options:Record<T,string>;onChange:(value:T)=>void}){
+export function Segmented<T extends string>({label,value,options,onChange}:{label:string;value:T;options:Partial<Record<T,string>>;onChange:(value:T)=>void}){
  return <div className="veg-segment" role="group" aria-label={label}><span>{label}</span><div>{(Object.keys(options) as T[]).map(k=><button key={k} aria-pressed={value===k} onClick={()=>onChange(k)}>{options[k]}</button>)}</div></div>;
 }
 
 export function VegetationPanel({v,onDistrict,onExample,onData}:{v:VegetationState;onDistrict:(id:string)=>void;onExample:(example:Example)=>void;onData:()=>void}){
- if(!v.summary||!v.districts)return <div className="phl-empty" role="status">{v.error||'Loading vegetation results…'}{v.error&&<button className="veg-action" onClick={()=>v.setRetry(n=>n+1)}>Try again</button>}</div>;
+ if(!v.districts)return <div className="phl-empty" role="status">{v.error||'Loading vegetation results…'}{v.error&&<button className="veg-action" onClick={()=>v.setRetry(n=>n+1)}>Try again</button>}</div>;
  const p=v.district?.properties,tabs:Record<Tab,string>={districts:'Districts',model:'Model check',examples:'Examples'};
  return <>
-  <header className="veg-head"><h2>Vegetation & tree canopy</h2><p>Share of observed non-water land · {v.summary.period}</p></header>
-  <Segmented label="Measure" value={v.metric} options={names} onChange={v.setMetric}/>
-  <Segmented label="Map" value={v.source} options={sources} onChange={v.changeSource}/>
-  {v.source==='model'&&<label className="veg-toggle"><input type="checkbox" checked={v.pixels} onChange={e=>v.setPixels(e.target.checked)}/>Show U-Net pixels on the map (1 m)</label>}
+  <header className="veg-head"><h2>Vegetation & tree canopy</h2><p>Share of observed non-water land{v.summary&&` · ${v.summary.period}`}</p></header>
+  {!v.pixels&&<Segmented label="Measure" value={v.metric} options={names} onChange={v.setMetric}/>}
+  <Segmented<Source|'pixels'> label="Map" value={v.pixels?'pixels':v.source} options={v.summary?{...sources,pixels:'1 m pixels'}:sources} onChange={mode=>{
+   if(mode==='pixels'){v.setMetric('vegetation');v.changeSource('model');v.setPixels(true)}
+   else{if(v.pixels)v.setPixels(false);v.changeSource(mode)}
+  }}/>
   <section className="veg-figure" aria-live="polite">
-   <div className="veg-figure-top"><div><b>{p?p.name:'Philadelphia'}</b><span>{p?p.places:'Citywide · 18 planning districts'}</span></div>{p&&<button aria-label="Back to citywide" onClick={()=>onDistrict('')}><X size={16}/></button>}</div>
+   <div className="veg-figure-top"><div><b>{p?p.name:'Citywide'}</b>{p&&<span>{p.places}</span>}</div>{p&&<button aria-label="Back to citywide" onClick={()=>onDistrict('')}><X size={16}/></button>}</div>
    <strong>{shown(v,p?v.valueOf(p):v.cityValue)}<small>{unit(v)}</small></strong>
    <p>{context(v,p)}</p>
   </section>
+  <details className="city-analysis"><summary>Districts, models & examples</summary>
   <div className="veg-tabs" role="tablist" aria-label="Vegetation results">{(Object.keys(tabs) as Tab[]).map(t=><button key={t} role="tab" id={`veg-tab-${t}`} aria-selected={v.tab===t} aria-controls="veg-tabpanel" tabIndex={v.tab===t?0:-1} onClick={()=>v.setTab(t)} onKeyDown={e=>{const order=Object.keys(tabs) as Tab[];const i=order.indexOf(t);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=order[(i+(e.key==='ArrowRight'?1:order.length-1))%order.length];v.setTab(next);(e.currentTarget.parentElement?.querySelector(`#veg-tab-${next}`) as HTMLElement)?.focus()}}}>{tabs[t]}</button>)}</div>
   <div id="veg-tabpanel" role="tabpanel" aria-labelledby={`veg-tab-${v.tab}`} className="veg-tabpanel">
-   {v.tab==='districts'?<DistrictList v={v} onDistrict={onDistrict} onData={onData}/>:v.tab==='model'?<ModelCheck v={v} onDistrict={onDistrict}/>:<Examples v={v} onExample={onExample}/>}
+   {v.tab==='districts'?<DistrictList v={v} onDistrict={onDistrict} onData={onData}/>:!v.summary?<p className="veg-note" role="status">{v.summaryError?<>Model details unavailable. <button onClick={()=>v.setRetry(n=>n+1)}>Retry</button></>:'Loading model details…'}</p>:v.tab==='model'?<ModelCheck v={v} onDistrict={onDistrict}/>:<Examples v={v} onExample={onExample}/>}
   </div>
+  </details>
  </>;
 }
 
 function DistrictList({v,onDistrict,onData}:{v:VegetationState;onDistrict:(id:string)=>void;onData:()=>void}){
  const features=v.districts!.features,diff=v.source==='difference';
  const scale=diff?Math.max(...features.map(f=>Math.abs(v.valueOf(f.properties))),1):Math.max(...features.flatMap(f=>[Number(f.properties[`official_${v.metric}_pct`]),Number(f.properties[`model_${v.metric}_pct`])]));
- const split=v.districts!.metadata.tracts_below_90pct_share;
+
  return <>
   <ol className={`veg-bars ${diff?'diverging':''}`} aria-label={`${names[v.metric]} by planning district`}>{v.ranked.map(f=>{const p=f.properties,value=v.valueOf(p),width=diff?Math.abs(value)/scale*50:value/scale*100;
    return <li key={p.id}><button aria-pressed={v.selected===p.id} className={v.hovered===p.id?'hover':''} onMouseEnter={()=>v.setHovered(p.id)} onMouseLeave={()=>v.setHovered('')} onFocus={()=>v.setHovered(p.id)} onBlur={()=>v.setHovered('')} onClick={()=>onDistrict(v.selected===p.id?'':p.id)}>
-    <span className="veg-bar-name">{p.name}<small>{p.places}</small></span>
+    <span className="veg-bar-name">{p.name}</span>
     <span className="veg-bar"><i style={{width:`${width}%`,background:v.colorOf(value),...(diff?value<0?{right:'50%'}:{left:'50%'}:{})}}/></span>
     <b>{shown(v,value)}</b></button></li>})}</ol>
-  <p className="veg-note">Planning districts from the City Planning Commission, built from whole 2018 census tracts{split?` (${split} of 384 tracts have more than 10% of their area in a neighbouring district)`:''}. Values pool land area; they are not tract averages. Includes private land; does not measure canopy height, access or cooling.</p>
+
   <div className="veg-links">
    <a href={`${base}/districts.csv`} download><Download size={14}/>District values (CSV)</a>
    <a href={`${base}/tracts.geojson`} download><Download size={14}/>Tract values (GeoJSON)</a>

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "scope": "retraining_comparison",
+  "model": {
+    "model_path": "outputs/solar_retraining/2026-11-09/balanced_replay/best_unet.pt",
+    "checkpoint_sha256": "ef95153446a712d25ec59c77d5754d1659ede5e17c15fd03e916c6bb9db59742",
+    "threshold": 0.96,
+    "selected_epoch": 16,
+    "architecture": "src.solar_unet.SolarUNet",
+    "input": "RGB256x256, float32/255, native0.5US survey foot pixels",
+    "output": "softmax(logits) class1; retain central224x224; apply existing observed-roof mask for rooftop maps",
+    "review_inventory": {
+      "pv": 71,
+      "non_pv": 336,
+      "uncertain": 1
+    },
+    "excluded_uncertain_rank": 337,
+    "user_confirmed_positive_rank": 404,
+    "stage": "trained_and_evaluated_development_model",
+    "full_city_inference_complete": false,
+    "production_data_updated": false,
+    "gallery": "outputs/solar_retraining/2026-11-09/balanced_replay/review.html",
+    "notebook": "outputs/solar_retraining/2026-11-09/balanced_replay/Solar_Retraining_Philadelphia.ipynb"
+  },
+  "counts": {
+    "non_pv_visible": 336,
+    "pv_visible": 71,
+    "uncertain": 1
+  },
+  "user_reviewed": 82,
+  "selection": "The 408 positive cores from the baseline citywide run, including predictions that became zero. Original review ranks are stable.",
+  "review_scope": "Review labels describe the original detected objects. New predictions elsewhere in a core have not inherited that label.",
+  "evaluation_scope": "Development holdouts on annotated pixels; partial negative masks and AI-assisted panel interiors. Benchmarks reused during model development.",
+  "map_scope": "Full-city map version is identified by its own summary and readiness marker.",
+  "training": "Our Queens-trained Lab 8 U-Net, fine-tuned on Philadelphia labels with Queens replay; no external pretrained weights.",
+  "excluded_uncertain_rank": 337,
+  "user_confirmed_positive_rank": 404,
+  "files": {
+    "chips": "review.json",
+    "evaluation": "evaluation.json",
+    "error_reduction": "error_reduction.json",
+    "notebook": "Solar_Retraining_Philadelphia.ipynb"
+  }
+}

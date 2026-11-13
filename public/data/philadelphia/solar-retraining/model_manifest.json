@@ -1,0 +1,21 @@
+{
+  "model_path": "outputs/solar_retraining/2026-11-09/balanced_replay/best_unet.pt",
+  "checkpoint_sha256": "ef95153446a712d25ec59c77d5754d1659ede5e17c15fd03e916c6bb9db59742",
+  "threshold": 0.96,
+  "selected_epoch": 16,
+  "architecture": "src.solar_unet.SolarUNet",
+  "input": "RGB256x256, float32/255, native0.5US survey foot pixels",
+  "output": "softmax(logits) class1; retain central224x224; apply existing observed-roof mask for rooftop maps",
+  "review_inventory": {
+    "pv": 71,
+    "non_pv": 336,
+    "uncertain": 1
+  },
+  "excluded_uncertain_rank": 337,
+  "user_confirmed_positive_rank": 404,
+  "stage": "trained_and_evaluated_development_model",
+  "full_city_inference_complete": false,
+  "production_data_updated": false,
+  "gallery": "outputs/solar_retraining/2026-11-09/balanced_replay/review.html",
+  "notebook": "outputs/solar_retraining/2026-11-09/balanced_replay/Solar_Retraining_Philadelphia.ipynb"
+}

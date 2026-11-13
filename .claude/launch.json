@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "green-index-qa",
+      "runtimeExecutable": "/Users/carrot_ask/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "runtimeArgs": ["node_modules/vite/bin/vite.js", "--host", "127.0.0.1", "--port", "5174", "--strictPort"],
+      "port": 5174,
+      "url": "http://127.0.0.1:5174"
+    }
+  ]
+}

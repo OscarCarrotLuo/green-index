@@ -9,3 +9,4 @@ dist/
 
 .impeccable/review/
 .impeccable/cache/
+.vite-cache/

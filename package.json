@@ -8,7 +8,12 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 5173",
     "check": "tsc -b",
-    "test": "node --experimental-strip-types --test tests/ranking.test.ts"
+    "test": "node --experimental-strip-types --test tests/archiveMotion.test.ts tests/ranking.test.ts tests/buildings.test.ts tests/solar.test.ts tests/solarCity.test.ts tests/solarRetrain.test.ts && python3 -m unittest tests/test_sync_building_energy.py tests/test_sync_solar.py tests/test_sync_solar_citywide.py tests/test_sync_solar_retraining.py",
+    "sync:buildings": "python3 scripts/sync-building-energy.py",
+    "sync:solar": "python3 scripts/sync-solar.py",
+    "sync:solar-citywide": "python3 scripts/sync-solar-citywide.py",
+    "sync:solar-citywide-v2": "python3 scripts/sync-solar-citywide.py --v2",
+    "sync:solar-retraining": "python3 scripts/sync-solar-retraining.py"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

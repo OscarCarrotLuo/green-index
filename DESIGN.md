@@ -154,7 +154,7 @@ The palette combines a near-black blue-charcoal ground, cool silver text and pal
 ### Secondary
 
 - **Solar** is the warm gold layer accent.
-- **Buildings** is the pale blue-lavender layer accent.
+- **Buildings** is the pale blue-lavender layer accent. Modeled annual energy uses a blue-lavender sequential ramp (#34405e → #d2dcf6); the four uses take amber, blue, violet and grey (Other building); comparison uses the shared orange–grey–blue diverging ramp on log2(modeled ÷ reference), breaks at 0.5×, 0.8×, 1.25× and 2×. Buildings without a value recede to an opaque #23282e with a faint #454d57 outline; a translucent fill would let bright roofs read as the top energy class.
 - **Vegetation** is the leaf-green layer accent.
 
 These semantic colors appear in layer icons, legends and geographic context. They are not a decorative multi-accent theme.
@@ -185,9 +185,9 @@ On desktop screens at least 761px wide and 640px tall, the atlas home is three s
 
 A shared fluid page gutter aligns the header, atlas, archive dossier and city controls. The primary content limit is 1680px; the header has a 1800px limit. At wide desktop sizes the atlas uses a 30% / 70% text-to-map grid, and the archive spans the content width. The geographic map and archive are large surfaces with room around their controls.
 
-The city map fills the viewport (100svh, minimum height 700px). Its lower insight surface has three columns (1.45fr / 1fr / .85fr), a height of 166px and a 38px bottom offset. The lens rail and map tools share a baseline 24px above that surface. Data collection (`#/data`) and methodology (`#/method`) are full pages beneath the sticky header, not drawers. The data page lays the 20 cities out as cards in a four-column grid (three at 1200px, two at 1000px, one below 760px).
+The city map fills the viewport (100svh, minimum height 700px). Its lower insight surface has three columns (1.45fr / 1fr / .85fr), a height of 166px and a 38px bottom offset. The lens rail and map tools share a baseline 24px above that surface. Data (`#/data`) and methodology (`#/method`) are full pages beneath the sticky header, not drawers. The data page lays the 20 cities out as cards in a four-column grid (three at 1200px, two at 1000px, one below 760px).
 
-At 1200px the layout tightens gaps and controls. At 1000px the atlas becomes a stacked composition, the dossier wraps its lens links to a second row, and the city insight surface becomes 174px tall. The WebGL archive is enabled from 761px, and from 560px on devices with a fine hovering pointer (a narrow desktop window); phones and narrower layouts use the DOM archive, whose selected file stacks the population label above its value as the WebGL plate does. At 760px the gutter becomes 22px and the map insight content wraps to two columns. At 1600px and above the atlas and archive receive more vertical space. These are implemented breakpoints, not a claim that a dedicated mobile design has been completed.
+At 1200px the layout tightens gaps and controls. At 1000px the atlas becomes a stacked composition, the dossier wraps its lens links to a second row, and the city insight surface becomes 174px tall. The WebGL archive is enabled from 761px, and from 560px on devices with a fine hovering pointer (a narrow desktop window); phones and narrower layouts use the projected archive, with cropped wings to keep the selected file legible. At 760px the gutter becomes 22px and the map insight content wraps to two columns. At 1600px and above the atlas and archive receive more vertical space. These are implemented breakpoints, not a claim that a dedicated mobile design has been completed.
 
 ## Elevation & Depth
 
@@ -199,7 +199,7 @@ Glass combines a directional translucent gradient, three inset rim highlights an
 
 The archive uses one orthographic 3D scene. Transparent extruded files share a lean while their yaw opens toward the rack ends; the selected file moves forward, enlarges and faces the camera. Side files use silver transparent textures, while the selected texture gains a green gradient. This is structural depth rather than a drop-shadow substitute.
 
-State transitions use the shared easing curve (cubic-bezier(.16, 1, .3, 1)). Most control changes take 0.2–0.35s; file transforms in the DOM fallback take 0.72s. The WebGL rack retains the previous layout, front-card position, camera framing and exponential settling curve (rate 13). Its desktop stage is 440px high, narrowing to 408px at 1000px. Reduced motion removes CSS animation and transitions, disables route transitions and makes the rack settle immediately.
+State transitions use the shared easing curve (cubic-bezier(.16, 1, .3, 1)). Most control changes take 0.2–0.35s; both archive renderers instead use the same continuous rack pose, orthographic camera and exponential settling curve (rate 13). The fallback projects the same textured faces onto keyboard-accessible buttons; it adds no second transition. Its desktop stage is 440px high, narrowing to 408px at 1000px. Reduced motion removes CSS animation and transitions, disables route transitions and makes the rack settle immediately.
 
 ## Shapes
 
@@ -217,7 +217,7 @@ Interactive controls retain the shared focus ring (2px Harmony Green, 5px offset
 
 ### Navigation and lens rail
 
-The main navigation sits in a recessed pill. Its active item gains a slightly brighter glass fill and inset highlight. Hover increases text brightness and adds a faint fill. The city lens rail uses the same pill language, a brighter selected segment and a semantic icon color. The appearance control sits at the end of the rail behind a fine separator.
+The main navigation sits in a recessed pill. Its active item gains a slightly brighter glass fill and inset highlight. Hover increases text brightness and adds a faint fill. The navigation reads Atlas, Data and Methodology. A city map highlights the section it was opened from: Data when reached from a data card (its back link then returns to that card, `#/data/<city>`), Atlas otherwise. The section rides in `history.state`, so lens changes, reload and back/forward keep it. The city lens rail uses the same pill language, a brighter selected segment and a semantic icon color. The four lens links are the entire city rail. Basemap and opacity use fixed defaults.
 
 ### Inputs and switches
 
@@ -239,7 +239,11 @@ The index section pairs its heading and status with a single-series column chart
 
 ### Data and methodology pages
 
-The data page opens with a page heading, then one toolbar: city search, Census-region chips with counts and the catalog download. Each city is a glass card in population order: a desaturated satellite thumbnail with the city code and population rank, the city and region, MSA code and 2025 population, then one row per research layer (solar, buildings, vegetation) linking to that lens. A hollow status ring reads "Pending"; a filled dot carries the attached value. `#/data/<city>` scrolls to and outlines that card; `#/data/find` focuses the search. Population order is labelled as not a green ranking. Notes, exports and official sources follow in four columns.
+The data page opens with its heading alone, then one toolbar: city search, Census-region chips with counts and the catalog download. Each city is one link card in population order: a desaturated satellite thumbnail with the city code above a frosted strip holding the city name, its states and 2025 population. Layer status is left to the city map and the methodology page. `#/data/<city>` scrolls to and outlines that card; `#/data/find` focuses the search. Notes, exports and official sources follow in four columns. The heading sits close under the header (12px above, 28px below), as on the methodology page.
+
+On desktop screens at least 761px wide and 640px tall the page snaps (mandatory, without `scroll-snap-stop`). The first view holds the heading, the toolbar and two card rows; each later stop aligns a card row 24px below the sticky header and shows three rows; the notes are the last stop. Card rows take their height from the viewport: the smaller of a third of the space below the header (less margins) and half of what remains under the heading and toolbar, which the page measures as `--lead`; never below 140px.
+
+Pages carry no kickers, taglines or decorative subtitles: a heading stands alone unless the line beneath it carries scope, a unit or a caveat the reader needs (for example a Philadelphia map's "City boundary · 2017–2018").
 
 The methodology page is a reading page: three component cards with their formulas, the index formula on a quiet glass block, and the Philadelphia pilot with a sticky summary beside its three layers (`#/method/philadelphia`). Cards over the flat page ground carry no backdrop blur.
 
@@ -263,3 +267,13 @@ National geography is drawn from vector dots, state borders and anchored city ca
 - Don't flatten the archive into a generic card grid or remove its drag, loop and front-facing selection behavior.
 - Don't replace contextual or illustrative map layers with unsupported claims of measured research results.
 - Don't ship the ClauseOS reference imagery as product artwork or hide the map's source attribution.
+
+### Building energy (Philadelphia)
+
+The Buildings lens is one MapLibre vector source on the shared research map. Planning districts carry the city view (modeled annual energy per km² of land) and fade out between zoom 13.4 and 14, where single footprints take over. The 3D tool tilts the camera to 55° and extrudes footprints to their height; the selected building turns Selection Cream (#f5ead0) in 3D and gains a cream outline in 2D. Height is never a colour channel.
+
+The panel follows the vegetation pattern: a heading with the period, a Colour switch (Annual energy · Use · Comparison, then Against: Disclosed · ORNL when ORNL values exist), the green headline figure for city, district or building, a building detail list when one is selected, and three tabs: Districts (bars per km² of land), Model check (only the evaluations that exist: use classification with F1 and a confusion matrix, log–log scatters against disclosed and ORNL energy, floor-area ablation, height and ORNL geometry agreement) and Parameters (formula, reference EUI and storey height per use, sources). Copy states parameters directly; sources and units sit in the detail list and the Parameters tab. A building without an estimate reads "Energy estimate unavailable" with the reason (a use without a reference EUI) or the inputs it has (height, 2018 roof pixels); errors and proportions always read as percentages of a fraction, and may exceed 100%.
+
+### City maps · November 2026
+
+City maps open on the geography. Context cities show the layer meaning and any available scoped metric, with no preview badge or empty score panel. Philadelphia’s satellite view uses the full map. Its thematic views keep the current result, selectors and legend visible; district lists, technical details, examples and downloads open on demand. Below 1000px, the results follow the map. Official, U-Net, difference and 1 m pixels are direct vegetation views.

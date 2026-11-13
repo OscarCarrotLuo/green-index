@@ -8,8 +8,8 @@ An interactive Green Transition Atlas for the MUSA 6950 final project.
 
 - A dotted U.S. map with the 20 largest metropolitan statistical areas, selected by Census Vintage 2025 population estimates.
 - A draggable 3D glass city archive with twenty direct-selection indicators and keyboard navigation.
-- Satellite, rooftop solar preview, building footprints, and vegetation map views.
-- A data collection page with one card per city (`#/data`) and a methodology page (`#/method`). Research scores remain pending until validated, comparable results are connected.
+- Satellite, rooftop solar preview, building footprints, and vegetation map views. Philadelphia's Buildings lens shows modeled annual energy per footprint in 2D and 3D (`npm run sync:buildings` after the research export is ready).
+- A data page with one card per city (`#/data`) and a methodology page (`#/method`). Research scores remain pending until validated, comparable results are connected.
 
 Population order is not a green-performance ranking. Map centers are navigation anchors, not MSA boundaries. Solar polygons are illustrative; satellite and OpenStreetMap layers provide geographic context.
 
@@ -18,7 +18,8 @@ Population order is not a green-performance ranking. Map centers are navigation 
 The spatial archive and optical-glass interface are inspired by [Rondesignlab’s ClauseOS case study](https://rondesignlab.com/cases/clause-os-compliance-management-saas). No ClauseOS artwork or product claims are embedded. The interface is independently implemented for this atlas.
 
 - Drag horizontally or use a trackpad to scrub the cyclic archive; release to settle into a city.
-- The home page snaps between three full-screen sections: atlas, archive and index.
+- The home page snaps between three full-screen sections: atlas, archive and index. The data page snaps by card row: the first view shows the heading, search and two rows, each later view three rows.
+- A city map opened from the data page keeps Data highlighted in the navigation, and its back link returns to that card.
 - The archive is grouped by Census region, then by population rank. Arrow keys select a city; Enter opens the selected archive. Drag along the ruler below the archive, click a tick, or use its arrow keys to select any city.
 - The index section shows a placeholder column chart until validated, comparable scores are connected; it is labelled as illustrative and tied to no city.
 - Dossier links open the selected city in Solar PV, Buildings, or Vegetation.

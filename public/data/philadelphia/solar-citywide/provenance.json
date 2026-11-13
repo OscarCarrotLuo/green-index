@@ -1,0 +1,48 @@
+{
+  "plan": {
+    "created_utc": "2026-11-07T04:10:59.204031+00:00",
+    "blocks": 1105,
+    "districts": 18,
+    "city_km2": 368.8911289818891,
+    "resolution_m": 0.1524003048006096,
+    "pixel_area_m2": 0.023225852903318706,
+    "core_pixels": 4032,
+    "image_pixels": 4064,
+    "halo_pixels": 16,
+    "prediction_core_pixels": 224,
+    "crs": "EPSG:2272",
+    "checkpoint_sha256": "3dbaa0c83c8fcc152af2fc3546cbfc2dfafaaf8f9cf8508ab94bfe7cc5e6c3b0",
+    "threshold": 0.9700000286102295,
+    "roof_reference_sha256": "b9cd9a3ba1c1cff0ebceafbcdb97a55e3f9a94bbcad26004672c4041c86c4677",
+    "footprints_sha256": "688731d3f4eb3e1f48c5cf526b01cb75ab091711a2210af58493cb6875f19af4",
+    "districts_sha256": "fce0942aaa2df6fc5ce3bf6368ca34918dded866872d8fd4406f7d35c4299dd9",
+    "district_overlap_m2": 0.34996256279684934,
+    "rule": "All disjoint grid cores intersecting the union of all 18 planning districts. City and district membership use pixel centers. Ascending district abbreviation, last polygon wins in source overlaps. Every reference roof pixel within a building footprint is considered. RGB is requested only for blocks with such roofs; inference skips only prediction cores with no observed roof pixels.",
+    "imagery": "Lossless PNG24 export, layer 3, requested on the model analysis grid at 0.5 US survey feet. No additional client-side resizing.",
+    "storage": "RGB response and decoded pixels hashed then released; request metadata, native roof/PV rasters and per-building/district counts retained.",
+    "status": "planned"
+  },
+  "completion": {
+    "updated_utc": "2026-11-07T06:36:08.693122+00:00",
+    "total_blocks": 1105,
+    "completed_blocks": 1105,
+    "imagery_blocks": 1015,
+    "city_km2_completed": 368.89112898188927,
+    "city_km2_total": 368.8911289818891,
+    "roof_m2": 62515915.90408986,
+    "pv_m2": 2397.372536680557,
+    "runtime_seconds": 8425.063491106033,
+    "status": "complete"
+  },
+  "files": {
+    "candidates.json": "9da03fdea830bff27fa36daf1414244e2e00edc82333c5a8e99d49f75ff74b29",
+    "detection_points.geojson": "3d1bc330baa852b197996bf52f69e451677373c66d7e5d802e4aa6dbdfa37243",
+    "summary.json": "766e60b8b5642e0f83e4166e1e093efa3050a0de6b26aa5504a6b16b2e9d712e",
+    "grid.geojson": "6ecc971ec7332f3d07b87c8f21615b2946bad1c825980d26f706251a2226e96f",
+    "areas.csv": "b997d312e73c4e60916cbd47e6e4875f2988ae831e16b82237163c444357cdf5",
+    "areas.geojson": "dc4f1708e47c7c33cbe9e43ae17dbd21786e2a7af7107aa076e1c72ae961ea69",
+    "detections.geojson": "dc3ca21d2dc375636e91fdce0eb6899593c1092eeb8daa729f7f907cf611226f",
+    "buildings.csv": "c3cac401b2effd4fc14f00035a9828526a0578239b705d15a7ebf2ab092d8131",
+    "evaluation.json": "617bf8255cab6fa385ca79f24be57b14829fa321bb0d8998fb892efc1a786c47"
+  }
+}

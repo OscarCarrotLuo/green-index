@@ -60,4 +60,12 @@ The Philadelphia workspace was reorganised around planning districts and one doc
 - **Vegetation panel.** Measure (all / tree / grass-shrub) and map (official / U-Net / difference) switches; one headline value with district context; tabs for the district ranking, model check (district scatter, held-out IoU by method, U-Net confusion matrix) and held-out examples with an in-browser disagreement overlay.
 - **Map.** Five quantile classes from the official district values, shared by the official and U-Net maps; a diverging U-Net − official map; an on-map legend; hover cards; one label per district. Selecting a district highlights it in place.
 - **Pixel layer.** `scripts/vegetation-only-tiles.py` (run by `sync-vegetation.py`) makes other land and water transparent in the display tiles, leaving tree canopy and grass/shrub over the aerial image. Statistics never read these tiles. The pixel view opens on the selected district, or Center City.
-- Buildings EUI remains tract-level: medians cannot be pooled from tract medians without property records.
+- The tract-level disclosed-EUI map is retired; see the building-energy addendum below.
+
+## Building energy addendum (2026-11-06)
+
+The Buildings lens now shows modeled annual energy per building footprint. Contract, sync and verification: `.impeccable/review/building-energy-3d/README.md`.
+
+- **Data.** `scripts/sync-building-energy.py` validates and copies `../outputs/building_energy_3d/use_cnn/energy_export/` (vector tiles z14–15, `summary.json`, `districts.json`, `evaluation.json`, `buildings.csv`) into `public/data/philadelphia/buildings-3d/`. It never writes to the research folder.
+- **Map.** Below zoom 14 the 18 planning districts carry modeled annual energy per km² of land; from zoom 14 single footprints draw from the vector tiles. 3D extrudes the same footprints to their height; colour never encodes height. Colour modes: annual energy (exported breaks), most likely use (fainter = less certain), and modeled ÷ disclosed or ORNL annual energy on a symmetric log2 scale.
+- **Panel.** Headline modeled annual energy for the city, a district or a building; building detail with use probabilities, height, floors, floor area, annual energy, height-only estimate and reference values; tabs for districts, model check (with the use model's source and training from `summary.metadata.building_use_model`) and parameters.

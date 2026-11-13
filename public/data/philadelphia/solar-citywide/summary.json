@@ -1,0 +1,111 @@
+{
+  "period": "2018",
+  "model": {
+    "architecture": "Course U-Net + linear pixel classification head",
+    "pretrained": false,
+    "input": "256 \u00d7 256 RGB pixels; 0.1524003 m analysis grid; RGB / 255 normalization",
+    "trained_on": "Queens 2018 published manual PV labels",
+    "threshold": 0.9700000286102295,
+    "post": "Roof mask only; no minimum-component filter. Detection count uses at least 1 m\u00b2 predicted PV per building.",
+    "selected_by": "Maximum PV IoU on the eight Queens validation tiles; epoch and threshold selected before test scoring",
+    "checkpoint_sha256": "3dbaa0c83c8fcc152af2fc3546cbfc2dfafaaf8f9cf8508ab94bfe7cc5e6c3b0",
+    "best_epoch": 16
+  },
+  "roof_mask": {
+    "label": "2018 observed roof pixels",
+    "rule": "Current Philadelphia footprints intersected with 2018 land-cover roof class 5 and valid 2018 RGB; nearest-neighbor resampling to the image grid"
+  },
+  "years": {
+    "imagery": 2018,
+    "training_labels": 2018,
+    "roof_reference": 2018,
+    "footprints": "retrieved 2026-11-06"
+  },
+  "sources": [
+    {
+      "label": "NYQ18 manual PV labels",
+      "url": "https://zenodo.org/records/15084216"
+    },
+    {
+      "label": "Philadelphia imagery 2018",
+      "url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2018/MapServer"
+    },
+    {
+      "label": "Philadelphia land cover 2018",
+      "url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=PhiladelphiaLandCoverRaster2018.xml"
+    },
+    {
+      "label": "Philadelphia building footprints",
+      "url": "https://opendataphilly.org/datasets/building-footprints/"
+    }
+  ],
+  "scope": "citywide",
+  "status": "complete",
+  "definition": "Model-predicted rooftop PV area / observed roof area across all 18 Philadelphia planning districts",
+  "imagery": {
+    "label": "Philadelphia aerial imagery 2018",
+    "date": "2018",
+    "resolution_m": 0.1524003048006096,
+    "url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2018/MapServer",
+    "tile_url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2018/MapServer/export?f=image&bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=256,256&format=png24&layers=show:3&transparent=false"
+  },
+  "areas_rule": "All disjoint grid cores intersecting the union of all 18 planning districts. City and district membership use pixel centers. Ascending district abbreviation, last polygon wins in source overlaps. Every reference roof pixel within a building footprint is considered. RGB is requested only for blocks with such roofs; inference skips only prediction cores with no observed roof pixels.",
+  "totals": {
+    "areas": 18,
+    "mapped_km2": 368.8911289818891,
+    "buildings": 538891,
+    "roof_m2": 62515915.90408986,
+    "pv_m2": 2397.372536680557,
+    "coverage": 3.834819504777852e-05,
+    "pv_buildings": 172,
+    "candidate_buildings": 316
+  },
+  "processing": {
+    "total_blocks": 1105,
+    "completed_blocks": 1105,
+    "imagery_blocks": 1015,
+    "roofless_blocks": 90,
+    "expected_roof_m2": 62590397.335633375,
+    "valid_rgb_roof_fraction": 0.9988100182342011,
+    "prediction_windows": 187856,
+    "completed_utc": "2026-11-07T06:36:08.693122+00:00"
+  },
+  "building_allocation": "A footprint is counted once, in the district containing its largest observed-roof pixel area (ties: ascending district abbreviation). Pixel areas themselves follow their spatial district.",
+  "roof_lookup": {
+    "template": "roof_counts/{bucket}.json",
+    "buckets": 64,
+    "pixel_area_m2": 0.023225852903318706,
+    "bucket_rule": "Start h=0; for each character of building_id, h=(31*h+charCode)%64. File maps building_id to observed roof pixel count. Missing id means no observed roof in this run."
+  },
+  "assessment": {
+    "status": "citywide_prediction",
+    "coverage_ready": false,
+    "title": "Citywide model output",
+    "message": "Coverage shown is the frozen model prediction. Queens and Philadelphia reference checks are reported in Model check."
+  },
+  "tiles": {
+    "bounds": [
+      -75.2803067539918,
+      39.8674718625496,
+      -74.9557485624347,
+      40.1379348401773
+    ],
+    "pv": {
+      "minzoom": 10,
+      "maxzoom": 20,
+      "format": "geojson"
+    },
+    "rgb": {
+      "minzoom": 15,
+      "maxzoom": 20,
+      "format": "png",
+      "url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2018/MapServer/export?f=image&bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=256,256&format=png24&layers=show:3&transparent=false"
+    },
+    "roofs": {
+      "url": "../buildings-3d/tiles/{z}/{x}/{y}.pbf",
+      "minzoom": 14,
+      "maxzoom": 15,
+      "source_layer": "buildings"
+    }
+  }
+}

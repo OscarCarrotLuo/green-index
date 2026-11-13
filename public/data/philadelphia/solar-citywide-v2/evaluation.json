@@ -1,0 +1,257 @@
+{
+  "schema_version": 2,
+  "checkpoint_sha256": "ef95153446a712d25ec59c77d5754d1659ede5e17c15fd03e916c6bb9db59742",
+  "queens": {
+    "split": "Fixed, reused development benchmark: 3,200 chips from eight spatial test tiles",
+    "min_gap_ft": 1000,
+    "blocks": {
+      "train": 24,
+      "validation": 8,
+      "test": 8
+    },
+    "test": {
+      "tiles": 8,
+      "iou": 0.23374827951619387,
+      "precision": 0.6683325207215992,
+      "recall": 0.2644211889687291,
+      "f1": 0.37892377788418347,
+      "pv_area_bias": -0.6043568421850349,
+      "tp": 38381,
+      "fp": 19047,
+      "fn": 106770,
+      "tn": 199834767,
+      "pixels": 199998965,
+      "confusion": [
+        [
+          199834767,
+          19047
+        ],
+        [
+          106770,
+          38381
+        ]
+      ]
+    },
+    "baselines": [
+      {
+        "label": "Queens baseline model",
+        "iou": 0.211290751829674,
+        "precision": 0.8604833902346501,
+        "recall": 0.21878595393762357,
+        "f1": 0.34886876088258073,
+        "pv_area_bias": -0.7457406425033242,
+        "tp": 31757,
+        "fp": 5149,
+        "fn": 113394,
+        "tn": 199848665,
+        "pixels": 199998965,
+        "confusion": [
+          [
+            199848665,
+            5149
+          ],
+          [
+            113394,
+            31757
+          ]
+        ]
+      }
+    ],
+    "examples": []
+  },
+  "philadelphia_development": {
+    "train": {
+      "chips": 243,
+      "groups": 170,
+      "metrics": {
+        "threshold": 0.96,
+        "iou": 0.5134332700172836,
+        "precision": 0.926062532794222,
+        "recall": 0.5353800308699803,
+        "dice": 0.6785013653247098,
+        "pixel_accuracy": 0.9471315468487363,
+        "pv_area_bias_fraction": -0.42187486059438095,
+        "tp": 60007,
+        "fp": 4791,
+        "fn": 52076,
+        "tn": 958758
+      }
+    },
+    "valid": {
+      "chips": 90,
+      "groups": 59,
+      "metrics": {
+        "threshold": 0.96,
+        "iou": 0.6185718985675963,
+        "precision": 0.9365295272762105,
+        "recall": 0.645638248695767,
+        "dice": 0.7643428124694616,
+        "pixel_accuracy": 0.858505467372962,
+        "pv_area_bias_fraction": -0.3106055603249026,
+        "tp": 97769,
+        "fp": 6626,
+        "fn": 53661,
+        "tn": 268017
+      }
+    },
+    "test": {
+      "chips": 62,
+      "groups": 45,
+      "metrics": {
+        "threshold": 0.96,
+        "iou": 0.4176233979839432,
+        "precision": 0.9383118071054846,
+        "recall": 0.42941343915875485,
+        "dice": 0.5891880714974957,
+        "pixel_accuracy": 0.951446938789364,
+        "pv_area_bias_fraction": -0.5423552854104922,
+        "tp": 25645,
+        "fp": 1686,
+        "fn": 34076,
+        "tn": 675148
+      }
+    }
+  },
+  "baseline": {
+    "threshold": 0.9700000286102295,
+    "checkpoint_sha256": "3dbaa0c83c8fcc152af2fc3546cbfc2dfafaaf8f9cf8508ab94bfe7cc5e6c3b0",
+    "local": {
+      "train": {
+        "chips": 243,
+        "groups": 170,
+        "metrics": {
+          "threshold": 0.9700000286102295,
+          "iou": 0.021032286103137114,
+          "precision": 0.055334065504220015,
+          "recall": 0.03281496747945719,
+          "dice": 0.04119808235135983,
+          "pixel_accuracy": 0.8408414773825993,
+          "pv_area_bias_fraction": -0.40696626607067976,
+          "tp": 3678,
+          "fp": 62791,
+          "fn": 108405,
+          "tn": 900758
+        }
+      },
+      "valid": {
+        "chips": 90,
+        "groups": 59,
+        "metrics": {
+          "threshold": 0.9700000286102295,
+          "iou": 0.053731583808006744,
+          "precision": 0.4666271934546237,
+          "recall": 0.057247573136102486,
+          "dice": 0.10198343607359654,
+          "pixel_accuracy": 0.6416811203713918,
+          "pv_area_bias_fraction": -0.8773162517334742,
+          "tp": 8669,
+          "fp": 9909,
+          "fn": 142761,
+          "tn": 264734
+        }
+      },
+      "test": {
+        "chips": 62,
+        "groups": 45,
+        "metrics": {
+          "threshold": 0.9700000286102295,
+          "iou": 0.08775148480985105,
+          "precision": 0.5511180548774534,
+          "recall": 0.09450612012524907,
+          "dice": 0.1613447299962837,
+          "pixel_accuracy": 0.9203399610348175,
+          "pv_area_bias_fraction": -0.8285192813248271,
+          "tp": 5644,
+          "fp": 4597,
+          "fn": 54077,
+          "tn": 672237
+        }
+      }
+    },
+    "queens_fixed_benchmark": {
+      "threshold": 0.9700000286102295,
+      "iou": 0.211290751829674,
+      "precision": 0.8604833902346501,
+      "recall": 0.21878595393762357,
+      "dice": 0.34886876088258073,
+      "pixel_accuracy": 0.999407281932684,
+      "pv_area_bias_fraction": -0.7457406425033242,
+      "tp": 31757,
+      "fp": 5149,
+      "fn": 113394,
+      "tn": 199848665
+    }
+  },
+  "retrained": {
+    "threshold": 0.96,
+    "checkpoint_sha256": "ef95153446a712d25ec59c77d5754d1659ede5e17c15fd03e916c6bb9db59742",
+    "local": {
+      "train": {
+        "chips": 243,
+        "groups": 170,
+        "metrics": {
+          "threshold": 0.96,
+          "iou": 0.5134332700172836,
+          "precision": 0.926062532794222,
+          "recall": 0.5353800308699803,
+          "dice": 0.6785013653247098,
+          "pixel_accuracy": 0.9471315468487363,
+          "pv_area_bias_fraction": -0.42187486059438095,
+          "tp": 60007,
+          "fp": 4791,
+          "fn": 52076,
+          "tn": 958758
+        }
+      },
+      "valid": {
+        "chips": 90,
+        "groups": 59,
+        "metrics": {
+          "threshold": 0.96,
+          "iou": 0.6185718985675963,
+          "precision": 0.9365295272762105,
+          "recall": 0.645638248695767,
+          "dice": 0.7643428124694616,
+          "pixel_accuracy": 0.858505467372962,
+          "pv_area_bias_fraction": -0.3106055603249026,
+          "tp": 97769,
+          "fp": 6626,
+          "fn": 53661,
+          "tn": 268017
+        }
+      },
+      "test": {
+        "chips": 62,
+        "groups": 45,
+        "metrics": {
+          "threshold": 0.96,
+          "iou": 0.4176233979839432,
+          "precision": 0.9383118071054846,
+          "recall": 0.42941343915875485,
+          "dice": 0.5891880714974957,
+          "pixel_accuracy": 0.951446938789364,
+          "pv_area_bias_fraction": -0.5423552854104922,
+          "tp": 25645,
+          "fp": 1686,
+          "fn": 34076,
+          "tn": 675148
+        }
+      }
+    },
+    "queens_fixed_benchmark": {
+      "threshold": 0.96,
+      "iou": 0.23374827951619387,
+      "precision": 0.6683325207215992,
+      "recall": 0.2644211889687291,
+      "dice": 0.37892377788418347,
+      "pixel_accuracy": 0.9993709117444682,
+      "pv_area_bias_fraction": -0.6043568421850349,
+      "tp": 38381,
+      "fp": 19047,
+      "fn": 106770,
+      "tn": 199834767
+    }
+  },
+  "interpretation": "Local scores apply to annotated pixels only, including partial negative masks and AI-assisted array interiors. They are not citywide precision or recall. Queens benchmark has been reported previously.",
+  "detailed_comparison": "../solar-retraining/evaluation.json"
+}
