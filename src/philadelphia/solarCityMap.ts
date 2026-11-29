@@ -41,10 +41,10 @@ export function addSolarCity(m:Map,l:SolarCityLayer){
   'circle-radius':['interpolate',['linear'],['zoom'],10,['case',big,2.2,1.3],D,['case',big,4.5,2.6]],'circle-stroke-color':'#1b222b','circle-stroke-width':['interpolate',['linear'],['zoom'],10,.3,D,.8]}});
  m.addLayer({id:'solarc-labels',type:'symbol',source:'solarc-labels',maxzoom:D-1,layout:{visibility:'none','text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':12,'text-max-width':8,'text-padding':4},paint:{'text-color':'#ecf2fa','text-halo-color':'#0f151ecc','text-halo-width':1.4}});
 }
-/** Footprints come from the building-energy vector tiles; they join once that source exists. */
+/** Roof outlines come from a geometry-only solar tile source. */
 export function addFootprints(m:Map){
- if(m.getLayer('solarc-footprint-line')||!m.getSource('buildings')||!m.getLayer('solarc-pv-fill'))return;
- const base={source:'buildings','source-layer':'buildings',minzoom:D};
+ if(m.getLayer('solarc-footprint-line')||!m.getSource('solar-footprints')||!m.getLayer('solarc-pv-fill'))return;
+ const base={source:'solar-footprints','source-layer':'buildings',minzoom:D};
  m.addLayer({id:'solarc-footprint-fill',type:'fill',...base,layout:{visibility:'none'},paint:{'fill-color':'#000','fill-opacity':.001}},'solarc-pv-fill');
  // A dark casing keeps the outline legible on white and silver roofs.
  m.addLayer({id:'solarc-footprint-casing',type:'line',...base,layout:{visibility:'none'},paint:{'line-color':'#0f151e','line-width':['interpolate',['linear'],['zoom'],D,1,18,2.6,20,3.6],'line-opacity':['interpolate',['linear'],['zoom'],D,.15,17,.55]}},'solarc-pv-fill');

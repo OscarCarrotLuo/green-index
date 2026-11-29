@@ -3,7 +3,7 @@ export type City = {
   center: [number, number]; short: string; description: string;
   population: number; populationRank: number;
 };
-export type Lens = 'satellite' | 'solar' | 'buildings' | 'vegetation';
+export type Lens = 'satellite' | 'solar' | 'vegetation';
 export const populationSource = {
   "publisher": "U.S. Census Bureau",
   "vintage": 2025,
@@ -25,7 +25,7 @@ export const cities: City[] = [
       40.7484
     ],
     "short": "NYC",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 20112448,
     "populationRank": 1
   },
@@ -40,7 +40,7 @@ export const cities: City[] = [
       34.0522
     ],
     "short": "LA",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 12844441,
     "populationRank": 2
   },
@@ -55,7 +55,7 @@ export const cities: City[] = [
       41.8781
     ],
     "short": "CHI",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 9434123,
     "populationRank": 3
   },
@@ -70,7 +70,7 @@ export const cities: City[] = [
       32.7767
     ],
     "short": "DFW",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 8477157,
     "populationRank": 4
   },
@@ -85,7 +85,7 @@ export const cities: City[] = [
       29.7604
     ],
     "short": "HOU",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 7904627,
     "populationRank": 5
   },
@@ -100,7 +100,7 @@ export const cities: City[] = [
       33.749
     ],
     "short": "ATL",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 6482182,
     "populationRank": 6
   },
@@ -115,7 +115,7 @@ export const cities: City[] = [
       38.9072
     ],
     "short": "DC",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 6465724,
     "populationRank": 7
   },
@@ -130,7 +130,7 @@ export const cities: City[] = [
       25.7617
     ],
     "short": "MIA",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 6391072,
     "populationRank": 8
   },
@@ -145,7 +145,7 @@ export const cities: City[] = [
       39.9526
     ],
     "short": "PHL",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 6329118,
     "populationRank": 9
   },
@@ -160,7 +160,7 @@ export const cities: City[] = [
       33.4484
     ],
     "short": "PHX",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 5228938,
     "populationRank": 10
   },
@@ -175,7 +175,7 @@ export const cities: City[] = [
       42.3601
     ],
     "short": "BOS",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 5034221,
     "populationRank": 11
   },
@@ -190,7 +190,7 @@ export const cities: City[] = [
       33.9533
     ],
     "short": "RIV",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 4769007,
     "populationRank": 12
   },
@@ -205,7 +205,7 @@ export const cities: City[] = [
       37.7749
     ],
     "short": "SF",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 4630041,
     "populationRank": 13
   },
@@ -220,7 +220,7 @@ export const cities: City[] = [
       42.3314
     ],
     "short": "DET",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 4390913,
     "populationRank": 14
   },
@@ -235,7 +235,7 @@ export const cities: City[] = [
       47.6062
     ],
     "short": "SEA",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 4161883,
     "populationRank": 15
   },
@@ -250,7 +250,7 @@ export const cities: City[] = [
       44.9778
     ],
     "short": "MSP",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 3790295,
     "populationRank": 16
   },
@@ -265,7 +265,7 @@ export const cities: City[] = [
       27.9506
     ],
     "short": "TPA",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 3418895,
     "populationRank": 17
   },
@@ -280,7 +280,7 @@ export const cities: City[] = [
       32.7157
     ],
     "short": "SD",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 3282248,
     "populationRank": 18
   },
@@ -295,7 +295,7 @@ export const cities: City[] = [
       39.7392
     ],
     "short": "DEN",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 3092037,
     "populationRank": 19
   },
@@ -310,15 +310,14 @@ export const cities: City[] = [
       28.5383
     ],
     "short": "ORL",
-    "description": "Explore the metropolitan landscape through three perspectives.",
+    "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 2957672,
     "populationRank": 20
   }
 ];
 export const lenses = {
-  satellite:{name:'Satellite',label:'The city, from above', description:'Explore the urban landscape in satellite imagery.',color:'#e2e9e3',metric:'Green Transition Index',unit:'/ 100',legend:['Satellite imagery','Geographic context'],source:'Esri World Imagery · contextual basemap'},
+  satellite:{name:'Satellite',label:'The city, from above', description:'Explore the urban landscape in satellite imagery.',color:'#e2e9e3',metric:'American Green Index',unit:'/ 100',legend:['Satellite imagery','Geographic context'],source:'Esri World Imagery · contextual basemap'},
   solar:{name:'Solar PV',label:'The rooftop opportunity', description:'Explore rooftop photovoltaic coverage and the solar detection layer.',color:'#f4cc75',metric:'Solar coverage',unit:'% of observed roof',legend:['Rooftop PV samples','Illustrative locations'],source:'Illustrative PV polygons · no model output connected'},
-  buildings:{name:'Buildings',label:'Read the built environment', description:'Explore building form. Energy performance will join each eligible property.',color:'#b3bfdc',metric:'Building energy ratio',unit:'observed / reference',legend:['Building footprints','Context only · not energy'],source:'OpenStreetMap buildings via OpenFreeMap · contextual footprints'},
   vegetation:{name:'Vegetation',label:'Make room for green', description:'Explore the mapped green landscape, from neighborhood parks to urban woodland.',color:'#a8dbaf',metric:'Vegetation coverage',unit:'% of observed land',legend:['Mapped green areas','Context only · not model results'],source:'OpenStreetMap land cover via OpenFreeMap · contextual polygons'}
 } as const;
 export function satelliteThumbnail(city:City){

@@ -41,7 +41,8 @@ export function parseRetrainEvaluation(raw:unknown):RetrainEvaluation{
 }
 
 export const CLASS_LABEL:Record<ReviewClass,string>={pv_visible:'PV',non_pv_visible:'Not PV',uncertain:'Uncertain'};
-export const SOURCE_LABEL:Record<ReviewSource,string>={user:'User review',ai:'AI review'};
+// The 'user' source is the project author's own review; the site calls it that so visitors do not read it as themselves.
+export const SOURCE_LABEL:Record<ReviewSource,string>={user:'Author review',ai:'AI review'};
 const REASONS:Record<string,string>={blue_cover:'Blue cover',panel_array:'Panel array',roof_equipment:'Roof equipment',roof_surface:'Roof surface or trim',tiny_ambiguous:'Too small to tell',
  ambiguous_structure:'Unclear structure',lettering:'Roof lettering',skylight:'Skylight',painted_marking:'Painted marking',vehicle:'Vehicle'};
 export const reasonLabel=(r:string)=>REASONS[r]??r.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
@@ -53,7 +54,7 @@ export function usage(x:ReviewChip):Usage{
  if(!x.pixel_annotated)return 'object_only';
  return x.split==='train'?'fit':x.split==='valid'?'selection':'test';
 }
-export const USAGE_LABEL:Record<Usage,string>={fit:'Trained on',selection:'Used to select v2',test:'Development test',object_only:'Object label only · not trained on',excluded:'Excluded from training'};
+export const USAGE_LABEL:Record<Usage,string>={fit:'Trained on',selection:'Used to select v2',test:'Development test',object_only:'Not trained on · no pixel labels',excluded:'Excluded from training'};
 export function usageCounts(chips:ReviewChip[]){
  const n=(u:Usage)=>chips.filter(x=>usage(x)===u).length;
  return {fit:n('fit'),selection:n('selection'),test:n('test'),object_only:n('object_only'),excluded:n('excluded')};

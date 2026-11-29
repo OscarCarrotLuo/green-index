@@ -1,5 +1,5 @@
 ---
-name: "Green Transition Atlas"
+name: "American Green Index"
 description: "An immersive metropolitan atlas in blue charcoal, silver glass and Harmony Green selection over living geographic imagery."
 colors:
   harmony-green: "#8bebaa"
@@ -124,13 +124,13 @@ components:
     height: "326px"
 ---
 
-# Design System: Green Transition Atlas
+# Design System: American Green Index
 
 ## Overview
 
 **Creative North Star: "A spatial atlas of living cities"**
 
-The ClauseOS-inspired world pairs a blue-charcoal ground with silver transparent glass, geometric Urbanist lettering and luminous green selection. Geographic imagery remains visible through and around the controls. The Green Transition Atlas identity and English interface carry across the national atlas, city maps and source drawers.
+The ClauseOS-inspired world pairs a blue-charcoal ground with silver transparent glass, geometric Urbanist lettering and luminous green selection. Geographic imagery remains visible through and around the controls. The American Green Index identity and English interface carry across the national atlas, city maps and source drawers.
 
 Depth comes from translucent material, fine lit rims and a physical archive rack. Active objects gain color and face the visitor; quiet controls use recessed pills and slender line icons. The interface supports an immersive desktop presentation while keeping labels, research status and keyboard controls explicit.
 
@@ -154,7 +154,6 @@ The palette combines a near-black blue-charcoal ground, cool silver text and pal
 ### Secondary
 
 - **Solar** is the warm gold layer accent.
-- **Buildings** is the pale blue-lavender layer accent. Modeled annual energy uses a blue-lavender sequential ramp (#34405e → #d2dcf6); the four uses take amber, blue, violet and grey (Other building); comparison uses the shared orange–grey–blue diverging ramp on log2(modeled ÷ reference), breaks at 0.5×, 0.8×, 1.25× and 2×. Buildings without a value recede to an opaque #23282e with a faint #454d57 outline; a translucent fill would let bright roofs read as the top energy class.
 - **Vegetation** is the leaf-green layer accent.
 
 These semantic colors appear in layer icons, legends and geographic context. They are not a decorative multi-accent theme.
@@ -217,7 +216,7 @@ Interactive controls retain the shared focus ring (2px Harmony Green, 5px offset
 
 ### Navigation and lens rail
 
-The main navigation sits in a recessed pill. Its active item gains a slightly brighter glass fill and inset highlight. Hover increases text brightness and adds a faint fill. The navigation reads Atlas, Data and Methodology. A city map highlights the section it was opened from: Data when reached from a data card (its back link then returns to that card, `#/data/<city>`), Atlas otherwise. The section rides in `history.state`, so lens changes, reload and back/forward keep it. The city lens rail uses the same pill language, a brighter selected segment and a semantic icon color. The four lens links are the entire city rail. Basemap and opacity use fixed defaults.
+The main navigation sits in a recessed pill. Its active item gains a slightly brighter glass fill and inset highlight. Hover increases text brightness and adds a faint fill. The navigation reads Atlas, Data and Methodology. A city map highlights the section it was opened from: Data when reached from a data card (its back link then returns to that card, `#/data/<city>`), Atlas otherwise. The section rides in `history.state`, so lens changes, reload and back/forward keep it. The city lens rail uses the same pill language, a brighter selected segment and a semantic icon color. The three lens links are the entire city rail. Basemap and opacity use fixed defaults.
 
 ### Inputs and switches
 
@@ -231,7 +230,7 @@ Research status is a quiet glass pill with a status ring and an explicit label. 
 
 The selected plate displays the city, region, MSA code and metropolitan population. Both WebGL and DOM fallback presentations use the same population label and unit. All 20 cities remain in the continuous cyclic selection model. Dragging and horizontal wheel motion scrub the rack; release settles it. The rack is ordered by Census region (Northeast, Midwest, South, West) and by population rank within each region, so its order never reads as a performance ranking. Left and right arrow keys move selection, Enter opens the selected city, and the region ruler supplies named direct selections.
 
-The archive ruler is a single row of evenly spaced ticks, one per city in rack order, with no region gaps and no labels at rest. It is a slider: drag along it, click a tick, or use the arrow, Home and End keys. The selected city rides above its tick in a Harmony Green pill with a short drop line; other city names appear on hover. The data page's selected region chip uses the same pill. The dossier below is a saturated green surface that follows the same selected city and exposes its three lenses. The sidecar's archive specimen records the DOM fallback face; the full 3D composition and exponential settling remain in the application scene.
+The archive ruler is a single row of evenly spaced ticks, one per city in rack order, with no region gaps and no labels at rest. It is a slider: drag along it, click a tick, or use the arrow, Home and End keys. The selected city rides above its tick in a Harmony Green pill with a short drop line; other city names appear on hover. The data page's selected region chip uses the same pill. The dossier below is a saturated green surface that follows the same selected city and exposes its two research lenses. The sidecar's archive specimen records the DOM fallback face; the full 3D composition and exponential settling remain in the application scene.
 
 ### City index chart
 
@@ -268,12 +267,10 @@ National geography is drawn from vector dots, state borders and anchored city ca
 - Don't replace contextual or illustrative map layers with unsupported claims of measured research results.
 - Don't ship the ClauseOS reference imagery as product artwork or hide the map's source attribution.
 
-### Building energy (Philadelphia)
-
-The Buildings lens is one MapLibre vector source on the shared research map. Planning districts carry the city view (modeled annual energy per km² of land) and fade out between zoom 13.4 and 14, where single footprints take over. The 3D tool tilts the camera to 55° and extrudes footprints to their height; the selected building turns Selection Cream (#f5ead0) in 3D and gains a cream outline in 2D. Height is never a colour channel.
-
-The panel follows the vegetation pattern: a heading with the period, a Colour switch (Annual energy · Use · Comparison, then Against: Disclosed · ORNL when ORNL values exist), the green headline figure for city, district or building, a building detail list when one is selected, and three tabs: Districts (bars per km² of land), Model check (only the evaluations that exist: use classification with F1 and a confusion matrix, log–log scatters against disclosed and ORNL energy, floor-area ablation, height and ORNL geometry agreement) and Parameters (formula, reference EUI and storey height per use, sources). Copy states parameters directly; sources and units sit in the detail list and the Parameters tab. A building without an estimate reads "Energy estimate unavailable" with the reason (a use without a reference EUI) or the inputs it has (height, 2018 roof pixels); errors and proportions always read as percentages of a fraction, and may exceed 100%.
-
 ### City maps · November 2026
 
 City maps open on the geography. Context cities show the layer meaning and any available scoped metric, with no preview badge or empty score panel. Philadelphia’s satellite view uses the full map. Its thematic views keep the current result, selectors and legend visible; district lists, technical details, examples and downloads open on demand. Below 1000px, the results follow the map. Official, U-Net, difference and 1 m pixels are direct vegetation views.
+
+### Current scope · November 29
+
+The city rail contains Satellite, Solar PV and Vegetation. Solar keeps only the footprint geometry needed to locate roofs and calculate coverage. Technical energy and building-use panels are retired. The methodology uses two equal-weight percentile components; the catalog and new national label layout are preserved.

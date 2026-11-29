@@ -39,9 +39,9 @@ function Rows({v1,v2}:{v1:RunMetrics;v2:RunMetrics}){
  const top=Math.max(v1.iou??0,v2.iou??0,1e-9);
  return <div className="veg-models sol-compare"><div className="veg-models-head"><span/><span>IoU</span><span>Precision · Recall · PV area bias</span></div>
   {([['v1','Queens-trained',v1],['v2','Philadelphia-tuned',v2]] as const).map(([k,label,m])=><div key={k} className={k==='v2'?'chosen':undefined}>
-   <span>{k}<small className="bld-support">{label}</small></span>
+   <span>{k}<small className="research-support">{label}</small></span>
    <span className="veg-meter"><i style={{width:`${(m.iou??0)/top*100}%`}}/><b>{metric(m.iou)}</b></span>
-   <span className="bld-pr">{metric(m.precision)} · {metric(m.recall)} · {signedPct(m.pv_area_bias_fraction)}</span></div>)}
+   <span className="research-pr">{metric(m.precision)} · {metric(m.recall)} · {signedPct(m.pv_area_bias_fraction)}</span></div>)}
  </div>;
 }
 
@@ -51,26 +51,26 @@ export function RetrainComparison({r,checkpoint,overlap}:{r:Retraining;checkpoin
  const users=d.review.filter(x=>x.review_source==='user').length,test=d.reduction?.local_test_non_pv,all=d.reduction?.all_reviewed_non_pv;
  const rows=([['v1 · Queens-trained',`${shortSha(v1.checkpoint_sha256)} · threshold ${fmt(v1.threshold,2)}${map==='v1'?' · current map':''}`],
   ['v2 · Philadelphia-tuned',`${shortSha(v2.checkpoint_sha256)} · threshold ${fmt(v2.threshold,2)}${s.model.selected_epoch!=null?` · epoch ${fmt(s.model.selected_epoch)}`:''}${map==='v2'?' · current map':''}`],
-  ['Training',s.training],
-  ['Object labels',`${fmt(users)} user-reviewed · ${fmt(d.review.length-users)} AI-reviewed`],
-  ['Pixel labels',d.pixelLabels],
-  ['Fit or selection',`${fmt(dev.reviewedFit)} reviewed cores (${fmt(use.fit)} training · ${fmt(use.selection)} validation) + ${fmt(dev.otherFit)} earlier review sites`],
-  ['Not trained on',`${fmt(use.object_only)} PV objects without pixel labels · ${fmt(use.excluded)} uncertain, excluded`],
-  ['Map PV on those cores',overlap?`${m2(overlap.pv_m2)} of the map's ${m2(overlap.total_m2)} lies in the ${fmt(dev.reviewedFit)} cores used to train or select v2`:null]] as [string,string|null|undefined][]).filter((x):x is [string,string]=>!!x[1]);
+  ['Training','Fine-tuned from v1 on Philadelphia labels, with Queens replay'],
+  ['Object labels',`${fmt(users)} by the author · ${fmt(d.review.length-users)} by AI review`],
+  ['Pixel labels',d.pixelLabels?'AI-assisted outlines':null],
+  ['Trained or selected on',`${fmt(dev.reviewedFit)} cores (${fmt(use.fit)} train · ${fmt(use.selection)} validation) + ${fmt(dev.otherFit)} earlier sites`],
+  ['Map PV on those cores',overlap?`${m2(overlap.pv_m2)} of ${m2(overlap.total_m2)}`:null],
+  ['Not trained on',`${fmt(use.object_only)} without pixel labels · ${fmt(use.excluded)} uncertain`]] as [string,string|null|undefined][]).filter((x):x is [string,string]=>!!x[1]);
+ const still=test?.cores_still_predicted_ge_1m2??0;
  return <>
-  <div className="sol-verdict" role="note">{map==='v2'?<><b>The map shows the retrained v2 model</b><p>The comparison below uses the 408 detections of the earlier v1 map.</p></>
-   :<><b>The map shows the v1 model</b><p>Every figure on the map uses v1. A retrained v2 is compared below on the 408 v1 detections and the development benchmarks; its citywide map is not published yet.</p></>}</div>
+  <div className="sol-verdict" role="note">{map==='v2'?<><b>The map shows the retrained v2 model</b><p>Compared below with v1 on v1's 408 detections.</p></>
+   :<><b>The map shows the v1 model</b><p>A retrained v2 is compared below; its citywide map is not published yet.</p></>}</div>
   <h3 className="veg-h">Model change</h3>
-  <dl className="phl-facts bld-model">{rows.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  <dl className="phl-facts research-model">{rows.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   <h3 className="veg-h">Philadelphia development test · {fmt(dev.testChips)} chips</h3>
   <Rows v1={v1.local.test.metrics} v2={v2.local.test.metrics}/>
-  <p className="veg-note">{fmt(dev.reviewedTest)} reviewed cores and {fmt(dev.otherTest)} earlier review sites in {fmt(dev.testGroups)} spatial groups, held out from training and selection. {s.evaluation_scope}</p>
+  <p className="veg-note">{fmt(dev.reviewedTest)} cores and {fmt(dev.otherTest)} sites held out from training. Earlier runs scored them too, so this is not a blind test. Scores cover labelled pixels only, not citywide accuracy.</p>
   <h3 className="veg-h">Queens fixed benchmark · reused</h3>
   <Rows v1={v1.queens_fixed_benchmark} v2={v2.queens_fixed_benchmark}/>
-  {(test||all)&&<><h3 className="veg-h">v1 false positives on reviewed non-PV cores</h3>
-   <p className="bld-metrics">{test&&<span>{fmt(test.cores)} test cores: {fmt(test.original_false_positive_pixels)} pixels → {fmt(test.retained_original_false_positive_pixels)} kept by v2 · {fmt(test.cores_still_predicted_ge_1m2)} still ≥ 1 m²</span>}
-    {all&&<span>All {fmt(all.cores)}, including training cores: {fmt(all.removed_fraction*100,1)}% removed</span>}</p></>}
-  {e.interpretation&&<p className="veg-note">{e.interpretation}</p>}
+  {(test||all)&&<><h3 className="veg-h">v1 false positives removed</h3>
+   <p className="research-metrics">{test&&<span>{fmt(test.cores)} test cores: {fmt(test.original_false_positive_pixels)} → {fmt(test.retained_original_false_positive_pixels)} pixels{still>0&&`; ${fmt(still)} ${still===1?'core still has':'cores still have'} ≥ 1 m² of new PV elsewhere`}</span>}
+    {all&&<span>All {fmt(all.cores)} non-PV cores, training included: {fmt(all.removed_fraction*100,1)}% removed</span>}</p></>}
  </>;
 }
 
@@ -94,16 +94,16 @@ export function ReviewGallery({r,where,onShow,request}:{r:Retraining;where:(area
  const image=!current?null:overlay==='retrained'?current.retrained:overlay==='baseline'?current.baseline:null,user=current?.review_source==='user';
  return <>
   <h3 className="veg-h" ref={head}>Review of the {fmt(chips.length)} v1 detections</h3>
-  {s.selection&&<p className="veg-note">{s.selection} {s.review_scope}</p>}
+  <p className="veg-note">In original rank order. Each label describes the original detected object only.</p>
   <Segmented label="Judgement" value={filter.judgement} options={{all:`All ${fmt(chips.length)}`,pv_visible:`PV ${fmt(classes.pv_visible??0)}`,non_pv_visible:`Not PV ${fmt(classes.non_pv_visible??0)}`,uncertain:`Uncertain ${fmt(classes.uncertain??0)}`} as Record<'all'|ReviewClass,string>} onChange={j=>change({judgement:j})}/>
-  <Segmented label="Review" value={filter.source} options={{all:'All',user:`User ${fmt(sources.user??0)}`,ai:`AI ${fmt(sources.ai??0)}`} as Record<'all'|ReviewSource,string>} onChange={x=>change({source:x})}/>
+  <Segmented label="Review" value={filter.source} options={{all:'All',user:`Author ${fmt(sources.user??0)}`,ai:`AI ${fmt(sources.ai??0)}`} as Record<'all'|ReviewSource,string>} onChange={x=>change({source:x})}/>
   <form className="sol-jump" onSubmit={submit}>
    <label>Go to #<input type="number" inputMode="numeric" min={1} max={chips.length} value={go} onChange={e=>setGo(e.target.value)} aria-label={`Review rank, 1 to ${chips.length}`}/></label>
    <button type="submit" disabled={!go}>Go</button>
    {named.map(n=><button type="button" key={n} aria-pressed={rank===n} onClick={()=>jump(n)}>#{n} · {CLASS_LABEL[chips[n-1].class_name]}</button>)}
   </form>
   {shown.length?<div className="veg-thumbs sol-thumbs sol-review-thumbs">{shown.map(x=><button key={x.id} aria-pressed={x.rank===current?.rank} aria-label={`Rank ${x.rank}, ${CLASS_LABEL[x.class_name]}, ${SOURCE_LABEL[x.review_source]}`} onClick={()=>setRank(x.rank)}>
-   <img src={`${base}/${x.rgb}`} alt="" loading="lazy"/><small>#{x.rank} · {CLASS_LABEL[x.class_name]}{x.review_source==='user'&&<em> · User</em>}</small></button>)}</div>
+   <img src={`${base}/${x.rgb}`} alt="" loading="lazy"/><small>#{x.rank} · {CLASS_LABEL[x.class_name]}{x.review_source==='user'&&<em> · Author</em>}</small></button>)}</div>
    :<p className="veg-note">No reviewed cores match these filters.</p>}
   <div className="sol-pager"><button aria-label="Previous page" disabled={page===0} onClick={()=>goPage(page-1)}><ChevronLeft size={15}/></button>
    <span>{list.length?`#${shown[0]?.rank}–#${shown.at(-1)?.rank} · page ${fmt(page+1)} of ${fmt(pages)} · ${fmt(list.length)} ${list.length===1?'core':'cores'}`:'0 cores'}</span>
@@ -118,8 +118,8 @@ export function ReviewGallery({r,where,onShow,request}:{r:Retraining;where:(area
    <div><dt>In v2</dt><dd>{USAGE_LABEL[usage(current)]}</dd></div>
    <div><dt>Predicted PV here</dt><dd>v1 {m2(current.old_m2)} → v2 {m2(current.new_m2)}</dd></div>
   </dl>
-  {current.note&&<p className="veg-note">{current.note}</p>}
-  {/* A user decision overrides the AI review; the AI's reason and note stay visible as the earlier reading. */}
+  {/* The author's decision is already in the facts above, so only the AI's own note is shown; for author-reviewed cores it is the earlier reading. */}
+  {!user&&current.note&&<p className="veg-note">{current.note}</p>}
   {user&&<p className="veg-note sol-earlier-note">Earlier AI review: {reasonLabel(current.reason).toLowerCase()}{current.original_ai_note?`. ${current.original_ai_note}`:''}</p>}
   </>}
   <div className="veg-links">{current&&<button onClick={()=>onShow(current)}><MapPin size={13}/>Show on map</button>}

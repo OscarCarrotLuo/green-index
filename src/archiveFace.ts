@@ -1,6 +1,6 @@
 import type {City} from './data';
 
-export function drawFile(city:City,active:boolean,score:string,image?:HTMLImageElement,metricLabel='Green Transition Index',metricUnit='/ 100',activeHeader?:string,existing?:HTMLCanvasElement){
+export function drawFile(city:City,active:boolean,score:string,image?:HTMLImageElement,metricLabel='American Green Index',metricUnit='/ 100',activeHeader?:string,existing?:HTMLCanvasElement){
   const canvas=existing??document.createElement('canvas');canvas.width=512;canvas.height=700;
   const c=canvas.getContext('2d')!;c.scale(2/3,2/3);
   c.beginPath();c.roundRect(3,3,762,1044,39);c.clip();

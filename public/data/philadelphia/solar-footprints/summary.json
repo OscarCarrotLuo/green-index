@@ -1,0 +1,18 @@
+{
+  "minzoom": 14,
+  "maxzoom": 15,
+  "bounds": [
+    -75.2794332707506,
+    39.87237043855189,
+    -74.9572974502823,
+    40.13778135004079
+  ],
+  "source_layer": "buildings",
+  "properties": [
+    "d",
+    "id"
+  ],
+  "tile_count": 621,
+  "purpose": "Footprint outlines and roof-area lookup for rooftop solar",
+  "geometry_identical": true
+}

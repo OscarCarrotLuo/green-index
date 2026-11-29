@@ -27,7 +27,7 @@ SUMMARY = {
     'processing': {'total_blocks': 2, 'completed_blocks': 2, 'valid_rgb_roof_fraction': 0.99},
     'assessment': {'status': 'citywide_prediction', 'coverage_ready': False, 'title': 'Citywide model output', 'message': 'm'},
     'tiles': {'bounds': [-75.3, 39.8, -74.9, 40.2], 'rgb': {'minzoom': 15, 'maxzoom': 20, 'url': URL},
-              'roofs': {'url': '../buildings-3d/tiles/{z}/{x}/{y}.pbf', 'minzoom': 14, 'maxzoom': 15, 'source_layer': 'buildings'}},
+              'roofs': {'url': '../solar-footprints/tiles/{z}/{x}/{y}.pbf', 'minzoom': 14, 'maxzoom': 15, 'source_layer': 'buildings'}},
     'sources': [],
     'roof_lookup': {'template': 'roof_counts/{bucket}.json', 'buckets': 4, 'pixel_area_m2': 0.5},
 }
@@ -155,7 +155,7 @@ class SyncSolarCitywide(unittest.TestCase):
         bad['imagery']['tile_url'] = bad['tiles']['rgb']['url'] = 'https://imagery.example/export?bbox=1,2,3,4'
         message = self.problems(**{'summary.json': bad})
         self.assertIn('minzoom ≥ 15', message)
-        self.assertIn('must match the building tiles', message)
+        self.assertIn('must match the solar footprint tiles', message)
         self.assertIn('{bbox-epsg-3857}', message)
 
     def test_model_must_be_the_frozen_trial_model(self):

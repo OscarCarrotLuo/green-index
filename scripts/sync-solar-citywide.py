@@ -32,7 +32,7 @@ DEST_V2 = ROOT / 'public/data/philadelphia/solar-citywide-v2'
 AUDIT_V2 = ROOT / '.impeccable/review/solar-v2'
 RETRAINING = ROOT / 'public/data/philadelphia/solar-retraining'
 TRIAL = PROJECT / 'outputs/solar_segmentation/export/summary.json'
-BUILDING_TILES = ROOT / 'public/data/philadelphia/buildings-3d/summary.json'
+FOOTPRINT_TILES = ROOT / 'public/data/philadelphia/solar-footprints/summary.json'
 FILES = ['summary.json', 'areas.geojson', 'areas.csv', 'detection_points.geojson', 'detections.geojson', 'buildings.csv', 'candidates.json', 'evaluation.json', 'provenance.json']
 OPTIONAL = ['grid.geojson']
 FOLDERS = ['candidates', 'gallery', 'roof_counts']
@@ -92,7 +92,7 @@ def check_summary(s, reference=None, roofs=None):
         problems.append('summary.imagery.tile_url must be an https export URL containing {bbox-epsg-3857}')
     r = tiles.get('roofs') or {}
     if roofs is not None and (r.get('source_layer') != 'buildings' or r.get('minzoom') != roofs.get('minzoom') or r.get('maxzoom') != roofs.get('maxzoom')):
-        problems.append(f'summary.tiles.roofs must match the building tiles: source_layer "buildings", zoom {roofs.get("minzoom")}–{roofs.get("maxzoom")}')
+        problems.append(f'summary.tiles.roofs must match the solar footprint tiles: source_layer "buildings", zoom {roofs.get("minzoom")}–{roofs.get("maxzoom")}')
     a = s.get('assessment')
     if a is not None and not (isinstance(a, dict) and isinstance(a.get('status'), str) and isinstance(a.get('coverage_ready'), bool)
                               and all(isinstance(a.get(k, ''), str) for k in ('title', 'message'))):
@@ -417,7 +417,7 @@ def check_release(summary, source, project=PROJECT, previous=DEST, retraining=RE
     return problems
 
 
-def validate(source, reference=TRIAL, roofs=BUILDING_TILES, project=PROJECT, previous=DEST, retraining=RETRAINING):
+def validate(source, reference=TRIAL, roofs=FOOTPRINT_TILES, project=PROJECT, previous=DEST, retraining=RETRAINING):
     summary = _load(source / 'summary.json') if (source / 'summary.json').is_file() else {}
     if not isinstance(summary, dict):
         raise ExportError('summary.json must be an object')
@@ -428,7 +428,8 @@ def validate(source, reference=TRIAL, roofs=BUILDING_TILES, project=PROJECT, pre
         raise ExportError(f'Missing in {source}: {", ".join(missing)}')
     # v1 is the frozen trial model; v2 names its own checkpoint and is released by its own run.
     ref = None if v2 else _json(reference)
-    tiles = (_load(roofs) or {}).get('tiles') if roofs and Path(roofs).is_file() else None
+    tile_meta = _load(roofs) if roofs and Path(roofs).is_file() else {}
+    tiles = tile_meta.get('tiles', tile_meta) or None
     problems = check_summary(summary, ref, tiles)
     if v2:
         problems += check_release(summary, source, project, previous, retraining)

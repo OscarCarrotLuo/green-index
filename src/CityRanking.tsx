@@ -16,7 +16,7 @@ export default memo(function CityRanking({onSelect}:{onSelect:(city:City)=>void}
  return <section className="city-ranking" aria-label="City green index ranking">
   <div className="ranking-title"><h2>City green index</h2><span className="ranking-status"><span className={`status-dot ${ranking.comparable?'filled':''}`}/>{status}</span>{ranking.comparable&&scored.length<cities.length&&<p className="ranking-note">{cities.length-scored.length} areas have no comparable score.</p>}</div>
   <figure className="ranking-chart glass">
-   <figcaption className="chart-head"><span>{scored.length?`${scored.length} metropolitan areas, ranked`:'Twenty metropolitan areas'}</span><span>GTI / 100</span></figcaption>
+   <figcaption className="chart-head"><span>{scored.length?`${scored.length} metropolitan areas, ranked`:'Twenty metropolitan areas'}</span><span>Index / 100</span></figcaption>
    <div className="chart-plot">
     {GRID.map(value=><span key={value} className={`chart-grid ${value===0?'base':''}`} style={{bottom:`${value}%`}}><i>{value}</i></span>)}
     {scored.length?<ol className="chart-bars">{scored.map(entry=>{const city=cities.find(c=>c.msaCode===entry.msaCode)!,score=entry.score!;return <li key={city.id}><button onClick={()=>onSelect(city)} aria-label={`${city.name}, rank ${entry.rank}, index ${score.toFixed(1)}. Explore city`} style={{'--score':`${score}%`} as React.CSSProperties}><span className="chart-bar"/><span className="chart-tip">{city.name}<b>{score.toFixed(1)}</b></span><span className="chart-label">{city.short}</span></button></li>})}</ol>

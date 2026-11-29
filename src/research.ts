@@ -1,9 +1,10 @@
 import {useEffect,useState} from 'react';
 export interface ResearchRow {
+ index_components?:string[];
  scope_id:string;msa_code:string|number;year:number;scope_type:string;footprint_id:string;
  reference_id:string;score_status:'conditional_pilot'|'insufficient_data';
- solar_share:number|null;energy_ratio:number|null;vegetation_share:number|null;index_equal:number|null;
- solar_coverage:number|null;energy_coverage:number|null;vegetation_coverage:number|null;
+ solar_share:number|null;vegetation_share:number|null;index_equal:number|null;
+ solar_coverage:number|null;vegetation_coverage:number|null;
 }
 export function useResearchRows(){
  const [rows,setRows]=useState<ResearchRow[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(false);

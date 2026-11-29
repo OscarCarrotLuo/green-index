@@ -1,5 +1,5 @@
 import {Component,Suspense,lazy,memo,useCallback,useEffect,useRef,useState,type ReactNode,type Dispatch,type SetStateAction,type CSSProperties} from 'react';
-import {ArrowUpRight,Sun,Building2,Leaf,FolderOpen} from 'lucide-react';
+import {ArrowUpRight,Sun,Leaf,FolderOpen} from 'lucide-react';
 import {cities,type City} from './data';
 import {rack,rackSlot,cityAtSlot,censusRegion} from './regions';
 import {ArchiveFallback} from './ArchiveFallback';
@@ -81,7 +81,7 @@ export default memo(function CityArchive({selected,setSelected,onSelect,onCatalo
       </div>
     </div>
     <div className="archive-footer"><ArchiveRuler selected={selected} onPick={setSelected}/></div>
-    <div className="archive-dossier glass"><div className="dossier-city" key={city.id}><span className="dossier-code">{city.short}</span><div><h3>{city.name}</h3><p>{city.region} · MSA {city.msaCode}</p></div></div><div className="dossier-lenses"><a href={`#/city/${city.id}/solar`}><Sun size={20}/><span>Solar PV</span><ArrowUpRight size={15}/></a><a href={`#/city/${city.id}/buildings`}><Building2 size={20}/><span>Buildings</span><ArrowUpRight size={15}/></a><a href={`#/city/${city.id}/vegetation`}><Leaf size={20}/><span>Vegetation</span><ArrowUpRight size={15}/></a></div><button className="dossier-open" onClick={()=>onSelect(city)} aria-label={`Explore ${city.name} map`}><ArrowUpRight size={23}/></button></div>
+    <div className="archive-dossier glass"><div className="dossier-city" key={city.id}><span className="dossier-code">{city.short}</span><div><h3>{city.name}</h3><p>{city.region} · MSA {city.msaCode}</p></div></div><div className="dossier-lenses"><a href={`#/city/${city.id}/solar`}><Sun size={20}/><span>Solar PV</span><ArrowUpRight size={15}/></a><a href={`#/city/${city.id}/vegetation`}><Leaf size={20}/><span>Vegetation</span><ArrowUpRight size={15}/></a></div><button className="dossier-open" onClick={()=>onSelect(city)} aria-label={`Explore ${city.name} map`}><ArrowUpRight size={23}/></button></div>
   </section>;
 });
 // One evenly spaced tick per city, in archive order. Drag along the ruler,
