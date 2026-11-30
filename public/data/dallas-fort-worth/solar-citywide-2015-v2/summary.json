@@ -1,0 +1,256 @@
+{
+ "city": "dallas-fort-worth",
+ "name": "Dallas–Fort Worth",
+ "scope": "citywide",
+ "status": "complete",
+ "period": "2015",
+ "definition": "Model-predicted PV pixels on observed building-footprint pixels, divided by observed building-footprint area. Footprint pixels without 2015 imagery are unknown and left out of both.",
+ "imagery": {
+  "label": "StratMap 2015 DFW orthophotography (TxGIO)",
+  "date": "2015",
+  "flight_dates": [
+   "2015-10-28",
+   "2015-10-29",
+   "2015-11-02",
+   "2015-11-08"
+  ],
+  "resolution_m": 0.3,
+  "url": "https://data.geographic.texas.gov/collection/?c=1849447b-4f62-4318-81d3-9fef9c31482c",
+  "tile_url": "http://127.0.0.1:8767/tiles/dfw/2015/{z}/{x}/{y}.png",
+  "tile_size": 256,
+  "minzoom": 17,
+  "maxzoom": 20,
+  "license": "CC0-1.0",
+  "local_preview_only": true,
+  "source_definition_sha256": "a06a1b357f2724a0c1b265e88c5c50c3c52a37044e487dcad778f8706265e4c1",
+  "primary_catalog_sha256": "dca6affd52c59da9840b8f05e910cbb2dbbcf71f7363936aab2cf369be63675d"
+ },
+ "model": {
+  "architecture": "ResNet-18 encoder + U-Net decoder",
+  "trained_on": "24 DFW image-interpreted training sites with source replay; adapted from the shared ResNet18-U-Net",
+  "selected_by": "Epoch 3 and threshold chosen on 12 frozen DFW validation sites; the 12 test sites were scored once afterwards",
+  "input": "512 × 512 native RGB with a 64 px halo, enlarged bilinearly to 1024 and averaged 2 × 2 back to the 0.30 m grid; central 384 × 384 cores",
+  "threshold": 0.77,
+  "checkpoint_sha256": "0bbd1d08f4e2cbf4671637fa2eb103dba1bfda3eb1bdc4254d8cf73e84d61fc6",
+  "pretrained": true,
+  "initialization": "ImageNet1K V1 encoder, followed by Queens/Philadelphia source training, shared multi-city training and DFW local fine-tuning",
+  "external_pretrained": true,
+  "epoch": 3,
+  "network_state_sha256": "03a4ef3f16267cbf1880be676f98a0d85cb13249f0ed6e17834b9d7b4afc192c"
+ },
+ "roof_mask": {
+  "kind": "building_footprint",
+  "label": "Building footprints",
+  "rule": "Native 0.30 m pixels inside mapped building footprints within the 2018 Dallas and Fort Worth city limits, counted only where 2015 imagery exists."
+ },
+ "building_allocation": "Each footprint is counted once, in the district holding most of its observed footprint pixels (most mapped pixels when none were observed; the later district on a tie). Footprints with no native pixel count citywide only.",
+ "totals": {
+  "areas": 24,
+  "districts": 24,
+  "buildings": 632583,
+  "roof_m2": 188705319.39,
+  "pv_m2": 88420.05,
+  "coverage": 0.0004685615131879828,
+  "land_km2": 1772.5932995731266,
+  "district_assignment_pct": 99.96022817997786,
+  "expected_roof_m2": 193018689.98999998,
+  "unobserved_roof_m2": 4313370.6,
+  "outside_candidate_m2": 124290.26999999999,
+  "pv_buildings": 3865,
+  "candidate_buildings": 6576
+ },
+ "source_coverage": {
+  "observed_fraction": 0.9776530935930429,
+  "observed_m2": 188705319.39,
+  "expected_m2": 193018689.98999998,
+  "unobserved_m2": 4313370.6,
+  "catalog_gap_m2": 4313370.6,
+  "source_nodata_m2": 0.0,
+  "building_classes": {
+   "observed": 620322,
+   "unobserved": 12163,
+   "partial": 94,
+   "no_native_roof_pixels": 4
+  },
+  "rule": "Footprint pixels without 2015 imagery (outside the approved catalog or provider nodata) are unknown: not measured, not zero."
+ },
+ "outside_candidates": {
+  "m2": 124290.26999999999,
+  "raw_positive_m2": 212710.31999999998,
+  "rule": "Positive pixels outside mapped footprints on observed imagery; candidates only, outside the roof numerator and denominator."
+ },
+ "pv_outlines": false,
+ "pv_points": "detection_points.geojson",
+ "pv_geometry": {
+  "index": "pv/index.json",
+  "cell_m": 0.3,
+  "layers": {
+   "roof_pv": {
+    "file": "roof_pv.geojson.gz",
+    "polygons": 18227,
+    "native_pixels": 982445,
+    "native_m2": 88420.05
+   },
+   "outside_candidates": {
+    "file": "outside_candidates.geojson.gz",
+    "polygons": 65931,
+    "native_pixels": 1381003,
+    "native_m2": 124290.27
+   },
+   "unknown_coverage": {
+    "file": "unknown_coverage.geojson.gz",
+    "polygons": 166,
+    "native_pixels": 1000852020,
+    "native_m2": 90076681.8
+   }
+  },
+  "rule": "Exact native 0.30 m predicted cells as block-local polygons, loaded by viewport. Polygon counts are not installation counts.",
+  "provenance": "pv/provenance.json"
+ },
+ "assessment": {
+  "coverage_ready": true,
+  "status": "accepted_private_citywide_inference",
+  "title": "2015 model prediction on observed building footprints",
+  "message": "Model prediction on 2015 imagery; not an installed-capacity count."
+ },
+ "division": {
+  "kind": "council_districts",
+  "label": "Council districts",
+  "features": "areas.geojson",
+  "csv": "areas.csv",
+  "official_count": 24,
+  "boundary_vintage": "Dallas effective May 2023; current Fort Worth districts, retrieved November 2026",
+  "study_scope": "2018 Dallas and Fort Worth city limits",
+  "sources": [
+   {
+    "label": "Dallas Council districts",
+    "url": "https://gis.dallascityhall.com/arcgis/rest/services/Basemap/CouncilAreas/MapServer/0",
+    "path": "outputs/multicity_2026-11-29/district_sources/dallas-districts-raw.geojson",
+    "sha256": "9666d983b70940f76bce5706a030e2ef2bb0ca74a6004c05cbd510985762f892"
+   },
+   {
+    "label": "Fort Worth Council districts",
+    "url": "https://mapit.fortworthtexas.gov/ags/rest/services/CIVIC/OpenData_Boundaries/MapServer/2",
+    "path": "outputs/multicity_2026-11-29/district_sources/fw-districts-raw.geojson",
+    "sha256": "55e44d17dba8b46ea019687dfc45199f1b0094d91ff4b348294bd1fe3564a3e0"
+   }
+  ],
+  "rule": "Native raster pixel centres assigned to official district polygons clipped to the study city. Ascending district id, the last polygon owns source overlaps. Unassigned pixels stay in city totals."
+ },
+ "unassigned": {
+  "roof_m2": 75051.54,
+  "pv_m2": 1.44,
+  "coverage": 1.918681482085511e-05,
+  "expected_roof_m2": 77892.20999999999,
+  "unobserved_roof_m2": 2840.67,
+  "roof_observed_fraction": 0.9635307561564885,
+  "outside_candidate_m2": 72.17999999999999,
+  "observation_status": "partial",
+  "buildings": 365,
+  "pv_buildings": 1
+ },
+ "municipalities": [
+  {
+   "id": "unassigned",
+   "name": "Unassigned",
+   "roof_m2": 0.0,
+   "pv_m2": null,
+   "coverage": null,
+   "expected_roof_m2": 0.0,
+   "unobserved_roof_m2": 0.0,
+   "roof_observed_fraction": null,
+   "outside_candidate_m2": null,
+   "observation_status": "no_native_roof_pixels"
+  },
+  {
+   "id": "19000",
+   "name": "Dallas",
+   "roof_m2": 104610593.25,
+   "pv_m2": 48458.34,
+   "coverage": 0.00046322593625096374,
+   "expected_roof_m2": 104610905.64,
+   "unobserved_roof_m2": 312.39,
+   "roof_observed_fraction": 0.9999970137912669,
+   "outside_candidate_m2": 76245.66,
+   "observation_status": "partial"
+  },
+  {
+   "id": "27000",
+   "name": "Fort Worth",
+   "roof_m2": 84094726.14,
+   "pv_m2": 39961.71,
+   "coverage": 0.0004751987649436205,
+   "expected_roof_m2": 88407784.35,
+   "unobserved_roof_m2": 4313058.21,
+   "roof_observed_fraction": 0.9512140447618853,
+   "outside_candidate_m2": 48044.61,
+   "observation_status": "partial"
+  }
+ ],
+ "aggregation": "Native 0.30 m pixels counted within official council districts; unassigned pixels stay in city totals.",
+ "processing": {
+  "total_blocks": 1858,
+  "completed_blocks": 1858,
+  "completed_utc": "2026-11-30T15:17:42+00:00",
+  "original_2015_source_objects": 1269,
+  "native_pixel_m2": 0.09
+ },
+ "tiles": {
+  "bounds": [
+   -97.600078,
+   32.550589,
+   -96.555516,
+   33.049164000000005
+  ],
+  "rgb": {
+   "url": "http://127.0.0.1:8767/tiles/dfw/2015/{z}/{x}/{y}.png",
+   "minzoom": 17,
+   "maxzoom": 20
+  }
+ },
+ "sources": [
+  {
+   "label": "StratMap 2015 DFW orthophotography (TxGIO, CC0)",
+   "url": "https://data.geographic.texas.gov/collection/?c=1849447b-4f62-4318-81d3-9fef9c31482c"
+  },
+  {
+   "label": "2018 Census TIGER/Line places",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+  },
+  {
+   "label": "Dallas Council districts",
+   "url": "https://gis.dallascityhall.com/arcgis/rest/services/Basemap/CouncilAreas/MapServer/0"
+  },
+  {
+   "label": "Fort Worth Council districts",
+   "url": "https://mapit.fortworthtexas.gov/ags/rest/services/CIVIC/OpenData_Boundaries/MapServer/2"
+  },
+  {
+   "label": "FEMA / ORNL USA Structures footprints (snapshot 2026-11-29)",
+   "url": "https://gis-fema.hub.arcgis.com/pages/usa-structures"
+  }
+ ],
+ "area_definitions": {
+  "roof_m2": "Observed building-footprint area: native pixels inside mapped footprints with 2015 imagery, × 0.09 m²",
+  "pv_m2": "Model-predicted PV pixels on observed footprint pixels, × 0.09 m²",
+  "expected_roof_m2": "All native pixels inside mapped footprints, observed or not, × 0.09 m²",
+  "outside_candidate_m2": "Positive pixels outside mapped footprints on observed imagery, × 0.09 m²; candidates only",
+  "land_km2": "Vector non-water land inside the 2018 city limits; context only, not the PV denominator"
+ },
+ "evaluation": {
+  "reference_kind": "image_interpreted_polygons",
+  "iou": 0.5963917525773196,
+  "precision": 0.8930914704747202,
+  "recall": 0.6422425756314183,
+  "dice": 0.7471746851792057,
+  "pv_area_bias_fraction": -0.28087704690535664,
+  "test_sites": 12,
+  "threshold": 0.77,
+  "tp": 4628,
+  "fp": 554,
+  "fn": 2578,
+  "tn": 7068967,
+  "reference": "AI image-interpreted PV polygons on 12 held-out DFW sites; not user-confirmed field observations",
+  "scope": "Scored once with the frozen epoch-3 model and 0.77 threshold after validation selection. Diagnostic image interpretation, not a citywide accuracy estimate."
+ }
+}

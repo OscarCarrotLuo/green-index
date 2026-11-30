@@ -7,6 +7,7 @@ import DataPage from './DataPage';
 import MethodPage from './MethodPage';
 import {Globe2,Search} from 'lucide-react';
 import {cities,lenses,type City,type Lens} from './data';
+import {shownLens} from './solarAvailability';
 import './styles.css';
 
 function Mark(){return <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 27 10v10L15 27 3 20V10Z"/><path d="m15 3 0 24M3 10l12 7 12-7M3 20l12-7 12 7"/></svg>}
@@ -28,7 +29,10 @@ function App(){
  const navigate=(c:City)=>{location.hash=`/city/${c.id}`};
  // The route stores the city at segment 2; retain direct-link compatibility.
  const activeCity=parts[1]==='city'?cities.find(c=>parts[2]===c.id):city;
- const activeLens=(parts[3] in lenses?parts[3]:lens) as Lens;
+ const askedLens=(parts[3] in lenses?parts[3]:lens) as Lens;
+ // A lens the area does not offer (Solar where no result is published) opens its vegetation map, and the address follows.
+ const activeLens=activeCity?shownLens(activeCity.id,askedLens):askedLens;
+ useEffect(()=>{if(activeCity&&activeLens!==askedLens)history.replaceState(history.state,'',`#/city/${activeCity.id}/${activeLens}`)},[activeCity,activeLens,askedLens]);
  // Data and methodology are pages of their own: #/data[/city|find] and #/method[/philadelphia].
  const page=parts[1]==='data'?'data':parts[1]==='method'?'method':activeCity?'city':'atlas';
  const openCity=(c:City)=>{setSelected(cities.indexOf(c));navigate(c)};

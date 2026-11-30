@@ -1,0 +1,245 @@
+{
+  "status": "ready",
+  "created_utc": "2026-11-30T22:51:10.662956+00:00",
+  "source_sha256": "147c3744c1275f93a4e89acf9adc7867659d6627839e1568e05073c6f469de6c",
+  "features": 10747,
+  "feature_multiset_exactly_preserved": true,
+  "geometry_changed": false,
+  "native_measurements_changed": false,
+  "shards": 46,
+  "original_GeoJSON_bytes": 21762986,
+  "all_gzip_shards_bytes": 3812144,
+  "largest_gzip_shard_bytes": 457297,
+  "files": [
+    {
+      "path": "blocks/2616_6332/roof_pv.geojson.gz",
+      "bytes": 21082,
+      "sha256": "5e0c091eeb241de4d0e22e0ca155bad7af994674d6ec3ab40d92d48d8645567a"
+    },
+    {
+      "path": "blocks/2616_6333/roof_pv.geojson.gz",
+      "bytes": 20136,
+      "sha256": "53a876bcaa60a3cca1ed92e1e5ca87a493348988ea3cad2beebaadbad80c85f5"
+    },
+    {
+      "path": "blocks/2616_6334/roof_pv.geojson.gz",
+      "bytes": 24036,
+      "sha256": "df7d86d1e6c90a4fe27fbf2429e683e33b34c7cae9d0989c69b3870d4709f6d5"
+    },
+    {
+      "path": "blocks/2616_6335/roof_pv.geojson.gz",
+      "bytes": 1736,
+      "sha256": "e1c231f02d25c72542b326c23c5f223061898885eeb95c064e66b004973408f1"
+    },
+    {
+      "path": "blocks/2617_6331/roof_pv.geojson.gz",
+      "bytes": 4483,
+      "sha256": "3a8872b6011d5ca28e23bd698332099c4cb1b8594a0fc3619579e46c95a3c5eb"
+    },
+    {
+      "path": "blocks/2617_6332/roof_pv.geojson.gz",
+      "bytes": 46240,
+      "sha256": "858c16e5bf5ace4f5b99e702ac2af0b5e44d255eb1493028e6bbc165948e899a"
+    },
+    {
+      "path": "blocks/2617_6333/roof_pv.geojson.gz",
+      "bytes": 35510,
+      "sha256": "c1838993a771c863873f53d0755b216579fb95a20f066c161e28eb1503549d0d"
+    },
+    {
+      "path": "blocks/2617_6334/roof_pv.geojson.gz",
+      "bytes": 61684,
+      "sha256": "d28504be4b7bd572f26083db53b5ee7f9c6aad4b3b943d843d67ffac660b68bc"
+    },
+    {
+      "path": "blocks/2617_6335/roof_pv.geojson.gz",
+      "bytes": 55996,
+      "sha256": "52d53c184d083bf8087755df96cbaa37002192e4209a35f75149f457821966c3"
+    },
+    {
+      "path": "blocks/2617_6336/roof_pv.geojson.gz",
+      "bytes": 1316,
+      "sha256": "e57da8567aefcf91b5eeaa5c832f8fff5fbc753fe06dba3d5687293dc40877c6"
+    },
+    {
+      "path": "blocks/2618_6330/roof_pv.geojson.gz",
+      "bytes": 382,
+      "sha256": "6b3a4ead6ba71eb281f9f9db741b349b3225b933d34d07274c48b9ae54454754"
+    },
+    {
+      "path": "blocks/2618_6331/roof_pv.geojson.gz",
+      "bytes": 32448,
+      "sha256": "cdb576228094edc432320a0db302884e9831546b7456b0778505430cf46d44f5"
+    },
+    {
+      "path": "blocks/2618_6332/roof_pv.geojson.gz",
+      "bytes": 95667,
+      "sha256": "6ae2cad13f69693b6b3381656a193521b004d11588c6510a4a3ada6c63f00347"
+    },
+    {
+      "path": "blocks/2618_6333/roof_pv.geojson.gz",
+      "bytes": 81403,
+      "sha256": "8cdcc474c4d8dda86ee07aafe5bc8f318ed0c1e651e4b29a9f99b8858c19fa0d"
+    },
+    {
+      "path": "blocks/2618_6334/roof_pv.geojson.gz",
+      "bytes": 119758,
+      "sha256": "8c7d99ccf6d39bda583de7e1167572fd618bb0888c8f21214fb4a59882229bce"
+    },
+    {
+      "path": "blocks/2618_6335/roof_pv.geojson.gz",
+      "bytes": 108748,
+      "sha256": "ec733cdc11ee20eed0a942d38838fb0ecaf931b25cd8d66ed67aa3a77eba11e9"
+    },
+    {
+      "path": "blocks/2618_6336/roof_pv.geojson.gz",
+      "bytes": 55173,
+      "sha256": "a5206a449b68e5aa535d17de30fa5e648c609e709e5d2fe9d4b95573f27f282d"
+    },
+    {
+      "path": "blocks/2619_6330/roof_pv.geojson.gz",
+      "bytes": 2336,
+      "sha256": "97fc414e7661e54b857fe969f25b03120228a1aeaa3b49e901a1d3624f6dd7ee"
+    },
+    {
+      "path": "blocks/2619_6331/roof_pv.geojson.gz",
+      "bytes": 144818,
+      "sha256": "b514b2c0b938545ebaf1cf9353accd71e491fff352fe1902cbf7bba7465f3d60"
+    },
+    {
+      "path": "blocks/2619_6332/roof_pv.geojson.gz",
+      "bytes": 119050,
+      "sha256": "efd7fe959faa7e9bc94179f7f96a4a948230485f5ee4de5a503a265ca4e1c229"
+    },
+    {
+      "path": "blocks/2619_6333/roof_pv.geojson.gz",
+      "bytes": 137148,
+      "sha256": "3ec35cb14a834bfab110ba589e77b736d8d6ae2301216ec7df7adf8e66041638"
+    },
+    {
+      "path": "blocks/2619_6334/roof_pv.geojson.gz",
+      "bytes": 139940,
+      "sha256": "3864c376f50aadafdb54ed678d2779a9a9c94c9262e590856a1641422723703b"
+    },
+    {
+      "path": "blocks/2619_6335/roof_pv.geojson.gz",
+      "bytes": 122511,
+      "sha256": "7de5a5af985adaaa22bd8c5c27cfbd7093dd95f86ea63238fc129cf2af84b4da"
+    },
+    {
+      "path": "blocks/2619_6336/roof_pv.geojson.gz",
+      "bytes": 81288,
+      "sha256": "81061e839450f6d0bd5fe3bf5004ad539ecd01062d764fc9a68995dc2791d550"
+    },
+    {
+      "path": "blocks/2620_6330/roof_pv.geojson.gz",
+      "bytes": 15693,
+      "sha256": "ac937fc249c6fdfd52e894e116b0dc8b0176bbe64300bc6fbde442dfbb09b84a"
+    },
+    {
+      "path": "blocks/2620_6331/roof_pv.geojson.gz",
+      "bytes": 143605,
+      "sha256": "0c776059d42fc224d441b858d94fa87aa5e945834366782fa2ad79d90b227eea"
+    },
+    {
+      "path": "blocks/2620_6332/roof_pv.geojson.gz",
+      "bytes": 323606,
+      "sha256": "9a319588b3dbb18c9b1f091e08a151e3be49c8730df8486e294dea59ead288e6"
+    },
+    {
+      "path": "blocks/2620_6333/roof_pv.geojson.gz",
+      "bytes": 141041,
+      "sha256": "597cad72cf7aeb92e08430ef6691e54e722886b6797a87df916960ad56f1c064"
+    },
+    {
+      "path": "blocks/2620_6334/roof_pv.geojson.gz",
+      "bytes": 213847,
+      "sha256": "17e034bbf81a10d2f69fcfc8bbad1071b29e410d8212d951810fa65491e4701d"
+    },
+    {
+      "path": "blocks/2620_6335/roof_pv.geojson.gz",
+      "bytes": 107059,
+      "sha256": "74139dd73b383e25a65d9c85bed00b94ce3cf8ebb1fecab203530f3b65820a06"
+    },
+    {
+      "path": "blocks/2620_6336/roof_pv.geojson.gz",
+      "bytes": 48235,
+      "sha256": "84abc4d4ef9f670781c29c54c7aa07e369780c0cb1a684cb53a7d6103377223f"
+    },
+    {
+      "path": "blocks/2621_6330/roof_pv.geojson.gz",
+      "bytes": 37357,
+      "sha256": "0c2ebcfb9a423d230d86030b8b49d9b45671377f1121e1082bfd09f3f0380a11"
+    },
+    {
+      "path": "blocks/2621_6331/roof_pv.geojson.gz",
+      "bytes": 377427,
+      "sha256": "94369be44db9d337863fa33905b9f229ef49b5609ef45cde9d86944e93ea1562"
+    },
+    {
+      "path": "blocks/2621_6332/roof_pv.geojson.gz",
+      "bytes": 457297,
+      "sha256": "4fc39e0da4def1bac197404dfb8a2610991ef014375859f70878972a3bcbe675"
+    },
+    {
+      "path": "blocks/2621_6333/roof_pv.geojson.gz",
+      "bytes": 124965,
+      "sha256": "4ae185ab7716f3476c7514338c95ad6de946772b3c86109b52a4f952cb52f4a3"
+    },
+    {
+      "path": "blocks/2621_6334/roof_pv.geojson.gz",
+      "bytes": 90381,
+      "sha256": "21b8ea9349a83c6350aa400729001c510a5d2a683f0a914ac35902c90d2b132f"
+    },
+    {
+      "path": "blocks/2621_6335/roof_pv.geojson.gz",
+      "bytes": 112119,
+      "sha256": "b39ba5b74b932f3bd78817fa18cc928a0ed761c6a7dee8a48da142075b19eddd"
+    },
+    {
+      "path": "blocks/2621_6336/roof_pv.geojson.gz",
+      "bytes": 50613,
+      "sha256": "978db5ed67175b64fe6ee61a64df5cd235d6c99d4537befd5c8e21e27e9a43cd"
+    },
+    {
+      "path": "blocks/2622_6329/roof_pv.geojson.gz",
+      "bytes": 731,
+      "sha256": "9a86b52082ec946ac124264369af8e32d9d88eeeb8aaeddfd5343337fe92d75e"
+    },
+    {
+      "path": "blocks/2622_6330/roof_pv.geojson.gz",
+      "bytes": 500,
+      "sha256": "d5becac74fca16827919c1c571eb4ed003383cb55477fe930bae27b2522d31f9"
+    },
+    {
+      "path": "blocks/2622_6331/roof_pv.geojson.gz",
+      "bytes": 1633,
+      "sha256": "e2a08bfe811dfb0e74ad627b03c82af201866c339fdac66d6e0228fd211225a3"
+    },
+    {
+      "path": "blocks/2622_6332/roof_pv.geojson.gz",
+      "bytes": 307,
+      "sha256": "4e49744010078511f3f03616de2224ef3624e468e3321ab04905d2ebe9945914"
+    },
+    {
+      "path": "blocks/2622_6333/roof_pv.geojson.gz",
+      "bytes": 1572,
+      "sha256": "e73819c343105d7eaaf67babec48fb6d6e7f96a05d39fb29dacc225623c3c66c"
+    },
+    {
+      "path": "blocks/2622_6334/roof_pv.geojson.gz",
+      "bytes": 20130,
+      "sha256": "2c0eebea30e3491f41db8829999cd039506a3399621ac9e67c87b77a505b6c32"
+    },
+    {
+      "path": "blocks/2622_6335/roof_pv.geojson.gz",
+      "bytes": 30243,
+      "sha256": "9adfc7897aaabca6db6912d4e133f0959e6a0a8dd15f55230454d07cfb9978f7"
+    },
+    {
+      "path": "blocks/2623_6330/roof_pv.geojson.gz",
+      "bytes": 894,
+      "sha256": "219ec0bda1b6aa35c7d3c702e6ed1cea8c4157e9ead2277251d07e6d1819dd04"
+    }
+  ]
+}

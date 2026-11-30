@@ -6,11 +6,11 @@ const projection=geoAlbersUsa().scale(1120).translate([500,260]);
 // Each name sits level with its own dot, to the right, so the map reads as one calm list of places.
 // In the two western and Gulf clusters a few names read to the left, away from their neighbours,
 // and the Northeast corridor lines its four names up in one column over the ocean, with straight leaders.
-const LEFT=new Set(['los-angeles','san-diego','tampa','chicago','dallas-fort-worth']);
+const LEFT=new Set(['los-angeles','san-diego','chicago','dallas-fort-worth']);
 const COLUMN=new Set(['boston','new-york','philadelphia','washington']);
 const COLUMN_X=878,GAP=12,ROW=25;
-// On a phone the map is too small for twenty names; these nine show only while they are the selected city.
-const MINOR=new Set(['riverside','san-diego','phoenix','detroit','boston','philadelphia','washington','tampa','orlando']);
+// On a phone the map is too small for every name; these six show only while they are the selected city.
+const MINOR=new Set(['san-diego','detroit','boston','philadelphia','washington','orlando']);
 const COMPACT='(max-width: 760px)',COMPACT_SIZE=28,VIEW_W=1000;
 // Column names keep at least one row apart, top to bottom, each as close to its own dot's height as that allows.
 const columnY=new Map<string,number>();
@@ -47,13 +47,13 @@ export default function NationalMap({selected,onSelect,onPreview}:{selected:numb
   const compact=useCompact();
   const base=useMemo(()=>map&&<><path d={map.borders} className="state-borders"/>{map.dots.map(([x,y,r],i)=><circle key={i} cx={x} cy={y} r={r} fill="url(#map-light)" opacity={.45+((i*17)%50)/100}/>)}</>,[map]);
   useEffect(()=>{const controller=new AbortController();fetch(`${import.meta.env.BASE_URL}data/national-map.json`,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(setMap).catch(e=>{if(e.name!=='AbortError')setError(true)});return()=>controller.abort()},[]);
-  return <svg className="usa-map top20-map" viewBox="0 0 1000 530" aria-label="The 20 largest U.S. metropolitan areas by 2025 population. Select a city to open its archive.">
+  return <svg className="usa-map top20-map" viewBox="0 0 1000 530" aria-label="Sixteen selected U.S. study areas. Select a city to open its archive.">
     <defs><radialGradient id="map-light"><stop stopColor="#c6ccd3"/><stop offset="1" stopColor="#60656b"/></radialGradient></defs>
 
     {base||<text x="500" y="280" textAnchor="middle" fill="#bbc0c8">{error?'Map unavailable — choose a city below.':'Drawing the atlas…'}</text>}
     {places(compact,selected).map(({city,x,y,lx,ly,left,column,named},i)=>{
       const active=selected===i,leader=named&&column&&COLUMN_X-x>GAP+6;
-      return <a key={city.id} href={`#/city/${city.id}`} aria-label={`Explore ${city.name}, population rank ${city.populationRank}`} onMouseEnter={()=>onPreview?.(i)} onMouseLeave={()=>onPreview?.(null)} onFocus={()=>onPreview?.(i)} onBlur={()=>onPreview?.(null)} onClick={e=>{e.preventDefault();onSelect(city)}} className={`map-city ${active?'active':''}`}>
+      return <a key={city.id} href={`#/city/${city.id}`} aria-label={`Explore ${city.name}, national metro population rank ${city.populationRank}`} onMouseEnter={()=>onPreview?.(i)} onMouseLeave={()=>onPreview?.(null)} onFocus={()=>onPreview?.(i)} onBlur={()=>onPreview?.(null)} onClick={e=>{e.preventDefault();onSelect(city)}} className={`map-city ${active?'active':''}`}>
         <title>{city.msaName} · {city.population.toLocaleString('en-US')} residents</title>
         {leader&&<path d={`M${x+9},${y} L${COLUMN_X-5},${ly}`} className="marker-leader"/>}
         <circle cx={x} cy={y} r="13" className="marker-aura"/><circle cx={x} cy={y} r="6.5" className="marker-ring"/><circle cx={x} cy={y} r="2.6" className="marker-core"/>

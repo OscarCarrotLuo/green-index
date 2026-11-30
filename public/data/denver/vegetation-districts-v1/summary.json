@@ -1,0 +1,348 @@
+{
+  "aggregation": "Disjoint native 1 m pixel centres. Official district counts plus unassigned reproduce city values.",
+  "city": "denver",
+  "denominator": "Observed 1 m municipal land after independent 2018 TIGER area-water exclusion. A prediction of water on observed land stays in the denominator.",
+  "division": {
+    "assigned_fraction_of_2018_city_land": 0.9935683344141211,
+    "boundary_vintage": "Official ODC layer as retrieved; service description references the 2012 redistricting ordinance",
+    "csv": "districts.csv",
+    "features": "districts.geojson",
+    "geometry_sha256": "4ea56c6e1a8a51f2972f61d2f60e85305150ff82376b8b916c427a3f043483f1",
+    "ids": [
+      "denver-01",
+      "denver-02",
+      "denver-03",
+      "denver-04",
+      "denver-05",
+      "denver-06",
+      "denver-07",
+      "denver-08",
+      "denver-09",
+      "denver-10",
+      "denver-11"
+    ],
+    "kind": "council_districts",
+    "label": "Council districts",
+    "official_count": 11,
+    "overlap_m2": 0.00015234947204589844,
+    "rule": "Pixel centres in official districts clipped to the municipality. Last sorted district ID wins overlaps. Unassigned pixels stay in city totals; at-large representatives have no geographic polygon.",
+    "source": {
+      "layer_metadata_sha256": "d555fd96ee7000663d639998064e4bb8f12787691b1856e849f057d69610d6d5",
+      "official_landing_page": "https://www.arcgis.com/home/item.html?id=1f9d2c1e2fdd4957b465257e25d55e54",
+      "published_layer_name": "ADMN_COUNCILDIST_A",
+      "publisher": "City and County of Denver GIS",
+      "query": {
+        "f": "geojson",
+        "outFields": "DIST_NUM",
+        "outSR": "4326",
+        "returnGeometry": "true",
+        "where": "DIST_NUM >= 1 AND DIST_NUM <= 11"
+      },
+      "raw_bytes": 435296,
+      "raw_feature_count": 11,
+      "raw_sha256": "2cc40155310bc8164e0f64fb171d356dcad59c04fd48e87de646170f54c7142f",
+      "retrieved_utc": "2026-11-30T18:51:44+00:00",
+      "server_last_edit": 1782752468249,
+      "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ADMN_COUNCILDIST_A/FeatureServer/3",
+      "vintage": "Official ODC layer as retrieved; service description references the 2012 redistricting ordinance"
+    },
+    "sources": [
+      {
+        "label": "City and County of Denver GIS",
+        "landing_page": "https://www.arcgis.com/home/item.html?id=1f9d2c1e2fdd4957b465257e25d55e54",
+        "sha256": "2cc40155310bc8164e0f64fb171d356dcad59c04fd48e87de646170f54c7142f",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ADMN_COUNCILDIST_A/FeatureServer/3"
+      }
+    ],
+    "study_scope": "2018 Census municipal limits",
+    "unassigned_vector_land_m2": 2551503.386363704
+  },
+  "evaluation": {
+    "class_iou": {
+      "Grass / shrub": 0.3784212015015173,
+      "Other land": 0.7475951242663826,
+      "Tree canopy": 0.33636740158542106,
+      "Water": 0.0
+    },
+    "land_mean_iou": 0.48746124245110706,
+    "mean_iou": 0.3655959318383303,
+    "reference_kind": "local_raster",
+    "scope": "Spatially held-out municipal 1 m cores measured against DRCOG 2018 regional 1 m pilot land cover, original UTM raster. NAIP 2017, reference 2018. Only documented, observed labels enter the comparison.",
+    "test_patches": 7,
+    "test_sites": 7,
+    "vegetation_iou": 0.6648043710895698
+  },
+  "evaluation_scope": "Spatially held-out municipal 1 m cores measured against DRCOG 2018 regional 1 m pilot land cover, original UTM raster. NAIP 2017, reference 2018. Only documented, observed labels enter the comparison.",
+  "examples": [
+    {
+      "center": [
+        -105.10999288877325,
+        39.62587387114851
+      ],
+      "id": "159_1427",
+      "prediction": "examples/159_1427/prediction.png",
+      "rgb": "examples/159_1427/rgb.webp"
+    },
+    {
+      "center": [
+        -105.1100038468893,
+        39.63279383042452
+      ],
+      "id": "159_1428",
+      "prediction": "examples/159_1428/prediction.png",
+      "rgb": "examples/159_1428/rgb.webp"
+    },
+    {
+      "center": [
+        -105.09208659265506,
+        39.61896946623341
+      ],
+      "id": "160_1427",
+      "prediction": "examples/160_1427/prediction.png",
+      "rgb": "examples/160_1427/rgb.webp"
+    },
+    {
+      "center": [
+        -105.07421341451106,
+        39.63974217101665
+      ],
+      "id": "160_1428",
+      "prediction": "examples/160_1428/prediction.png",
+      "rgb": "examples/160_1428/rgb.webp"
+    },
+    {
+      "center": [
+        -105.08319279283211,
+        39.66395589053087
+      ],
+      "id": "160_1429",
+      "prediction": "examples/160_1429/prediction.png",
+      "rgb": "examples/160_1429/rgb.webp"
+    },
+    {
+      "center": [
+        -105.06540341406246,
+        39.788524667510714
+      ],
+      "id": "160_1433",
+      "prediction": "examples/160_1433/prediction.png",
+      "rgb": "examples/160_1433/rgb.webp"
+    },
+    {
+      "center": [
+        -105.04287861523188,
+        39.62591802872768
+      ],
+      "id": "161_1427",
+      "prediction": "examples/161_1427/prediction.png",
+      "rgb": "examples/161_1427/rgb.webp"
+    },
+    {
+      "center": [
+        -105.06079090931838,
+        39.643209949234226
+      ],
+      "id": "161_1428",
+      "prediction": "examples/161_1428/prediction.png",
+      "rgb": "examples/161_1428/rgb.webp"
+    },
+    {
+      "center": [
+        -105.05186078617214,
+        39.67089403304571
+      ],
+      "id": "161_1429",
+      "prediction": "examples/161_1429/prediction.png",
+      "rgb": "examples/161_1429/rgb.webp"
+    },
+    {
+      "center": [
+        -105.0518814965942,
+        39.698573645097504
+      ],
+      "id": "161_1430",
+      "prediction": "examples/161_1430/prediction.png",
+      "rgb": "examples/161_1430/rgb.webp"
+    },
+    {
+      "center": [
+        -105.02949987128018,
+        39.72972090548089
+      ],
+      "id": "161_1431",
+      "prediction": "examples/161_1431/prediction.png",
+      "rgb": "examples/161_1431/rgb.webp"
+    },
+    {
+      "center": [
+        -105.05192300333547,
+        39.7539324721177
+      ],
+      "id": "161_1432",
+      "prediction": "examples/161_1432/prediction.png",
+      "rgb": "examples/161_1432/rgb.webp"
+    }
+  ],
+  "geography_bundle_sha256": "4e480185b03887a9350bd50df200e8821179f236ff4467a26f882541b1cd93ae",
+  "imagery_dates": [
+    "2017-08-28T00:00:00Z",
+    "2017-09-02T00:00:00Z",
+    "2017-09-03T00:00:00Z"
+  ],
+  "model": {
+    "architecture": "Lab 8 U-Net \u00b7 4 bands / 4 classes",
+    "checkpoint_sha256": "2234a3522a79053353ea9ccf9f1073318f2fd8f882dee228f09f5c3d1c3a4039",
+    "chosen_epoch": 3,
+    "name": "U-Net",
+    "source": "san-francisco",
+    "training": "locally fine-tuned validated"
+  },
+  "name": "Denver",
+  "period": "2017",
+  "processing": {
+    "completed_blocks": 77,
+    "resolution_m": 1,
+    "tile_count": 2785,
+    "total_blocks": 77
+  },
+  "run_identity": "25d8dab68820a56492c10cab9cccd2001261d927d0eb2ae2b47b1143bf18d6d9",
+  "schema_version": 1,
+  "scope": "2018 administrative city boundary",
+  "sources": [
+    {
+      "label": "USDA NAIP 2017",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "label": "U.S. Census TIGER/Line 2018 administrative boundaries and area water",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+    },
+    {
+      "label": "City and County of Denver GIS",
+      "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ADMN_COUNCILDIST_A/FeatureServer/3"
+    }
+  ],
+  "tiles": {
+    "bounds": [
+      -105.13520605074918,
+      39.60273992613862,
+      -104.59588418437552,
+      39.935585981034
+    ],
+    "maxzoom": 15,
+    "minzoom": 10,
+    "url": "tiles/{z}/{x}/{y}.png"
+  },
+  "totals": {
+    "district_assignment_pct": 99.35655505633939,
+    "districts": 11,
+    "land_m2": 396709466,
+    "low_vegetation_m2": 59354403,
+    "low_vegetation_pct": 14.961680546337153,
+    "model_water_on_land_m2": 1637607,
+    "observed_land_m2": 396709466,
+    "other_m2": 258489071,
+    "source_coverage_pct": 100.0,
+    "tree_m2": 77228385,
+    "tree_pct": 19.46724029015229,
+    "unobserved_land_m2": 0,
+    "vegetation_m2": 136582788,
+    "vegetation_pct": 34.42892083648944
+  },
+  "unassigned": {
+    "land_m2": 2552607,
+    "low_vegetation_m2": 555571,
+    "model_water_on_land_m2": 1390,
+    "observed_land_m2": 2552607,
+    "other_m2": 1832719,
+    "tree_m2": 162927,
+    "urban_expected_land_m2": 821815,
+    "urban_low_m2": 162630,
+    "urban_model_water_on_land_m2": 1362,
+    "urban_observed_land_m2": 821815,
+    "urban_other_m2": 497138,
+    "urban_tree_m2": 160685
+  },
+  "urban": {
+    "definition": "Full-resolution original 2020 Census urban area union clipped to the 2018 municipal geometry; water and unobserved pixels excluded later by each native land-validity mask. Projected polygon areas include water and use each native metre grid.",
+    "mask_sha256": "8f3c310a002124da60b7a65eba4fcafffea3951be078798283f61a848a174b43",
+    "mask_year": 2020,
+    "urban_expected_land_m2": 287123754,
+    "urban_low_m2": 35812375,
+    "urban_model_water_on_land_m2": 1610760,
+    "urban_observed_land_m2": 287123754,
+    "urban_other_m2": 173151040,
+    "urban_tree_m2": 76549579,
+    "vegetation_pct": 39.13363225252342
+  },
+  "imagery": {
+    "label": "USDA NAIP 2017",
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2017",
+    "dates": [
+      "2017-08-28T00:00:00Z",
+      "2017-09-03T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 29,
+    "source_item_manifest_sha256": "f10441a3bbb4c84f90858fd2d74779df385970c4db8e53e17cd6aa586b573a48",
+    "priority": "Descending item id; first valid pixels match the inference mosaic, which reads items in ascending id and keeps the last valid pixel",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "co_m_3910403_se_13_1_20170903_20171017",
+          "co_m_3910403_sw_13_1_20170828_20171017",
+          "co_m_3910404_sw_13_1_20170903_20171017",
+          "co_m_3910409_ne_13_1_20170902_20171017",
+          "co_m_3910409_se_13_1_20170902_20171017",
+          "co_m_3910409_sw_13_1_20170902_20171017",
+          "co_m_3910410_ne_13_1_20170828_20171017",
+          "co_m_3910410_nw_13_1_20170828_20171017",
+          "co_m_3910410_se_13_1_20170828_20171017",
+          "co_m_3910410_sw_13_1_20170828_20171017",
+          "co_m_3910411_ne_13_1_20170903_20171017",
+          "co_m_3910411_nw_13_1_20170828_20171017",
+          "co_m_3910411_se_13_1_20170903_20171017",
+          "co_m_3910411_sw_13_1_20170828_20171017",
+          "co_m_3910412_nw_13_1_20170903_20171017",
+          "co_m_3910417_ne_13_1_20170902_20171017",
+          "co_m_3910417_nw_13_1_20170902_20171017",
+          "co_m_3910417_se_13_1_20170902_20171017",
+          "co_m_3910417_sw_13_1_20170902_20171017",
+          "co_m_3910418_nw_13_1_20170828_20171017",
+          "co_m_3910418_sw_13_1_20170828_20171017",
+          "co_m_3910425_ne_13_1_20170902_20171017",
+          "co_m_3910516_se_13_1_20170902_20171017",
+          "co_m_3910516_sw_13_1_20170902_20171017",
+          "co_m_3910524_ne_13_1_20170902_20171017",
+          "co_m_3910524_se_13_1_20170902_20171017",
+          "co_m_3910524_sw_13_1_20170902_20171017",
+          "co_m_3910532_ne_13_1_20170902_20171017",
+          "co_m_3910532_nw_13_1_20170902_20171017"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/vegetation_expansion_2026-11-30/geography/denver/naip_items.json (pinned run input, sorted item ids)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id. No expiring search URL is stored."
+    }
+  }
+}

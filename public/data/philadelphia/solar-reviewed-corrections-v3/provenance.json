@@ -1,0 +1,70 @@
+{
+  "preview_inventory": {
+    "path": "../prediction_preview_inventory.json",
+    "sha256": "681c51166acebadd1300c1749ac1f9fa7e87600e8521ccdbbb374392ca20d510"
+  },
+  "original_public_provenance": {
+    "path": "outputs/solar_citywide_v2/2026-11-09/export/provenance.json",
+    "sha256": "5aef60f24c14fc1ca799f2d476e32b0051ee6678562d9c45a5fa7de9535978f1",
+    "bytes": 180308
+  },
+  "human_decision_source": {
+    "path": "outputs/solar_retraining/2026-11-09/balanced_replay/user_corrections.json",
+    "sha256": "c7e590d1e7d00ec1add0e3c194eeaced9e18778093746ec9ed0949fc12362325",
+    "bytes": 10764
+  },
+  "prior_drafts": [
+    {
+      "path": "outputs/multicity_2026-11-29/phi_reviewed_corrections_v1/DRAFT_READY.json",
+      "sha256": "d115e8f74d6416a050788b1f8553ceaa89ebbf41521c171366f59a252970e724",
+      "bytes": 7126
+    },
+    {
+      "path": "outputs/multicity_2026-11-29/phi_reviewed_corrections_v2/DRAFT_READY.json",
+      "sha256": "68687099bcd73053efdb69144e3c5977450a61f53d4d9ecb0ce4ca9d0737a608",
+      "bytes": 7019
+    }
+  ],
+  "early_actual_annotation": {
+    "path": "outputs/multicity_2026-11-29/phi_reviewed_objects_v2/reviews/claude_v1/annotations.json",
+    "sha256": "6cd521d1a30501f599de8b80e1833108656cec8e26fef19abe5ec8a13dede712",
+    "bytes": 26908
+  },
+  "early_freeze": {
+    "path": "outputs/multicity_2026-11-29/phi_reviewed_objects_v2/reviews/claude_v1/GEOMETRY_FROZEN.json",
+    "sha256": "b9f78bd32de42ce58c0136d9049003513b50412afadc5eff16647eec8c89a86e",
+    "bytes": 5097
+  },
+  "supplemental_annotation": {
+    "path": "outputs/multicity_2026-11-29/phi_rejected_lattice_context_v1/reviews/claude_v1/annotations.json",
+    "sha256": "912c0e977adb8c8d9cee57e4f6608159a7dba92585ca69fbe60000ada4574635",
+    "bytes": 4233
+  },
+  "supplemental_receipt": {
+    "path": "outputs/multicity_2026-11-29/phi_rejected_lattice_context_v1/reviews/claude_v1/receipt.json",
+    "sha256": "4383703a48fe596eb7bd212d09753f3520048d5ade189ba2ecfc9cebefadc413",
+    "bytes": 2614
+  },
+  "baseline_model_evaluation": "baseline_model_evaluation.json",
+  "corrected_accuracy": null,
+  "private_draft": true,
+  "files": {
+    "areas.csv": "11089907a65ff0ea21ea05beaaf9b1c37dbb2303f0e98be5449d047cd9382ff7",
+    "areas.geojson": "dd870e0afb35d63bdd9ff802cda12a3eb02181c7d71db99475d46af307766d5c",
+    "baseline_model_evaluation.json": "0ba5910bdac697b86ebc8c53062b308d3c5eb0c53c183975f23e3083a207c741",
+    "buildings.csv": "743f1478d7510f0dba24171782d2caf2e2c72ccd0c03dd0984318994e0c1a0f3",
+    "candidates/1334_129_2464_0/prediction.png": "eae0d799e39a6f0ba7cbeaff0cc726be70ef05a4cc0d752bcd2ae1576b7733ca",
+    "candidates/1337_130_2912_2240/prediction.png": "89f6eff8fef7ee49d49308c88e0ea7d46374e238d106e62b2bb6676ee02c6e5c",
+    "candidates/1339_117_3584_1344/prediction.png": "d3d589cda239bf04cec415f158659414cd181aab2fcae3c3ccffeee1b6236d33",
+    "candidates/1339_117_3584_1568/prediction.png": "d3d589cda239bf04cec415f158659414cd181aab2fcae3c3ccffeee1b6236d33",
+    "candidates/1339_117_3584_1792/prediction.png": "d3d589cda239bf04cec415f158659414cd181aab2fcae3c3ccffeee1b6236d33",
+    "candidates/1352_147_448_3360/prediction.png": "ef618b2e8869ba49caa54b2ff190a7a940fb2cc1ba2943c1ee8286b834528611",
+    "candidates/1363_142_3584_672/prediction.png": "1509bced82fb72d076c4c3ebec6791a6cfd2c5e03f706691c91a0012bc786c34",
+    "candidates.json": "aba59b57de4fc407aaafeb72860277356e2ac38b9ec03d23a321f9094a0d030a",
+    "detection_points.geojson": "eeca2bd540859f25fc646c33b4ab5e9a1828b5a1c5a7dd1d8adb33a3d7c55fe7",
+    "detections.geojson": "19e711d927ac01bffa2032b574c06325ca9e2f9e66bcbae78905abefa2ea9d32",
+    "evaluation.json": "7dea11db01120f0e25182bad565ccc24e2c1e0c7043b67ef0f29e3245b4f1153",
+    "grid.geojson": "3127e26609af06e99197d2d3d6dc143299c80f89033438433d5a9553a0d960a0",
+    "summary.json": "c06ab144f0dd3fef54fa4300b8681211e2ac6a20149ce18a3eaf5021bce86638"
+  }
+}

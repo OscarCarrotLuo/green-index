@@ -1,0 +1,5 @@
+{
+  "status": "not_evaluated",
+  "scope": "No end-to-end metrics have been measured for this corrected private revision. Published checkpoint metrics are retained as historical model evidence.",
+  "baseline_model_evaluation": "baseline_model_evaluation.json"
+}

@@ -1,0 +1,341 @@
+{
+  "aggregation": "Disjoint native 1 m pixel centres. Official district counts plus unassigned reproduce city values.",
+  "city": "seattle",
+  "denominator": "Observed 1 m municipal land after independent 2018 TIGER area-water exclusion. A prediction of water on observed land stays in the denominator.",
+  "division": {
+    "assigned_fraction_of_2018_city_land": 0.9990039650778767,
+    "boundary_vintage": "Official Seattle municipal council districts, 2023 redistricted boundaries as published by King County",
+    "csv": "districts.csv",
+    "features": "districts.geojson",
+    "geometry_sha256": "69585ac3dd8f56e50ec4798dbebe990bba99956647675ec028dcd41a2f9df8e2",
+    "ids": [
+      "seattle-01",
+      "seattle-02",
+      "seattle-03",
+      "seattle-04",
+      "seattle-05",
+      "seattle-06",
+      "seattle-07"
+    ],
+    "kind": "council_districts",
+    "label": "Council districts",
+    "official_count": 7,
+    "overlap_m2": 0.029558569192886353,
+    "rule": "Pixel centres in official districts clipped to the municipality. Last sorted district ID wins overlaps. Unassigned pixels stay in city totals; at-large representatives have no geographic polygon.",
+    "source": {
+      "layer_metadata_sha256": "34cdd7480561706b1af24b7f920d0067b9b8841157b102385e285b2a1595d660",
+      "official_landing_page": "https://cdn.kingcounty.gov/-/media/king-county/depts/elections/maps/current-maps/scc-maps/seattle-cc-composite.pdf",
+      "published_layer_name": "Seattle City Council Districts",
+      "publisher": "King County GIS / Elections, Seattle City Council district layer",
+      "query": {
+        "f": "geojson",
+        "outFields": "NAME",
+        "outSR": "4326",
+        "returnGeometry": "true",
+        "where": "1=1"
+      },
+      "raw_bytes": 842655,
+      "raw_feature_count": 7,
+      "raw_sha256": "24cbcbe961d8c78d56a7df7ccda241574ca90fc206804f236553f00335fb233b",
+      "retrieved_utc": "2026-11-30T18:51:44+00:00",
+      "server_last_edit": 1792012103747,
+      "url": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/ArcGIS/rest/services/SCCDST_AREA_2237/FeatureServer/0",
+      "vintage": "Official Seattle municipal council districts, 2023 redistricted boundaries as published by King County"
+    },
+    "sources": [
+      {
+        "label": "King County GIS / Elections, Seattle City Council district layer",
+        "landing_page": "https://cdn.kingcounty.gov/-/media/king-county/depts/elections/maps/current-maps/scc-maps/seattle-cc-composite.pdf",
+        "sha256": "24cbcbe961d8c78d56a7df7ccda241574ca90fc206804f236553f00335fb233b",
+        "url": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/ArcGIS/rest/services/SCCDST_AREA_2237/FeatureServer/0"
+      }
+    ],
+    "study_scope": "2018 Census municipal limits",
+    "unassigned_vector_land_m2": 216177.0901652834
+  },
+  "evaluation": {
+    "annotation_source": "Codex direct prediction-blind visual interpretation of native NAIP worksheets",
+    "annotation_status": "assistant_interpreted_not_user_reviewed",
+    "class_iou": {
+      "Grass / shrub": 0.4166666666666667,
+      "Other land": 0.6612903225806451,
+      "Tree canopy": 0.6981132075471698,
+      "Water": 1.0
+    },
+    "land_mean_iou": 0.5920233989314939,
+    "mean_iou": 0.6940175491986205,
+    "reference_kind": "interpreted_points",
+    "scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+    "test_patches": 8,
+    "test_points": 116,
+    "test_sites": 8,
+    "vegetation_iou": 0.671875
+  },
+  "evaluation_scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+  "examples": [
+    {
+      "center": [
+        -122.42091423902265,
+        47.57345726094099
+      ],
+      "id": "176_1715",
+      "prediction": "examples/176_1715/prediction.png",
+      "rgb": "examples/176_1715/rgb.webp"
+    },
+    {
+      "center": [
+        -122.42011276443952,
+        47.6460118202968
+      ],
+      "id": "176_1717",
+      "prediction": "examples/176_1717/prediction.png",
+      "rgb": "examples/176_1717/rgb.webp"
+    },
+    {
+      "center": [
+        -122.43018770275283,
+        47.6598828830567
+      ],
+      "id": "176_1718",
+      "prediction": "examples/176_1718/prediction.png",
+      "rgb": "examples/176_1718/rgb.webp"
+    },
+    {
+      "center": [
+        -122.38084340390604,
+        47.50759885983191
+      ],
+      "id": "177_1712",
+      "prediction": "examples/177_1712/prediction.png",
+      "rgb": "examples/177_1712/rgb.webp"
+    },
+    {
+      "center": [
+        -122.3805994718644,
+        47.52832891638662
+      ],
+      "id": "177_1713",
+      "prediction": "examples/177_1713/prediction.png",
+      "rgb": "examples/177_1713/rgb.webp"
+    },
+    {
+      "center": [
+        -122.38537762811298,
+        47.555996337444874
+      ],
+      "id": "177_1714",
+      "prediction": "examples/177_1714/prediction.png",
+      "rgb": "examples/177_1714/rgb.webp"
+    },
+    {
+      "center": [
+        -122.38509461948814,
+        47.58018121158712
+      ],
+      "id": "177_1715",
+      "prediction": "examples/177_1715/prediction.png",
+      "rgb": "examples/177_1715/rgb.webp"
+    },
+    {
+      "center": [
+        -122.38489224393442,
+        47.597456058168454
+      ],
+      "id": "177_1716",
+      "prediction": "examples/177_1716/prediction.png",
+      "rgb": "examples/177_1716/rgb.webp"
+    },
+    {
+      "center": [
+        -122.41507728609193,
+        47.63907595308095
+      ],
+      "id": "177_1717",
+      "prediction": "examples/177_1717/prediction.png",
+      "rgb": "examples/177_1717/rgb.webp"
+    },
+    {
+      "center": [
+        -122.409692870188,
+        47.663234407578834
+      ],
+      "id": "177_1718",
+      "prediction": "examples/177_1718/prediction.png",
+      "rgb": "examples/177_1718/rgb.webp"
+    },
+    {
+      "center": [
+        -122.39403007570634,
+        47.69079381745101
+      ],
+      "id": "177_1719",
+      "prediction": "examples/177_1719/prediction.png",
+      "rgb": "examples/177_1719/rgb.webp"
+    },
+    {
+      "center": [
+        -122.3783917440585,
+        47.71489599463827
+      ],
+      "id": "177_1720",
+      "prediction": "examples/177_1720/prediction.png",
+      "rgb": "examples/177_1720/rgb.webp"
+    }
+  ],
+  "geography_bundle_sha256": "15a72a505da73c19c1bac54fcbd8221f0bccf844e7fac8a7163e7fd30b29c3eb",
+  "imagery_dates": [
+    "2017-08-15T00:00:00Z",
+    "2017-08-21T00:00:00Z"
+  ],
+  "model": {
+    "architecture": "Lab 8 U-Net \u00b7 4 bands / 4 classes",
+    "checkpoint_sha256": "f69c9cf7a5f69299dabbe820c9f161bd7de899cb60b8e89ecc89623b72e54c95",
+    "chosen_epoch": 4,
+    "name": "U-Net",
+    "source": "dallas-fort-worth",
+    "training": "locally fine-tuned validated"
+  },
+  "name": "Seattle",
+  "period": "2017",
+  "processing": {
+    "completed_blocks": 58,
+    "resolution_m": 1,
+    "tile_count": 1672,
+    "total_blocks": 58
+  },
+  "run_identity": "500c9a86a4ca30baa5ab9e73598cbdeff014c2d9451b71c9e39845c5f567f5d7",
+  "schema_version": 1,
+  "scope": "2018 administrative city boundary",
+  "sources": [
+    {
+      "label": "USDA NAIP 2017",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "label": "U.S. Census TIGER/Line 2018 administrative boundaries and area water",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+    },
+    {
+      "label": "King County GIS / Elections, Seattle City Council district layer",
+      "url": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/ArcGIS/rest/services/SCCDST_AREA_2237/FeatureServer/0"
+    }
+  ],
+  "tiles": {
+    "bounds": [
+      -122.50114942981268,
+      47.456488174889884,
+      -122.21131429325334,
+      47.76212637411475
+    ],
+    "maxzoom": 15,
+    "minzoom": 10,
+    "url": "tiles/{z}/{x}/{y}.png"
+  },
+  "totals": {
+    "district_assignment_pct": 99.90033136977883,
+    "districts": 7,
+    "land_m2": 217038199,
+    "low_vegetation_m2": 16207974,
+    "low_vegetation_pct": 7.4677978690746505,
+    "model_water_on_land_m2": 3355168,
+    "observed_land_m2": 217038199,
+    "other_m2": 137144817,
+    "source_coverage_pct": 100.0,
+    "tree_m2": 60330240,
+    "tree_pct": 27.79706073768148,
+    "unobserved_land_m2": 0,
+    "vegetation_m2": 76538214,
+    "vegetation_pct": 35.26485860675613
+  },
+  "unassigned": {
+    "land_m2": 216319,
+    "low_vegetation_m2": 2683,
+    "model_water_on_land_m2": 149744,
+    "observed_land_m2": 216319,
+    "other_m2": 51240,
+    "tree_m2": 12652,
+    "urban_expected_land_m2": 214345,
+    "urban_low_m2": 2683,
+    "urban_model_water_on_land_m2": 147770,
+    "urban_observed_land_m2": 214345,
+    "urban_other_m2": 51240,
+    "urban_tree_m2": 12652
+  },
+  "urban": {
+    "definition": "Full-resolution original 2020 Census urban area union clipped to the 2018 municipal geometry; water and unobserved pixels excluded later by each native land-validity mask. Projected polygon areas include water and use each native metre grid.",
+    "mask_sha256": "d58b38e2d1999b4df7575eda21f44605233c366c3f04606bf82029f93274edd0",
+    "mask_year": 2020,
+    "urban_expected_land_m2": 215955505,
+    "urban_low_m2": 16159531,
+    "urban_model_water_on_land_m2": 3009022,
+    "urban_observed_land_m2": 215955505,
+    "urban_other_m2": 136907446,
+    "urban_tree_m2": 59879506,
+    "vegetation_pct": 35.21051107263971
+  },
+  "imagery": {
+    "label": "USDA NAIP 2017",
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2017",
+    "dates": [
+      "2017-08-15T00:00:00Z",
+      "2017-08-21T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 24,
+    "source_item_manifest_sha256": "57eccb7aa34006e1c02c6f3b4a00b6b5c39c031b196836765262171f6e4b1897",
+    "priority": "Descending item id; first valid pixels match the inference mosaic, which reads items in ascending id and keeps the last valid pixel",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "wa_m_4712221_ne_10_1_20170821_20171128",
+          "wa_m_4712221_nw_10_1_20170821_20171128",
+          "wa_m_4712221_se_10_1_20170821_20171128",
+          "wa_m_4712221_sw_10_1_20170821_20171128",
+          "wa_m_4712222_ne_10_1_20170815_20171128",
+          "wa_m_4712222_nw_10_1_20170815_20171128",
+          "wa_m_4712222_se_10_1_20170815_20171128",
+          "wa_m_4712222_sw_10_1_20170815_20171128",
+          "wa_m_4712223_nw_10_1_20170815_20171128",
+          "wa_m_4712223_sw_10_1_20170815_20171128",
+          "wa_m_4712229_ne_10_1_20170821_20171128",
+          "wa_m_4712229_nw_10_1_20170821_20171128",
+          "wa_m_4712229_se_10_1_20170821_20171128",
+          "wa_m_4712229_sw_10_1_20170821_20171128",
+          "wa_m_4712230_ne_10_1_20170815_20171128",
+          "wa_m_4712230_nw_10_1_20170815_20171128",
+          "wa_m_4712230_se_10_1_20170815_20171128",
+          "wa_m_4712230_sw_10_1_20170815_20171128",
+          "wa_m_4712231_nw_10_1_20170815_20171128",
+          "wa_m_4712231_sw_10_1_20170815_20171128",
+          "wa_m_4712237_ne_10_1_20170821_20171128",
+          "wa_m_4712238_ne_10_1_20170815_20171128",
+          "wa_m_4712238_nw_10_1_20170815_20171128",
+          "wa_m_4712239_nw_10_1_20170815_20171128"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/vegetation_expansion_2026-11-30/geography/seattle/naip_items.json (pinned run input, sorted item ids)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id. No expiring search URL is stored."
+    }
+  }
+}

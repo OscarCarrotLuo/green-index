@@ -1,0 +1,173 @@
+{
+ "schema": "dfw_public_solar_provenance_v1",
+ "city": "dallas-fort-worth",
+ "period": "2015",
+ "statement": "Public files are a format adaptation of the accepted private DFW 2015 export. No pixel, area or model score was re-estimated.",
+ "private_export": {
+  "name": "dfw_citywide_2015_native_results_2156ecc423da3dc1.zip",
+  "archive_sha256": "46ccd7a814957ec2b04841881bb09816e2d6f523127afa6cd23ecb130df9d46a",
+  "citywide_ready_sha256": "2156ecc423da3dc1bd6b072d7356f64d7a26a8c0e30c4d69248ba442e0b45748",
+  "package_id": "dfw-native2015-99ef6b84796e2436236be8c2f48b99427c15d503b7721e7aa5102be9451eafc9",
+  "files": {
+   "block_native_counts.csv.gz": "75c75c40e92b042cbec0cf3eb684c1337f40dd7ca4c7e29a360f74db7553e940",
+   "building_district_place.csv.gz": "07e8f00e2038060f91651c2427984109a34cef7aeadb2c48de9ed9fba1c1a024",
+   "buildings.csv.gz": "0b1263a0755b3465e1a490bc1adb89728f16c6d58a3ea458f845028d41c709b4",
+   "city_native_areas.json": "6060deaa090fc86a2c1d9d6eff534eda73c20eba0b1ce6a65e5dd8b736672e49",
+   "district_counts.csv": "eed4643148235b4ad4be18abae7cb9472fed6c79c45840623872b1b97d63f044",
+   "districts.geojson": "7a5ba8a9e57e55e150657069f5ef5465c5ef4d94389fa500c44bc1ae18c1aa23",
+   "native_results.sqlite": "4604ad83bc66102acc337d92e330cf5711ac3bbc2d018c0178ab4f4ed01e7888",
+   "place_counts.csv": "460af04761ca83cb36510da0fafbf1e0a9a1a99a830aeeea9e88383c70bac813",
+   "source_objects.csv.gz": "15c8e5eb650868a0841efb0f05718e28d038d9091b422bd2ce703e24adecc8f9"
+  },
+  "completed_utc": "2026-11-30T15:17:42+00:00"
+ },
+ "acceptance": {
+  "path": "outputs/multicity_2026-11-29/dfw_citywide_independent_audit_v1/accepted_release_89c9350bdd6f8828/ACCEPTANCE.json",
+  "sha256": "89c9350bdd6f8828f8c84b7e33c8984ddc68bbe1778ed71174b41eb12ffe1762",
+  "status": "accepted_private_DFW_citywide_numerical_export",
+  "checked_utc": "2026-11-30T15:28:52+00:00",
+  "detailed": {
+   "path": "outputs/multicity_2026-11-29/dfw_citywide_independent_audit_v1/INDEPENDENT_ACCEPTANCE.json",
+   "sha256": "7d0306d4c134a6e7d1b3b82decf63c72769432ad33ed2488a49b88c30ec4ad99",
+   "status": "passed_independent_private_citywide_audit",
+   "checked_utc": "2026-11-30T15:28:52+00:00",
+   "verified_tables": [
+    {
+     "file": "outputs/multicity_2026-11-29/dfw_citywide_independent_audit_v1/verified_districts.csv",
+     "sha256": "a53fee195e666760cb83dce7618f1b83ce6daf2f93adbd38dd7b4a2db3c63fe1",
+     "rows": 25
+    },
+    {
+     "file": "outputs/multicity_2026-11-29/dfw_citywide_independent_audit_v1/verified_municipalities.csv",
+     "sha256": "04e81d2302b70eeefebdf7587dab90609d8a95b172a28e58fd76a0f46ff360a2",
+     "rows": 3
+    }
+   ]
+  }
+ },
+ "metadata": {
+  "path": "outputs/multicity_2026-11-29/claude_qc/dfw_2015_solar_release_v1/public_metadata.json",
+  "sha256": "693522619fc4dac8916d0ba3cfa3e34ad0b75ad2df3fb2ece92ced614ee7f739"
+ },
+ "adapter": {
+  "path": "outputs/multicity_2026-11-29/claude_qc/dfw_2015_solar_release_v1/dfw_public_adapter.py",
+  "sha256": "820c2601c036627f46c3452fb976291e06a979ca287a29a27a60afd6add2cabd"
+ },
+ "native": {
+  "epsg": 32614,
+  "pixel_m": 0.3,
+  "pixel_m2": 0.09,
+  "year": 2015,
+  "threshold": 0.77,
+  "epoch": 3,
+  "checkpoint_sha256": "0bbd1d08f4e2cbf4671637fa2eb103dba1bfda3eb1bdc4254d8cf73e84d61fc6",
+  "network_state_sha256": "03a4ef3f16267cbf1880be676f98a0d85cb13249f0ed6e17834b9d7b4afc192c"
+ },
+ "imagery": {
+  "source_definition_sha256": "a06a1b357f2724a0c1b265e88c5c50c3c52a37044e487dcad778f8706265e4c1",
+  "primary_catalog_sha256": "dca6affd52c59da9840b8f05e910cbb2dbbcf71f7363936aab2cf369be63675d",
+  "aligned_manifest_sha256": "7492c174d35f08196e982f4fe72ab06043a2bc47d5d3c9723394207ea0fcd1c6",
+  "local_preview_tiles": "http://127.0.0.1:8767/tiles/dfw/2015/{z}/{x}/{y}.png"
+ },
+ "transformation": [
+  {
+   "public": "summary.totals.roof_m2 / areas.roof_m2",
+   "source": "city_native_areas.json / district_counts.csv",
+   "field": "observed_roof_m2",
+   "rule": "copied"
+  },
+  {
+   "public": "summary.totals.pv_m2 / areas.pv_m2",
+   "source": "same",
+   "field": "measured_roof_pv_m2",
+   "rule": "copied; NULL where observed_roof = 0"
+  },
+  {
+   "public": "summary.totals.coverage / areas.coverage",
+   "source": "same",
+   "field": "roof_pv_fraction_of_observed",
+   "rule": "copied; NULL where observed_roof = 0"
+  },
+  {
+   "public": "expected_roof_m2, unobserved_roof_m2, roof_observed_fraction, outside_candidate_m2, observation_status",
+   "source": "same",
+   "field": "expected_roof_m2, unobserved_roof_m2, roof_coverage_fraction, outside_candidate_m2_observed, roof_observation_status",
+   "rule": "copied, renamed"
+  },
+  {
+   "public": "summary.unassigned",
+   "source": "district_counts.csv row i=0",
+   "field": "as above",
+   "rule": "copied"
+  },
+  {
+   "public": "summary.municipalities",
+   "source": "place_counts.csv",
+   "field": "as above",
+   "rule": "copied"
+  },
+  {
+   "public": "summary.totals.buildings",
+   "source": "city_native_areas.json",
+   "field": "building_count",
+   "rule": "copied"
+  },
+  {
+   "public": "summary.source_coverage.building_classes",
+   "source": "city_native_areas.json",
+   "field": "building_coverage_classes",
+   "rule": "copied"
+  },
+  {
+   "public": "summary.totals.land_km2",
+   "source": "city_native_areas.json",
+   "field": "vector_nonwater_land_m2",
+   "rule": "÷ 1e6"
+  },
+  {
+   "public": "summary.totals.district_assignment_pct",
+   "source": "city_native_areas.json, district_counts.csv i=0",
+   "field": "observed_roof",
+   "rule": "100 × (city − unassigned) / city"
+  },
+  {
+   "public": "areas.geojson geometry, id, name, municipality, district_number, area_km2, admin_area_km2, label",
+   "source": "districts.geojson",
+   "field": "geometry; id, name, municipality, district_number, area_km2, admin_area_km2, [label_lon, label_lat]",
+   "rule": "copied unchanged"
+  },
+  {
+   "public": "areas.buildings, areas.pv_buildings, summary.totals.pv_buildings, candidate_buildings",
+   "source": "building_district_place.csv.gz, buildings.csv.gz",
+   "field": "observed_roof, expected_roof per building and district; measured_roof_pv_m2, roof_positive",
+   "rule": "Each footprint is counted once, in the district holding most of its observed footprint pixels (most mapped pixels when none were observed; the later district on a tie). Footprints with no native pixel count citywide only. pv_buildings: measured_roof_pv_m2 ≥ 1 m²; candidate_buildings: roof_positive > 0."
+  },
+  {
+   "public": "detection_points.geojson",
+   "source": "buildings.csv.gz, native_results.sqlite buildings.geometry_wkb",
+   "field": "building_id, observed_roof_m2, measured_roof_pv_m2, roof_pv_fraction_of_observed, observation_status; footprint WKB (EPSG:32614)",
+   "rule": "one point per footprint with roof_positive > 0, at the footprint's representative point, EPSG:32614 → EPSG:4326, 7 decimals; area_id from the allocation rule"
+  },
+  {
+   "public": "grid.geojson",
+   "source": "block_native_counts.csv.gz",
+   "field": "block bounds (EPSG:32614) and native counts",
+   "rule": "1,152 m blocks with edge midpoints, EPSG:32614 → EPSG:4326, 7 decimals; m² = count × 0.09; coverage = roof_positive / observed_roof, NULL without observed roof; city_km2 = expected_land × 0.09 / 1e6"
+  },
+  {
+   "public": "summary.evaluation, evaluation.json",
+   "source": "supplied held-out evaluation file",
+   "field": "native_metric",
+   "rule": "metric values copied verbatim; reference/scope wording from public_metadata.json"
+  }
+ ],
+ "outputs": [
+  "summary.json",
+  "areas.geojson",
+  "areas.csv",
+  "grid.geojson",
+  "detection_points.geojson",
+  "provenance.json",
+  "evaluation.json"
+ ]
+}

@@ -1,0 +1,340 @@
+{
+  "aggregation": "Disjoint native 1 m pixel centres. Official district counts plus unassigned reproduce city values.",
+  "city": "detroit",
+  "denominator": "Observed 1 m municipal land after independent 2018 TIGER area-water exclusion. A prediction of water on observed land stays in the denominator.",
+  "division": {
+    "assigned_fraction_of_2018_city_land": 0.9992223195677997,
+    "boundary_vintage": "Effective January 1, 2026",
+    "csv": "districts.csv",
+    "features": "districts.geojson",
+    "geometry_sha256": "a50958077dbd7cf380929a2a145e2e5c8d145e9ab57dc23ce2a75c3470c81003",
+    "ids": [
+      "detroit-01",
+      "detroit-02",
+      "detroit-03",
+      "detroit-04",
+      "detroit-05",
+      "detroit-06",
+      "detroit-07"
+    ],
+    "kind": "council_districts",
+    "label": "Council districts",
+    "official_count": 7,
+    "overlap_m2": 0.0034940242767333984,
+    "rule": "Pixel centres in official districts clipped to the municipality. Last sorted district ID wins overlaps. Unassigned pixels stay in city totals; at-large representatives have no geographic polygon.",
+    "source": {
+      "layer_metadata_sha256": "8706f693a134fdd36fa50f288e8881d212302bc22aff3412e5ee23d29e23042d",
+      "official_landing_page": "https://detroitmi.gov/sites/detroitmi.localhost/files/2025-04/Council%20District%20Maps%202025.pdf",
+      "published_layer_name": "City Council Districts 2026",
+      "publisher": "City of Detroit GIS",
+      "query": {
+        "f": "geojson",
+        "outFields": "district_number",
+        "outSR": "4326",
+        "returnGeometry": "true",
+        "where": "1=1"
+      },
+      "raw_bytes": 142405,
+      "raw_feature_count": 7,
+      "raw_sha256": "f7b5c86aa514b1e09de0cf6e53a57268422c78620960e49dca128ed234902149",
+      "retrieved_utc": "2026-11-30T18:51:44+00:00",
+      "server_last_edit": 1771870487695,
+      "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/city_council_districts_2026/FeatureServer/0",
+      "vintage": "Effective January 1, 2026"
+    },
+    "sources": [
+      {
+        "label": "City of Detroit GIS",
+        "landing_page": "https://detroitmi.gov/sites/detroitmi.localhost/files/2025-04/Council%20District%20Maps%202025.pdf",
+        "sha256": "f7b5c86aa514b1e09de0cf6e53a57268422c78620960e49dca128ed234902149",
+        "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/city_council_districts_2026/FeatureServer/0"
+      }
+    ],
+    "study_scope": "2018 Census municipal limits",
+    "unassigned_vector_land_m2": 279379.9666492331
+  },
+  "evaluation": {
+    "annotation_source": "Codex direct prediction-blind visual interpretation of native NAIP worksheets",
+    "annotation_status": "assistant_interpreted_not_user_reviewed",
+    "class_iou": {
+      "Grass / shrub": 0.6222222222222222,
+      "Other land": 0.7547169811320755,
+      "Tree canopy": 0.5128205128205128,
+      "Water": 0.0
+    },
+    "land_mean_iou": 0.6299199053916035,
+    "mean_iou": 0.47243992904370263,
+    "reference_kind": "interpreted_points",
+    "scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+    "test_patches": 8,
+    "test_points": 113,
+    "test_sites": 8,
+    "vegetation_iou": 0.8333333333333334
+  },
+  "evaluation_scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+  "examples": [
+    {
+      "center": [
+        -83.27458883642254,
+        42.38797278677005
+      ],
+      "id": "101_1528",
+      "prediction": "examples/101_1528/prediction.png",
+      "rgb": "examples/101_1528/rgb.webp"
+    },
+    {
+      "center": [
+        -83.2710493444792,
+        42.41916558496967
+      ],
+      "id": "101_1529",
+      "prediction": "examples/101_1529/prediction.png",
+      "rgb": "examples/101_1529/rgb.webp"
+    },
+    {
+      "center": [
+        -83.28566850254232,
+        42.43616513445572
+      ],
+      "id": "101_1530",
+      "prediction": "examples/101_1530/prediction.png",
+      "rgb": "examples/101_1530/rgb.webp"
+    },
+    {
+      "center": [
+        -83.2450187771735,
+        42.34360076026012
+      ],
+      "id": "102_1526",
+      "prediction": "examples/102_1526/prediction.png",
+      "rgb": "examples/102_1526/rgb.webp"
+    },
+    {
+      "center": [
+        -83.26427209769521,
+        42.360512453008496
+      ],
+      "id": "102_1527",
+      "prediction": "examples/102_1527/prediction.png",
+      "rgb": "examples/102_1527/rgb.webp"
+    },
+    {
+      "center": [
+        -83.2652658795691,
+        42.38815747017918
+      ],
+      "id": "102_1528",
+      "prediction": "examples/102_1528/prediction.png",
+      "rgb": "examples/102_1528/rgb.webp"
+    },
+    {
+      "center": [
+        -83.26626105986666,
+        42.41580233461671
+      ],
+      "id": "102_1529",
+      "prediction": "examples/102_1529/prediction.png",
+      "rgb": "examples/102_1529/rgb.webp"
+    },
+    {
+      "center": [
+        -83.26700836418907,
+        42.43653588268622
+      ],
+      "id": "102_1530",
+      "prediction": "examples/102_1530/prediction.png",
+      "rgb": "examples/102_1530/rgb.webp"
+    },
+    {
+      "center": [
+        -83.21228912995569,
+        42.34077912098016
+      ],
+      "id": "103_1526",
+      "prediction": "examples/103_1526/prediction.png",
+      "rgb": "examples/103_1526/rgb.webp"
+    },
+    {
+      "center": [
+        -83.22699572706398,
+        42.361242908021275
+      ],
+      "id": "103_1527",
+      "prediction": "examples/103_1527/prediction.png",
+      "rgb": "examples/103_1527/rgb.webp"
+    },
+    {
+      "center": [
+        -83.22797318172367,
+        42.38888862868042
+      ],
+      "id": "103_1528",
+      "prediction": "examples/103_1528/prediction.png",
+      "rgb": "examples/103_1528/rgb.webp"
+    },
+    {
+      "center": [
+        -83.22895201187568,
+        42.41653419721705
+      ],
+      "id": "103_1529",
+      "prediction": "examples/103_1529/prediction.png",
+      "rgb": "examples/103_1529/rgb.webp"
+    }
+  ],
+  "geography_bundle_sha256": "3b3500ff5d3ef9371f48ed528fac22712694fa051f9a9864137076e2ff67ff85",
+  "imagery_dates": [
+    "2018-07-06T00:00:00Z",
+    "2018-07-07T00:00:00Z"
+  ],
+  "model": {
+    "architecture": "Lab 8 U-Net \u00b7 4 bands / 4 classes",
+    "checkpoint_sha256": "cb3b626d58e7b845b1d2adb32e0991ca1026501fde820808275cf73137059466",
+    "chosen_epoch": 1,
+    "name": "U-Net",
+    "source": "philadelphia",
+    "training": "locally fine-tuned validated"
+  },
+  "name": "Detroit",
+  "period": "2018",
+  "processing": {
+    "completed_blocks": 62,
+    "resolution_m": 1,
+    "tile_count": 1544,
+    "total_blocks": 62
+  },
+  "run_identity": "e5e4f0a5ca630f71cde64516a957d01d629945e14af31e10ea3af106e9bc5a37",
+  "schema_version": 1,
+  "scope": "2018 administrative city boundary",
+  "sources": [
+    {
+      "label": "USDA NAIP 2018",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "label": "U.S. Census TIGER/Line 2018 administrative boundaries and area water",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+    },
+    {
+      "label": "City of Detroit GIS",
+      "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/city_council_districts_2026/FeatureServer/0"
+    }
+  ],
+  "tiles": {
+    "bounds": [
+      -83.3074853510366,
+      42.23704983791041,
+      -82.89010445301795,
+      42.46574121033518
+    ],
+    "maxzoom": 15,
+    "minzoom": 10,
+    "url": "tiles/{z}/{x}/{y}.png"
+  },
+  "totals": {
+    "district_assignment_pct": 99.92222946343107,
+    "districts": 7,
+    "land_m2": 359247875,
+    "low_vegetation_m2": 89834750,
+    "low_vegetation_pct": 25.006341373626775,
+    "model_water_on_land_m2": 3299638,
+    "observed_land_m2": 359247875,
+    "other_m2": 158903247,
+    "source_coverage_pct": 100.0,
+    "tree_m2": 107210240,
+    "tree_pct": 29.84297123539005,
+    "unobserved_land_m2": 0,
+    "vegetation_m2": 197044990,
+    "vegetation_pct": 54.84931260901683
+  },
+  "unassigned": {
+    "land_m2": 279389,
+    "low_vegetation_m2": 42027,
+    "model_water_on_land_m2": 64321,
+    "observed_land_m2": 279389,
+    "other_m2": 128208,
+    "tree_m2": 44833,
+    "urban_expected_land_m2": 220986,
+    "urban_low_m2": 42025,
+    "urban_model_water_on_land_m2": 6160,
+    "urban_observed_land_m2": 220986,
+    "urban_other_m2": 127971,
+    "urban_tree_m2": 44830
+  },
+  "urban": {
+    "definition": "Full-resolution original 2020 Census urban area union clipped to the 2018 municipal geometry; water and unobserved pixels excluded later by each native land-validity mask. Projected polygon areas include water and use each native metre grid.",
+    "mask_sha256": "8ba4fe73fe561fd0c9a02d8cbcd964bcf729addb42e0d3bc73f064eb0a83eac1",
+    "mask_year": 2020,
+    "urban_expected_land_m2": 357778734,
+    "urban_low_m2": 89323943,
+    "urban_model_water_on_land_m2": 3179798,
+    "urban_observed_land_m2": 357778734,
+    "urban_other_m2": 158669336,
+    "urban_tree_m2": 106605657,
+    "vegetation_pct": 54.76278531412099
+  },
+  "imagery": {
+    "label": "USDA NAIP 2018",
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2018",
+    "dates": [
+      "2018-07-06T00:00:00Z",
+      "2018-07-07T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 23,
+    "source_item_manifest_sha256": "ab9ca89f6326acc61acbb7e5936c3a59cea9d9fce33bb7fb2dc4bcefd17cd884",
+    "priority": "Descending item id; first valid pixels match the inference mosaic, which reads items in ascending id and keeps the last valid pixel",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "mi_m_4208233_ne_17_060_20180706_20181211",
+          "mi_m_4208233_nw_17_060_20180706_20181211",
+          "mi_m_4208233_se_17_060_20180706_20181211",
+          "mi_m_4208233_sw_17_060_20180706_20181211",
+          "mi_m_4208241_ne_17_060_20180706_20181211",
+          "mi_m_4208241_nw_17_060_20180706_20181211",
+          "mi_m_4208338_ne_17_060_20180707_20181211",
+          "mi_m_4208338_se_17_060_20180707_20181211",
+          "mi_m_4208339_ne_17_060_20180706_20181211",
+          "mi_m_4208339_nw_17_060_20180707_20181211",
+          "mi_m_4208339_se_17_060_20180706_20181211",
+          "mi_m_4208339_sw_17_060_20180707_20181211",
+          "mi_m_4208340_ne_17_060_20180706_20181211",
+          "mi_m_4208340_nw_17_060_20180706_20181211",
+          "mi_m_4208340_se_17_060_20180706_20181211",
+          "mi_m_4208340_sw_17_060_20180706_20181211",
+          "mi_m_4208346_ne_17_060_20180707_20181211",
+          "mi_m_4208347_ne_17_060_20180706_20181211",
+          "mi_m_4208347_nw_17_060_20180707_20181211",
+          "mi_m_4208347_se_17_060_20180706_20181211",
+          "mi_m_4208348_ne_17_060_20180706_20181211",
+          "mi_m_4208348_nw_17_060_20180706_20181211",
+          "mi_m_4208348_sw_17_060_20180706_20181211"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/vegetation_expansion_2026-11-30/geography/detroit/naip_items.json (pinned run input, sorted item ids)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id. No expiring search URL is stored."
+    }
+  }
+}

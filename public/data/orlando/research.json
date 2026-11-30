@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "orlando",
+  "name": "Orlando",
+  "scope": "Administrative city limits",
+  "bounds": [
+    -81.507746,
+    28.347984,
+    -81.177842,
+    28.614327
+  ],
+  "components": {
+    "vegetation": {
+      "status": "complete",
+      "base": "data/orlando/vegetation-districts-v1"
+    },
+    "solar": {
+      "status": "unavailable",
+      "base": "",
+      "message": "Rooftop solar is not part of this study for Orlando."
+    }
+  }
+}

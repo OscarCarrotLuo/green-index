@@ -1,35 +1,20 @@
-# Green Index
+# American Green Index
 
-An interactive American Green Index atlas for the MUSA 6950 final project.
-
-**Website:** https://oscarcarrotluo.github.io/green-index/
+An interactive urban atlas for the MUSA 6950 final project. [Hosted website](https://oscarcarrotluo.github.io/green-index/) · [Local preview](http://127.0.0.1:5173/green-index/#/)
 
 ## Explore
 
-- A dotted U.S. map with the 20 largest metropolitan statistical areas, selected by Census Vintage 2025 population estimates.
-- A draggable 3D glass city archive with twenty direct-selection indicators and keyboard navigation.
-- Satellite, rooftop solar and vegetation map views. Solar uses geometry-only footprint tiles (`npm run sync:solar-footprints`).
-- A data page with one card per city (`#/data`) and a methodology page (`#/method`). Research scores remain pending until validated, comparable results are connected.
+- Sixteen selected municipal study regions, a U.S. overview and draggable glass city archive.
+- Vegetation and tree-canopy maps, official district comparisons and pixel-level model results for every region.
+- A greenery ranking based on four equal-weight measures, with raw values and economic context.
+- Three completed rooftop solar maps plus separately labelled preliminary results where available.
+- Schematic 3D vegetation generated from each city's canopy classification near the map view.
 
-Population order is not a green-performance ranking. Map centers are navigation anchors, not MSA boundaries. Solar polygons are illustrative; satellite and OpenStreetMap layers provide geographic context.
-
-## Design and interaction
-
-The spatial archive and optical-glass interface are inspired by [Rondesignlab’s ClauseOS case study](https://rondesignlab.com/cases/clause-os-compliance-management-saas). No ClauseOS artwork or product claims are embedded. The interface is independently implemented for this atlas.
-
-- Drag horizontally or use a trackpad to scrub the cyclic archive; release to settle into a city.
-- The home page snaps between three full-screen sections: atlas, archive and index. The data page snaps by card row: the first view shows the heading, search and two rows, each later view three rows.
-- A city map opened from the data page keeps Data highlighted in the navigation, and its back link returns to that card.
-- The archive is grouped by Census region, then by population rank. Arrow keys select a city; Enter opens the selected archive. Drag along the ruler below the archive, click a tick, or use its arrow keys to select any city.
-- The index section shows a placeholder column chart until validated, comparable scores are connected; it is labelled as illustrative and tied to no city.
-- Dossier links open the selected city in Solar PV or Vegetation.
-- The north arrow resets bearing; the lens rail switches Satellite, Solar PV and Vegetation.
-- Reduced-motion preferences disable page transitions and snap the archive to its selected state.
-- Desktop presentation is the primary design target.
+The study uses administrative city boundaries, with Dallas + Fort Worth combined. Metropolitan population ranks are navigation context. Vegetation scores are relative to these 16 regions; solar comparisons use their own three-region reference group. Income is context only.
 
 ## Local development
 
-Requires Node.js 24 and pnpm 11.25.0.
+Requires Node.js 24 and pnpm 11.25.0. The data-adapter tests also use Python 3.12+ and `requirements-test.txt`.
 
 ```sh
 corepack enable
@@ -37,32 +22,54 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the printed local URL ending in `/green-index/`.
+Open the printed URL ending in `/green-index/`.
 
 ```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-test.txt
 pnpm check
 pnpm test
 pnpm build
 pnpm preview
 ```
 
-The production output is `dist/`. Hash-based routes support direct city links such as `/green-index/#/city/miami/solar`. Internet access and WebGL are needed for satellite/vector maps and the 3D archive.
+The production output is `dist/`. Routes use URL hashes and the Vite base is `/green-index/`. Internet access provides aerial/vector basemaps; WebGL supports maps and the 3D archive. City model classifications and score files are local static assets.
+
+## Data and folders
+
+| Path | Contents |
+|---|---|
+| `src/` | Homepage, archive, ranking, data/method pages and research maps |
+| `src/cityResearch/` | Shared city-data parsing, vegetation and solar views |
+| `src/philadelphia/` | Philadelphia view and shared scientific/3D helpers |
+| `public/data/<city>/research.json` | Active versioned layers for each city |
+| `public/data/municipal_scores.json` | Accepted 16-region metrics and greenery ranking |
+| `public/data/<city>/<version>/` | Current map tiles, summaries, evaluation and download files |
+| `scripts/` | Data adapters and publication scripts |
+| `tests/` | Scientific-data adapters, routing and rendering logic checks |
+| `../outputs/website_release_2026-11-30/` | Integration, performance and release receipts |
+| `../archive/website-release-2026-11-30/` | Superseded files preserved outside the web bundle |
+
+Some inherited SF candidate images retain their original `solar-local-v3/candidates/` URLs because the current reviewed release references them. These are active assets, not an alternative citywide result. Raw imagery, training checkpoints, machine caches and private run directories are kept outside this repository.
+
+## Model and score
+
+The vegetation model follows the course's four-band/four-class U-Net, with local adaptation and spatially separated validation. Greenery score inputs are vegetation share, tree-canopy share, urban-area vegetation share and vegetation area per 2018 resident; each contributes 25% after percentile ranking across 16 regions. Economic context does not change the score.
+
+Solar models and imagery differ by city. The map's model details identify the source year, architecture, checkpoint, reference interpretation and evaluated scope. Preliminary candidate or sample predictions do not become citywide coverage estimates. The separate three-city solar reference uses equal weights for roof use and PV area per resident.
+
+3D trees illustrate the mapped canopy. Their height and shape are schematic, not tree inventory measurements. Ground classification and scientific area totals remain the 2D model output.
 
 ## GitHub Pages
 
-Select **GitHub Actions** under repository **Settings → Pages**. The workflow builds and deploys the site on every push to `main`. The Vite base path is `/green-index/`; data requests use that same base path.
+The existing GitHub Actions workflow tests, builds and deploys each push to `main`. Release verification should distinguish the local preview, the pushed commit and the completed hosted deployment. Hash-based routes support direct links, for example `/green-index/#/city/houston/vegetation`.
 
-## Data and attribution
+## Attribution
 
-- Population: [U.S. Census Bureau, Vintage 2025 metropolitan estimates](https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-metro-and-micro-statistical-areas.html). The derived catalog and provenance are in `public/data/top20-msas.json`.
-- Satellite imagery: Esri World Imagery and its attributed providers.
-- Contextual vector features: OpenStreetMap via OpenFreeMap.
-- Urbanist font: [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/urbanist), SIL Open Font License included in `public/fonts/Urbanist-OFL.txt`. Legacy Manrope files retain their original OFL license.
-
-No private research datasets, model weights, credentials, or hosting-account configuration are included.
-
-## Two-component scope
-
-The proposed index averages common-reference solar and vegetation percentiles. An imported score must declare `index_components: ["solar", "vegetation"]`; older composite scores are not displayed. No comparable composite results have been published.
-
-The retired module, its tests, sync script and original public data are retained outside this frontend at `../archive/buildings-removed-2026-11-29/`.
+- Aerial classification imagery: USDA NAIP and the city-specific orthophotography listed in each export.
+- Boundaries and population: Census TIGER/Line, 2014–2018 ACS and the official local district sources recorded with each city.
+- Context imagery: Esri World Imagery and attributed providers.
+- Context vector map: OpenStreetMap via OpenFreeMap.
+- Fonts: Urbanist and retained Manrope files with their SIL Open Font Licenses in `public/fonts/`.
+- Interface inspiration: Rondesignlab's ClauseOS visual study; this atlas is independently implemented with project research data.

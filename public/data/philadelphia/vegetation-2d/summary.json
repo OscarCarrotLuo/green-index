@@ -1,17 +1,17 @@
 {
   "period": "2017\u20132018",
-  "tracts": 384,
   "official": {
-    "tree_pct": 20.198850037205446,
-    "low_vegetation_pct": 23.331507535729166,
-    "vegetation_pct": 43.53035757293461,
-    "vegetation_area_km2": 151.48201146466812,
-    "land_area_km2": 347.99165435492176,
-    "source_coverage_pct": 99.86855480506722
+    "tree_pct": 20.19750417838648,
+    "low_vegetation_pct": 23.33205926540908,
+    "vegetation_pct": 43.52956344379556,
+    "land_area_km2": 347.707783,
+    "vegetation_area_km2": 151.35568,
+    "tree_area_km2": 70.228294,
+    "low_vegetation_area_km2": 81.127386,
+    "source_coverage_pct": 99.86897771736263
   },
   "model": {
     "model": "unet",
-    "tracts": 384,
     "tree_pct": 19.549868689594447,
     "low_vegetation_pct": 23.783344245705308,
     "vegetation_pct": 43.333212935299755,
@@ -29,7 +29,8 @@
     "selection_sha256": "c9c96d18931e527f57d2f95193c2664f4bebe2d9602f2798578d629f53f32a54",
     "inference_scope": "City of Philadelphia, including training and held-out spatial blocks; inference totals are not independent validation",
     "denominator": "Observed city land on the 1 m grid; water excluded using the same official reference mask for both models and reference",
-    "name": "U-Net"
+    "name": "U-Net",
+    "districts": 18
   },
   "test_patches": 187,
   "test_blocks": 24,
@@ -138,5 +139,91 @@
     39.866047965712305,
     -74.95529830814952,
     40.138558127925286
-  ]
+  ],
+  "districts": 18,
+  "division": {
+    "kind": "planning_districts",
+    "label": "Planning districts",
+    "features": "districts.geojson",
+    "csv": "districts.csv",
+    "official_count": 18,
+    "boundary_vintage": "Philadelphia2035 planning districts; existing project source",
+    "study_scope": "Previously confirmed 2018 municipal scope",
+    "sources": [
+      {
+        "label": "Philadelphia planning districts",
+        "path": "green-index/data-sources/philadelphia/planning_districts.geojson",
+        "sha256": "fce0942aaa2df6fc5ce3bf6368ca34918dded866872d8fd4406f7d35c4299dd9"
+      }
+    ],
+    "overlap_m2": 0.3492475748062134,
+    "unassigned_land_m2": 1386927.6728651586,
+    "geometry_sha256": "f61a9bcd57f6bc3a090e0119352004128aaada103621c02445b9c95c9abb0060",
+    "rule": "Native raster pixel centers assigned to official district polygons clipped to the study city. Sorted district id, last polygon wins source overlaps. Unassigned pixels are tracked separately and retained in city totals."
+  },
+  "imagery": {
+    "label": "USDA NAIP 2017",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "pa_m_3907506_ne_18_1_20170611_20171207",
+          "pa_m_3907506_se_18_1_20170611_20171207",
+          "pa_m_3907507_ne_18_1_20170611_20171207",
+          "pa_m_3907507_nw_18_1_20170611_20171207",
+          "pa_m_3907507_se_18_1_20170611_20171207",
+          "pa_m_3907507_sw_18_1_20170611_20171207",
+          "pa_m_3907508_ne_18_1_20170611_20171207",
+          "pa_m_3907508_nw_18_1_20170611_20171207",
+          "pa_m_3907514_ne_18_1_20170611_20171207",
+          "pa_m_3907515_nw_18_1_20170611_20171207",
+          "pa_m_4007449_sw_18_1_20170612_20171207",
+          "pa_m_4007457_nw_18_1_20170612_20171207",
+          "pa_m_4007457_sw_18_1_20170612_20171207",
+          "pa_m_4007556_se_18_1_20170801_20171207",
+          "pa_m_4007562_ne_18_1_20170910_20171207",
+          "pa_m_4007562_se_18_1_20170910_20171207",
+          "pa_m_4007563_ne_18_1_20170612_20171207",
+          "pa_m_4007563_nw_18_1_20170612_20171207",
+          "pa_m_4007563_se_18_1_20170612_20171207",
+          "pa_m_4007563_sw_18_1_20170612_20171207",
+          "pa_m_4007564_ne_18_1_20170612_20171207",
+          "pa_m_4007564_nw_18_1_20170612_20171207",
+          "pa_m_4007564_se_18_1_20170612_20171207",
+          "pa_m_4007564_sw_18_1_20170611_20171207"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/multicity_2026-11-29/philadelphia/historical_basemap.json (query)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id (first valid pixel matches the native inference priority). No expiring search URL is stored."
+    },
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2017",
+    "dates": [
+      "2017-06-11T00:00:00Z",
+      "2017-09-10T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 24,
+    "source_item_manifest_sha256": "c1ddb4a0cb48827cafa291cd77b5eb4a178cb156b39e1fedcc3a8c0c6f6ca294",
+    "priority": "Descending item id; first valid pixels match the native inference item priority",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement"
+  }
 }

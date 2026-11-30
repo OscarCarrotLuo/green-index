@@ -1,0 +1,340 @@
+{
+  "aggregation": "Disjoint native 1 m pixel centres. Official district counts plus unassigned reproduce city values.",
+  "city": "orlando",
+  "denominator": "Observed 1 m municipal land after independent 2018 TIGER area-water exclusion. A prediction of water on observed land stays in the denominator.",
+  "division": {
+    "assigned_fraction_of_2018_city_land": 0.9942591105232674,
+    "boundary_vintage": "Official commissioner district service as retrieved",
+    "csv": "districts.csv",
+    "features": "districts.geojson",
+    "geometry_sha256": "5932f866eeb23b3faad33a1c99cecde8fa4f0df9fef3877cb66e6fa81cba645c",
+    "ids": [
+      "orlando-01",
+      "orlando-02",
+      "orlando-03",
+      "orlando-04",
+      "orlando-05",
+      "orlando-06"
+    ],
+    "kind": "commissioner_districts",
+    "label": "Commissioner districts",
+    "official_count": 6,
+    "overlap_m2": 7125.534497261047,
+    "rule": "Pixel centres in official districts clipped to the municipality. Last sorted district ID wins overlaps. Unassigned pixels stay in city totals; at-large representatives have no geographic polygon.",
+    "source": {
+      "layer_metadata_sha256": "fdeb05a695bc07f63cf5616ae1f8f2e3a27bbaf9a52fd33894f3f2fbf1986be2",
+      "official_landing_page": "https://www.arcgis.com/home/item.html?id=4840957fb5124a96804b7a9ccbd68cbf",
+      "published_layer_name": "Orlando Commissioner Districts",
+      "publisher": "City of Orlando GIS",
+      "query": {
+        "f": "geojson",
+        "outFields": "CommissionerDistrictID",
+        "outSR": "4326",
+        "returnGeometry": "true",
+        "where": "1=1"
+      },
+      "raw_bytes": 414279,
+      "raw_feature_count": 6,
+      "raw_sha256": "341d4e79160dbb080c12cfa0b2eb00339ac3bf1c4cd6bdb093a4ddd447b78c33",
+      "retrieved_utc": "2026-11-30T18:51:46+00:00",
+      "server_last_edit": 1795923451772,
+      "url": "https://services5.arcgis.com/mMuoPCaIYD4wEgDl/arcgis/rest/services/OrlandoPoliticalCommDist/FeatureServer/0",
+      "vintage": "Official commissioner district service as retrieved"
+    },
+    "sources": [
+      {
+        "label": "City of Orlando GIS",
+        "landing_page": "https://www.arcgis.com/home/item.html?id=4840957fb5124a96804b7a9ccbd68cbf",
+        "sha256": "341d4e79160dbb080c12cfa0b2eb00339ac3bf1c4cd6bdb093a4ddd447b78c33",
+        "url": "https://services5.arcgis.com/mMuoPCaIYD4wEgDl/arcgis/rest/services/OrlandoPoliticalCommDist/FeatureServer/0"
+      }
+    ],
+    "study_scope": "2018 Census municipal limits",
+    "unassigned_vector_land_m2": 1636131.473909917
+  },
+  "evaluation": {
+    "annotation_source": "Codex direct prediction-blind visual interpretation of native NAIP worksheets",
+    "annotation_status": "assistant_interpreted_not_user_reviewed",
+    "class_iou": {
+      "Grass / shrub": 0.5789473684210527,
+      "Other land": 0.53125,
+      "Tree canopy": 0.7307692307692307,
+      "Water": 0.36363636363636365
+    },
+    "land_mean_iou": 0.6136555330634278,
+    "mean_iou": 0.5511507407066618,
+    "reference_kind": "interpreted_points",
+    "scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+    "test_patches": 8,
+    "test_points": 107,
+    "test_sites": 8,
+    "vegetation_iou": 0.7441860465116279
+  },
+  "evaluation_scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+  "examples": [
+    {
+      "center": [
+        -81.49676812583496,
+        28.518589754275915
+      ],
+      "id": "146_1026",
+      "prediction": "examples/146_1026/prediction.png",
+      "rgb": "examples/146_1026/rgb.webp"
+    },
+    {
+      "center": [
+        -81.50070881382216,
+        28.52204143453933
+      ],
+      "id": "146_1027",
+      "prediction": "examples/146_1027/prediction.png",
+      "rgb": "examples/146_1027/rgb.webp"
+    },
+    {
+      "center": [
+        -81.48078811917185,
+        28.456256217987395
+      ],
+      "id": "147_1024",
+      "prediction": "examples/147_1024/prediction.png",
+      "rgb": "examples/147_1024/rgb.webp"
+    },
+    {
+      "center": [
+        -81.48086656409696,
+        28.473586837715406
+      ],
+      "id": "147_1025",
+      "prediction": "examples/147_1025/prediction.png",
+      "rgb": "examples/147_1025/rgb.webp"
+    },
+    {
+      "center": [
+        -81.4849476015365,
+        28.508233998271375
+      ],
+      "id": "147_1026",
+      "prediction": "examples/147_1026/prediction.png",
+      "rgb": "examples/147_1026/rgb.webp"
+    },
+    {
+      "center": [
+        -81.46932855595699,
+        28.525619617489266
+      ],
+      "id": "147_1027",
+      "prediction": "examples/147_1027/prediction.png",
+      "rgb": "examples/147_1027/rgb.webp"
+    },
+    {
+      "center": [
+        -81.45725595291343,
+        28.456337338242054
+      ],
+      "id": "148_1024",
+      "prediction": "examples/148_1024/prediction.png",
+      "rgb": "examples/148_1024/rgb.webp"
+    },
+    {
+      "center": [
+        -81.43774572830583,
+        28.480664831334916
+      ],
+      "id": "148_1025",
+      "prediction": "examples/148_1025/prediction.png",
+      "rgb": "examples/148_1025/rgb.webp"
+    },
+    {
+      "center": [
+        -81.46138884288257,
+        28.50484986084969
+      ],
+      "id": "148_1026",
+      "prediction": "examples/148_1026/prediction.png",
+      "rgb": "examples/148_1026/rgb.webp"
+    },
+    {
+      "center": [
+        -81.43403553300546,
+        28.532669283918473
+      ],
+      "id": "148_1027",
+      "prediction": "examples/148_1027/prediction.png",
+      "rgb": "examples/148_1027/rgb.webp"
+    },
+    {
+      "center": [
+        -81.43414923080654,
+        28.560398123628893
+      ],
+      "id": "148_1028",
+      "prediction": "examples/148_1028/prediction.png",
+      "rgb": "examples/148_1028/rgb.webp"
+    },
+    {
+      "center": [
+        -81.43820438901106,
+        28.59158030271343
+      ],
+      "id": "148_1029",
+      "prediction": "examples/148_1029/prediction.png",
+      "rgb": "examples/148_1029/rgb.webp"
+    }
+  ],
+  "geography_bundle_sha256": "825f7c231b36a41319a79f3060d4b6b1d7b3df2898474e3cfe984e09b7e20c3b",
+  "imagery_dates": [
+    "2017-10-30T00:00:00Z",
+    "2017-11-17T00:00:00Z",
+    "2017-11-20T00:00:00Z"
+  ],
+  "model": {
+    "architecture": "Lab 8 U-Net \u00b7 4 bands / 4 classes",
+    "checkpoint_sha256": "bbdbe744e3e16199fd01e9a152328178dc58fcc546ee674d9257c39fb308b792",
+    "chosen_epoch": 0,
+    "name": "U-Net",
+    "source": "philadelphia",
+    "training": "validated source transfer"
+  },
+  "name": "Orlando",
+  "period": "2017",
+  "processing": {
+    "completed_blocks": 70,
+    "resolution_m": 1,
+    "tile_count": 1536,
+    "total_blocks": 70
+  },
+  "run_identity": "e5fbe7db7493a4a4c1e9921ee6c614784a5da35b7f27d13345c939657779b987",
+  "schema_version": 1,
+  "scope": "2018 administrative city boundary",
+  "sources": [
+    {
+      "label": "USDA NAIP 2017",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "label": "U.S. Census TIGER/Line 2018 administrative boundaries and area water",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+    },
+    {
+      "label": "City of Orlando GIS",
+      "url": "https://services5.arcgis.com/mMuoPCaIYD4wEgDl/arcgis/rest/services/OrlandoPoliticalCommDist/FeatureServer/0"
+    }
+  ],
+  "tiles": {
+    "bounds": [
+      -81.52676126007968,
+      28.32610919943388,
+      -81.14918773775257,
+      28.6320664988213
+    ],
+    "maxzoom": 15,
+    "minzoom": 10,
+    "url": "tiles/{z}/{x}/{y}.png"
+  },
+  "totals": {
+    "district_assignment_pct": 99.42614005134098,
+    "districts": 6,
+    "land_m2": 284994972,
+    "low_vegetation_m2": 121487348,
+    "low_vegetation_pct": 42.62789169487523,
+    "model_water_on_land_m2": 4512830,
+    "observed_land_m2": 284994972,
+    "other_m2": 57164802,
+    "source_coverage_pct": 100.0,
+    "tree_m2": 101829992,
+    "tree_pct": 35.730452114783276,
+    "unobserved_land_m2": 0,
+    "vegetation_m2": 223317340,
+    "vegetation_pct": 78.3583438096585
+  },
+  "unassigned": {
+    "land_m2": 1635472,
+    "low_vegetation_m2": 789868,
+    "model_water_on_land_m2": 503,
+    "observed_land_m2": 1635472,
+    "other_m2": 487091,
+    "tree_m2": 358010,
+    "urban_expected_land_m2": 1342698,
+    "urban_low_m2": 593437,
+    "urban_model_water_on_land_m2": 503,
+    "urban_observed_land_m2": 1342698,
+    "urban_other_m2": 437312,
+    "urban_tree_m2": 311446
+  },
+  "urban": {
+    "definition": "Full-resolution original 2020 Census urban area union clipped to the 2018 municipal geometry; water and unobserved pixels excluded later by each native land-validity mask. Projected polygon areas include water and use each native metre grid.",
+    "mask_sha256": "cbc98e20c2d1025f49f3a9eaa8eb718033e251a92b1778a1e0036fe6f729c36a",
+    "mask_year": 2020,
+    "urban_expected_land_m2": 230732651,
+    "urban_low_m2": 95852746,
+    "urban_model_water_on_land_m2": 3521955,
+    "urban_observed_land_m2": 230732651,
+    "urban_other_m2": 54860419,
+    "urban_tree_m2": 76497531,
+    "vegetation_pct": 74.69696042282287
+  },
+  "imagery": {
+    "label": "USDA NAIP 2017",
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2017",
+    "dates": [
+      "2017-10-30T00:00:00Z",
+      "2017-11-20T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 23,
+    "source_item_manifest_sha256": "0215f712730dd4ed506f06edbe489dedc775db281dfd88fffb8f94dbad214e1a",
+    "priority": "Descending item id; first valid pixels match the inference mosaic, which reads items in ascending id and keeps the last valid pixel",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "fl_m_2808128_se_17_1_20171030_20180201",
+          "fl_m_2808129_ne_17_1_20171030_20180201",
+          "fl_m_2808129_nw_17_1_20171030_20180201",
+          "fl_m_2808129_se_17_1_20171030_20180201",
+          "fl_m_2808129_sw_17_1_20171030_20180201",
+          "fl_m_2808130_ne_17_1_20171030_20180201",
+          "fl_m_2808130_nw_17_1_20171030_20180201",
+          "fl_m_2808130_se_17_1_20171030_20180201",
+          "fl_m_2808130_sw_17_1_20171030_20180201",
+          "fl_m_2808137_ne_17_1_20171030_20180201",
+          "fl_m_2808137_nw_17_1_20171030_20180201",
+          "fl_m_2808137_se_17_1_20171120_20180201",
+          "fl_m_2808138_ne_17_1_20171030_20180201",
+          "fl_m_2808138_nw_17_1_20171030_20180201",
+          "fl_m_2808138_se_17_1_20171030_20180201",
+          "fl_m_2808138_sw_17_1_20171030_20180201",
+          "fl_m_2808139_ne_17_1_20171117_20180201",
+          "fl_m_2808139_nw_17_1_20171030_20180201",
+          "fl_m_2808139_se_17_1_20171117_20180201",
+          "fl_m_2808139_sw_17_1_20171030_20180201",
+          "fl_m_2808146_ne_17_1_20171030_20180201",
+          "fl_m_2808146_nw_17_1_20171030_20180201",
+          "fl_m_2808147_nw_17_1_20171030_20180201"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/vegetation_expansion_2026-11-30/geography/orlando/naip_items.json (pinned run input, sorted item ids)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id. No expiring search URL is stored."
+    }
+  }
+}

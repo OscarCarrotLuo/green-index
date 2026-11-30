@@ -1,0 +1,690 @@
+{
+  "city": "boston",
+  "checkpoint_sha256": "387e5c09b84024033a7b71ab5ea5a66743ada5fed8684d8d43138b5c09de1ddd",
+  "selection_sha256": "25e970e13f54b70f1a95a762cca3ac529e2fc245e5ad10504d3efa031c1b242d",
+  "frozen_utc": "2026-11-30T19:30:51.932972+00:00",
+  "test_sites": 8,
+  "test_patches": 8,
+  "metrics": {
+    "confusion_matrix": [
+      [
+        510060,
+        51558,
+        39104,
+        74155
+      ],
+      [
+        15619,
+        197318,
+        76213,
+        3635
+      ],
+      [
+        28053,
+        36564,
+        95628,
+        7673
+      ],
+      [
+        1105,
+        2574,
+        1629,
+        38760
+      ]
+    ],
+    "accuracy": 0.7135738796657987,
+    "mean_iou": 0.4645580209183444,
+    "class_iou": {
+      "Other land": 0.7087572639073777,
+      "Tree canopy": 0.514544397245235,
+      "Grass / shrub": 0.33569703437429793,
+      "Water": 0.2992333881464669
+    },
+    "class_f1": {
+      "Other land": 0.8295587429272172,
+      "Tree canopy": 0.6794708668575531,
+      "Grass / shrub": 0.5026544579123872,
+      "Water": 0.46063069326345435
+    },
+    "vegetation_iou": 0.7302850416150678,
+    "vegetation_f1": 0.8441210830019213,
+    "valid_pixels": 1179648,
+    "reference_pixels_by_class": {
+      "Other land": 674877,
+      "Tree canopy": 292785,
+      "Grass / shrub": 167918,
+      "Water": 44068
+    },
+    "land_mean_iou": 0.5196662318423036,
+    "reference_absent_classes": []
+  },
+  "reference": {
+    "kind": "local_raster",
+    "title": "MassGIS 2016 Land Cover/Land Use from the 1 m statewide land-cover classification",
+    "source_url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/LandCoverLandUse2016/FeatureServer/0",
+    "reference_year": "2016",
+    "source_type": "arc_features",
+    "naip_year": 2018,
+    "mapping": {
+      "2": 0,
+      "5": 2,
+      "7": 2,
+      "8": 2,
+      "9": 1,
+      "10": 1,
+      "12": 2,
+      "13": 1,
+      "14": 2,
+      "15": 2,
+      "16": 1,
+      "17": 2,
+      "18": 2,
+      "19": 0,
+      "20": 0,
+      "21": 3
+    },
+    "plan_sha256": "4bc44938e87df1a99caa306268acab587cba53a8dc8fc81d6e219c5cc6e185cc",
+    "scope": "Spatially held-out municipal 1 m cores measured against MassGIS 2016 Land Cover/Land Use from the 1 m statewide land-cover classification. NAIP 2018, reference 2016. Only documented, observed labels enter the comparison."
+  },
+  "reference_kind": "local_raster",
+  "scope": "Spatially held-out municipal 1 m cores measured against MassGIS 2016 Land Cover/Land Use from the 1 m statewide land-cover classification. NAIP 2018, reference 2016. Only documented, observed labels enter the comparison.",
+  "source_test": {
+    "confusion_matrix": [
+      [
+        469744,
+        19699,
+        35587,
+        149847
+      ],
+      [
+        15285,
+        162479,
+        102064,
+        12957
+      ],
+      [
+        27634,
+        28475,
+        93550,
+        18259
+      ],
+      [
+        302,
+        530,
+        843,
+        42393
+      ]
+    ],
+    "accuracy": 0.6511823866102431,
+    "mean_iou": 0.4058893901207799,
+    "class_iou": {
+      "Other land": 0.6541502691833148,
+      "Tree canopy": 0.47579570645028096,
+      "Grass / shrub": 0.30530788611412085,
+      "Water": 0.18830369873540295
+    },
+    "class_f1": {
+      "Other land": 0.7909200045123846,
+      "Tree canopy": 0.6447988761191187,
+      "Grass / shrub": 0.4677944404718448,
+      "Water": 0.31692857463255636
+    },
+    "vegetation_iou": 0.7471905551625361,
+    "vegetation_f1": 0.8553051674355315,
+    "valid_pixels": 1179648,
+    "reference_pixels_by_class": {
+      "Other land": 674877,
+      "Tree canopy": 292785,
+      "Grass / shrub": 167918,
+      "Water": 44068
+    },
+    "land_mean_iou": 0.4784179539159055,
+    "reference_absent_classes": []
+  },
+  "best_adapted_test": {
+    "confusion_matrix": [
+      [
+        510060,
+        51558,
+        39104,
+        74155
+      ],
+      [
+        15619,
+        197318,
+        76213,
+        3635
+      ],
+      [
+        28053,
+        36564,
+        95628,
+        7673
+      ],
+      [
+        1105,
+        2574,
+        1629,
+        38760
+      ]
+    ],
+    "accuracy": 0.7135738796657987,
+    "mean_iou": 0.4645580209183444,
+    "class_iou": {
+      "Other land": 0.7087572639073777,
+      "Tree canopy": 0.514544397245235,
+      "Grass / shrub": 0.33569703437429793,
+      "Water": 0.2992333881464669
+    },
+    "class_f1": {
+      "Other land": 0.8295587429272172,
+      "Tree canopy": 0.6794708668575531,
+      "Grass / shrub": 0.5026544579123872,
+      "Water": 0.46063069326345435
+    },
+    "vegetation_iou": 0.7302850416150678,
+    "vegetation_f1": 0.8441210830019213,
+    "valid_pixels": 1179648,
+    "reference_pixels_by_class": {
+      "Other land": 674877,
+      "Tree canopy": 292785,
+      "Grass / shrub": 167918,
+      "Water": 44068
+    },
+    "land_mean_iou": 0.5196662318423036,
+    "reference_absent_classes": []
+  },
+  "source_site_confusions": [
+    {
+      "site": "boston_322944_4681856",
+      "confusion": [
+        [
+          16903,
+          199,
+          2062,
+          4284
+        ],
+        [
+          1135,
+          69957,
+          43935,
+          3837
+        ],
+        [
+          1099,
+          612,
+          2982,
+          451
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "boston_325632_4683136",
+      "confusion": [
+        [
+          53381,
+          2499,
+          4326,
+          4948
+        ],
+        [
+          3848,
+          27497,
+          12097,
+          1161
+        ],
+        [
+          8485,
+          6091,
+          21352,
+          1771
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "boston_328576_4684800",
+      "confusion": [
+        [
+          85829,
+          3044,
+          6005,
+          6013
+        ],
+        [
+          5199,
+          13499,
+          7488,
+          1533
+        ],
+        [
+          6073,
+          3167,
+          7745,
+          1861
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "boston_334208_4686336",
+      "confusion": [
+        [
+          7803,
+          173,
+          1627,
+          22336
+        ],
+        [
+          273,
+          20817,
+          18377,
+          614
+        ],
+        [
+          2846,
+          4404,
+          25588,
+          10859
+        ],
+        [
+          6,
+          0,
+          1,
+          31732
+        ]
+      ]
+    },
+    {
+      "site": "boston_330112_4690048",
+      "confusion": [
+        [
+          102591,
+          3150,
+          2877,
+          27996
+        ],
+        [
+          96,
+          1097,
+          611,
+          278
+        ],
+        [
+          554,
+          1329,
+          1014,
+          624
+        ],
+        [
+          131,
+          284,
+          130,
+          4694
+        ]
+      ]
+    },
+    {
+      "site": "boston_329088_4687232",
+      "confusion": [
+        [
+          64397,
+          3498,
+          8357,
+          5357
+        ],
+        [
+          3733,
+          17954,
+          8180,
+          705
+        ],
+        [
+          7697,
+          10209,
+          16103,
+          1266
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "boston_329216_4691328",
+      "confusion": [
+        [
+          40181,
+          6796,
+          9962,
+          44117
+        ],
+        [
+          1001,
+          11658,
+          11376,
+          4829
+        ],
+        [
+          532,
+          2485,
+          6003,
+          1426
+        ],
+        [
+          165,
+          246,
+          712,
+          5967
+        ]
+      ]
+    },
+    {
+      "site": "boston_333568_4693248",
+      "confusion": [
+        [
+          98659,
+          340,
+          371,
+          34796
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          348,
+          178,
+          12763,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "adapted_site_confusions": [
+    {
+      "site": "boston_322944_4681856",
+      "confusion": [
+        [
+          18310,
+          636,
+          2579,
+          1923
+        ],
+        [
+          1226,
+          89134,
+          26973,
+          1531
+        ],
+        [
+          937,
+          688,
+          3360,
+          159
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "boston_325632_4683136",
+      "confusion": [
+        [
+          55270,
+          3193,
+          4785,
+          1906
+        ],
+        [
+          3791,
+          29879,
+          10693,
+          240
+        ],
+        [
+          7942,
+          7786,
+          21450,
+          521
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "boston_328576_4684800",
+      "confusion": [
+        [
+          89371,
+          4288,
+          6420,
+          812
+        ],
+        [
+          5453,
+          15533,
+          6596,
+          137
+        ],
+        [
+          6286,
+          3949,
+          8317,
+          294
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "boston_334208_4686336",
+      "confusion": [
+        [
+          12577,
+          325,
+          2672,
+          16365
+        ],
+        [
+          327,
+          24675,
+          14911,
+          168
+        ],
+        [
+          4531,
+          5796,
+          27433,
+          5937
+        ],
+        [
+          229,
+          0,
+          34,
+          31476
+        ]
+      ]
+    },
+    {
+      "site": "boston_330112_4690048",
+      "confusion": [
+        [
+          110695,
+          8397,
+          3326,
+          14196
+        ],
+        [
+          115,
+          1577,
+          346,
+          44
+        ],
+        [
+          797,
+          1649,
+          867,
+          208
+        ],
+        [
+          532,
+          510,
+          169,
+          4028
+        ]
+      ]
+    },
+    {
+      "site": "boston_329088_4687232",
+      "confusion": [
+        [
+          66016,
+          6392,
+          8350,
+          851
+        ],
+        [
+          3517,
+          20135,
+          6886,
+          34
+        ],
+        [
+          6935,
+          13438,
+          14755,
+          147
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "boston_329216_4691328",
+      "confusion": [
+        [
+          54765,
+          27498,
+          10723,
+          8070
+        ],
+        [
+          1190,
+          16385,
+          9808,
+          1481
+        ],
+        [
+          405,
+          3208,
+          6426,
+          407
+        ],
+        [
+          344,
+          2064,
+          1426,
+          3256
+        ]
+      ]
+    },
+    {
+      "site": "boston_333568_4693248",
+      "confusion": [
+        [
+          103056,
+          829,
+          249,
+          30032
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          220,
+          50,
+          13020,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "chosen_epoch": 1,
+  "failure_examples": [
+    {
+      "site": "boston_329216_4691328",
+      "core_xy": [
+        185,
+        249
+      ],
+      "reference": "Other land",
+      "predicted": "Tree canopy",
+      "file": "failure_boston_329216_4691328.png",
+      "sha256": "743fd1d82bbd987e9fa628861e62690b8d8634dc9a5d2a8da78daab7bde5453c"
+    },
+    {
+      "site": "boston_334208_4686336",
+      "core_xy": [
+        91,
+        97
+      ],
+      "reference": "Other land",
+      "predicted": "Water",
+      "file": "failure_boston_334208_4686336.png",
+      "sha256": "ab879e6dc66b7e99f60768513a37b5e0812a0e411637a2ff1b0acbb65a31d6b9"
+    }
+  ]
+}

@@ -1,0 +1,681 @@
+{
+  "city": "denver",
+  "checkpoint_sha256": "2234a3522a79053353ea9ccf9f1073318f2fd8f882dee228f09f5c3d1c3a4039",
+  "selection_sha256": "18a494d4c50e3e6a00aa3d48f110d377d47d7adba6b00e28ed0e355bfc9abab0",
+  "frozen_utc": "2026-11-30T19:29:56.645164+00:00",
+  "test_sites": 7,
+  "test_patches": 7,
+  "metrics": {
+    "confusion_matrix": [
+      [
+        516660,
+        23090,
+        25873,
+        2901
+      ],
+      [
+        1980,
+        69844,
+        5092,
+        0
+      ],
+      [
+        120053,
+        107636,
+        157869,
+        655
+      ],
+      [
+        539,
+        0,
+        0,
+        0
+      ]
+    ],
+    "accuracy": 0.7211574978298612,
+    "mean_iou": 0.3655959318383303,
+    "class_iou": {
+      "Other land": 0.7475951242663826,
+      "Tree canopy": 0.33636740158542106,
+      "Grass / shrub": 0.3784212015015173,
+      "Water": 0.0
+    },
+    "class_f1": {
+      "Other land": 0.8555701648346189,
+      "Tree canopy": 0.5034055772183101,
+      "Grass / shrub": 0.5490646851474749,
+      "Water": 0.0
+    },
+    "vegetation_iou": 0.6648043710895698,
+    "vegetation_f1": 0.798657647269959,
+    "valid_pixels": 1032192,
+    "reference_pixels_by_class": {
+      "Other land": 568524,
+      "Tree canopy": 76916,
+      "Grass / shrub": 386213,
+      "Water": 539
+    },
+    "land_mean_iou": 0.48746124245110706,
+    "reference_absent_classes": []
+  },
+  "reference": {
+    "kind": "local_raster",
+    "title": "DRCOG 2018 regional 1 m pilot land cover, original UTM raster",
+    "source_url": "https://data.drcog.org/MapDetail/land-cover-raster-data-2018",
+    "reference_year": "2018",
+    "source_type": "cached_core",
+    "naip_year": 2017,
+    "mapping": {
+      "1": 0,
+      "2": 0,
+      "3": 3,
+      "4": 2,
+      "5": 1,
+      "6": 2,
+      "7": 0
+    },
+    "plan_sha256": "542bef58628a37bb28998d1c69bd85dec717a4a68db9181c4d9410b6b2ea215c",
+    "scope": "Spatially held-out municipal 1 m cores measured against DRCOG 2018 regional 1 m pilot land cover, original UTM raster. NAIP 2017, reference 2018. Only documented, observed labels enter the comparison."
+  },
+  "reference_kind": "local_raster",
+  "scope": "Spatially held-out municipal 1 m cores measured against DRCOG 2018 regional 1 m pilot land cover, original UTM raster. NAIP 2017, reference 2018. Only documented, observed labels enter the comparison.",
+  "source_test": {
+    "confusion_matrix": [
+      [
+        387720,
+        30761,
+        112665,
+        37378
+      ],
+      [
+        4092,
+        69258,
+        3566,
+        0
+      ],
+      [
+        40009,
+        114060,
+        231620,
+        524
+      ],
+      [
+        244,
+        5,
+        16,
+        274
+      ]
+    ],
+    "accuracy": 0.6673874627976191,
+    "mean_iou": 0.3532667247134858,
+    "class_iou": {
+      "Other land": 0.6326311169271084,
+      "Tree canopy": 0.3123359580052493,
+      "Grass / shrub": 0.46097201767304863,
+      "Water": 0.0071278062485367185
+    },
+    "class_f1": {
+      "Other land": 0.7749835346980628,
+      "Tree canopy": 0.476,
+      "Grass / shrub": 0.6310483870967742,
+      "Water": 0.014154720392612683
+    },
+    "vegetation_iou": 0.6899448708818021,
+    "vegetation_f1": 0.8165294416045576,
+    "valid_pixels": 1032192,
+    "reference_pixels_by_class": {
+      "Other land": 568524,
+      "Tree canopy": 76916,
+      "Grass / shrub": 386213,
+      "Water": 539
+    },
+    "land_mean_iou": 0.46864636420180217,
+    "reference_absent_classes": []
+  },
+  "best_adapted_test": {
+    "confusion_matrix": [
+      [
+        516660,
+        23090,
+        25873,
+        2901
+      ],
+      [
+        1980,
+        69844,
+        5092,
+        0
+      ],
+      [
+        120053,
+        107636,
+        157869,
+        655
+      ],
+      [
+        539,
+        0,
+        0,
+        0
+      ]
+    ],
+    "accuracy": 0.7211574978298612,
+    "mean_iou": 0.3655959318383303,
+    "class_iou": {
+      "Other land": 0.7475951242663826,
+      "Tree canopy": 0.33636740158542106,
+      "Grass / shrub": 0.3784212015015173,
+      "Water": 0.0
+    },
+    "class_f1": {
+      "Other land": 0.8555701648346189,
+      "Tree canopy": 0.5034055772183101,
+      "Grass / shrub": 0.5490646851474749,
+      "Water": 0.0
+    },
+    "vegetation_iou": 0.6648043710895698,
+    "vegetation_f1": 0.798657647269959,
+    "valid_pixels": 1032192,
+    "reference_pixels_by_class": {
+      "Other land": 568524,
+      "Tree canopy": 76916,
+      "Grass / shrub": 386213,
+      "Water": 539
+    },
+    "land_mean_iou": 0.48746124245110706,
+    "reference_absent_classes": []
+  },
+  "source_site_confusions": [
+    {
+      "site": "denver_504832_4393984",
+      "confusion": [
+        [
+          61325,
+          12030,
+          2441,
+          1975
+        ],
+        [
+          672,
+          28142,
+          216,
+          0
+        ],
+        [
+          8268,
+          29170,
+          3206,
+          11
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "denver_494464_4390272",
+      "confusion": [
+        [
+          56937,
+          8900,
+          3493,
+          925
+        ],
+        [
+          552,
+          27182,
+          171,
+          0
+        ],
+        [
+          8103,
+          38516,
+          2676,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "denver_508800_4397184",
+      "confusion": [
+        [
+          62329,
+          5963,
+          7836,
+          11652
+        ],
+        [
+          2218,
+          8183,
+          215,
+          0
+        ],
+        [
+          11259,
+          32172,
+          5117,
+          512
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "denver_499968_4395008",
+      "confusion": [
+        [
+          82507,
+          3529,
+          7578,
+          19851
+        ],
+        [
+          636,
+          5625,
+          20,
+          0
+        ],
+        [
+          5524,
+          12483,
+          9164,
+          0
+        ],
+        [
+          244,
+          5,
+          16,
+          274
+        ]
+      ]
+    },
+    {
+      "site": "denver_509056_4401920",
+      "confusion": [
+        [
+          46015,
+          323,
+          57407,
+          2975
+        ],
+        [
+          14,
+          0,
+          9,
+          0
+        ],
+        [
+          5204,
+          1313,
+          34196,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "denver_521856_4404224",
+      "confusion": [
+        [
+          52302,
+          16,
+          30743,
+          0
+        ],
+        [
+          0,
+          126,
+          2935,
+          0
+        ],
+        [
+          124,
+          388,
+          60822,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "denver_524032_4411264",
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "denver_530432_4409088",
+      "confusion": [
+        [
+          26305,
+          0,
+          3167,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1527,
+          18,
+          116439,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "adapted_site_confusions": [
+    {
+      "site": "denver_504832_4393984",
+      "confusion": [
+        [
+          66256,
+          9008,
+          2503,
+          4
+        ],
+        [
+          430,
+          28091,
+          509,
+          0
+        ],
+        [
+          7285,
+          28653,
+          4717,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "denver_494464_4390272",
+      "confusion": [
+        [
+          62140,
+          6038,
+          2077,
+          0
+        ],
+        [
+          421,
+          26860,
+          624,
+          0
+        ],
+        [
+          7564,
+          36533,
+          5199,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "denver_508800_4397184",
+      "confusion": [
+        [
+          74795,
+          4665,
+          6006,
+          2314
+        ],
+        [
+          751,
+          8589,
+          1276,
+          0
+        ],
+        [
+          7197,
+          24362,
+          16846,
+          655
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "denver_499968_4395008",
+      "confusion": [
+        [
+          108782,
+          2931,
+          1684,
+          68
+        ],
+        [
+          363,
+          5756,
+          162,
+          0
+        ],
+        [
+          6574,
+          13359,
+          7238,
+          0
+        ],
+        [
+          539,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "denver_509056_4401920",
+      "confusion": [
+        [
+          94858,
+          362,
+          10985,
+          515
+        ],
+        [
+          15,
+          1,
+          7,
+          0
+        ],
+        [
+          10180,
+          3298,
+          27235,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "denver_521856_4404224",
+      "confusion": [
+        [
+          80572,
+          40,
+          2449,
+          0
+        ],
+        [
+          0,
+          547,
+          2514,
+          0
+        ],
+        [
+          2171,
+          223,
+          58940,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "denver_524032_4411264",
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "denver_530432_4409088",
+      "confusion": [
+        [
+          29257,
+          46,
+          169,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          79082,
+          1208,
+          37694,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "chosen_epoch": 3,
+  "failure_examples": [
+    {
+      "site": "denver_530432_4409088",
+      "core_xy": [
+        232,
+        253
+      ],
+      "reference": "Grass / shrub",
+      "predicted": "Other land",
+      "file": "failure_denver_530432_4409088.png",
+      "sha256": "fc56ea12a359520dc1e7bfd96244c3ccabf34733e855c28e1f88b2a48409711c"
+    },
+    {
+      "site": "denver_494464_4390272",
+      "core_xy": [
+        51,
+        161
+      ],
+      "reference": "Grass / shrub",
+      "predicted": "Tree canopy",
+      "file": "failure_denver_494464_4390272.png",
+      "sha256": "535f73088317418de48576f64eef98ab45625b78792915911884e401a48105e5"
+    }
+  ]
+}

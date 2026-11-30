@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":"LA-control","label":"Native control block","block":"665_6443","predicted_rooftop_pixels":942255,"observed_search_pixels":14745581,"unobserved_search_pixels":19},"geometry":{"type":"Point","coordinates":[-118.1979608,34.0725423]},"id":"LA-control"}]}

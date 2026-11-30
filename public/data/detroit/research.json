@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "detroit",
+  "name": "Detroit",
+  "scope": "Administrative city limits",
+  "bounds": [
+    -83.287803,
+    42.279805,
+    -82.910427,
+    42.45023
+  ],
+  "components": {
+    "vegetation": {
+      "status": "complete",
+      "base": "data/detroit/vegetation-districts-v1"
+    },
+    "solar": {
+      "status": "unavailable",
+      "base": "",
+      "message": "Rooftop solar is not part of this study for Detroit."
+    }
+  }
+}

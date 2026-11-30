@@ -1,0 +1,123 @@
+{
+  "source_plan": {
+    "path": "outputs/multicity_2026-11-29/san-francisco/solar_local_v3/plan.json",
+    "sha256": "3bcd475cf2106590cc08762ec2f670443cb4aeb7c03709c15957d06631b02f45"
+  },
+  "source_export": {
+    "path": "outputs/multicity_2026-11-29/san-francisco/solar_local_v3/export/provenance.json",
+    "sha256": "d63125b139c76f936db86c85835b64b2d735a618df6c1829b582b7bd6af348b5"
+  },
+  "denominator": {
+    "path": "outputs/multicity_2026-11-29/san-francisco/solar_inputs/footprints.parquet",
+    "sha256": "1c7834a76ba0d663070655c0198de441ffea4cca041ec70ff557124ffbae01f2"
+  },
+  "draft_workflow": "Frozen v3 model plus geographically bounded corrections from AI imagery review. Frozen model test metrics apply exclusively to the unedited baseline.",
+  "dense_annotations": {
+    "path": "outputs/multicity_2026-11-29/sf_extent_audit_v1/reviews/claude_v1/receipt.json",
+    "sha256": "87e2ca163f43b41d9328b361cc7c9c5f181ea6e2fb2550b5c932393bf4e90890"
+  },
+  "semantic_vote_receipts": [
+    {
+      "comparison": {
+        "path": "outputs/multicity_2026-11-29/sf_citywide_visual_review/comparisons/782164a03beefaa9/comparison.json",
+        "sha256": "8c7f78e84cf85a3867118aeb9cb86290838c9aa3cf0b3beb6d080b54cf48a79f"
+      },
+      "policy": "Both pv: agreement_pv. Both non_pv: agreement_non_pv. Every other pair remains unresolved. No votes change a source mask or city index.",
+      "outcomes": {
+        "agreement_non_pv": 15,
+        "agreement_pv": 4,
+        "unresolved": 13
+      },
+      "reviewers": [
+        {
+          "name": "claude_v1",
+          "decisions_sha256": "b55370efe5ee24ae7781dd8b3420ea15c8d83f5a22bf6a3e516a7f9f97763e88",
+          "receipt_sha256": "4f40ab1b4db0c01241bd7ab0394c097952d7f2a5fe2c507410be243bc8d3ddc5",
+          "workflow": null
+        },
+        {
+          "name": "cli_astra_v1",
+          "decisions_sha256": "b2b33a8307ca9126214ecf1a13d30226e133cadf6def8c2c6e835c101cf274c4",
+          "receipt_sha256": "f03bfab72ba7a1010d1e5cd46229f6398a39c88eb8de43a2dd6b7cfec1da0329",
+          "workflow": "independent_cli_per_case_sf_v1"
+        }
+      ]
+    },
+    {
+      "comparison": {
+        "path": "outputs/multicity_2026-11-29/sf_candidate_refinement_v1/comparisons/98bdfe4f902a45c6/comparison.json",
+        "sha256": "59b83cb5e724f94a2af7b221da704504432210d67e012f33c7046a1f13d751db"
+      },
+      "policy": "Both pv: agreement_pv. Both non_pv: agreement_non_pv. Every other pair remains unresolved. No votes change a source mask or city index.",
+      "outcomes": {
+        "unresolved": 9,
+        "agreement_non_pv": 4,
+        "agreement_pv": 1
+      },
+      "reviewers": [
+        {
+          "name": "claude_v1",
+          "decisions_sha256": "e9269253d3e337d33c4d8e497b1bc133bd4dfeeb7ba0433659fa697a27380c45",
+          "receipt_sha256": "b11980b63a2626821062a3d6093a7b99618aea13f5dc565d2f6aad0aea98191f",
+          "workflow": null
+        },
+        {
+          "name": "cli_astra_v1",
+          "decisions_sha256": "608b5308a962dcd8b767337b7a67c305f640776d241fc1cb48aa1cbe3996966f",
+          "receipt_sha256": "9bccff118f058850f95b5c7e51996a6e1e31d65ce462870103d42d544b065e9c",
+          "workflow": "targeted_child_refinement_v1"
+        }
+      ]
+    }
+  ],
+  "base_raster_hash_manifest": "../baseline_blocks.json",
+  "changed_raster_manifest": "../blocks.json",
+  "inherited_asset_hashes": "../inherited_chip_hashes.json",
+  "corrected_end_to_end_accuracy": null,
+  "supplemental": "supplemental_reviewed_arrays.geojson",
+  "files": {
+    "areas.csv": "78f68bd235dd0d79ca114cd4ad1cbd287ddbb510fd0a9546b78197f113f299ef",
+    "areas.geojson": "2a2a7f63c265406739243d276c38cea6a536b58654b9b4bc6b0ab6251662fc81",
+    "buildings.csv": "60df40386d3711586285917d7b6fcd546514990fec37ff10dc309565c257a8ba",
+    "candidates/929_7145_2304_3456/prediction.png": "52f56dd17dd7fe2ef0e38f7839ecbae11a12a2566fb1c419d60ac9964d6dae56",
+    "candidates/929_7145_2304_3456/rgb.webp": "8568f5c30bc178a168f93a1a70f45f409d6a8ff635e7c4a86965ffc72bc43a60",
+    "candidates/930_7139_0_3072/prediction.png": "c5edcac920001c9dc8513f251b105b8445c59af9df694cc22122a9474021a27b",
+    "candidates/930_7139_0_3072/rgb.webp": "eb5257e5910689195429555fb67f3d85043dc0c14670ad2aa746e8b08f512d43",
+    "candidates/930_7140_3456_3072/prediction.png": "9ffffefbdb08ce5f7a42236e744f90938ff003217df5149f879c31d8e5f4bc80",
+    "candidates/930_7140_3456_3072/rgb.webp": "218e48ce769ec631f41ffa2816168e3d872255e061a773ce9d2fc0060dae4766",
+    "candidates/930_7146_2304_2304/prediction.png": "ba7b12658f123be42c636ed066ecc941462da8ace7cc90bd5621cf2722c2719b",
+    "candidates/930_7146_2304_2304/rgb.webp": "b9baf43a7e527c502c9e304c0cf0259974cea3e6786e576c746e0eafcff57d41",
+    "candidates/930_7146_2304_2688/prediction.png": "f116055b96225770744ad52483bc46cc3cfac90ece4ab6c7834268d6039f1b95",
+    "candidates/930_7146_2304_2688/rgb.webp": "9d80fbf0afb233140be0e043e6e9f5183e611a3433b18d8828c1c12ef3f5976c",
+    "candidates/932_7140_1920_1920/prediction.png": "1f250d88774b21a52d95cc61a0ea3249b6598f6497fe33e528e34923ebc7fb1e",
+    "candidates/932_7140_1920_1920/rgb.webp": "00da92ca72c6a06fe5361ca85522a5901520cef3f723250fd6596ad9395b8508",
+    "candidates/940_7145_0_1152/prediction.png": "cbf5d14f5d9c384b587b2f1b24997e400b1636258fbc2e7a49b6d009f67fc42f",
+    "candidates/940_7145_0_1152/rgb.webp": "bfd2f1335bd30f845bcd067c8387c8866a11f879a097576629569f2a931260be",
+    "candidates/940_7145_0_1536/prediction.png": "1ba818f5df792fbc0516a8c0d3737a3ee72f1efdd8f9644d16226c070034fccf",
+    "candidates/940_7145_0_1536/rgb.webp": "ecd0124eb78ec14aefcb2167e7297dda5fdb92d0e04b59dac74b2fca1373994b",
+    "candidates/943_7144_2304_1152/prediction.png": "3e254e11697222e9ebeac25299cb69e4f25f05bb85d65e723f2617cb743651d4",
+    "candidates/943_7144_2304_1152/rgb.webp": "341bf0d05f7bad0221aa243fd8b93834a43278cc1f565bf2dc05eb0ee144228f",
+    "candidates/943_7144_2304_1536/prediction.png": "096496cbca79f7b21c88445d345e347f453e24da0d0270d0fc4ff26dcd1275ef",
+    "candidates/943_7144_2304_1536/rgb.webp": "f1ed69bd61c437cbe9ad07a8ad506d413e8d23b2bc3b7d222226fa06d8e0b8db",
+    "candidates/943_7145_0_0/prediction.png": "ea2477d7320905040c1d3dc9b6bb8289a58d8de0ffcf3d0d09787121a5dbc749",
+    "candidates/943_7145_0_0/rgb.webp": "2ee58d67091dbe68d6bd794ef10fd7b6bbc98a9d127c041c71fc7b258df9d7ce",
+    "candidates/943_7145_0_384/prediction.png": "86c6e2c87eb597caeb4abf25c4eb4cdde175711745b827ff85ae41f9f03aa5d1",
+    "candidates/943_7145_0_384/rgb.webp": "c1fb5e8b22b5b25f3a8351c82ab67ea45bcc89b1e0b87dc158d5fb29addae418",
+    "candidates/943_7146_3456_384/prediction.png": "de8d374cafc3f8ae1111c8493ea92dca99822182435356fdf60caa9f6ddfb46b",
+    "candidates/943_7146_3456_384/rgb.webp": "d30cc19cab6370ce4193cabc5893e0129dd516bdce4ff2f616b70c186f940002",
+    "candidates/946_7142_0_0/prediction.png": "716cb9350b9b6fb743dda71fe6026c501fdeedbb41f21ee3e63f4359e2783d54",
+    "candidates/946_7142_0_0/rgb.webp": "6815909c688d570728edb711a5f9c57500e2a558e5f023230a774aa0ad4b3990",
+    "candidates/946_7143_3456_0/prediction.png": "3437b54212ada63cbe801f0afd8aec3ee146c01a3d8ccbd81a225c8f8a9cd957",
+    "candidates/946_7143_3456_0/rgb.webp": "c92bac4fcabf22d696f39793f5eb277cc0f80a3893262712699b93333359e07d",
+    "candidates/946_7146_0_768/prediction.png": "9494e330c4c6008de09763f0f79e94e6c5a3e9e72778d55b47d4358976f1900a",
+    "candidates/946_7146_0_768/rgb.webp": "ee4f560812c8a5e8042c5ffecebb7737dc9350f50a04666b5ac718fdccc4db15",
+    "candidates.json": "67917a7551b7bc1cf524c90f0f73da4f582b5053156b3d8fc0940e2a4302ea38",
+    "detection_points.geojson": "519858b46f600b5cc35ae31d5f3ef00b2878f5a4f25b4ce673b70ec611785dea",
+    "detections-native.parquet": "1fb495cc8f7d632e9a7488b0b2e49418e1579700e236df85949969f34fff0862",
+    "detections.geojson": "147c3744c1275f93a4e89acf9adc7867659d6627839e1568e05073c6f469de6c",
+    "evaluation.json": "47c15a6ea55fc9109b73b51c0104401b7239a97ad97ca75247ec34ee1822eca8",
+    "grid.geojson": "d423454666d5402af2cd2d2318cecd100e1288d74f64c1f1ea23bbca9638dd63",
+    "summary.json": "8671d69e0d57bdee5fb320ecfff6330d5dcae08f0d2d87de8feae80e9e0e12ef",
+    "supplemental_reviewed_arrays.geojson": "dc824ad0ecff491cc89bea61df9287798946d42985ed50d31f329610f067123c"
+  }
+}

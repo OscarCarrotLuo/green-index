@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "san-francisco",
+  "name": "San Francisco",
+  "scope": "Administrative city limits",
+  "bounds": [
+    -122.514948,
+    37.708130999999995,
+    -122.35696699999998,
+    37.811573999999986
+  ],
+  "components": {
+    "vegetation": {
+      "status": "complete",
+      "base": "data/san-francisco/vegetation-districts-v1"
+    },
+    "solar": {
+      "status": "complete",
+      "base": "data/san-francisco/solar-reviewed-corrections-v1"
+    }
+  }
+}

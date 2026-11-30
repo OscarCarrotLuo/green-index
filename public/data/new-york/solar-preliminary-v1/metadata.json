@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "city": "new-york",
+  "has_solar": true,
+  "status": "preliminary_citywide_candidates",
+  "preliminary": true,
+  "label": "Citywide solar candidates",
+  "scope_label": "2018 · Citywide model screening",
+  "imagery_year": 2018,
+  "public_citywide_pv_index": null,
+  "citywide_pv_coverage_pct": null,
+  "native_analysis_pixel_m": 0.1524003048006096,
+  "coordinate_system": "RFC 7946, WGS84 longitude/latitude",
+  "image_coordinates_order": [
+    "NW",
+    "NE",
+    "SE",
+    "SW"
+  ],
+  "units": {
+    "px": "Native model-positive pixels within the stated layer support."
+  },
+  "model": {
+    "name": "Shared context ResNet18 U-Net",
+    "checkpoint_sha256": "949c89d56c5976fd250b4cfa350befa55dc3be74fab21b2aad64313a7a9b5faa",
+    "epoch": 11,
+    "threshold": 0.5,
+    "recipe": "shared_only"
+  },
+  "coverage": {
+    "geography": "All five NYC boroughs; municipal nonwater land and mapped building footprints including structures over water.",
+    "completed_blocks": 2757,
+    "planned_search_blocks": 2757,
+    "expected_search_pixels": 33479735632,
+    "observed_search_pixels": 33478441403,
+    "unobserved_search_pixels": 1294229,
+    "source_observed_pct": 99.99613429145849,
+    "citywide_candidate_scan": true,
+    "source_support": "NYC 2018 primary imagery with limited same-year New York State gap fill. Unknown pixels remain unobserved.",
+    "candidate_pixels": 44825345,
+    "candidate_pixels_inside_reference_roof": 38106753,
+    "candidate_pixels_outside_reference_roof": 6718592,
+    "reference_roof": "Municipal building footprint intersected with the 2017 land-cover building class.",
+    "districts": 51,
+    "unassigned_candidate_pixels": 865,
+    "native_candidate_groups": 83513,
+    "positive_model_cores": 40858,
+    "original_photos_in_five_examples": 3
+  },
+  "interpretation": "Colored districts summarize model-flagged pixels. High-zoom points locate connected candidate groups; the five native example windows show their actual pixel contours. Candidate flags await material review.",
+  "source_credit": "New York State Orthoimagery Program 2018 via NYC; NYC DCP council districts 26c.",
+  "official_primary_basemap": {
+    "source": "NYC_Orthos_2018",
+    "imagery_year": 2018,
+    "xyz_url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer/tile/{z}/{y}/{x}",
+    "attribution": "New York State Orthoimagery Program, 2018"
+  },
+  "map": {
+    "bounds": [
+      -74.25519037499785,
+      40.49818565101724,
+      -73.70085555585061,
+      40.91474142997543
+    ],
+    "center": [
+      -73.975,
+      40.706
+    ],
+    "zoom": 10.1
+  },
+  "layers": [
+    {
+      "id": "district_candidates",
+      "label": "Model-flagged pixels by council district",
+      "type": "geojson",
+      "geometry": "Polygon/MultiPolygon",
+      "path": "districts.geojson",
+      "meaning": "Frozen pixel counts by council district. source_observed_pct is imagery completeness.",
+      "max_zoom": 14
+    },
+    {
+      "id": "scan_blocks",
+      "label": "Scan-block overview",
+      "type": "geojson",
+      "geometry": "Polygon",
+      "path": "scan-grid.geojson",
+      "meaning": "Optional 2,757 block extents with native flagged, observed and unknown pixel counts; only part of coastal blocks may be in the study domain.",
+      "min_zoom": 11,
+      "max_zoom": 14,
+      "default_visible": false
+    },
+    {
+      "id": "candidate_locations",
+      "label": "Candidate group locations",
+      "type": "viewport_geojson_index",
+      "geometry": "Point",
+      "path": "group-tile-index.json",
+      "meaning": "83,513 source-box centers. Fetch only visible chunks at zoom 13 or higher.",
+      "min_zoom": 13
+    },
+    {
+      "id": "examples",
+      "label": "Five native examples",
+      "type": "geojson",
+      "geometry": "Point",
+      "path": "sites.geojson",
+      "meaning": "One selected positive core per borough; examples illustrate mask detail."
+    },
+    {
+      "id": "example_windows",
+      "label": "Example image windows",
+      "type": "geojson",
+      "geometry": "Polygon",
+      "path": "coverage.geojson",
+      "meaning": "Exact extent of each native sample.",
+      "min_zoom": 14
+    },
+    {
+      "id": "example_contours",
+      "label": "Candidate pixel outlines",
+      "type": "geojson",
+      "geometry": "Polygon",
+      "path": "predictions.geojson",
+      "meaning": "True native mask contours in the five selected examples only.",
+      "min_zoom": 16
+    }
+  ],
+  "scenes": [
+    {
+      "id": "NY-Bronx",
+      "label": "Bronx example",
+      "borough": "Bronx",
+      "candidate_pixels": 3157,
+      "center": [
+        -73.9011981,
+        40.8085132
+      ],
+      "bounds": [
+        -73.90154932,
+        40.8082463,
+        -73.90084692,
+        40.80878001
+      ],
+      "corners": [
+        [
+          -73.90154063,
+          40.80878001
+        ],
+        [
+          -73.90084692,
+          40.8087734
+        ],
+        [
+          -73.90085561,
+          40.8082463
+        ],
+        [
+          -73.90154932,
+          40.80825291
+        ]
+      ],
+      "image": "images/NY-Bronx.webp",
+      "image_display_wh": [
+        384,
+        384
+      ],
+      "image_credit": "NYS 2018 Orthophotography / NYC OpenData"
+    },
+    {
+      "id": "NY-Brooklyn",
+      "label": "Brooklyn example",
+      "borough": "Brooklyn",
+      "candidate_pixels": 1987,
+      "center": [
+        -73.8791946,
+        40.6728146
+      ],
+      "bounds": [
+        -73.8795452,
+        40.67254771,
+        -73.87884407,
+        40.67308154
+      ],
+      "corners": [
+        [
+          -73.87953638,
+          40.67308154
+        ],
+        [
+          -73.87884407,
+          40.67307482
+        ],
+        [
+          -73.8788529,
+          40.67254771
+        ],
+        [
+          -73.8795452,
+          40.67255443
+        ]
+      ],
+      "image": null,
+      "image_display_wh": null,
+      "image_credit": null
+    },
+    {
+      "id": "NY-Manhattan",
+      "label": "Manhattan example",
+      "borough": "Manhattan",
+      "candidate_pixels": 3300,
+      "center": [
+        -73.9420355,
+        40.8146939
+      ],
+      "bounds": [
+        -73.94238662,
+        40.81442713,
+        -73.94168446,
+        40.8149606
+      ],
+      "corners": [
+        [
+          -73.94237825,
+          40.8149606
+        ],
+        [
+          -73.94168446,
+          40.81495424
+        ],
+        [
+          -73.94169283,
+          40.81442713
+        ],
+        [
+          -73.94238662,
+          40.8144335
+        ]
+      ],
+      "image": "images/NY-Manhattan.webp",
+      "image_display_wh": [
+        384,
+        384
+      ],
+      "image_credit": "NYS 2018 Orthophotography / NYC OpenData"
+    },
+    {
+      "id": "NY-Queens",
+      "label": "Queens example",
+      "borough": "Queens",
+      "candidate_pixels": 2075,
+      "center": [
+        -73.9226744,
+        40.7675954
+      ],
+      "bounds": [
+        -73.92302527,
+        40.76732862,
+        -73.92232347,
+        40.7678622
+      ],
+      "corners": [
+        [
+          -73.92301676,
+          40.7678622
+        ],
+        [
+          -73.92232347,
+          40.76785573
+        ],
+        [
+          -73.92233198,
+          40.76732862
+        ],
+        [
+          -73.92302527,
+          40.76733509
+        ]
+      ],
+      "image": "images/NY-Queens.webp",
+      "image_display_wh": [
+        384,
+        384
+      ],
+      "image_credit": "NYS 2018 Orthophotography / NYC OpenData"
+    },
+    {
+      "id": "NY-Staten-Island",
+      "label": "Staten Island example",
+      "borough": "Staten Island",
+      "candidate_pixels": 2272,
+      "center": [
+        -74.173468,
+        40.5608931
+      ],
+      "bounds": [
+        -74.1738168,
+        40.56062704,
+        -74.17311911,
+        40.56115915
+      ],
+      "corners": [
+        [
+          -74.17381032,
+          40.56115915
+        ],
+        [
+          -74.17311911,
+          40.56115421
+        ],
+        [
+          -74.1731256,
+          40.56062704
+        ],
+        [
+          -74.1738168,
+          40.56063199
+        ]
+      ],
+      "image": null,
+      "image_display_wh": null,
+      "image_credit": null
+    }
+  ],
+  "sample_selection": "One fully observed positive 384-pixel core per borough. Legibility-ranked sample near the 80th percentile among moderate positive cores. Local cached 512-pixel inputs were SHA-verified where available.",
+  "sample_image_note": "Local historical imagery is included for the Bronx, Manhattan and Queens examples. Brooklyn and Staten Island still have exact native candidate outlines; the original 2018 primary basemap can supply context.",
+  "preview": {
+    "path": "preview.webp",
+    "site": "NY-Bronx",
+    "source_image": "images/NY-Bronx.webp",
+    "native_mask_size_wh": [
+      384,
+      384
+    ],
+    "display_wh": [
+      384,
+      384
+    ],
+    "label": "NYC candidate example",
+    "selection": "An illustration selected for visible model-positive pixels; coverage and totals refer to the separately listed map layer."
+  }
+}

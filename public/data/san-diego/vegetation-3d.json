@@ -1,0 +1,58 @@
+{
+ "schema": "vegetation-3d-view-v1",
+ "city": "san-diego",
+ "name": "San Diego",
+ "center": [
+  -117.097778,
+  32.764181
+ ],
+ "view": {
+  "zoom": 15.6,
+  "pitch": 58,
+  "bearing": -28
+ },
+ "bbox": [
+  -117.282265,
+  32.541357,
+  -116.905723,
+  33.114185
+ ],
+ "classes": {
+  "tiles": "data/san-diego/vegetation-districts-v1/tiles/{z}/{x}/{y}.png",
+  "zoom": 15,
+  "tree_rgb": [
+   40,
+   115,
+   76
+  ],
+  "low_rgb": [
+   175,
+   199,
+   107
+  ],
+  "summary_sha256": "3a6ee660033f5be62dfb43bc01191f42f71052b57a1f071ebfb973799efdfe02"
+ },
+ "buildings": {
+  "source": "openstreetmap",
+  "note": "Context only: OpenStreetMap buildings via OpenFreeMap (OpenMapTiles render_height; a default where no height is mapped)."
+ },
+ "heights": {
+  "tree": "Schematic: trees are placed in the browser about every 7 m inside the U-Net tree canopy of the zoom-15 class tiles near the view; crown and height grow with distance from the canopy edge. The U-Net maps extent, not single trees or height.",
+  "low": "Grass and shrubs are one U-Net class, shown flat on the ground from the class tiles.",
+  "buildings": "OpenStreetMap building heights where mapped; context, not part of the vegetation measurement."
+ },
+ "selection": {
+  "tile": [
+   15,
+   5725,
+   13224
+  ],
+  "tree_share": 0.2873,
+  "grass_shrub_share": 0.2673,
+  "density_centre": [
+   -117.117671,
+   32.756639
+  ],
+  "rule": "z15 tile fully inside the districts with 25–55% tree and ≤35% grass/shrub pixels, closest to the 1/area-weighted district label centre"
+ }
+}

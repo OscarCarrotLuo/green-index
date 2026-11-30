@@ -1,18 +1,22 @@
 import {useEffect,useMemo,useState} from 'react';
+import {mapDistricts} from '../displayGeometry';
 import {ArrowUpRight,Download,MapPin,X} from 'lucide-react';
 import type {ExpressionSpecification} from 'maplibre-gl';
 import type {FeatureCollection,Geometry} from 'geojson';
 import {researchAsset,vegetationBase as base} from './assets';
 import type {Bounds} from './mapLayout';
+import {parseVegImagery} from '../cityResearch/model';
+import {VEG3D_COLORS,type Veg3dSummary} from './vegetation3d';
 export type Metric='vegetation'|'tree'|'low_vegetation';
 export type Source='official'|'model'|'difference';
 type Tab='districts'|'model'|'examples';
 type Experiment={id:string;label:string;mean_iou:number|null;vegetation_iou:number;vegetation_mae_pp:number};
 export type Example={id:string;center:[number,number];rgb:string;reference:string;unet:string;random_forest:string};
-type Summary={period:string;test_patches:number;test_blocks:number;minimum_gap_m:number;models:Experiment[];examples:Example[];tile_bounds:[number,number,number,number]};
-type DistrictProps={id:string;name:string;places:string;tracts:number;[key:string]:unknown};
+type Summary={period:string;test_patches:number;test_blocks:number;minimum_gap_m:number;models:Experiment[];examples:Example[];tile_bounds:[number,number,number,number];imagery?:unknown};
+// Planning districts. A tract-era export also carries member-tract counts and a tract agreement; a native-grid export need not.
+type DistrictProps={id:string;name:string;places:string;tracts?:number;[key:string]:unknown};
 type Agreement={tracts:number;mean_abs_pp:number;within_5pp_share:number};
-type Districts=FeatureCollection<Geometry,DistrictProps>&{metadata:{citywide:Record<'official'|'model',Record<string,number>>;tract_agreement:Agreement;tracts_below_90pct_share:number}};
+type Districts=FeatureCollection<Geometry,DistrictProps>&{metadata:{citywide:Record<'official'|'model',Record<string,number>>;tract_agreement?:Agreement;tracts_below_90pct_share?:number;unit?:string;assignment?:string;aggregation?:string}};
 type Report={models:Record<string,{confusion_matrix:number[][]}>};
 
 export const names:Record<Metric,string>={vegetation:'All vegetation',tree:'Tree canopy',low_vegetation:'Grass / shrub'};
@@ -46,8 +50,8 @@ export function useVegetation(active:boolean){
  const [example,setExample]=useState(0),[exampleModel,setExampleModel]=useState<'unet'|'random_forest'>('unet');
  const [summaryError,setSummaryError]=useState(false);
  useEffect(()=>{if(!active||districts)return;const abort=new AbortController();setError('');
-  fetch(`${base}/districts.geojson`,{signal:abort.signal}).then(r=>{if(!r.ok)throw Error();return r.json()})
-   .then(d=>{if(!abort.signal.aborted)setDistricts(d)}).catch(e=>{if(e.name!=='AbortError')setError('District data could not load.')});
+  mapDistricts(`${base}/districts.geojson`,abort.signal,(url,signal)=>fetch(url,{signal}).then(r=>{if(!r.ok)throw Error();return r.json()}))
+   .then(d=>{if(!abort.signal.aborted)setDistricts(d as Districts)}).catch(e=>{if(e.name!=='AbortError')setError('District data could not load.')});
   return()=>abort.abort()},[active,districts,retry]);
  useEffect(()=>{if(!active||summary)return;const abort=new AbortController();setSummaryError(false);
   fetch(`${base}/summary.json`,{signal:abort.signal}).then(r=>{if(!r.ok)throw Error();return r.json()})
@@ -71,7 +75,9 @@ export function useVegetation(active:boolean){
  const city=districts?.metadata.citywide;
  const cityValue=!city?null:source==='difference'?city.model[`${metric}_pct`]-city.official[`${metric}_pct`]:city[source][`${metric}_pct`];
  const changeSource=(s:Source)=>{setSource(s);if(s!=='model')setPixels(false)};
- return {summary,summaryError,districts,report,error,setRetry,metric,setMetric,source,changeSource,pixels,setPixels:(on:boolean)=>setPixels(on),selected,setSelected,hovered,setHovered,tab,setTab,example,setExample,exampleModel,setExampleModel,fill,cuts,palette,valueOf,colorOf,ranked,district,cityValue};
+ // The U-Net's own source-year NAIP, when the export registers it; otherwise the map keeps its context imagery.
+ const imagery=useMemo(()=>summary?parseVegImagery(summary.imagery,'2017'):null,[summary]);
+ return {summary,summaryError,imagery,districts,report,error,setRetry,metric,setMetric,source,changeSource,pixels,setPixels:(on:boolean)=>setPixels(on),selected,setSelected,hovered,setHovered,tab,setTab,example,setExample,exampleModel,setExampleModel,fill,cuts,palette,valueOf,colorOf,ranked,district,cityValue};
 }
 export type VegetationState=ReturnType<typeof useVegetation>;
 
@@ -89,10 +95,19 @@ export function DistrictTooltip({v,properties}:{v:VegetationState;properties:Rec
  return <><b>{p.name}</b><span>{p.places}</span><strong>{shown(v,v.valueOf(p))}<small>{unit(v)}</small></strong><em>{context(v,p)}</em></>;
 }
 
-export function VegetationLegend({v}:{v:VegetationState}){
- if(v.pixels)return <div className="phl-legend glass"><p>U-Net classes · 1 m</p><div className="phl-legend-classes">{CLASSES.slice(1,3).map(([label,color])=><span key={label}><i style={{background:color}}/>{label}</span>)}</div></div>;
+/** `naipShown`: the source-year NAIP is drawn under the pixels; otherwise no imagery year is named (context imagery keeps its own credit). */
+/** The schematic 3D view's legend, shared by every study area: buildings are Philadelphia's official heights or OpenStreetMap context. */
+export function Veg3dLegend({pilot}:{pilot:{summary:Veg3dSummary|null;error:string}}){
+ const s=pilot.summary;
+ return <div className="phl-legend"><p>{s?`3D view · ${s.name} · loads the area in view`:pilot.error||'Loading 3D view…'}</p>
+  {s&&<><div className="phl-legend-classes">{([['Trees',VEG3D_COLORS.tree],['Grass / shrub',VEG3D_COLORS.low],['Buildings',VEG3D_COLORS.building]] as const).map(([label,color])=><span key={label}><i style={{background:color}}/>{label}</span>)}</div>
+   <small className="phl-legend-note">Trees are schematic: placed inside the U-Net canopy (dark green on the ground), which maps extent, not single trees or height. {s.buildings.kind==='local'?'Building heights from city footprints.':'Buildings are OpenStreetMap context.'} Buildings and trees draw from zoom 14; drag with the right mouse button or two fingers to turn the view.</small></>}</div>;
+}
+export function VegetationLegend({v,pilot=null,naipShown=false}:{v:VegetationState;pilot?:{summary:Veg3dSummary|null;error:string}|null;naipShown?:boolean}){
+ if(pilot)return <Veg3dLegend pilot={pilot}/>;
+ if(v.pixels)return <div className="phl-legend"><p>U-Net classes · 1 m{naipShown&&v.imagery&&` · ${v.imagery.label}`}</p><div className="phl-legend-classes">{CLASSES.slice(1,3).map(([label,color])=><span key={label}><i style={{background:color}}/>{label}</span>)}</div></div>;
  const n=v.palette.length,diff=v.source==='difference';
- return <div className="phl-legend glass"><p>{diff?`U-Net − official · ${names[v.metric]}, pp`:`${names[v.metric]} · % of land`}</p>
+ return <div className="phl-legend"><p>{diff?`U-Net − official · ${names[v.metric]}, pp`:`${names[v.metric]} · % of land`}</p>
   <div className="phl-legend-scale"><div>{v.palette.map((color,i)=><i key={i} style={{background:color}}/>)}</div>
    <div>{v.cuts.map((b,i)=><span key={i} style={{left:`${(i+1)/n*100}%`}}>{diff?signed(b,b%1?1:0):b}</span>)}</div></div>
   {diff&&<div className="phl-legend-ends"><span>U-Net lower</span><span>U-Net higher</span></div>}</div>;
@@ -102,7 +117,7 @@ export function Segmented<T extends string>({label,value,options,onChange}:{labe
  return <div className="veg-segment" role="group" aria-label={label}><span>{label}</span><div>{(Object.keys(options) as T[]).map(k=><button key={k} aria-pressed={value===k} onClick={()=>onChange(k)}>{options[k]}</button>)}</div></div>;
 }
 
-export function VegetationPanel({v,onDistrict,onExample,onData}:{v:VegetationState;onDistrict:(id:string)=>void;onExample:(example:Example)=>void;onData:()=>void}){
+export function VegetationPanel({v,legend,onDistrict,onExample,onData}:{v:VegetationState;legend?:React.ReactNode;onDistrict:(id:string)=>void;onExample:(example:Example)=>void;onData:()=>void}){
  if(!v.districts)return <div className="phl-empty" role="status">{v.error||'Loading vegetation results…'}{v.error&&<button className="veg-action" onClick={()=>v.setRetry(n=>n+1)}>Try again</button>}</div>;
  const p=v.district?.properties,tabs:Record<Tab,string>={districts:'Districts',model:'Model check',examples:'Examples'};
  return <>
@@ -112,6 +127,7 @@ export function VegetationPanel({v,onDistrict,onExample,onData}:{v:VegetationSta
    if(mode==='pixels'){v.setMetric('vegetation');v.changeSource('model');v.setPixels(true)}
    else{if(v.pixels)v.setPixels(false);v.changeSource(mode)}
   }}/>
+  {legend}
   <section className="veg-figure" aria-live="polite">
    <div className="veg-figure-top"><div><b>{p?p.name:'Citywide'}</b>{p&&<span>{p.places}</span>}</div>{p&&<button aria-label="Back to citywide" onClick={()=>onDistrict('')}><X size={16}/></button>}</div>
    <strong>{shown(v,p?v.valueOf(p):v.cityValue)}<small>{unit(v)}</small></strong>
@@ -139,7 +155,6 @@ function DistrictList({v,onDistrict,onData}:{v:VegetationState;onDistrict:(id:st
 
   <div className="veg-links">
    <a href={`${base}/districts.csv`} download><Download size={14}/>District values (CSV)</a>
-   <a href={`${base}/tracts.geojson`} download><Download size={14}/>Tract values (GeoJSON)</a>
    <a href="https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1587" target="_blank" rel="noreferrer">Land cover source<ArrowUpRight size={13}/></a>
    <button onClick={onData}>All data sources<ArrowUpRight size={13}/></button>
    <a href="#/method/philadelphia">Method<ArrowUpRight size={13}/></a>
@@ -163,7 +178,7 @@ function ModelCheck({v,onDistrict}:{v:VegetationState;onDistrict:(id:string)=>vo
    {points.map(p=><circle key={p.id} cx={sx(p.x)} cy={sy(p.y)} r={v.selected===p.id||v.hovered===p.id?7:5} className={v.selected===p.id?'selected':v.hovered===p.id?'hover':''} onMouseEnter={()=>v.setHovered(p.id)} onMouseLeave={()=>v.setHovered('')} onClick={()=>onDistrict(v.selected===p.id?'':p.id)}><title>{`${p.name}: official ${fmt(p.x)}%, U-Net ${fmt(p.y)}%`}</title></circle>)}
   </svg>
   <div className="veg-axes"><span>Official land cover, %</span><span>U-Net, % ↑</span></div>
-  <p className="veg-note">Each dot is a district. Below the diagonal, U-Net finds less {v.metric==='vegetation'?'vegetation':names[v.metric].toLowerCase()} than the official map{gaps.length?`; the largest gaps are ${gaps.map(g=>`${g.name} (${signed(g.y-g.x)} pp)`).join(' and ')}`:''}.{v.metric==='vegetation'?` Across all ${agreement.tracts} tracts the mean absolute gap is ${fmt(agreement.mean_abs_pp)} pp, and ${fmt(agreement.within_5pp_share*100,0)}% are within 5 pp.`:''}</p>
+  <p className="veg-note">Each dot is a district. Below the diagonal, U-Net finds less {v.metric==='vegetation'?'vegetation':names[v.metric].toLowerCase()} than the official map{gaps.length?`; the largest gaps are ${gaps.map(g=>`${g.name} (${signed(g.y-g.x)} pp)`).join(' and ')}`:''}.{v.metric==='vegetation'&&agreement?` Across all ${agreement.tracts} tracts the mean absolute gap is ${fmt(agreement.mean_abs_pp)} pp, and ${fmt(agreement.within_5pp_share*100,0)}% are within 5 pp.`:''}</p>
   <h3 className="veg-h">Held-out test · {s.test_patches} patches, {s.test_blocks} spatial blocks</h3>
   <div className="veg-models">
    <div className="veg-models-head"><span/><span>Vegetation IoU</span><span>4-class mIoU</span></div>

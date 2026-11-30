@@ -8,12 +8,13 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 5173",
     "check": "tsc -b",
-    "test": "node --experimental-strip-types --test tests/archiveMotion.test.ts tests/ranking.test.ts tests/solar.test.ts tests/solarCity.test.ts tests/solarRetrain.test.ts && python3 -m unittest tests/test_sync_solar.py tests/test_sync_solar_citywide.py tests/test_sync_solar_retraining.py tests/test_solar_footprints.py",
+    "test": "node --experimental-strip-types --test tests/archiveMotion.test.ts tests/ranking.test.ts tests/solar.test.ts tests/solarCity.test.ts tests/solarRetrain.test.ts tests/cityResearch.test.ts tests/vegetation3d.test.ts tests/release.test.ts && python3 -m unittest tests/test_sync_solar.py tests/test_sync_solar_citywide.py tests/test_sync_solar_retraining.py tests/test_solar_footprints.py tests/test_sync_municipal_scores.py tests/test_publish_vegetation_city.py",
     "sync:solar": "python3 scripts/sync-solar.py",
     "sync:solar-citywide": "python3 scripts/sync-solar-citywide.py",
     "sync:solar-citywide-v2": "python3 scripts/sync-solar-citywide.py --v2",
     "sync:solar-retraining": "python3 scripts/sync-solar-retraining.py",
-    "sync:solar-footprints": "python3 scripts/sync-solar-footprints.py"
+    "sync:solar-footprints": "python3 scripts/sync-solar-footprints.py",
+    "sync:scores": "python3 scripts/sync-municipal-scores.py"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

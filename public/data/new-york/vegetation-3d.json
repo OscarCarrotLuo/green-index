@@ -1,0 +1,58 @@
+{
+ "schema": "vegetation-3d-view-v1",
+ "city": "new-york",
+ "name": "New York",
+ "center": [
+  -73.899536,
+  40.726446
+ ],
+ "view": {
+  "zoom": 15.6,
+  "pitch": 58,
+  "bearing": -28
+ },
+ "bbox": [
+  -74.255713,
+  40.496044000000005,
+  -73.700009,
+  40.915282000000005
+ ],
+ "classes": {
+  "tiles": "data/new-york/vegetation-districts-v1/tiles/{z}/{x}/{y}.png",
+  "zoom": 15,
+  "tree_rgb": [
+   40,
+   115,
+   76
+  ],
+  "low_rgb": [
+   175,
+   199,
+   107
+  ],
+  "summary_sha256": "62a3bdfd7e5301537550e3ab2c82bfc0be70758af8ece1a7b3e5842e429c719f"
+ },
+ "buildings": {
+  "source": "openstreetmap",
+  "note": "Context only: OpenStreetMap buildings via OpenFreeMap (OpenMapTiles render_height; a default where no height is mapped)."
+ },
+ "heights": {
+  "tree": "Schematic: trees are placed in the browser about every 7 m inside the U-Net tree canopy of the zoom-15 class tiles near the view; crown and height grow with distance from the canopy edge. The U-Net maps extent, not single trees or height.",
+  "low": "Grass and shrubs are one U-Net class, shown flat on the ground from the class tiles.",
+  "buildings": "OpenStreetMap building heights where mapped; context, not part of the vegetation measurement."
+ },
+ "selection": {
+  "tile": [
+   15,
+   9657,
+   12318
+  ],
+  "tree_share": 0.2513,
+  "grass_shrub_share": 0.0561,
+  "density_centre": [
+   -73.931654,
+   40.740685
+  ],
+  "rule": "z15 tile fully inside the districts with 25–55% tree and ≤35% grass/shrub pixels, closest to the 1/area-weighted district label centre"
+ }
+}

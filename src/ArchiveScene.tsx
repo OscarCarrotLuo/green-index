@@ -5,11 +5,11 @@ import * as THREE from 'three';
 import {satelliteThumbnail,type City} from './data';
 import {rack} from './regions';
 
-import {drawFile} from './archiveFace';
+import {drawFile,type CardFacts} from './archiveFace';
 import {CARD_W as WIDTH,CARD_H as HEIGHT,CAMERA_Y,CAMERA_Z,advanceRack,makeRackSampler,rackZoom} from './archiveMotion';
 const FILES=rack.length;
 
-type Props={selected:number;dragPosition:number;dragging:boolean;scoreOf:(city:City)=>string;metricLabel?:string;metricUnit?:string;activeHeader?:string;onChoose:(index:number)=>void;onReady:()=>void};
+type Props={selected:number;dragPosition:number;dragging:boolean;factsOf:(city:City)=>CardFacts|null;onChoose:(index:number)=>void;onReady:()=>void};
 
 // One physical rack, viewed through one camera. The side files keep a shared
 // lean; the chosen file leaves the rack and turns to face the viewer.
@@ -23,11 +23,11 @@ function makeOutline(){
   return shape;
 }
 
-function useFileTextures(scoreOf:(city:City)=>string,metricLabel?:string,metricUnit?:string,activeHeader?:string){
+function useFileTextures(factsOf:(city:City)=>CardFacts|null){
   const invalidate=useThree(s=>s.invalidate);
   const images=useRef<(HTMLImageElement|undefined)[]>([]);
   const textures=useMemo(()=>rack.map(city=>[false,true].map(active=>{
-    const texture=new THREE.CanvasTexture(drawFile(city,active,scoreOf(city),undefined,metricLabel,metricUnit,activeHeader));
+    const texture=new THREE.CanvasTexture(drawFile(city,active,factsOf(city)));
     texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture;
   })),[]);
   useEffect(()=>{
@@ -35,7 +35,7 @@ function useFileTextures(scoreOf:(city:City)=>string,metricLabel?:string,metricU
     const redraw=(only?:number)=>{
       if(!alive)return;
       rack.forEach((city,i)=>{if(only!==undefined&&i!==only)return;textures[i].forEach((texture,j)=>{
-        drawFile(city,!!j,scoreOf(city),images.current[i],metricLabel,metricUnit,activeHeader,texture.image);texture.needsUpdate=true;
+        drawFile(city,!!j,factsOf(city),images.current[i],texture.image);texture.needsUpdate=true;
       })});invalidate();
     };
     redraw();document.fonts.ready.then(()=>redraw());
@@ -45,16 +45,16 @@ function useFileTextures(scoreOf:(city:City)=>string,metricLabel?:string,metricU
       image.src=satelliteThumbnail(city);
     });
     return()=>{alive=false};
-  },[scoreOf,metricLabel,metricUnit,activeHeader,textures,invalidate]);
+  },[factsOf,textures,invalidate]);
   useEffect(()=>()=>textures.flat().forEach(t=>t.dispose()),[textures]);
   return textures;
 }
 
-function Rack({selected,dragPosition,dragging,scoreOf,metricLabel,metricUnit,activeHeader,onChoose,onReady}:Props){
+function Rack({selected,dragPosition,dragging,factsOf,onChoose,onReady}:Props){
   const {camera,size,invalidate,gl}=useThree();
   const files=useRef<(THREE.Group|null)[]>([]),faces=useRef<(THREE.MeshBasicMaterial|null)[]>([]);
   const progress=useRef(selected),reduced=useRef(false);
-  const textures=useFileTextures(scoreOf,metricLabel,metricUnit,activeHeader);
+  const textures=useFileTextures(factsOf);
   const geometry=useMemo(()=>{
     const shape=makeOutline();
     const body=new THREE.ExtrudeGeometry(shape,{depth:.045,bevelEnabled:true,bevelSize:.007,bevelThickness:.007,bevelSegments:1,steps:1,curveSegments:12});

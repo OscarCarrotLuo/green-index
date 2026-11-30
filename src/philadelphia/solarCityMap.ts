@@ -7,7 +7,8 @@ import {PV_COLOR} from './solarModel';
 export type CityUnit='districts'|'grid';
 /** On-demand 2018 imagery in the current detail view; `off` below the detail zoom or on another lens. */
 export type CityImagery='off'|'loading'|'ready'|'error';
-export type SolarCityLayer={live:boolean;imagery:string|null;imageryZoom:ZoomRange|null;bounds:[number,number,number,number]|null;attribution:string;
+/** `imageryTileSize` is 512 for services that return 512 px tiles; Philadelphia's PASDA export leaves it at 256. */
+export type SolarCityLayer={live:boolean;imagery:string|null;imageryZoom:ZoomRange|null;imageryTileSize?:256|512;bounds:[number,number,number,number]|null;attribution:string;
  areas:FeatureCollection|null;grid:FeatureCollection|null;points:FeatureCollection|null;detections:FeatureCollection|null;
  unit:CityUnit;areaFill:ExpressionSpecification|null;gridFill:ExpressionSpecification|null;selected:string;hovered:string;building:string};
 const EMPTY:FeatureCollection={type:'FeatureCollection',features:[]};
@@ -21,9 +22,12 @@ const CITY_ONLY=['solarc-rgb','solarc-area-line','solarc-area-hover','solarc-are
 
 /** Sources and layers that need only the summary; data arrives through setSolarCityData. */
 export function addSolarCity(m:Map,l:SolarCityLayer){
- if(m.getSource('solarc-areas')||!l.imagery||!l.imageryZoom)return;
- m.addSource('solarc-rgb',{type:'raster',tiles:[l.imagery],tileSize:256,minzoom:l.imageryZoom.minzoom,maxzoom:l.imageryZoom.maxzoom,...(l.bounds?{bounds:l.bounds}:{}),attribution:l.attribution});
- m.addLayer({id:'solarc-rgb',type:'raster',source:'solarc-rgb',minzoom:D,layout:{visibility:'none'}},'district-fill');
+ if(m.getSource('solarc-areas'))return;
+ // The export's own imagery joins only where it can be served (a hosted page never draws a local-preview service); every result layer is added regardless.
+ if(l.imagery&&l.imageryZoom){
+  m.addSource('solarc-rgb',{type:'raster',tiles:[l.imagery],tileSize:l.imageryTileSize??256,minzoom:l.imageryZoom.minzoom,maxzoom:l.imageryZoom.maxzoom,...(l.bounds?{bounds:l.bounds}:{}),attribution:l.attribution});
+  m.addLayer({id:'solarc-rgb',type:'raster',source:'solarc-rgb',minzoom:D,layout:{visibility:'none'}},'district-fill');
+ }
  for(const id of CITY_SOURCES.slice(1))m.addSource(id,{type:'geojson',data:EMPTY});
  m.addLayer({id:'solarc-grid-fill',type:'fill',source:'solarc-grid',layout:{visibility:'none'},paint:{'fill-color':'rgba(0,0,0,0)','fill-opacity':fade(.8)}});
  m.addLayer({id:'solarc-grid-line',type:'line',source:'solarc-grid',maxzoom:D,layout:{visibility:'none'},paint:{'line-color':'#0f151e','line-width':.4,'line-opacity':.6}});

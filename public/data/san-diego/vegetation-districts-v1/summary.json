@@ -1,0 +1,357 @@
+{
+  "aggregation": "Disjoint native 1 m pixel centres. Official district counts plus unassigned reproduce city values.",
+  "city": "san-diego",
+  "denominator": "Observed 1 m municipal land after independent 2018 TIGER area-water exclusion. A prediction of water on observed land stays in the denominator.",
+  "division": {
+    "assigned_fraction_of_2018_city_land": 0.9984154021466566,
+    "boundary_vintage": "Current official shared municipal election dataset, filtered to San Diego",
+    "csv": "districts.csv",
+    "features": "districts.geojson",
+    "geometry_sha256": "b07d40b80aeb2d48ad391eda88bd5f32745154c35363ca713ce003035bc3a6b2",
+    "ids": [
+      "san-diego-01",
+      "san-diego-02",
+      "san-diego-03",
+      "san-diego-04",
+      "san-diego-05",
+      "san-diego-06",
+      "san-diego-07",
+      "san-diego-08",
+      "san-diego-09"
+    ],
+    "kind": "council_districts",
+    "label": "Council districts",
+    "official_count": 9,
+    "overlap_m2": 238.33486306667328,
+    "rule": "Pixel centres in official districts clipped to the municipality. Last sorted district ID wins overlaps. Unassigned pixels stay in city totals; at-large representatives have no geographic polygon.",
+    "source": {
+      "filter": "JUR_NAME = SAN DIEGO (municipal jurisdiction in SanGIS download)",
+      "official_landing_page": "https://data.sandiego.gov/datasets/gis-city-council-districts/",
+      "publisher": "SanGIS / SANDAG, via City of San Diego Open Data",
+      "raw_bytes": 3988078,
+      "raw_sha256": "6563389ba024a437fddcddcebfcdd452508d78311fc5641e419012cb4c1c3091",
+      "retrieved_utc": "2026-11-30T18:51:44+00:00",
+      "url": "https://geo.sandag.org/server/rest/directories/downloads/Council_Districts.geojson",
+      "vintage": "Current official shared municipal election dataset, filtered to San Diego"
+    },
+    "sources": [
+      {
+        "label": "SanGIS / SANDAG, via City of San Diego Open Data",
+        "landing_page": "https://data.sandiego.gov/datasets/gis-city-council-districts/",
+        "sha256": "6563389ba024a437fddcddcebfcdd452508d78311fc5641e419012cb4c1c3091",
+        "url": "https://geo.sandag.org/server/rest/directories/downloads/Council_Districts.geojson"
+      }
+    ],
+    "study_scope": "2018 Census municipal limits",
+    "unassigned_vector_land_m2": 1335185.8389248976
+  },
+  "evaluation": {
+    "class_iou": {
+      "Grass / shrub": 0.3020572041899386,
+      "Other land": 0.6307687411018251,
+      "Tree canopy": 0.4235869764038778,
+      "Water": 0.0015938340033779766
+    },
+    "land_mean_iou": 0.4521376405652138,
+    "mean_iou": 0.33950168892475485,
+    "reference_kind": "local_raster",
+    "scope": "Spatially held-out municipal 1 m cores measured against EPA EnviroAtlas San Diego meter-scale urban land cover. NAIP 2016, reference 2014 imagery with 2014\u201315 LiDAR. Only documented, observed labels enter the comparison.",
+    "test_patches": 8,
+    "test_sites": 8,
+    "vegetation_iou": 0.5460748505341095
+  },
+  "evaluation_scope": "Spatially held-out municipal 1 m cores measured against EPA EnviroAtlas San Diego meter-scale urban land cover. NAIP 2016, reference 2014 imagery with 2014\u201315 LiDAR. Only documented, observed labels enter the comparison.",
+  "examples": [
+    {
+      "center": [
+        -117.25639845297013,
+        32.701634883954554
+      ],
+      "id": "154_1177",
+      "prediction": "examples/154_1177/prediction.png",
+      "rgb": "examples/154_1177/rgb.webp"
+    },
+    {
+      "center": [
+        -117.25644799925405,
+        32.71895463938936
+      ],
+      "id": "154_1178",
+      "prediction": "examples/154_1178/prediction.png",
+      "rgb": "examples/154_1178/rgb.webp"
+    },
+    {
+      "center": [
+        -117.25650751087598,
+        32.73973828258149
+      ],
+      "id": "154_1179",
+      "prediction": "examples/154_1179/prediction.png",
+      "rgb": "examples/154_1179/rgb.webp"
+    },
+    {
+      "center": [
+        -117.25663666286883,
+        32.78476927238782
+      ],
+      "id": "154_1180",
+      "prediction": "examples/154_1180/prediction.png",
+      "rgb": "examples/154_1180/rgb.webp"
+    },
+    {
+      "center": [
+        -117.26490991507924,
+        32.80899950690944
+      ],
+      "id": "154_1181",
+      "prediction": "examples/154_1181/prediction.png",
+      "rgb": "examples/154_1181/rgb.webp"
+    },
+    {
+      "center": [
+        -117.28138258098757,
+        32.829747022081804
+      ],
+      "id": "154_1182",
+      "prediction": "examples/154_1182/prediction.png",
+      "rgb": "examples/154_1182/rgb.webp"
+    },
+    {
+      "center": [
+        -117.26503335382995,
+        32.85056609774156
+      ],
+      "id": "154_1183",
+      "prediction": "examples/154_1183/prediction.png",
+      "rgb": "examples/154_1183/rgb.webp"
+    },
+    {
+      "center": [
+        -117.25702584954358,
+        32.91986029296111
+      ],
+      "id": "154_1185",
+      "prediction": "examples/154_1185/prediction.png",
+      "rgb": "examples/154_1185/rgb.webp"
+    },
+    {
+      "center": [
+        -117.26119381695857,
+        32.940634748225555
+      ],
+      "id": "154_1186",
+      "prediction": "examples/154_1186/prediction.png",
+      "rgb": "examples/154_1186/rgb.webp"
+    },
+    {
+      "center": [
+        -117.25716619301751,
+        32.968353791586956
+      ],
+      "id": "154_1187",
+      "prediction": "examples/154_1187/prediction.png",
+      "rgb": "examples/154_1187/rgb.webp"
+    },
+    {
+      "center": [
+        -117.24402300709922,
+        32.67048369636626
+      ],
+      "id": "155_1176",
+      "prediction": "examples/155_1176/prediction.png",
+      "rgb": "examples/155_1176/rgb.webp"
+    },
+    {
+      "center": [
+        -117.223606107925,
+        32.69476966807184
+      ],
+      "id": "155_1177",
+      "prediction": "examples/155_1177/prediction.png",
+      "rgb": "examples/155_1177/rgb.webp"
+    }
+  ],
+  "geography_bundle_sha256": "70ed8256f1ae5d93773ee32bf73c75a34876a447b4915f12b9834facea3a4350",
+  "imagery_dates": [
+    "2016-04-24T00:00:00Z",
+    "2016-05-10T00:00:00Z",
+    "2016-06-29T00:00:00Z",
+    "2016-08-09T00:00:00Z"
+  ],
+  "model": {
+    "architecture": "Lab 8 U-Net \u00b7 4 bands / 4 classes",
+    "checkpoint_sha256": "dc3f0b489ea6e6f8a571cb8e7aaabbca2454ae41e3fe42e5b8c3faad308ec571",
+    "chosen_epoch": 1,
+    "name": "U-Net",
+    "source": "philadelphia",
+    "training": "locally fine-tuned validated"
+  },
+  "name": "San Diego",
+  "period": "2016",
+  "processing": {
+    "completed_blocks": 164,
+    "resolution_m": 1,
+    "tile_count": 3661,
+    "total_blocks": 164
+  },
+  "run_identity": "8eb8d8c5193e8cd0699167616f307f37a4ec59cc8fca90ac0ecc6c0d2ada5eb7",
+  "schema_version": 1,
+  "scope": "2018 administrative city boundary",
+  "sources": [
+    {
+      "label": "USDA NAIP 2016",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "label": "U.S. Census TIGER/Line 2018 administrative boundaries and area water",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+    },
+    {
+      "label": "SanGIS / SANDAG, via City of San Diego Open Data",
+      "url": "https://geo.sandag.org/server/rest/directories/downloads/Council_Districts.geojson"
+    }
+  ],
+  "tiles": {
+    "bounds": [
+      -117.32141707211214,
+      32.512701607464955,
+      -116.8933176981746,
+      33.12275727188572
+    ],
+    "maxzoom": 15,
+    "minzoom": 10,
+    "url": "tiles/{z}/{x}/{y}.png"
+  },
+  "totals": {
+    "district_assignment_pct": 99.84152129417575,
+    "districts": 9,
+    "land_m2": 842602161,
+    "low_vegetation_m2": 231533156,
+    "low_vegetation_pct": 27.478348230820643,
+    "model_water_on_land_m2": 53341166,
+    "observed_land_m2": 842602161,
+    "other_m2": 422718408,
+    "source_coverage_pct": 100.0,
+    "tree_m2": 135009431,
+    "tree_pct": 16.022915350676392,
+    "unobserved_land_m2": 0,
+    "vegetation_m2": 366542587,
+    "vegetation_pct": 43.501263581497035
+  },
+  "unassigned": {
+    "land_m2": 1335345,
+    "low_vegetation_m2": 324146,
+    "model_water_on_land_m2": 119353,
+    "observed_land_m2": 1335345,
+    "other_m2": 740245,
+    "tree_m2": 151601,
+    "urban_expected_land_m2": 888481,
+    "urban_low_m2": 169176,
+    "urban_model_water_on_land_m2": 71569,
+    "urban_observed_land_m2": 888481,
+    "urban_other_m2": 558965,
+    "urban_tree_m2": 88771
+  },
+  "urban": {
+    "definition": "Full-resolution original 2020 Census urban area union clipped to the 2018 municipal geometry; water and unobserved pixels excluded later by each native land-validity mask. Projected polygon areas include water and use each native metre grid.",
+    "mask_sha256": "b021c801651a88529f606f16d4047ea6d72996c595bf801afcbe28f4d4cf73f0",
+    "mask_year": 2020,
+    "urban_expected_land_m2": 662441306,
+    "urban_low_m2": 149650219,
+    "urban_model_water_on_land_m2": 31861955,
+    "urban_observed_land_m2": 662441306,
+    "urban_other_m2": 375220252,
+    "urban_tree_m2": 105708880,
+    "vegetation_pct": 38.54818482590215
+  },
+  "imagery": {
+    "label": "USDA NAIP 2016",
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2016",
+    "dates": [
+      "2016-04-24T00:00:00Z",
+      "2016-08-09T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 49,
+    "source_item_manifest_sha256": "a2747cfb3caeffb0731ef46316d91b30b3a6a956ac23d8920407f59abb67779d",
+    "priority": "Descending item id; first valid pixels match the inference mosaic, which reads items in ascending id and keeps the last valid pixel",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "ca_m_3211601_nw_11_.6_20160424_20161004",
+          "ca_m_3211601_sw_11_.6_20160424_20161004",
+          "ca_m_3211617_se_11_.6_20160424_20161004",
+          "ca_m_3211625_ne_11_.6_20160424_20161004",
+          "ca_m_3211625_nw_11_.6_20160424_20161004",
+          "ca_m_3211625_se_11_.6_20160424_20161004",
+          "ca_m_3211625_sw_11_.6_20160424_20161004",
+          "ca_m_3211706_ne_11_.6_20160629_20161004",
+          "ca_m_3211706_se_11_.6_20160629_20161004",
+          "ca_m_3211707_ne_11_.6_20160629_20161004",
+          "ca_m_3211707_nw_11_.6_20160809_20161004",
+          "ca_m_3211707_se_11_.6_20160629_20161004",
+          "ca_m_3211707_sw_11_.6_20160629_20161004",
+          "ca_m_3211708_ne_11_.6_20160424_20161004",
+          "ca_m_3211708_nw_11_.6_20160629_20161004",
+          "ca_m_3211708_se_11_.6_20160424_20161004",
+          "ca_m_3211708_sw_11_.6_20160629_20161004",
+          "ca_m_3211714_ne_11_.6_20160809_20161004",
+          "ca_m_3211714_se_11_.6_20160809_20161004",
+          "ca_m_3211715_ne_11_.6_20160629_20161004",
+          "ca_m_3211715_nw_11_.6_20160629_20161004",
+          "ca_m_3211715_se_11_.6_20160629_20161004",
+          "ca_m_3211715_sw_11_.6_20160629_20161004",
+          "ca_m_3211716_ne_11_.6_20160424_20161004",
+          "ca_m_3211716_nw_11_.6_20160629_20161004",
+          "ca_m_3211716_se_11_.6_20160424_20161004",
+          "ca_m_3211716_sw_11_.6_20160629_20161004",
+          "ca_m_3211722_ne_11_.6_20160809_20161004",
+          "ca_m_3211722_se_11_.6_20160809_20161004",
+          "ca_m_3211723_ne_11_.6_20160629_20161004",
+          "ca_m_3211723_nw_11_.6_20160629_20161004",
+          "ca_m_3211723_se_11_.6_20160629_20161004",
+          "ca_m_3211723_sw_11_.6_20160629_20161004",
+          "ca_m_3211724_ne_11_.6_20160424_20161004",
+          "ca_m_3211724_nw_11_.6_20160629_20161004",
+          "ca_m_3211724_se_11_.6_20160424_20161004",
+          "ca_m_3211724_sw_11_.6_20160629_20161004",
+          "ca_m_3211731_ne_11_.6_20160629_20161004",
+          "ca_m_3211732_ne_11_.6_20160424_20161004",
+          "ca_m_3211732_nw_11_.6_20160809_20161004",
+          "ca_m_3211732_se_11_.6_20160424_20161004",
+          "ca_m_3211732_sw_11_.6_20160809_20161004",
+          "ca_m_3311657_ne_11_.6_20160424_20161004",
+          "ca_m_3311657_nw_11_.6_20160424_20161004",
+          "ca_m_3311763_se_11_.6_20160629_20161004",
+          "ca_m_3311764_ne_11_.6_20160424_20161004",
+          "ca_m_3311764_nw_11_.6_20160510_20161004",
+          "ca_m_3311764_se_11_.6_20160424_20161004",
+          "ca_m_3311764_sw_11_.6_20160629_20161004"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/vegetation_expansion_2026-11-30/geography/san-diego/naip_items.json (pinned run input, sorted item ids)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id. No expiring search URL is stored."
+    }
+  }
+}

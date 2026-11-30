@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "city": "san-francisco",
+  "name": "San Francisco",
+  "period": "2018",
+  "scope": "2018 administrative city boundary",
+  "model": {
+    "name": "U-Net",
+    "architecture": "Lab 8 U-Net \u00b7 4 bands / 4 classes",
+    "checkpoint_sha256": "2c0de16667c697f3354583631f859cda4e2e68c03521069c6090f07361b63358",
+    "training": "Own pretrained U-Net selected on local validation points, then fine-tuned on SF NAIP 2018; sparse Codex-interpreted points, not user-reviewed."
+  },
+  "totals": {
+    "land_m2": 121285637,
+    "observed_land_m2": 121285637,
+    "tree_m2": 24857822,
+    "low_vegetation_m2": 8871811,
+    "vegetation_m2": 33729633,
+    "tree_pct": 20.495272659531814,
+    "low_vegetation_pct": 7.314807605784352,
+    "vegetation_pct": 27.810080265316163,
+    "source_coverage_pct": 100.0,
+    "districts": 11,
+    "district_assignment_pct": 99.4732550235936
+  },
+  "tiles": {
+    "url": "tiles/{z}/{x}/{y}.png",
+    "minzoom": 10,
+    "maxzoom": 15,
+    "bounds": [
+      -123.20139710770472,
+      37.63550562706899,
+      -122.25744304099788,
+      37.942397359496454
+    ]
+  },
+  "denominator": "Observed NAIP pixels inside 2018 city limits, excluding independent 2018 TIGER area-water polygons.",
+  "sources": [
+    {
+      "label": "USDA NAIP 2018",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "label": "2018 Census TIGER/Line boundaries and water",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+    },
+    {
+      "label": "SF Supervisorial districts",
+      "url": "https://data.sf.gov/Geographic-Locations-and-Boundaries/Supervisor-Districts-2022-/f2zs-jevy"
+    }
+  ],
+  "examples": [
+    {
+      "id": "159_1360",
+      "rgb": "examples/159_1360/rgb.webp",
+      "prediction": "examples/159_1360/prediction.png",
+      "center": [
+        -123.0984629753523,
+        37.767574482938926
+      ]
+    },
+    {
+      "id": "161_1359",
+      "rgb": "examples/161_1359/rgb.webp",
+      "prediction": "examples/161_1359/prediction.png",
+      "center": [
+        -123.0330447607152,
+        37.72607775122801
+      ]
+    },
+    {
+      "id": "162_1357",
+      "rgb": "examples/162_1357/rgb.webp",
+      "prediction": "examples/162_1357/prediction.png",
+      "center": [
+        -123.00254072296829,
+        37.691471102412756
+      ]
+    },
+    {
+      "id": "162_1358",
+      "rgb": "examples/162_1358/rgb.webp",
+      "prediction": "examples/162_1358/prediction.png",
+      "center": [
+        -123.00689688919798,
+        37.6983931949222
+      ]
+    },
+    {
+      "id": "176_1358",
+      "rgb": "examples/176_1358/rgb.webp",
+      "prediction": "examples/176_1358/prediction.png",
+      "center": [
+        -122.50585848253141,
+        37.71466350925497
+      ]
+    },
+    {
+      "id": "176_1359",
+      "rgb": "examples/176_1359/rgb.webp",
+      "prediction": "examples/176_1359/prediction.png",
+      "center": [
+        -122.50572049720762,
+        37.73542942884944
+      ]
+    },
+    {
+      "id": "176_1360",
+      "rgb": "examples/176_1360/rgb.webp",
+      "prediction": "examples/176_1360/prediction.png",
+      "center": [
+        -122.50989585843263,
+        37.763135417935686
+      ]
+    },
+    {
+      "id": "176_1361",
+      "rgb": "examples/176_1361/rgb.webp",
+      "prediction": "examples/176_1361/prediction.png",
+      "center": [
+        -122.514142202918,
+        37.78045828486672
+      ]
+    },
+    {
+      "id": "177_1358",
+      "rgb": "examples/177_1358/rgb.webp",
+      "prediction": "examples/177_1358/prediction.png",
+      "center": [
+        -122.50152495100359,
+        37.71118417731405
+      ]
+    },
+    {
+      "id": "177_1359",
+      "rgb": "examples/177_1359/rgb.webp",
+      "prediction": "examples/177_1359/prediction.png",
+      "center": [
+        -122.50138577304352,
+        37.73195009555028
+      ]
+    },
+    {
+      "id": "177_1360",
+      "rgb": "examples/177_1360/rgb.webp",
+      "prediction": "examples/177_1360/prediction.png",
+      "center": [
+        -122.50119997996065,
+        37.75963787176373
+      ]
+    },
+    {
+      "id": "177_1361",
+      "rgb": "examples/177_1361/rgb.webp",
+      "prediction": "examples/177_1361/prediction.png",
+      "center": [
+        -122.47048717873746,
+        37.7871922797144
+      ]
+    }
+  ],
+  "processing": {
+    "completed_blocks": 98,
+    "total_blocks": 98,
+    "resolution_m": 1,
+    "tile_count": 4236
+  },
+  "evaluation_scope": "Spatially held-out assistant-interpreted NAIP points, not an official raster or user-reviewed reference. Uncertain points excluded; metrics refer only to these points.",
+  "imagery_dates": [
+    "2018-07-23T00:00:00Z",
+    "2018-08-02T00:00:00Z",
+    "2018-08-04T00:00:00Z"
+  ],
+  "evaluation": {
+    "mean_iou": 0.8014705882352942,
+    "vegetation_iou": 0.8,
+    "class_iou": {
+      "Other land": 0.8611111111111112,
+      "Tree canopy": 0.7058823529411765,
+      "Grass / shrub": 0.75
+    },
+    "test_sites": 4,
+    "test_patches": 16,
+    "scope": "Spatially held-out assistant-interpreted NAIP points, not an official raster or user-reviewed reference. Uncertain points excluded; metrics refer only to these points.",
+    "reference_kind": "interpreted_points",
+    "test_points": 60,
+    "annotation_source": "Codex visual interpretation of NAIP RGB; no U-Net predictions shown",
+    "annotation_status": "Not reviewed by the user",
+    "land_mean_iou": 0.772331154684096
+  },
+  "division": {
+    "kind": "supervisorial_districts",
+    "label": "Supervisorial districts",
+    "features": "districts.geojson",
+    "csv": "districts.csv",
+    "official_count": 11,
+    "boundary_vintage": "2022 redistricting boundaries",
+    "study_scope": "Previously confirmed 2018 municipal scope",
+    "sources": [
+      {
+        "label": "SF Supervisorial districts",
+        "url": "https://data.sf.gov/Geographic-Locations-and-Boundaries/Supervisor-Districts-2022-/f2zs-jevy",
+        "path": "outputs/multicity_2026-11-29/district_sources/sf-districts-raw.geojson",
+        "sha256": "c148d5daac8855976c6fa29ff296cc7f02ada3b51fbeae55d127c12aad1ccca5"
+      }
+    ],
+    "overlap_m2": 1.1920928955078125e-07,
+    "geometry_sha256": "f5d743b108526b783b26d8cb2b260f2e7b20a0a608cb422afede785033986d1e",
+    "rule": "Native raster pixel centers assigned to official district polygons clipped to the study city. Sorted district id, last polygon wins source overlaps. Unassigned pixels are tracked separately and retained in city totals.",
+    "unassigned_vector_land_m2": 638939.2746705317,
+    "unassigned_area_definition": "Vector overlay estimate; native raster counts are reported separately in summary.unassigned"
+  },
+  "unassigned": {
+    "land_m2": 638866,
+    "observed_land_m2": 638866,
+    "tree_m2": 42179,
+    "low_vegetation_m2": 15981,
+    "other_m2": 208916,
+    "model_water_on_land_m2": 371790
+  },
+  "aggregation": "Native 1 m class pixels counted inside official district boundaries; unassigned study pixels remain in citywide totals.",
+  "imagery": {
+    "label": "USDA NAIP 2018",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "ca_m_3712205_se_10_060_20180723_20190209",
+          "ca_m_3712206_sw_10_060_20180723_20190210",
+          "ca_m_3712212_ne_10_060_20180804_20190210",
+          "ca_m_3712212_nw_10_060_20180804_20190210",
+          "ca_m_3712212_se_10_060_20180804_20190209",
+          "ca_m_3712213_ne_10_060_20180804_20190209",
+          "ca_m_3712213_nw_10_060_20180804_20190209",
+          "ca_m_3712213_se_10_060_20180804_20190209",
+          "ca_m_3712213_sw_10_060_20180804_20190209",
+          "ca_m_3712214_nw_10_060_20180723_20190209",
+          "ca_m_3712214_se_10_060_20180723_20190209",
+          "ca_m_3712214_sw_10_060_20180723_20190209",
+          "ca_m_3712217_nw_10_060_20180802_20190210",
+          "ca_m_3712220_ne_10_060_20180804_20190210",
+          "ca_m_3712221_ne_10_060_20180804_20190210",
+          "ca_m_3712221_nw_10_060_20180804_20190210",
+          "ca_m_3712222_ne_10_060_20180723_20190210",
+          "ca_m_3712222_nw_10_060_20180723_20190209",
+          "ca_m_3712316_sw_10_060_20180802_20190209",
+          "ca_m_3712324_ne_10_060_20180802_20190210"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/multicity_2026-11-29/san-francisco/historical_basemap.json (query)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id (first valid pixel matches the native inference priority). No expiring search URL is stored."
+    },
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2018",
+    "dates": [
+      "2018-07-23T00:00:00Z",
+      "2018-08-04T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 20,
+    "source_item_manifest_sha256": "a0db7b81c3fe8b86885e799e6f3516a48cf9dad02c7cdf0c3ecf222b43f37872",
+    "priority": "Descending item id; first valid pixels match the native inference item priority",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "city": "san-francisco",
+  "checkpoint_sha256": "2c0de16667c697f3354583631f859cda4e2e68c03521069c6090f07361b63358",
+  "selection_sha256": "24a2115789c7e003f47509aa7c4e50216006d84d5ca5e698c2bd2bd08b52bd6e",
+  "test_sites": 4,
+  "test_patches": 16,
+  "test_points": 60,
+  "metrics": {
+    "confusion_matrix": [
+      [
+        31,
+        3,
+        0,
+        1
+      ],
+      [
+        1,
+        12,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        8
+      ]
+    ],
+    "accuracy": 0.9,
+    "mean_iou": 0.8014705882352942,
+    "class_iou": {
+      "Other land": 0.8611111111111112,
+      "Tree canopy": 0.7058823529411765,
+      "Grass / shrub": 0.75,
+      "Water": 0.8888888888888888
+    },
+    "class_f1": {
+      "Other land": 0.9253731343283582,
+      "Tree canopy": 0.8275862068965517,
+      "Grass / shrub": 0.8571428571428571,
+      "Water": 0.9411764705882353
+    },
+    "vegetation_iou": 0.8,
+    "vegetation_f1": 0.8888888888888888,
+    "valid_pixels": 60,
+    "land_mean_iou": 0.772331154684096
+  },
+  "annotation_source": "Codex visual interpretation of NAIP RGB; no U-Net predictions shown",
+  "annotation_status": "assistant_interpreted_not_user_reviewed",
+  "scope": "Spatially held-out assistant-interpreted NAIP points, not an official raster or user-reviewed reference. Uncertain points excluded; metrics refer only to these points."
+}

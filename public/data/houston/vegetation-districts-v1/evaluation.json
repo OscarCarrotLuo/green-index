@@ -1,0 +1,673 @@
+{
+  "city": "houston",
+  "checkpoint_sha256": "c391d5b980174ef5a1b5a321fd33aa4647fb32341594b3986749d6ec0f4c7539",
+  "selection_sha256": "8a55b08cb8c9b8ed2f3d4a02aeeb270f962561b2ad5f1b6119285b7fbb283e55",
+  "frozen_utc": "2026-11-30T19:28:02.980306+00:00",
+  "test_sites": 8,
+  "test_patches": 8,
+  "metrics": {
+    "confusion_matrix": [
+      [
+        42,
+        0,
+        6,
+        0
+      ],
+      [
+        3,
+        44,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "accuracy": 0.8738738738738738,
+    "mean_iou": 0.7801093514328808,
+    "class_iou": {
+      "Other land": 0.8076923076923077,
+      "Tree canopy": 0.8627450980392157,
+      "Grass / shrub": 0.45,
+      "Water": 1.0
+    },
+    "class_f1": {
+      "Other land": 0.8936170212765957,
+      "Tree canopy": 0.9263157894736842,
+      "Grass / shrub": 0.6206896551724138,
+      "Water": 1.0
+    },
+    "vegetation_iou": 0.8507462686567164,
+    "vegetation_f1": 0.9193548387096774,
+    "valid_pixels": 111,
+    "reference_pixels_by_class": {
+      "Other land": 48,
+      "Tree canopy": 47,
+      "Grass / shrub": 14,
+      "Water": 2
+    },
+    "land_mean_iou": 0.7068124685771745,
+    "reference_absent_classes": []
+  },
+  "reference": {
+    "kind": "interpreted_points",
+    "annotator": "Codex direct prediction-blind visual interpretation of native NAIP worksheets",
+    "annotation_status": "assistant_interpreted_not_user_reviewed",
+    "scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+    "official_source_review": "H-GAC's region-wide land cover and its Rice 2017 map use 30 m cells. The Texas A&M urban product maps canopy only. The local four-class reference is a direct 2018 NAIP interpretation at the frozen point centres. Wetland texture, heavy shadow and edges that could not be resolved were ignored.",
+    "explicit_train_polygons": 10
+  },
+  "reference_kind": "interpreted_points",
+  "scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+  "source_test": {
+    "confusion_matrix": [
+      [
+        41,
+        4,
+        3,
+        0
+      ],
+      [
+        0,
+        47,
+        0,
+        0
+      ],
+      [
+        1,
+        8,
+        5,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "accuracy": 0.8558558558558559,
+    "mean_iou": 0.731865627606975,
+    "class_iou": {
+      "Other land": 0.8367346938775511,
+      "Tree canopy": 0.7966101694915254,
+      "Grass / shrub": 0.29411764705882354,
+      "Water": 1.0
+    },
+    "class_f1": {
+      "Other land": 0.9111111111111111,
+      "Tree canopy": 0.8867924528301887,
+      "Grass / shrub": 0.45454545454545453,
+      "Water": 1.0
+    },
+    "vegetation_iou": 0.8823529411764706,
+    "vegetation_f1": 0.9375,
+    "valid_pixels": 111,
+    "reference_pixels_by_class": {
+      "Other land": 48,
+      "Tree canopy": 47,
+      "Grass / shrub": 14,
+      "Water": 2
+    },
+    "land_mean_iou": 0.6424875034759666,
+    "reference_absent_classes": []
+  },
+  "best_adapted_test": {
+    "confusion_matrix": [
+      [
+        42,
+        0,
+        6,
+        0
+      ],
+      [
+        3,
+        44,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "accuracy": 0.8738738738738738,
+    "mean_iou": 0.7801093514328808,
+    "class_iou": {
+      "Other land": 0.8076923076923077,
+      "Tree canopy": 0.8627450980392157,
+      "Grass / shrub": 0.45,
+      "Water": 1.0
+    },
+    "class_f1": {
+      "Other land": 0.8936170212765957,
+      "Tree canopy": 0.9263157894736842,
+      "Grass / shrub": 0.6206896551724138,
+      "Water": 1.0
+    },
+    "vegetation_iou": 0.8507462686567164,
+    "vegetation_f1": 0.9193548387096774,
+    "valid_pixels": 111,
+    "reference_pixels_by_class": {
+      "Other land": 48,
+      "Tree canopy": 47,
+      "Grass / shrub": 14,
+      "Water": 2
+    },
+    "land_mean_iou": 0.7068124685771745,
+    "reference_absent_classes": []
+  },
+  "source_site_confusions": [
+    {
+      "site": "houston_279936_3306752",
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "houston_285056_3277312",
+      "confusion": [
+        [
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "houston_279808_3303552",
+      "confusion": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "houston_278016_3294336",
+      "confusion": [
+        [
+          12,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "houston_274688_3302784",
+      "confusion": [
+        [
+          4,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "houston_260608_3279872",
+      "confusion": [
+        [
+          7,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "houston_297216_3327488",
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "site": "houston_254336_3290240",
+      "confusion": [
+        [
+          14,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "adapted_site_confusions": [
+    {
+      "site": "houston_279936_3306752",
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "houston_285056_3277312",
+      "confusion": [
+        [
+          3,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "houston_279808_3303552",
+      "confusion": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "houston_278016_3294336",
+      "confusion": [
+        [
+          12,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "houston_274688_3302784",
+      "confusion": [
+        [
+          4,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "houston_260608_3279872",
+      "confusion": [
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "houston_297216_3327488",
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "site": "houston_254336_3290240",
+      "confusion": [
+        [
+          14,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "chosen_epoch": 1,
+  "failure_examples": [
+    {
+      "site": "houston_279808_3303552",
+      "core_xy": [
+        336,
+        240
+      ],
+      "reference": "Grass / shrub",
+      "predicted": "Tree canopy",
+      "file": "failure_houston_279808_3303552.png",
+      "sha256": "1f37d021fc264acfdbd2e618db69b0e14b26d8b093b721d3087e9ca02e2056a1"
+    },
+    {
+      "site": "houston_285056_3277312",
+      "core_xy": [
+        48,
+        144
+      ],
+      "reference": "Tree canopy",
+      "predicted": "Other land",
+      "file": "failure_houston_285056_3277312.png",
+      "sha256": "7fcbf62ca018c185c9424f54de89f92e084afa8dbc3636b993db780deb41f26b"
+    }
+  ],
+  "test_points": 111,
+  "annotation_source": "Codex direct prediction-blind visual interpretation of native NAIP worksheets",
+  "annotation_status": "assistant_interpreted_not_user_reviewed"
+}

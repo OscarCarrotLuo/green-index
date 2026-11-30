@@ -49,7 +49,7 @@ export function SolarTooltip({s,properties,kind}:{s:SolarState;properties:Record
 
 export function SolarLegend({s,zoomed}:{s:SolarState;zoomed:boolean}){
  if(!s.summary)return null;
- return <div className="phl-legend glass">
+ return <div className="phl-legend">
   <p>{s.showPV?(s.ready?'PV prediction':`${RAW} · PV`):'Imagery'} · {s.summary.period}</p>
   <div className="phl-legend-classes">
    {s.showPV&&<span><i style={{background:s.pvColor}}/>{s.ready?'PV prediction':'Raw PV'}</span>}
@@ -60,12 +60,13 @@ export function SolarLegend({s,zoomed}:{s:SolarState;zoomed:boolean}){
  </div>;
 }
 
-export function SolarPanel({s,onArea,onData}:{s:SolarState;onArea:(id:string)=>void;onData:()=>void}){
+export function SolarPanel({s,legend,onArea,onData}:{s:SolarState;legend?:React.ReactNode;onArea:(id:string)=>void;onData:()=>void}){
  if(!s.summary||!s.areas)return <div className="phl-empty" role="status">{s.error||'Loading solar results…'}{s.error&&<button className="veg-action" onClick={()=>s.setRetry(n=>n+1)}>Try again</button>}</div>;
  const sum=s.summary,a=s.area,t=a??sum.totals,layers:Record<Layer,string>={imagery:'Imagery',roofs:'Roofs',pv:s.ready?'PV prediction':'Raw PV'};
  return <>
   <header className="veg-head"><h2>Rooftop solar</h2><p>PV share of observed roof · {sum.period}</p></header>
   <Segmented label="Map" value={s.layer} options={layers} onChange={s.setLayer}/>
+  {legend}
   <section className="veg-figure" aria-live="polite">
    <div className="veg-figure-top"><div><b>{a?a.name:'Trial areas'}</b><span>{a?`${fmt(a.area_km2,2)} km² · ${fmt(a.buildings)} roofs observed`:`${fmt(sum.totals.areas)} areas · ${fmt(sum.totals.mapped_km2,2)} km² mapped`}</span></div>{a&&<button aria-label="Back to all trial areas" onClick={()=>onArea('')}><X size={16}/></button>}</div>
    {s.ready?<><strong>{coverage(t.coverage)}<small>of observed roof</small></strong><p>PV {m2(t.pv_m2)} of {m2(t.roof_m2)} observed roof</p></>

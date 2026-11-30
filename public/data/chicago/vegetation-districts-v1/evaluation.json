@@ -1,0 +1,71 @@
+{
+  "city": "chicago",
+  "checkpoint_sha256": "0f8c4e8e51b2fcded43a8ed8b7f888b195bb36097548e148f48226788f552655",
+  "selection_sha256": "76b2e18a16e8eec0653346cd6e2018b3b68c0aa64865c496e8d5c094585b735d",
+  "test_sites": 16,
+  "test_patches": 64,
+  "metrics": {
+    "confusion_matrix": [
+      [
+        2371064,
+        126665,
+        188549,
+        2798
+      ],
+      [
+        113041,
+        562614,
+        44145,
+        858
+      ],
+      [
+        181700,
+        127054,
+        286376,
+        1652
+      ],
+      [
+        10242,
+        262,
+        438,
+        60043
+      ]
+    ],
+    "accuracy": 0.8044380614498929,
+    "mean_iou": 0.6253122775259181,
+    "class_iou": {
+      "Other land": 0.7919229380583348,
+      "Tree canopy": 0.5772537318945784,
+      "Grass / shrub": 0.34506707923953567,
+      "Water": 0.7870053609112239
+    },
+    "class_f1": {
+      "Other land": 0.8838805745926048,
+      "Tree canopy": 0.7319732015484764,
+      "Grass / shrub": 0.5130853093730124,
+      "Water": 0.8808091773266049
+    },
+    "vegetation_iou": 0.6245976071323179,
+    "vegetation_f1": 0.7689259228133857,
+    "valid_pixels": 4077501
+  },
+  "reference": {
+    "url": "https://maps.fieldmuseum.org/gis/rest/services/Chicago_Wilderness/landcover_chicagoregional_mosaic_tif/ImageServer",
+    "label": "Chicago regional land cover, UVM / Morton Arboretum / USFS, 2017 LiDAR",
+    "years": "2017",
+    "mapping": {
+      "1": 1,
+      "2": 2,
+      "3": 0,
+      "4": 3,
+      "5": 0,
+      "6": 0,
+      "7": 0
+    },
+    "diagnostic": [
+      -87.63,
+      41.88
+    ]
+  },
+  "scope": "Spatially held-out agreement with the local reference product. Test sites do not enter training or checkpoint selection."
+}

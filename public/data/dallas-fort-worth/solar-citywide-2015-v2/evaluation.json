@@ -1,0 +1,49 @@
+{
+ "source": {
+  "path": "outputs/multicity_2026-11-29/remote_5070/windows_evidence/DFW_TEST_RESULT.json",
+  "sha256": "d8185a4c894360878d77a37a19aee1811e27149d12914ad92afd381242c29e19",
+  "key": "native_metric",
+  "experiment_id": "solar-target-local-58af77de4cae11288bb541f5",
+  "status": "tested_once_at_frozen_selection",
+  "finished_utc": "2026-11-30T05:57:12+00:00",
+  "selection": {
+   "path": "results/dallas-fort-worth/selection_before_test.json",
+   "sha256": "74a8d20a010377ed056ebf2dc9db62999f4a5e5a44217b551de665cc5d703c48"
+  }
+ },
+ "metric": {
+  "recipe": "bilinear1024_pool2",
+  "threshold": 0.77,
+  "iou": 0.5963917525773196,
+  "precision": 0.8930914704747202,
+  "recall": 0.6422425756314183,
+  "dice": 0.7471746851792057,
+  "pixel_accuracy": 0.9995574225203261,
+  "pv_area_bias_fraction": -0.28087704690535664,
+  "tp": 4628,
+  "fp": 554,
+  "fn": 2578,
+  "tn": 7068967,
+  "sites": 12,
+  "scorable_sites": 12,
+  "fully_ignored_sites": 0,
+  "positive_sites": 5,
+  "negative_sites": 7,
+  "active_sites": 6,
+  "macro_active_site_iou": 0.379946084999446,
+  "macro_positive_site_iou": 0.4559353019993352,
+  "false_positive_negative_sites": 1,
+  "negative_site_fpr": 0.14285714285714285,
+  "valid_pixels": 7076727,
+  "reference_pv_pixels": 7206,
+  "predicted_pv_pixels": 5182,
+  "reference_pv_m2": 648.54,
+  "predicted_pv_m2": 466.38,
+  "pv_area_bias_m2": -182.16,
+  "negative_site_detection_area_m2": 1.0,
+  "pixel_area_m2": 0.09
+ },
+ "reference": "AI image-interpreted PV polygons on 12 held-out DFW sites; not user-confirmed field observations",
+ "scope": "Scored once with the frozen epoch-3 model and 0.77 threshold after validation selection. Diagnostic image interpretation, not a citywide accuracy estimate.",
+ "test_used_for_selection": false
+}

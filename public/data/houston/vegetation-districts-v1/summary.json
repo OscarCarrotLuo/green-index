@@ -1,0 +1,439 @@
+{
+  "aggregation": "Disjoint native 1 m pixel centres. Official district counts plus unassigned reproduce city values.",
+  "city": "houston",
+  "denominator": "Observed 1 m municipal land after independent 2018 TIGER area-water exclusion. A prediction of water on observed land stays in the denominator.",
+  "division": {
+    "assigned_fraction_of_2018_city_land": 0.9970289418305094,
+    "boundary_vintage": "2024\u20132028 Houston council district maps",
+    "csv": "districts.csv",
+    "features": "districts.geojson",
+    "geometry_sha256": "019648d9481fbdb71e45276188c3d607587bd9e48b2d4a7b4fb84552aab71ab1",
+    "ids": [
+      "houston-a",
+      "houston-b",
+      "houston-c",
+      "houston-d",
+      "houston-e",
+      "houston-f",
+      "houston-g",
+      "houston-h",
+      "houston-i",
+      "houston-j",
+      "houston-k"
+    ],
+    "kind": "council_districts",
+    "label": "Council districts",
+    "official_count": 11,
+    "overlap_m2": 22606.962682724,
+    "rule": "Pixel centres in official districts clipped to the municipality. Last sorted district ID wins overlaps. Unassigned pixels stay in city totals; at-large representatives have no geographic polygon.",
+    "source": {
+      "layer_metadata_sha256": "b9bd55ba9a660f8156bd0c0f464bacfa7a8df98a3feebcb8688731edcd75a66f",
+      "official_landing_page": "https://www.houstontx.gov/council/maps",
+      "published_layer_name": "City Council Districts",
+      "publisher": "City of Houston GIS",
+      "query": {
+        "f": "geojson",
+        "outFields": "DISTRICT",
+        "outSR": "4326",
+        "returnGeometry": "true",
+        "where": "1=1"
+      },
+      "raw_bytes": 7173196,
+      "raw_feature_count": 11,
+      "raw_sha256": "82f7cae3ab0332cb632acfd088c241b6efccc508fc944609669a1a3913224d56",
+      "retrieved_utc": "2026-11-30T18:51:44+00:00",
+      "server_last_edit": 1779890795926,
+      "url": "https://services.arcgis.com/NummVBqZSIJKUeVR/arcgis/rest/services/Houston_Council_Districts_view/FeatureServer/2",
+      "vintage": "2024\u20132028 Houston council district maps"
+    },
+    "sources": [
+      {
+        "label": "City of Houston GIS",
+        "landing_page": "https://www.houstontx.gov/council/maps",
+        "sha256": "82f7cae3ab0332cb632acfd088c241b6efccc508fc944609669a1a3913224d56",
+        "url": "https://services.arcgis.com/NummVBqZSIJKUeVR/arcgis/rest/services/Houston_Council_Districts_view/FeatureServer/2"
+      }
+    ],
+    "study_scope": "2018 Census municipal limits",
+    "unassigned_vector_land_m2": 4903956.302952834
+  },
+  "evaluation": {
+    "annotation_source": "Codex direct prediction-blind visual interpretation of native NAIP worksheets",
+    "annotation_status": "assistant_interpreted_not_user_reviewed",
+    "class_iou": {
+      "Grass / shrub": 0.45,
+      "Other land": 0.8076923076923077,
+      "Tree canopy": 0.8627450980392157,
+      "Water": 1.0
+    },
+    "land_mean_iou": 0.7068124685771745,
+    "mean_iou": 0.7801093514328808,
+    "reference_kind": "interpreted_points",
+    "scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+    "test_patches": 8,
+    "test_points": 111,
+    "test_sites": 8,
+    "vegetation_iou": 0.8507462686567164
+  },
+  "evaluation_scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+  "examples": [
+    {
+      "center": [
+        -95.90296904583579,
+        30.095540054000235
+      ],
+      "id": "71_1084",
+      "prediction": "examples/71_1084/prediction.png",
+      "rgb": "examples/71_1084/rgb.webp"
+    },
+    {
+      "center": [
+        -95.91113225974779,
+        30.10228562136548
+      ],
+      "id": "71_1085",
+      "prediction": "examples/71_1085/prediction.png",
+      "rgb": "examples/71_1085/rgb.webp"
+    },
+    {
+      "center": [
+        -95.86932849549162,
+        30.033941304849773
+      ],
+      "id": "72_1082",
+      "prediction": "examples/72_1082/prediction.png",
+      "rgb": "examples/72_1082/rgb.webp"
+    },
+    {
+      "center": [
+        -95.87390613536805,
+        30.05462073779503
+      ],
+      "id": "72_1083",
+      "prediction": "examples/72_1083/prediction.png",
+      "rgb": "examples/72_1083/rgb.webp"
+    },
+    {
+      "center": [
+        -95.88266628807405,
+        30.0821345734345
+      ],
+      "id": "72_1084",
+      "prediction": "examples/72_1084/prediction.png",
+      "rgb": "examples/72_1084/rgb.webp"
+    },
+    {
+      "center": [
+        -95.8359429013473,
+        29.69871923536864
+      ],
+      "id": "73_1070",
+      "prediction": "examples/73_1070/prediction.png",
+      "rgb": "examples/73_1070/rgb.webp"
+    },
+    {
+      "center": [
+        -95.82453366455906,
+        29.716280448357253
+      ],
+      "id": "73_1071",
+      "prediction": "examples/73_1071/prediction.png",
+      "rgb": "examples/73_1071/rgb.webp"
+    },
+    {
+      "center": [
+        -95.84128602084083,
+        30.0276238320454
+      ],
+      "id": "73_1082",
+      "prediction": "examples/73_1082/prediction.png",
+      "rgb": "examples/73_1082/rgb.webp"
+    },
+    {
+      "center": [
+        -95.81167265600781,
+        29.681919688791783
+      ],
+      "id": "74_1069",
+      "prediction": "examples/74_1069/prediction.png",
+      "rgb": "examples/74_1069/rgb.webp"
+    },
+    {
+      "center": [
+        -95.80026065982656,
+        29.699478998909793
+      ],
+      "id": "74_1070",
+      "prediction": "examples/74_1070/prediction.png",
+      "rgb": "examples/74_1070/rgb.webp"
+    },
+    {
+      "center": [
+        -95.81669965540999,
+        29.719910916973937
+      ],
+      "id": "74_1071",
+      "prediction": "examples/74_1071/prediction.png",
+      "rgb": "examples/74_1071/rgb.webp"
+    },
+    {
+      "center": [
+        -95.79773697016819,
+        29.75148457981473
+      ],
+      "id": "74_1072",
+      "prediction": "examples/74_1072/prediction.png",
+      "rgb": "examples/74_1072/rgb.webp"
+    }
+  ],
+  "geography_bundle_sha256": "1d236293f73f06c8b8da7d68260887bb8e45ca5af9a3008060aab00bfbed3df3",
+  "imagery_dates": [
+    "2018-11-20T00:00:00Z",
+    "2018-11-26T00:00:00Z",
+    "2018-12-04T00:00:00Z",
+    "2018-12-10T00:00:00Z"
+  ],
+  "model": {
+    "architecture": "Lab 8 U-Net \u00b7 4 bands / 4 classes",
+    "checkpoint_sha256": "c391d5b980174ef5a1b5a321fd33aa4647fb32341594b3986749d6ec0f4c7539",
+    "chosen_epoch": 1,
+    "name": "U-Net",
+    "source": "philadelphia",
+    "training": "locally fine-tuned validated"
+  },
+  "name": "Houston",
+  "period": "2018",
+  "processing": {
+    "completed_blocks": 399,
+    "resolution_m": 1,
+    "tile_count": 8369,
+    "total_blocks": 399
+  },
+  "run_identity": "b97dec80c5ea2dfcd1d02adbadd061fc6ba20623d0152ff68208738e3935a5c3",
+  "schema_version": 1,
+  "scope": "2018 administrative city boundary",
+  "sources": [
+    {
+      "label": "USDA NAIP 2018",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "label": "U.S. Census TIGER/Line 2018 administrative boundaries and area water",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+    },
+    {
+      "label": "City of Houston GIS",
+      "url": "https://services.arcgis.com/NummVBqZSIJKUeVR/arcgis/rest/services/Houston_Council_Districts_view/FeatureServer/2"
+    }
+  ],
+  "tiles": {
+    "bounds": [
+      -95.92654434666089,
+      29.487638926813645,
+      -94.98899727414626,
+      30.169527142688608
+    ],
+    "maxzoom": 15,
+    "minzoom": 10,
+    "url": "tiles/{z}/{x}/{y}.png"
+  },
+  "totals": {
+    "district_assignment_pct": 99.70285676300706,
+    "districts": 11,
+    "land_m2": 1650576015,
+    "low_vegetation_m2": 346115880,
+    "low_vegetation_pct": 20.969399582605714,
+    "model_water_on_land_m2": 37112907,
+    "observed_land_m2": 1650576015,
+    "other_m2": 618790566,
+    "source_coverage_pct": 100.0,
+    "tree_m2": 648556662,
+    "tree_pct": 39.29274726556596,
+    "unobserved_land_m2": 0,
+    "vegetation_m2": 994672542,
+    "vegetation_pct": 60.26214684817167
+  },
+  "unassigned": {
+    "land_m2": 4904575,
+    "low_vegetation_m2": 1321197,
+    "model_water_on_land_m2": 57543,
+    "observed_land_m2": 4904575,
+    "other_m2": 2321474,
+    "tree_m2": 1204361,
+    "urban_expected_land_m2": 4611530,
+    "urban_low_m2": 1254085,
+    "urban_model_water_on_land_m2": 52731,
+    "urban_observed_land_m2": 4611530,
+    "urban_other_m2": 2249696,
+    "urban_tree_m2": 1055018
+  },
+  "urban": {
+    "definition": "Full-resolution original 2020 Census urban area union clipped to the 2018 municipal geometry; water and unobserved pixels excluded later by each native land-validity mask. Projected polygon areas include water and use each native metre grid.",
+    "mask_sha256": "f0e15416ea3bfca4799b2e074ecdbfc2d6bf9e19b4c42c24eb077078bdd475dc",
+    "mask_year": 2020,
+    "urban_expected_land_m2": 1494836892,
+    "urban_low_m2": 311679357,
+    "urban_model_water_on_land_m2": 33030011,
+    "urban_observed_land_m2": 1494836892,
+    "urban_other_m2": 613881721,
+    "urban_tree_m2": 536245803,
+    "vegetation_pct": 56.723590683230206
+  },
+  "imagery": {
+    "label": "USDA NAIP 2018",
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2018",
+    "dates": [
+      "2018-11-20T00:00:00Z",
+      "2018-12-10T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 116,
+    "source_item_manifest_sha256": "d4274d1ab0be128fb01ca8dff4323e0fccd678b88cc9717d75cf493344f17ea0",
+    "priority": "Descending item id; first valid pixels match the inference mosaic, which reads items in ascending id and keeps the last valid pixel",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "tx_m_2909502_ne_15_060_20181204_20190503",
+          "tx_m_2909502_se_15_060_20181204_20190503",
+          "tx_m_2909503_ne_15_060_20181204_20190503",
+          "tx_m_2909503_nw_15_060_20181204_20190503",
+          "tx_m_2909503_se_15_060_20181204_20190503",
+          "tx_m_2909503_sw_15_060_20181204_20190503",
+          "tx_m_2909504_ne_15_060_20181204_20190503",
+          "tx_m_2909504_nw_15_060_20181204_20190503",
+          "tx_m_2909504_se_15_060_20181204_20190503",
+          "tx_m_2909504_sw_15_060_20181204_20190503",
+          "tx_m_2909505_ne_15_060_20181204_20190503",
+          "tx_m_2909505_nw_15_060_20181204_20190503",
+          "tx_m_2909505_se_15_060_20181204_20190428",
+          "tx_m_2909505_sw_15_060_20181204_20190428",
+          "tx_m_2909506_ne_15_060_20181126_20190428",
+          "tx_m_2909506_nw_15_060_20181204_20190428",
+          "tx_m_2909506_se_15_060_20181126_20190428",
+          "tx_m_2909506_sw_15_060_20181204_20190428",
+          "tx_m_2909507_ne_15_060_20181126_20190428",
+          "tx_m_2909507_nw_15_060_20181126_20190428",
+          "tx_m_2909507_se_15_060_20181126_20190428",
+          "tx_m_2909507_sw_15_060_20181126_20190428",
+          "tx_m_2909508_nw_15_060_20181126_20190428",
+          "tx_m_2909508_sw_15_060_20181126_20190428",
+          "tx_m_2909510_ne_15_060_20181204_20190428",
+          "tx_m_2909510_se_15_060_20181204_20190428",
+          "tx_m_2909511_ne_15_060_20181204_20190428",
+          "tx_m_2909511_nw_15_060_20181204_20190428",
+          "tx_m_2909511_se_15_060_20181204_20190428",
+          "tx_m_2909511_sw_15_060_20181204_20190428",
+          "tx_m_2909512_ne_15_060_20181204_20190428",
+          "tx_m_2909512_nw_15_060_20181204_20190428",
+          "tx_m_2909512_se_15_060_20181204_20190428",
+          "tx_m_2909512_sw_15_060_20181204_20190428",
+          "tx_m_2909513_ne_15_060_20181204_20190428",
+          "tx_m_2909513_nw_15_060_20181204_20190428",
+          "tx_m_2909513_se_15_060_20181204_20190428",
+          "tx_m_2909513_sw_15_060_20181204_20190428",
+          "tx_m_2909514_ne_15_060_20181126_20190428",
+          "tx_m_2909514_nw_15_060_20181204_20190428",
+          "tx_m_2909514_se_15_060_20181126_20190428",
+          "tx_m_2909514_sw_15_060_20181204_20190428",
+          "tx_m_2909515_ne_15_060_20181126_20190428",
+          "tx_m_2909515_nw_15_060_20181126_20190428",
+          "tx_m_2909515_se_15_060_20181126_20190428",
+          "tx_m_2909515_sw_15_060_20181126_20190428",
+          "tx_m_2909516_se_15_060_20181120_20190428",
+          "tx_m_2909516_sw_15_060_20181126_20190428",
+          "tx_m_2909518_ne_15_060_20181204_20190428",
+          "tx_m_2909518_nw_15_060_20181204_20190428",
+          "tx_m_2909518_se_15_060_20181204_20190428",
+          "tx_m_2909518_sw_15_060_20181204_20190428",
+          "tx_m_2909519_ne_15_060_20181204_20190503",
+          "tx_m_2909519_nw_15_060_20181204_20190503",
+          "tx_m_2909519_se_15_060_20181204_20190503",
+          "tx_m_2909519_sw_15_060_20181204_20190503",
+          "tx_m_2909520_ne_15_060_20181204_20190503",
+          "tx_m_2909520_nw_15_060_20181204_20190503",
+          "tx_m_2909520_se_15_060_20181204_20190503",
+          "tx_m_2909520_sw_15_060_20181204_20190503",
+          "tx_m_2909521_ne_15_060_20181204_20190503",
+          "tx_m_2909521_nw_15_060_20181204_20190503",
+          "tx_m_2909521_se_15_060_20181204_20190503",
+          "tx_m_2909521_sw_15_060_20181204_20190503",
+          "tx_m_2909522_ne_15_060_20181126_20190503",
+          "tx_m_2909522_nw_15_060_20181204_20190503",
+          "tx_m_2909522_se_15_060_20181126_20190503",
+          "tx_m_2909522_sw_15_060_20181204_20190503",
+          "tx_m_2909523_ne_15_060_20181126_20190503",
+          "tx_m_2909523_nw_15_060_20181126_20190503",
+          "tx_m_2909523_se_15_060_20181126_20190503",
+          "tx_m_2909523_sw_15_060_20181126_20190503",
+          "tx_m_2909524_ne_15_060_20181120_20190428",
+          "tx_m_2909524_nw_15_060_20181126_20190428",
+          "tx_m_2909524_sw_15_060_20181126_20190428",
+          "tx_m_2909528_ne_15_060_20181204_20190428",
+          "tx_m_2909529_ne_15_060_20181204_20190428",
+          "tx_m_2909529_nw_15_060_20181204_20190428",
+          "tx_m_2909529_sw_15_060_20181210_20190428",
+          "tx_m_2909530_ne_15_060_20181126_20190428",
+          "tx_m_2909530_nw_15_060_20181204_20190428",
+          "tx_m_2909531_ne_15_060_20181126_20190428",
+          "tx_m_2909531_nw_15_060_20181126_20190428",
+          "tx_m_2909531_se_15_060_20181210_20190428",
+          "tx_m_2909531_sw_15_060_20181210_20190428",
+          "tx_m_2909532_nw_15_060_20181126_20190428",
+          "tx_m_2909532_sw_15_060_20181210_20190428",
+          "tx_m_3009552_se_15_060_20181204_20190428",
+          "tx_m_3009553_se_15_060_20181204_20190428",
+          "tx_m_3009553_sw_15_060_20181204_20190428",
+          "tx_m_3009554_sw_15_060_20181204_20190428",
+          "tx_m_3009557_ne_15_060_20181204_20190428",
+          "tx_m_3009557_se_15_060_20181204_20190428",
+          "tx_m_3009558_nw_15_060_20181204_20190428",
+          "tx_m_3009558_se_15_060_20181204_20190428",
+          "tx_m_3009558_sw_15_060_20181204_20190428",
+          "tx_m_3009559_se_15_060_20181204_20190428",
+          "tx_m_3009559_sw_15_060_20181204_20190428",
+          "tx_m_3009560_ne_15_060_20181204_20190428",
+          "tx_m_3009560_nw_15_060_20181204_20190428",
+          "tx_m_3009560_se_15_060_20181204_20190428",
+          "tx_m_3009560_sw_15_060_20181204_20190428",
+          "tx_m_3009561_ne_15_060_20181204_20190428",
+          "tx_m_3009561_nw_15_060_20181204_20190428",
+          "tx_m_3009561_se_15_060_20181204_20190428",
+          "tx_m_3009561_sw_15_060_20181204_20190428",
+          "tx_m_3009562_ne_15_060_20181126_20190428",
+          "tx_m_3009562_nw_15_060_20181204_20190428",
+          "tx_m_3009562_se_15_060_20181126_20190428",
+          "tx_m_3009562_sw_15_060_20181204_20190428",
+          "tx_m_3009563_ne_15_060_20181126_20190428",
+          "tx_m_3009563_nw_15_060_20181126_20190428",
+          "tx_m_3009563_se_15_060_20181126_20190428",
+          "tx_m_3009563_sw_15_060_20181126_20190503",
+          "tx_m_3009564_nw_15_060_20181126_20190503",
+          "tx_m_3009564_sw_15_060_20181126_20190503"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/vegetation_expansion_2026-11-30/geography/houston/naip_items.json (pinned run input, sorted item ids)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id. No expiring search URL is stored."
+    }
+  }
+}

@@ -1,0 +1,1628 @@
+{
+  "schema_version": "municipal_scores.v1",
+  "cohort_label": "16 selected municipal study regions",
+  "contract_sha256": "b7ec20bb065bdc398c1e6bdb791b40c1bbceed50d94c210c39e9739880069dae",
+  "navigation_population_vintage": 2025,
+  "sources": {
+    "evidence": {
+      "SCORING_CONTRACT.json": {
+        "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/SCORING_CONTRACT.json",
+        "sha256": "b7ec20bb065bdc398c1e6bdb791b40c1bbceed50d94c210c39e9739880069dae"
+      },
+      "sources/acs_source_manifest.json": {
+        "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/sources/acs_source_manifest.json",
+        "sha256": "ac262a05f7c3266a17d8768d628787e5a9b78e65a6ca05f43d94258297e6131d"
+      },
+      "sources/acs_extracted_rows.json": {
+        "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/sources/acs_extracted_rows.json",
+        "sha256": "f0f5f1f9802d5380a715cdc4d910057b53cf1bf937b47e5522ef368619fd3d84"
+      },
+      "sources/gazetteer_place_rows_2018.json": {
+        "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/sources/gazetteer_place_rows_2018.json",
+        "sha256": "9ad351fa2837a37654c5529f22151cecd0e4acaeceaa58f34a59de3c364e9d48"
+      },
+      "sources/selected_msa_navigation.json": {
+        "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/sources/selected_msa_navigation.json",
+        "sha256": "00ddd91745fb453a81b52eadd342398b6366bf4b9b23db565bd23851318ec3ea"
+      },
+      "sources/solar_boundary_vintage_check.json": {
+        "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/sources/solar_boundary_vintage_check.json",
+        "sha256": "b6347472ae6e7cebe74c99cc952dabd8034fe5d18c774d289c0c464cf04bcc89"
+      },
+      "urban_areas_manifest.json": {
+        "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/urban_areas_manifest.json",
+        "sha256": "3ba97c3844994959c51dd46697bf38c68cde4e7fd6858ba35f6ab644c6fb3c80"
+      }
+    },
+    "official_urls": {
+      "official_place_land_water_areas": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2018.html",
+      "acs_population": "https://api.census.gov/data/2018/acs/acs5/groups/B01003.html",
+      "acs_per_capita_income": "https://api.census.gov/data/2018/acs/acs5/groups/B19301.html",
+      "acs_aggregate_income": "https://api.census.gov/data/2018/acs/acs5/groups/B19313.html",
+      "acs_5_year_files": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/",
+      "acs_geography": "https://www.census.gov/programs-surveys/acs/geography-acs/geography-boundaries-by-year.2018.html",
+      "urban_definition": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html",
+      "urban_criteria": "https://www2.census.gov/geo/pdfs/reference/ua/Census_UA_2020FAQs_Feb2023.pdf",
+      "urban_geometry": "https://www2.census.gov/geo/tiger/TIGER2020/UAC/tl_2020_us_uac20.zip",
+      "alternative_landcover": "https://www.mrlc.gov/data/type/land-cover"
+    }
+  },
+  "status": {
+    "cohort_id": "selected-municipal-16-2018-v2",
+    "selected_regions": 16,
+    "greenery_rows_with_four_measures": 16,
+    "greenery_ranking_ready": true,
+    "pending_regions": [],
+    "greenery_weights": {
+      "green_cover_pct": 0.25,
+      "tree_cover_pct": 0.25,
+      "urban_green_cover_pct": 0.25,
+      "green_m2_per_resident": 0.25
+    },
+    "solar_reference_count": 3,
+    "solar_reference_comparison": "Relative to the three completed municipal solar data sets, with 50% roof use and 50% PV area per 2018 resident.",
+    "geometry": "2018 municipal footprint × 2020 Census Urban Area × observed native land",
+    "component_sources": {
+      "population": "2014–2018 ACS B01003",
+      "income_context": "2018-dollar ACS B19301; Dallas–Fort Worth pools B19313 divided by B01003",
+      "land_area_context": "2018 Census Gazetteer ALAND",
+      "vegetation": "Accepted native classified area; no imputation for missing imagery"
+    },
+    "sensitivity": {
+      "status": "calculated",
+      "results": {
+        "scenarios": {
+          "double_green_cover_pct": {
+            "weights": {
+              "green_cover_pct": 0.4,
+              "tree_cover_pct": 0.2,
+              "urban_green_cover_pct": 0.2,
+              "green_m2_per_resident": 0.2
+            },
+            "scores": {
+              "new-york": 21.333333333333332,
+              "los-angeles": 41.333333333333336,
+              "chicago": 21.333333333333332,
+              "dallas-fort-worth": 65.33333333333333,
+              "houston": 88.0,
+              "atlanta": 94.66666666666667,
+              "washington": 70.66666666666667,
+              "miami": 44.0,
+              "philadelphia": 34.666666666666664,
+              "boston": 50.666666666666664,
+              "san-francisco": 5.333333333333333,
+              "detroit": 77.33333333333333,
+              "seattle": 26.666666666666668,
+              "san-diego": 38.666666666666664,
+              "denver": 24.0,
+              "orlando": 96.0
+            },
+            "ranks": {
+              "new-york": 14,
+              "los-angeles": 9,
+              "chicago": 14,
+              "dallas-fort-worth": 6,
+              "houston": 3,
+              "atlanta": 2,
+              "washington": 5,
+              "miami": 8,
+              "philadelphia": 11,
+              "boston": 7,
+              "san-francisco": 16,
+              "detroit": 4,
+              "seattle": 12,
+              "san-diego": 10,
+              "denver": 13,
+              "orlando": 1
+            },
+            "spearman_vs_equal": 0.9955817378497791
+          },
+          "omit_green_cover_pct": {
+            "weights": {
+              "green_cover_pct": 0.0,
+              "tree_cover_pct": 0.3333333333333333,
+              "urban_green_cover_pct": 0.3333333333333333,
+              "green_m2_per_resident": 0.3333333333333333
+            },
+            "scores": {
+              "new-york": 17.77777777777778,
+              "los-angeles": 46.666666666666664,
+              "chicago": 22.22222222222222,
+              "dallas-fort-worth": 64.44444444444444,
+              "houston": 88.88888888888889,
+              "atlanta": 95.55555555555556,
+              "washington": 68.88888888888889,
+              "miami": 37.77777777777778,
+              "philadelphia": 31.11111111111111,
+              "boston": 44.44444444444444,
+              "san-francisco": 8.88888888888889,
+              "detroit": 75.55555555555556,
+              "seattle": 35.55555555555556,
+              "san-diego": 33.333333333333336,
+              "denver": 35.55555555555556,
+              "orlando": 93.33333333333333
+            },
+            "ranks": {
+              "new-york": 15,
+              "los-angeles": 7,
+              "chicago": 14,
+              "dallas-fort-worth": 6,
+              "houston": 3,
+              "atlanta": 1,
+              "washington": 5,
+              "miami": 9,
+              "philadelphia": 13,
+              "boston": 8,
+              "san-francisco": 16,
+              "detroit": 4,
+              "seattle": 10,
+              "san-diego": 12,
+              "denver": 10,
+              "orlando": 2
+            },
+            "spearman_vs_equal": 0.9720176730486009
+          },
+          "double_tree_cover_pct": {
+            "weights": {
+              "green_cover_pct": 0.2,
+              "tree_cover_pct": 0.4,
+              "urban_green_cover_pct": 0.2,
+              "green_m2_per_resident": 0.2
+            },
+            "scores": {
+              "new-york": 24.0,
+              "los-angeles": 48.0,
+              "chicago": 22.666666666666668,
+              "dallas-fort-worth": 61.333333333333336,
+              "houston": 89.33333333333333,
+              "atlanta": 96.0,
+              "washington": 73.33333333333333,
+              "miami": 40.0,
+              "philadelphia": 29.333333333333332,
+              "boston": 49.333333333333336,
+              "san-francisco": 9.333333333333334,
+              "detroit": 76.0,
+              "seattle": 36.0,
+              "san-diego": 29.333333333333332,
+              "denver": 24.0,
+              "orlando": 92.0
+            },
+            "ranks": {
+              "new-york": 13,
+              "los-angeles": 8,
+              "chicago": 15,
+              "dallas-fort-worth": 6,
+              "houston": 3,
+              "atlanta": 1,
+              "washington": 5,
+              "miami": 9,
+              "philadelphia": 11,
+              "boston": 7,
+              "san-francisco": 16,
+              "detroit": 4,
+              "seattle": 10,
+              "san-diego": 11,
+              "denver": 13,
+              "orlando": 2
+            },
+            "spearman_vs_equal": 0.9845249541326118
+          },
+          "omit_tree_cover_pct": {
+            "weights": {
+              "green_cover_pct": 0.3333333333333333,
+              "tree_cover_pct": 0.0,
+              "urban_green_cover_pct": 0.3333333333333333,
+              "green_m2_per_resident": 0.3333333333333333
+            },
+            "scores": {
+              "new-york": 13.333333333333334,
+              "los-angeles": 35.55555555555556,
+              "chicago": 20.0,
+              "dallas-fort-worth": 71.11111111111111,
+              "houston": 86.66666666666667,
+              "atlanta": 93.33333333333333,
+              "washington": 64.44444444444444,
+              "miami": 44.44444444444444,
+              "philadelphia": 40.0,
+              "boston": 46.666666666666664,
+              "san-francisco": 2.2222222222222223,
+              "detroit": 77.77777777777777,
+              "seattle": 20.0,
+              "san-diego": 48.888888888888886,
+              "denver": 35.55555555555556,
+              "orlando": 100.0
+            },
+            "ranks": {
+              "new-york": 15,
+              "los-angeles": 11,
+              "chicago": 13,
+              "dallas-fort-worth": 5,
+              "houston": 3,
+              "atlanta": 2,
+              "washington": 6,
+              "miami": 9,
+              "philadelphia": 10,
+              "boston": 8,
+              "san-francisco": 16,
+              "detroit": 4,
+              "seattle": 13,
+              "san-diego": 7,
+              "denver": 11,
+              "orlando": 1
+            },
+            "spearman_vs_equal": 0.9550481590987012
+          },
+          "double_urban_green_cover_pct": {
+            "weights": {
+              "green_cover_pct": 0.2,
+              "tree_cover_pct": 0.2,
+              "urban_green_cover_pct": 0.4,
+              "green_m2_per_resident": 0.2
+            },
+            "scores": {
+              "new-york": 18.666666666666668,
+              "los-angeles": 38.666666666666664,
+              "chicago": 22.666666666666668,
+              "dallas-fort-worth": 65.33333333333333,
+              "houston": 88.0,
+              "atlanta": 94.66666666666667,
+              "washington": 70.66666666666667,
+              "miami": 44.0,
+              "philadelphia": 36.0,
+              "boston": 50.666666666666664,
+              "san-francisco": 5.333333333333333,
+              "detroit": 77.33333333333333,
+              "seattle": 25.333333333333332,
+              "san-diego": 36.0,
+              "denver": 30.666666666666668,
+              "orlando": 96.0
+            },
+            "ranks": {
+              "new-york": 15,
+              "los-angeles": 9,
+              "chicago": 14,
+              "dallas-fort-worth": 6,
+              "houston": 3,
+              "atlanta": 2,
+              "washington": 5,
+              "miami": 8,
+              "philadelphia": 10,
+              "boston": 7,
+              "san-francisco": 16,
+              "detroit": 4,
+              "seattle": 13,
+              "san-diego": 10,
+              "denver": 12,
+              "orlando": 1
+            },
+            "spearman_vs_equal": 0.9926362297496318
+          },
+          "omit_urban_green_cover_pct": {
+            "weights": {
+              "green_cover_pct": 0.3333333333333333,
+              "tree_cover_pct": 0.3333333333333333,
+              "urban_green_cover_pct": 0.0,
+              "green_m2_per_resident": 0.3333333333333333
+            },
+            "scores": {
+              "new-york": 22.22222222222222,
+              "los-angeles": 51.111111111111114,
+              "chicago": 20.0,
+              "dallas-fort-worth": 64.44444444444444,
+              "houston": 88.88888888888889,
+              "atlanta": 95.55555555555556,
+              "washington": 68.88888888888889,
+              "miami": 37.77777777777778,
+              "philadelphia": 28.88888888888889,
+              "boston": 44.44444444444444,
+              "san-francisco": 8.88888888888889,
+              "detroit": 75.55555555555556,
+              "seattle": 37.77777777777778,
+              "san-diego": 37.77777777777778,
+              "denver": 24.444444444444443,
+              "orlando": 93.33333333333333
+            },
+            "ranks": {
+              "new-york": 14,
+              "los-angeles": 7,
+              "chicago": 15,
+              "dallas-fort-worth": 6,
+              "houston": 3,
+              "atlanta": 1,
+              "washington": 5,
+              "miami": 9,
+              "philadelphia": 12,
+              "boston": 8,
+              "san-francisco": 16,
+              "detroit": 4,
+              "seattle": 9,
+              "san-diego": 9,
+              "denver": 13,
+              "orlando": 2
+            },
+            "spearman_vs_equal": 0.9845042579891832
+          },
+          "double_green_m2_per_resident": {
+            "weights": {
+              "green_cover_pct": 0.2,
+              "tree_cover_pct": 0.2,
+              "urban_green_cover_pct": 0.2,
+              "green_m2_per_resident": 0.4
+            },
+            "scores": {
+              "new-york": 16.0,
+              "los-angeles": 45.333333333333336,
+              "chicago": 20.0,
+              "dallas-fort-worth": 68.0,
+              "houston": 88.0,
+              "atlanta": 94.66666666666667,
+              "washington": 65.33333333333333,
+              "miami": 38.666666666666664,
+              "philadelphia": 33.333333333333336,
+              "boston": 42.666666666666664,
+              "san-francisco": 6.666666666666667,
+              "detroit": 76.0,
+              "seattle": 32.0,
+              "san-diego": 42.666666666666664,
+              "denver": 34.666666666666664,
+              "orlando": 96.0
+            },
+            "ranks": {
+              "new-york": 15,
+              "los-angeles": 7,
+              "chicago": 14,
+              "dallas-fort-worth": 5,
+              "houston": 3,
+              "atlanta": 2,
+              "washington": 6,
+              "miami": 10,
+              "philadelphia": 12,
+              "boston": 8,
+              "san-francisco": 16,
+              "detroit": 4,
+              "seattle": 13,
+              "san-diego": 8,
+              "denver": 11,
+              "orlando": 1
+            },
+            "spearman_vs_equal": 0.9779086892488954
+          },
+          "omit_green_m2_per_resident": {
+            "weights": {
+              "green_cover_pct": 0.3333333333333333,
+              "tree_cover_pct": 0.3333333333333333,
+              "urban_green_cover_pct": 0.3333333333333333,
+              "green_m2_per_resident": 0.0
+            },
+            "scores": {
+              "new-york": 26.666666666666668,
+              "los-angeles": 40.0,
+              "chicago": 24.444444444444443,
+              "dallas-fort-worth": 60.0,
+              "houston": 88.88888888888889,
+              "atlanta": 95.55555555555556,
+              "washington": 77.77777777777777,
+              "miami": 46.666666666666664,
+              "philadelphia": 33.333333333333336,
+              "boston": 57.77777777777778,
+              "san-francisco": 6.666666666666667,
+              "detroit": 77.77777777777777,
+              "seattle": 26.666666666666668,
+              "san-diego": 26.666666666666668,
+              "denver": 17.77777777777778,
+              "orlando": 93.33333333333333
+            },
+            "ranks": {
+              "new-york": 11,
+              "los-angeles": 9,
+              "chicago": 14,
+              "dallas-fort-worth": 6,
+              "houston": 3,
+              "atlanta": 1,
+              "washington": 4,
+              "miami": 8,
+              "philadelphia": 10,
+              "boston": 7,
+              "san-francisco": 16,
+              "detroit": 4,
+              "seattle": 11,
+              "san-diego": 11,
+              "denver": 15,
+              "orlando": 2
+            },
+            "spearman_vs_equal": 0.96898502598413
+          }
+        },
+        "city_rank_range": {
+          "new-york": {
+            "equal_rank": 15,
+            "best_rank": 11,
+            "worst_rank": 15,
+            "maximum_absolute_rank_shift": 4
+          },
+          "los-angeles": {
+            "equal_rank": 8,
+            "best_rank": 7,
+            "worst_rank": 11,
+            "maximum_absolute_rank_shift": 3
+          },
+          "chicago": {
+            "equal_rank": 14,
+            "best_rank": 13,
+            "worst_rank": 15,
+            "maximum_absolute_rank_shift": 1
+          },
+          "dallas-fort-worth": {
+            "equal_rank": 6,
+            "best_rank": 5,
+            "worst_rank": 6,
+            "maximum_absolute_rank_shift": 1
+          },
+          "houston": {
+            "equal_rank": 3,
+            "best_rank": 3,
+            "worst_rank": 3,
+            "maximum_absolute_rank_shift": 0
+          },
+          "atlanta": {
+            "equal_rank": 1,
+            "best_rank": 1,
+            "worst_rank": 2,
+            "maximum_absolute_rank_shift": 1
+          },
+          "washington": {
+            "equal_rank": 5,
+            "best_rank": 4,
+            "worst_rank": 6,
+            "maximum_absolute_rank_shift": 1
+          },
+          "miami": {
+            "equal_rank": 9,
+            "best_rank": 8,
+            "worst_rank": 10,
+            "maximum_absolute_rank_shift": 1
+          },
+          "philadelphia": {
+            "equal_rank": 11,
+            "best_rank": 10,
+            "worst_rank": 13,
+            "maximum_absolute_rank_shift": 2
+          },
+          "boston": {
+            "equal_rank": 7,
+            "best_rank": 7,
+            "worst_rank": 8,
+            "maximum_absolute_rank_shift": 1
+          },
+          "san-francisco": {
+            "equal_rank": 16,
+            "best_rank": 16,
+            "worst_rank": 16,
+            "maximum_absolute_rank_shift": 0
+          },
+          "detroit": {
+            "equal_rank": 4,
+            "best_rank": 4,
+            "worst_rank": 4,
+            "maximum_absolute_rank_shift": 0
+          },
+          "seattle": {
+            "equal_rank": 12,
+            "best_rank": 9,
+            "worst_rank": 13,
+            "maximum_absolute_rank_shift": 3
+          },
+          "san-diego": {
+            "equal_rank": 10,
+            "best_rank": 7,
+            "worst_rank": 12,
+            "maximum_absolute_rank_shift": 3
+          },
+          "denver": {
+            "equal_rank": 13,
+            "best_rank": 10,
+            "worst_rank": 15,
+            "maximum_absolute_rank_shift": 3
+          },
+          "orlando": {
+            "equal_rank": 1,
+            "best_rank": 1,
+            "worst_rank": 2,
+            "maximum_absolute_rank_shift": 1
+          }
+        },
+        "component_correlations": {
+          "green_cover_pct__tree_cover_pct": 0.7235294117647059,
+          "green_cover_pct__urban_green_cover_pct": 0.9411764705882353,
+          "green_cover_pct__green_m2_per_resident": 0.7205882352941176,
+          "tree_cover_pct__urban_green_cover_pct": 0.6352941176470588,
+          "tree_cover_pct__green_m2_per_resident": 0.5176470588235295,
+          "urban_green_cover_pct__green_m2_per_resident": 0.75
+        }
+      }
+    }
+  },
+  "cities": [
+    {
+      "city": "new-york",
+      "msa_code": "35620",
+      "national_msa_population_rank": 1,
+      "place_geoids": [
+        "3651000"
+      ],
+      "vegetation": {
+        "city": "new-york",
+        "cohort_id": "selected-municipal-16-2018-v2",
+        "measurement_status": "accepted",
+        "quality_status": "accepted_with_documented_reference",
+        "imagery_year": 2017,
+        "municipal_boundary_year": 2018,
+        "urban_footprint_year": 2020,
+        "population_period": "2014–2018",
+        "population": 8443713,
+        "census_land_m2": 777967926,
+        "census_water_m2": 434656806,
+        "resident_density_per_census_land_km2": 10853.548993226746,
+        "per_capita_income_2018_usd_context": 37693.0,
+        "urban_footprint_polygon_including_water_km2": 866.5176214590041,
+        "municipal_known_land_m2": 777503471,
+        "municipal_observed_land_m2": 777503471,
+        "tree_m2": 195791479,
+        "low_vegetation_m2": 95082638,
+        "green_m2": 290874117,
+        "urban_known_land_m2": 750384435,
+        "urban_observed_land_m2": 750384435,
+        "urban_tree_m2": 189533630,
+        "urban_low_vegetation_m2": 83164959,
+        "urban_green_m2": 272698589,
+        "urban_fraction_of_observed_land_pct": 96.51203666459259,
+        "published_imagery_coverage_pct": 100.0,
+        "green_cover_pct": 37.41129497800017,
+        "tree_cover_pct": 25.18207137367236,
+        "urban_green_cover_pct": 36.3411841025194,
+        "green_m2_per_resident": 34.448603002020555,
+        "green_cover_pct_percentile": 26.666666666666668,
+        "tree_cover_pct_percentile": 40.0,
+        "urban_green_cover_pct_percentile": 13.333333333333334,
+        "green_m2_per_resident_percentile": 0.0,
+        "green_score": 20.0,
+        "green_rank": 15,
+        "checkpoint_sha256": "ce4ddebca50d4d5ef890e95ab6f19e99e40b787ec41948c9925813f5e0ec62d7",
+        "native_overlay_receipt_sha256": "1de582c2cff621be209a8fb699b09bf767e52aeb21a8202f4b43afd81df96931",
+        "validation_reference_kind": "local_raster",
+        "validation_scope": "Agreement with the NYC 2016–2017 land-cover product on spatially held-out sites, not independent field truth. No test labels enter training or model selection."
+      },
+      "solar": null,
+      "provenance": {
+        "urban_mask_sha256": "d299e20a02b115d5b4bac6c1119751c462583af6b4cddc587d8dcecb97354863",
+        "municipal_boundary_sha256": "4a0e16c5331983e9400f4a3714fed6d63030f50fb19c018a132e159ecfcd47d3",
+        "native_overlay": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/new-york/overlay.json",
+          "sha256": "1de582c2cff621be209a8fb699b09bf767e52aeb21a8202f4b43afd81df96931"
+        },
+        "vegetation_validation": {
+          "project_path": "outputs/multicity_2026-11-29/new-york/vegetation/district_export/evaluation.json",
+          "sha256": "479111a42e5628535e5a959a8df2d1567e584948ff1f0d155ef36ada6fdcad2b"
+        }
+      }
+    },
+    {
+      "city": "los-angeles",
+      "msa_code": "31080",
+      "national_msa_population_rank": 2,
+      "place_geoids": [
+        "0644000"
+      ],
+      "vegetation": {
+        "city": "los-angeles",
+        "cohort_id": "selected-municipal-16-2018-v2",
+        "measurement_status": "accepted",
+        "quality_status": "accepted_with_documented_reference",
+        "imagery_year": 2018,
+        "municipal_boundary_year": 2018,
+        "urban_footprint_year": 2020,
+        "population_period": "2014–2018",
+        "population": 3959657,
+        "census_land_m2": 1213830743,
+        "census_water_m2": 88227407,
+        "resident_density_per_census_land_km2": 3262.1162570109664,
+        "per_capita_income_2018_usd_context": 33420.0,
+        "urban_footprint_polygon_including_water_km2": 1108.1613938534924,
+        "municipal_known_land_m2": 1213096449,
+        "municipal_observed_land_m2": 1213096449,
+        "tree_m2": 343603955,
+        "low_vegetation_m2": 150703194,
+        "green_m2": 494307149,
+        "urban_known_land_m2": 1091296693,
+        "urban_observed_land_m2": 1091296693,
+        "urban_tree_m2": 286567560,
+        "urban_low_vegetation_m2": 118150916,
+        "urban_green_m2": 404718476,
+        "urban_fraction_of_observed_land_pct": 89.95959834023057,
+        "published_imagery_coverage_pct": 100.0,
+        "green_cover_pct": 40.747555514442034,
+        "tree_cover_pct": 28.324537202565004,
+        "urban_green_cover_pct": 37.08601690044707,
+        "green_m2_per_resident": 124.83585042845883,
+        "green_cover_pct_percentile": 33.333333333333336,
+        "tree_cover_pct_percentile": 66.66666666666667,
+        "urban_green_cover_pct_percentile": 20.0,
+        "green_m2_per_resident_percentile": 53.333333333333336,
+        "green_score": 43.333333333333336,
+        "green_rank": 8,
+        "checkpoint_sha256": "263cf41dd676b896c816b2c7654f69845a1dc0828946667ead58a7b2f3caeb92",
+        "native_overlay_receipt_sha256": "6743e6cfe72e8fc30b16517a853935299cb9fcec578e9264ce01a9499d998e9c",
+        "validation_reference_kind": "local_raster",
+        "validation_scope": "Spatially held-out agreement with the local reference product. Test sites do not enter training or checkpoint selection."
+      },
+      "solar": null,
+      "provenance": {
+        "urban_mask_sha256": "60b5cdb6cdef509a596220493a431ef3180fa17626e5fe304040190fd7f3171d",
+        "municipal_boundary_sha256": "9fae4f593cc152038de76992e89649f887d7ad6df75207b1451032fc852e9c57",
+        "native_overlay": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/los-angeles/overlay.json",
+          "sha256": "6743e6cfe72e8fc30b16517a853935299cb9fcec578e9264ce01a9499d998e9c"
+        },
+        "vegetation_validation": {
+          "project_path": "outputs/multicity_2026-11-29/los-angeles/vegetation/district_export/evaluation.json",
+          "sha256": "be81b85f33feca98350f1b8c3c9f814d18c0412e811096e500bcaf3ba6703dcd"
+        }
+      }
+    },
+    {
+      "city": "chicago",
+      "msa_code": "16980",
+      "national_msa_population_rank": 3,
+      "place_geoids": [
+        "1714000"
+      ],
+      "vegetation": {
+        "city": "chicago",
+        "cohort_id": "selected-municipal-16-2018-v2",
+        "measurement_status": "accepted",
+        "quality_status": "accepted_with_documented_reference",
+        "imagery_year": 2017,
+        "municipal_boundary_year": 2018,
+        "urban_footprint_year": 2020,
+        "population_period": "2014–2018",
+        "population": 2718555,
+        "census_land_m2": 588881101,
+        "census_water_m2": 17625494,
+        "resident_density_per_census_land_km2": 4616.4752025214,
+        "per_capita_income_2018_usd_context": 34775.0,
+        "urban_footprint_polygon_including_water_km2": 598.9955684664181,
+        "municipal_known_land_m2": 588469929,
+        "municipal_observed_land_m2": 588469929,
+        "tree_m2": 132570338,
+        "low_vegetation_m2": 85797854,
+        "green_m2": 218368192,
+        "urban_known_land_m2": 588452776,
+        "urban_observed_land_m2": 588452776,
+        "urban_tree_m2": 132567276,
+        "urban_low_vegetation_m2": 85796333,
+        "urban_green_m2": 218363609,
+        "urban_fraction_of_observed_land_pct": 99.99708515267226,
+        "published_imagery_coverage_pct": 100.0,
+        "green_cover_pct": 37.107791110257395,
+        "tree_cover_pct": 22.527971518490286,
+        "urban_green_cover_pct": 37.10809395518936,
+        "green_m2_per_resident": 80.32509623678756,
+        "green_cover_pct_percentile": 20.0,
+        "tree_cover_pct_percentile": 26.666666666666668,
+        "urban_green_cover_pct_percentile": 26.666666666666668,
+        "green_m2_per_resident_percentile": 13.333333333333334,
+        "green_score": 21.666666666666668,
+        "green_rank": 14,
+        "checkpoint_sha256": "0f8c4e8e51b2fcded43a8ed8b7f888b195bb36097548e148f48226788f552655",
+        "native_overlay_receipt_sha256": "2cb1bafd9c7b806124fdb6fec713b6f7a412d96b33010345ab8a2fdf642f8ddf",
+        "validation_reference_kind": "local_raster",
+        "validation_scope": "Spatially held-out agreement with the local reference product. Test sites do not enter training or checkpoint selection."
+      },
+      "solar": null,
+      "provenance": {
+        "urban_mask_sha256": "fefe8114768d701b9a4ad7cc0a448953797746c03fce35e306df05426bf7a5a3",
+        "municipal_boundary_sha256": "bd229f58a7f029aea1b332fe04a08ee3a5092550c77370743281b0c20804b27b",
+        "native_overlay": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/chicago/overlay.json",
+          "sha256": "2cb1bafd9c7b806124fdb6fec713b6f7a412d96b33010345ab8a2fdf642f8ddf"
+        },
+        "vegetation_validation": {
+          "project_path": "outputs/multicity_2026-11-29/chicago/vegetation/district_export/evaluation.json",
+          "sha256": "6925327aa6aee359f645a0d738c5f05164c40d0073ca23255e8d004f3a0425bf"
+        }
+      }
+    },
+    {
+      "city": "dallas-fort-worth",
+      "msa_code": "19100",
+      "national_msa_population_rank": 4,
+      "place_geoids": [
+        "4819000",
+        "4827000"
+      ],
+      "vegetation": {
+        "city": "dallas-fort-worth",
+        "cohort_id": "selected-municipal-16-2018-v2",
+        "measurement_status": "accepted",
+        "quality_status": "accepted_with_documented_reference",
+        "imagery_year": 2016,
+        "municipal_boundary_year": 2018,
+        "urban_footprint_year": 2020,
+        "population_period": "2014–2018",
+        "population": 2174592,
+        "census_land_m2": 1772547313,
+        "census_water_m2": 137806412,
+        "resident_density_per_census_land_km2": 1226.8174643640668,
+        "per_capita_income_2018_usd_context": 31043.229028709753,
+        "urban_footprint_polygon_including_water_km2": 1562.0667205010018,
+        "municipal_known_land_m2": 1772677123,
+        "municipal_observed_land_m2": 1772677123,
+        "tree_m2": 448242929,
+        "low_vegetation_m2": 415714480,
+        "green_m2": 863957409,
+        "urban_known_land_m2": 1531953499,
+        "urban_observed_land_m2": 1531953499,
+        "urban_tree_m2": 383953000,
+        "urban_low_vegetation_m2": 302944383,
+        "urban_green_m2": 686897383,
+        "urban_fraction_of_observed_land_pct": 86.42033448298751,
+        "published_imagery_coverage_pct": 100.0,
+        "green_cover_pct": 48.737437731349345,
+        "tree_cover_pct": 25.286213895591633,
+        "urban_green_cover_pct": 44.83800477288508,
+        "green_m2_per_resident": 397.296324551916,
+        "green_cover_pct_percentile": 66.66666666666667,
+        "tree_cover_pct_percentile": 46.666666666666664,
+        "urban_green_cover_pct_percentile": 66.66666666666667,
+        "green_m2_per_resident_percentile": 80.0,
+        "green_score": 65.0,
+        "green_rank": 6,
+        "checkpoint_sha256": "18aa318bc656fc176a26d697a0a375b241abaa91e9d02df019d51263b1b71f6b",
+        "native_overlay_receipt_sha256": "6b22388fc1176d545ab57ec8adcd8bdadb94be3f86af5d1ec4f2b84394af3667",
+        "validation_reference_kind": "interpreted_points",
+        "validation_scope": "Spatially held-out assistant-interpreted NAIP points, not an official raster or user-reviewed reference. Uncertain points excluded; metrics refer only to these points."
+      },
+      "solar": {
+        "city": "dallas-fort-worth",
+        "cohort_id": "three-accepted-citywide-solar-v1",
+        "quality_status": "accepted_citywide_roof_measurement",
+        "imagery_year": 2015,
+        "municipal_boundary_year": 2018,
+        "mapped_rooftop_pv_m2": 88420.05,
+        "observed_roof_m2": 188705319.39,
+        "roof_observation_pct_if_published": 97.76530935930428,
+        "roof_utilization_pct": 0.046856151318798285,
+        "acs_2014_2018_residents": 2174592,
+        "pv_m2_per_2018_resident": 0.04066052390517393,
+        "imagery_year_acs_ending_year": 2015,
+        "imagery_year_acs_residents": 2057302,
+        "pv_m2_per_imagery_year_resident": 0.04297864387435583,
+        "roof_utilization_percentile": 50.0,
+        "per_resident_percentile": 50.0,
+        "solar_reference_score": 50.0,
+        "solar_reference_rank": 2,
+        "sensitivity_imagery_year_score": 50.0,
+        "sensitivity_imagery_year_rank": 2,
+        "roof_denominator_rule": "Native observed 2015 image support inside mapped building footprints in the 2018 Dallas–Fort Worth municipal union.",
+        "acceptance_path": "outputs/multicity_2026-11-29/dfw_citywide_independent_audit_v1/accepted_release_89c9350bdd6f8828/ACCEPTANCE.json",
+        "acceptance_sha256": "89c9350bdd6f8828f8c84b7e33c8984ddc68bbe1778ed71174b41eb12ffe1762"
+      },
+      "provenance": {
+        "urban_mask_sha256": "c862b469ef5e0eb878a2d10a415ccd16811ae627fe7650cb17013b60807c6af9",
+        "municipal_boundary_sha256": "11461792f0f0aa21705d4493f41a769730c2a9852c8c19eecea39bb552000328",
+        "native_overlay": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/dallas-fort-worth/overlay.json",
+          "sha256": "6b22388fc1176d545ab57ec8adcd8bdadb94be3f86af5d1ec4f2b84394af3667"
+        },
+        "vegetation_validation": {
+          "project_path": "outputs/multicity_2026-11-29/dallas-fort-worth/vegetation/district_export/evaluation.json",
+          "sha256": "ba9f5a0483e4c3dce9235bed39cc41f207f6231ae682f8f28d347f4692cf1170"
+        }
+      }
+    },
+    {
+      "city": "houston",
+      "msa_code": "26420",
+      "national_msa_population_rank": 5,
+      "place_geoids": [
+        "4835000"
+      ],
+      "vegetation": {
+        "city": "houston",
+        "cohort_id": "selected-municipal-16-2018-v2",
+        "measurement_status": "accepted",
+        "quality_status": "accepted_with_documented_reference",
+        "imagery_year": 2018,
+        "municipal_boundary_year": 2018,
+        "urban_footprint_year": 2020,
+        "population_period": "2014–2018",
+        "population": 2295982,
+        "census_land_m2": 1649694356,
+        "census_water_m2": 76187984,
+        "resident_density_per_census_land_km2": 1391.7620507395372,
+        "per_capita_income_2018_usd_context": 31576.0,
+        "urban_footprint_polygon_including_water_km2": 1513.6648820557066,
+        "municipal_known_land_m2": 1650576015,
+        "municipal_observed_land_m2": 1650576015,
+        "tree_m2": 648556662,
+        "low_vegetation_m2": 346115880,
+        "green_m2": 994672542,
+        "urban_known_land_m2": 1494836892,
+        "urban_observed_land_m2": 1494836892,
+        "urban_tree_m2": 536245803,
+        "urban_low_vegetation_m2": 311679357,
+        "urban_green_m2": 847925160,
+        "urban_fraction_of_observed_land_pct": 90.56455918511575,
+        "published_imagery_coverage_pct": 100.0,
+        "green_cover_pct": 60.26214684817167,
+        "tree_cover_pct": 39.29274726556596,
+        "urban_green_cover_pct": 56.723590683230206,
+        "green_m2_per_resident": 433.2231446065344,
+        "green_cover_pct_percentile": 86.66666666666667,
+        "tree_cover_pct_percentile": 93.33333333333333,
+        "urban_green_cover_pct_percentile": 86.66666666666667,
+        "green_m2_per_resident_percentile": 86.66666666666667,
+        "green_score": 88.33333333333333,
+        "green_rank": 3,
+        "checkpoint_sha256": "c391d5b980174ef5a1b5a321fd33aa4647fb32341594b3986749d6ec0f4c7539",
+        "native_overlay_receipt_sha256": "c71b8b97c728fd4ca58309d8f791a2300844304a37a3275b8fd81114f61a29d3",
+        "validation_reference_kind": "interpreted_points",
+        "validation_scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points."
+      },
+      "solar": null,
+      "provenance": {
+        "urban_mask_sha256": "f0e15416ea3bfca4799b2e074ecdbfc2d6bf9e19b4c42c24eb077078bdd475dc",
+        "municipal_boundary_sha256": "e266f139cff94247aadd0a8a73029f3dd12802aba97566d4e741afac3f7c4472",
+        "native_overlay": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/houston/overlay.json",
+          "sha256": "c71b8b97c728fd4ca58309d8f791a2300844304a37a3275b8fd81114f61a29d3"
+        },
+        "vegetation_validation": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/houston/overlay.json",
+          "sha256": "c71b8b97c728fd4ca58309d8f791a2300844304a37a3275b8fd81114f61a29d3"
+        }
+      }
+    },
+    {
+      "city": "atlanta",
+      "msa_code": "12060",
+      "national_msa_population_rank": 6,
+      "place_geoids": [
+        "1304000"
+      ],
+      "vegetation": {
+        "city": "atlanta",
+        "cohort_id": "selected-municipal-16-2018-v2",
+        "measurement_status": "accepted",
+        "quality_status": "accepted_with_documented_reference",
+        "imagery_year": 2017,
+        "municipal_boundary_year": 2018,
+        "urban_footprint_year": 2020,
+        "population_period": "2014–2018",
+        "population": 479655,
+        "census_land_m2": 351154590,
+        "census_water_m2": 2692867,
+        "resident_density_per_census_land_km2": 1365.9368655839014,
+        "per_capita_income_2018_usd_context": 43468.0,
+        "urban_footprint_polygon_including_water_km2": 354.0617692220085,
+        "municipal_known_land_m2": 351367329,
+        "municipal_observed_land_m2": 351367329,
+        "tree_m2": 144642994,
+        "low_vegetation_m2": 74311365,
+        "green_m2": 218954359,
+        "urban_known_land_m2": 351367329,
+        "urban_observed_land_m2": 351367329,
+        "urban_tree_m2": 144642994,
+        "urban_low_vegetation_m2": 74311365,
+        "urban_green_m2": 218954359,
+        "urban_fraction_of_observed_land_pct": 100.0,
+        "published_imagery_coverage_pct": 100.0,
+        "green_cover_pct": 62.314945337447696,
+        "tree_cover_pct": 41.16574936311167,
+        "urban_green_cover_pct": 62.314945337447696,
+        "green_m2_per_resident": 456.48301174802725,
+        "green_cover_pct_percentile": 93.33333333333333,
+        "tree_cover_pct_percentile": 100.0,
+        "urban_green_cover_pct_percentile": 93.33333333333333,
+        "green_m2_per_resident_percentile": 93.33333333333333,
+        "green_score": 95.0,
+        "green_rank": 1,
+        "checkpoint_sha256": "8a3238108789dd9a232595411841014da6ef19fa56590ab3bdb74fdd05903344",
+        "native_overlay_receipt_sha256": "50d6c41d55a3775d15dbc7622ee173ac8cacfcce8d601780dc2fe6390d29cfe3",
+        "validation_reference_kind": "interpreted_points",
+        "validation_scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points."
+      },
+      "solar": null,
+      "provenance": {
+        "urban_mask_sha256": "b66349f803cfd8fdf940d4387887c3c232162df96d64179b22c379c81c2d8b55",
+        "municipal_boundary_sha256": "6ad9f96f576a84be09b14aaa7bba3d9b496a5d5f54db1587e4eba5379b4b8ce5",
+        "native_overlay": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/atlanta/overlay.json",
+          "sha256": "50d6c41d55a3775d15dbc7622ee173ac8cacfcce8d601780dc2fe6390d29cfe3"
+        },
+        "vegetation_validation": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/atlanta/overlay.json",
+          "sha256": "50d6c41d55a3775d15dbc7622ee173ac8cacfcce8d601780dc2fe6390d29cfe3"
+        }
+      }
+    },
+    {
+      "city": "washington",
+      "msa_code": "47900",
+      "national_msa_population_rank": 7,
+      "place_geoids": [
+        "1150000"
+      ],
+      "vegetation": {
+        "city": "washington",
+        "cohort_id": "selected-municipal-16-2018-v2",
+        "measurement_status": "accepted",
+        "quality_status": "accepted_with_documented_reference",
+        "imagery_year": 2018,
+        "municipal_boundary_year": 2018,
+        "urban_footprint_year": 2020,
+        "population_period": "2014–2018",
+        "population": 684498,
+        "census_land_m2": 158340391,
+        "census_water_m2": 18687198,
+        "resident_density_per_census_land_km2": 4322.952568684765,
+        "per_capita_income_2018_usd_context": 53321.0,
+        "urban_footprint_polygon_including_water_km2": 177.01927141946715,
+        "municipal_known_land_m2": 158332641,
+        "municipal_observed_land_m2": 158332641,
+        "tree_m2": 57611642,
+        "low_vegetation_m2": 26175223,
+        "green_m2": 83786865,
+        "urban_known_land_m2": 158332641,
+        "urban_observed_land_m2": 158332641,
+        "urban_tree_m2": 57611642,
+        "urban_low_vegetation_m2": 26175223,
+        "urban_green_m2": 83786865,
+        "urban_fraction_of_observed_land_pct": 100.0,
+        "published_imagery_coverage_pct": 100.0,
+        "green_cover_pct": 52.91825139201714,
+        "tree_cover_pct": 36.386459315107366,
+        "urban_green_cover_pct": 52.91825139201714,
+        "green_m2_per_resident": 122.40629629304979,
+        "green_cover_pct_percentile": 73.33333333333333,
+        "tree_cover_pct_percentile": 86.66666666666667,
+        "urban_green_cover_pct_percentile": 73.33333333333333,
+        "green_m2_per_resident_percentile": 46.666666666666664,
+        "green_score": 70.0,
+        "green_rank": 5,
+        "checkpoint_sha256": "725011fbe111f20f77ae1eb8b62789b21265cb462e500a6e3b9ecfd1da23654e",
+        "native_overlay_receipt_sha256": "a030277a55b3f5bd23f868cd97f1687ef31cb8f0c0f65eb336eef315eb528235",
+        "validation_reference_kind": "local_raster",
+        "validation_scope": "Spatially held-out municipal 1 m cores measured against Chesapeake Bay Program / Chesapeake Conservancy 2017/18 high-resolution land cover v2. NAIP 2018, reference 2017–2018. Only documented, observed labels enter the comparison."
+      },
+      "solar": null,
+      "provenance": {
+        "urban_mask_sha256": "cce7e223d554a829b18992a640d3953f18d2b2d2e69c068887d78d8017d7fc05",
+        "municipal_boundary_sha256": "2ca46f927831094196e9e971b9b7cbc08c07a697e46f03e4058c015cd521dd8c",
+        "native_overlay": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/washington/overlay.json",
+          "sha256": "a030277a55b3f5bd23f868cd97f1687ef31cb8f0c0f65eb336eef315eb528235"
+        },
+        "vegetation_validation": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/washington/overlay.json",
+          "sha256": "a030277a55b3f5bd23f868cd97f1687ef31cb8f0c0f65eb336eef315eb528235"
+        }
+      }
+    },
+    {
+      "city": "miami",
+      "msa_code": "33100",
+      "national_msa_population_rank": 8,
+      "place_geoids": [
+        "1245000"
+      ],
+      "vegetation": {
+        "city": "miami",
+        "cohort_id": "selected-municipal-16-2018-v2",
+        "measurement_status": "accepted",
+        "quality_status": "accepted_with_documented_reference",
+        "imagery_year": 2017,
+        "municipal_boundary_year": 2018,
+        "urban_footprint_year": 2020,
+        "population_period": "2014–2018",
+        "population": 451214,
+        "census_land_m2": 93228983,
+        "census_water_m2": 52001088,
+        "resident_density_per_census_land_km2": 4839.846853204437,
+        "per_capita_income_2018_usd_context": 27078.0,
+        "urban_footprint_polygon_including_water_km2": 112.03992368896208,
+        "municipal_known_land_m2": 93168513,
+        "municipal_observed_land_m2": 93168513,
+        "tree_m2": 21778419,
+        "low_vegetation_m2": 19821438,
+        "green_m2": 41599857,
+        "urban_known_land_m2": 93039629,
+        "urban_observed_land_m2": 93039629,
+        "urban_tree_m2": 21774781,
+        "urban_low_vegetation_m2": 19801536,
+        "urban_green_m2": 41576317,
+        "urban_fraction_of_observed_land_pct": 99.86166571103266,
+        "published_imagery_coverage_pct": 100.0,
+        "green_cover_pct": 44.65012444708654,
+        "tree_cover_pct": 23.375299549967057,
+        "urban_green_cover_pct": 44.68667539506203,
+        "green_m2_per_resident": 92.19540395466453,
+        "green_cover_pct_percentile": 53.333333333333336,
+        "tree_cover_pct_percentile": 33.333333333333336,
+        "urban_green_cover_pct_percentile": 53.333333333333336,
+        "green_m2_per_resident_percentile": 26.666666666666668,
+        "green_score": 41.666666666666664,
+        "green_rank": 9,
+        "checkpoint_sha256": "2c0a6958e71250812b09ecabc825d93a14163955bd8a1623fa059e869b85676a",
+        "native_overlay_receipt_sha256": "329d12ffe801ffb62dfe090b5a59dccb5c2768b841f7ab99110bf92c6f6a82ad",
+        "validation_reference_kind": "interpreted_points",
+        "validation_scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points."
+      },
+      "solar": null,
+      "provenance": {
+        "urban_mask_sha256": "c4c46f91b9e1b9f37dde71d3b5b75c1b0de0b7ce6e0d371e9d8498e9d58f2680",
+        "municipal_boundary_sha256": "91c776351073f62890fc815a64c3827681e166bdcaf1d8efb9e34e3dade5f98f",
+        "native_overlay": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/miami/overlay.json",
+          "sha256": "329d12ffe801ffb62dfe090b5a59dccb5c2768b841f7ab99110bf92c6f6a82ad"
+        },
+        "vegetation_validation": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/miami/overlay.json",
+          "sha256": "329d12ffe801ffb62dfe090b5a59dccb5c2768b841f7ab99110bf92c6f6a82ad"
+        }
+      }
+    },
+    {
+      "city": "philadelphia",
+      "msa_code": "37980",
+      "national_msa_population_rank": 9,
+      "place_geoids": [
+        "4260000"
+      ],
+      "vegetation": {
+        "city": "philadelphia",
+        "cohort_id": "selected-municipal-16-2018-v2",
+        "measurement_status": "accepted",
+        "quality_status": "accepted_with_documented_reference",
+        "imagery_year": 2017,
+        "municipal_boundary_year": 2018,
+        "urban_footprint_year": 2020,
+        "population_period": "2014–2018",
+        "population": 1575522,
+        "census_land_m2": 347661370,
+        "census_water_m2": 21926542,
+        "resident_density_per_census_land_km2": 4531.771821528519,
+        "per_capita_income_2018_usd_context": 26557.0,
+        "urban_footprint_polygon_including_water_km2": 367.699449397664,
+        "municipal_known_land_m2": 347720397,
+        "municipal_observed_land_m2": 347707783,
+        "tree_m2": 67976415,
+        "low_vegetation_m2": 82696539,
+        "green_m2": 150672954,
+        "urban_known_land_m2": 347714581,
+        "urban_observed_land_m2": 347701967,
+        "urban_tree_m2": 67976129,
+        "urban_low_vegetation_m2": 82695720,
+        "urban_green_m2": 150671849,
+        "urban_fraction_of_observed_land_pct": 99.99832733108536,
+        "published_imagery_coverage_pct": 99.86897771736263,
+        "green_cover_pct": 43.333212935299755,
+        "tree_cover_pct": 19.549868689594447,
+        "urban_green_cover_pct": 43.33361996770067,
+        "green_m2_per_resident": 95.63367188779338,
+        "green_cover_pct_percentile": 40.0,
+        "tree_cover_pct_percentile": 13.333333333333334,
+        "urban_green_cover_pct_percentile": 46.666666666666664,
+        "green_m2_per_resident_percentile": 33.333333333333336,
+        "green_score": 33.333333333333336,
+        "green_rank": 11,
+        "checkpoint_sha256": "bbdbe744e3e16199fd01e9a152328178dc58fcc546ee674d9257c39fb308b792",
+        "native_overlay_receipt_sha256": "af5666abbd8c0917dacda8fc4b3571905c00db6a051085b7fd1a21d86a6c1140",
+        "validation_reference_kind": "local_raster",
+        "validation_scope": "Accuracy measures agreement with the official 2018 land-cover product, not independent field truth. The reference was itself derived from NAIP and LiDAR; held-out spatial blocks prevent patch leakage but do not make the source independent."
+      },
+      "solar": {
+        "city": "philadelphia",
+        "cohort_id": "three-accepted-citywide-solar-v1",
+        "quality_status": "accepted_citywide_roof_measurement",
+        "imagery_year": 2018,
+        "municipal_boundary_year": 2018,
+        "mapped_rooftop_pv_m2": 27464.71041329179,
+        "observed_roof_m2": 62515915.90408986,
+        "roof_observation_pct_if_published": null,
+        "roof_utilization_pct": 0.04393234909239332,
+        "acs_2014_2018_residents": 1575522,
+        "pv_m2_per_2018_resident": 0.01743213386629434,
+        "imagery_year_acs_ending_year": 2018,
+        "imagery_year_acs_residents": 1575522,
+        "pv_m2_per_imagery_year_resident": 0.01743213386629434,
+        "roof_utilization_percentile": 0.0,
+        "per_resident_percentile": 0.0,
+        "solar_reference_score": 0.0,
+        "solar_reference_rank": 3,
+        "sensitivity_imagery_year_score": 0.0,
+        "sensitivity_imagery_year_rank": 3,
+        "roof_denominator_rule": "Mapped footprints intersected with 2018 reference roof class and valid 2018 RGB.",
+        "acceptance_path": "outputs/multicity_2026-11-29/phi_reviewed_corrections_v3/ROOT_ACCEPTANCE.json",
+        "acceptance_sha256": "266325298154de912ba31cb1944aec799549e024641c3e755f4ad435dc6e6e98"
+      },
+      "provenance": {
+        "urban_mask_sha256": "b649153ac36b2cce9c88ea5a173371c53354cb6ac0ececef66b2bc28d3a44ce4",
+        "municipal_boundary_sha256": "1feb97542c005265f35d5c4d2f41a63a2b358ae3f012e19e525aa43bc5c573c5",
+        "native_overlay": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/philadelphia/overlay.json",
+          "sha256": "af5666abbd8c0917dacda8fc4b3571905c00db6a051085b7fd1a21d86a6c1140"
+        },
+        "vegetation_validation": {
+          "project_path": "outputs/multicity_2026-11-29/philadelphia/vegetation/district_export/provenance.json",
+          "sha256": "95ae4df973c8638e8a3248b5dbf9a43399b9ad8bf8fda520b9f9fb77090941c5"
+        }
+      }
+    },
+    {
+      "city": "boston",
+      "msa_code": "14460",
+      "national_msa_population_rank": 11,
+      "place_geoids": [
+        "2507000"
+      ],
+      "vegetation": {
+        "city": "boston",
+        "cohort_id": "selected-municipal-16-2018-v2",
+        "measurement_status": "accepted",
+        "quality_status": "accepted_with_documented_reference",
+        "imagery_year": 2018,
+        "municipal_boundary_year": 2018,
+        "urban_footprint_year": 2020,
+        "population_period": "2014–2018",
+        "population": 679413,
+        "census_land_m2": 125189069,
+        "census_water_m2": 106913861,
+        "resident_density_per_census_land_km2": 5427.095236246225,
+        "per_capita_income_2018_usd_context": 42010.0,
+        "urban_footprint_polygon_including_water_km2": 135.5699972915267,
+        "municipal_known_land_m2": 125179075,
+        "municipal_observed_land_m2": 125179075,
+        "tree_m2": 32677323,
+        "low_vegetation_m2": 24041275,
+        "green_m2": 56718598,
+        "urban_known_land_m2": 122444800,
+        "urban_observed_land_m2": 122444800,
+        "urban_tree_m2": 31568125,
+        "urban_low_vegetation_m2": 23173997,
+        "urban_green_m2": 54742122,
+        "urban_fraction_of_observed_land_pct": 97.81570921497863,
+        "published_imagery_coverage_pct": 100.0,
+        "green_cover_pct": 45.30996734078759,
+        "tree_cover_pct": 26.104461148958002,
+        "urban_green_cover_pct": 44.70759231915116,
+        "green_m2_per_resident": 83.48176734916758,
+        "green_cover_pct_percentile": 60.0,
+        "tree_cover_pct_percentile": 53.333333333333336,
+        "urban_green_cover_pct_percentile": 60.0,
+        "green_m2_per_resident_percentile": 20.0,
+        "green_score": 48.333333333333336,
+        "green_rank": 7,
+        "checkpoint_sha256": "387e5c09b84024033a7b71ab5ea5a66743ada5fed8684d8d43138b5c09de1ddd",
+        "native_overlay_receipt_sha256": "c62f4e18fd49914a5b67495e10ba48f0767702b3c285945c918b98ee4ae6be3c",
+        "validation_reference_kind": "local_raster",
+        "validation_scope": "Spatially held-out municipal 1 m cores measured against MassGIS 2016 Land Cover/Land Use from the 1 m statewide land-cover classification. NAIP 2018, reference 2016. Only documented, observed labels enter the comparison."
+      },
+      "solar": null,
+      "provenance": {
+        "urban_mask_sha256": "e67e6f0d565faeca23617d9ae548693b4a2578e50594b6436e19dbb0c18317b6",
+        "municipal_boundary_sha256": "187b713151107373552cb4893ed9ddb78736004b6210cbfb54456cf1faf2e437",
+        "native_overlay": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/boston/overlay.json",
+          "sha256": "c62f4e18fd49914a5b67495e10ba48f0767702b3c285945c918b98ee4ae6be3c"
+        },
+        "vegetation_validation": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/boston/overlay.json",
+          "sha256": "c62f4e18fd49914a5b67495e10ba48f0767702b3c285945c918b98ee4ae6be3c"
+        }
+      }
+    },
+    {
+      "city": "san-francisco",
+      "msa_code": "41860",
+      "national_msa_population_rank": 13,
+      "place_geoids": [
+        "0667000"
+      ],
+      "vegetation": {
+        "city": "san-francisco",
+        "cohort_id": "selected-municipal-16-2018-v2",
+        "measurement_status": "accepted",
+        "quality_status": "accepted_with_documented_reference",
+        "imagery_year": 2018,
+        "municipal_boundary_year": 2018,
+        "urban_footprint_year": 2020,
+        "population_period": "2014–2018",
+        "population": 870044,
+        "census_land_m2": 121375681,
+        "census_water_m2": 479216672,
+        "resident_density_per_census_land_km2": 7168.190471367983,
+        "per_capita_income_2018_usd_context": 64157.0,
+        "urban_footprint_polygon_including_water_km2": 122.95028907492915,
+        "municipal_known_land_m2": 121285637,
+        "municipal_observed_land_m2": 121285637,
+        "tree_m2": 24857822,
+        "low_vegetation_m2": 8871811,
+        "green_m2": 33729633,
+        "urban_known_land_m2": 120740976,
+        "urban_observed_land_m2": 120740976,
+        "urban_tree_m2": 24814052,
+        "urban_low_vegetation_m2": 8759034,
+        "urban_green_m2": 33573086,
+        "urban_fraction_of_observed_land_pct": 99.55092704010781,
+        "published_imagery_coverage_pct": 100.0,
+        "green_cover_pct": 27.810080265316163,
+        "tree_cover_pct": 20.495272659531814,
+        "urban_green_cover_pct": 27.805875943888346,
+        "green_m2_per_resident": 38.767732436520454,
+        "green_cover_pct_percentile": 0.0,
+        "tree_cover_pct_percentile": 20.0,
+        "urban_green_cover_pct_percentile": 0.0,
+        "green_m2_per_resident_percentile": 6.666666666666667,
+        "green_score": 6.666666666666667,
+        "green_rank": 16,
+        "checkpoint_sha256": "2c0de16667c697f3354583631f859cda4e2e68c03521069c6090f07361b63358",
+        "native_overlay_receipt_sha256": "ea166fc6b168f5ad014899c72b3ccdd03cffd047c45873dcbcf74d858ccffe71",
+        "validation_reference_kind": "interpreted_points",
+        "validation_scope": "Spatially held-out assistant-interpreted NAIP points, not an official raster or user-reviewed reference. Uncertain points excluded; metrics refer only to these points."
+      },
+      "solar": {
+        "city": "san-francisco",
+        "cohort_id": "three-accepted-citywide-solar-v1",
+        "quality_status": "accepted_citywide_roof_measurement",
+        "imagery_year": 2022,
+        "municipal_boundary_year": 2018,
+        "mapped_rooftop_pv_m2": 228506.50862592045,
+        "observed_roof_m2": 32038840.611874767,
+        "roof_observation_pct_if_published": null,
+        "roof_utilization_pct": 0.7132171584923943,
+        "acs_2014_2018_residents": 870044,
+        "pv_m2_per_2018_resident": 0.26263787650500486,
+        "imagery_year_acs_ending_year": 2022,
+        "imagery_year_acs_residents": 851036,
+        "pv_m2_per_imagery_year_resident": 0.26850392771389275,
+        "roof_utilization_percentile": 100.0,
+        "per_resident_percentile": 100.0,
+        "solar_reference_score": 100.0,
+        "solar_reference_rank": 1,
+        "sensitivity_imagery_year_score": 100.0,
+        "sensitivity_imagery_year_rank": 1,
+        "roof_denominator_rule": "Observed 2022 image pixels inside mapped building footprints in 2018 city limits.",
+        "acceptance_path": "outputs/multicity_2026-11-29/sf_reviewed_corrections_v1/ROOT_ACCEPTANCE.json",
+        "acceptance_sha256": "2e9e26ec45f8594e2361ec9ff9bf215d6bf304f7f32448bc31fbb2801bdb1ce7"
+      },
+      "provenance": {
+        "urban_mask_sha256": "afe17144c29ab44ee9a3ba2a148f97e52b4f35b16409dfe2c68f00c34812a440",
+        "municipal_boundary_sha256": "246ef70c660b5f9d16bed7c99491d222acc4cb6707293b171bdc555be34ee8b2",
+        "native_overlay": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/san-francisco/overlay.json",
+          "sha256": "ea166fc6b168f5ad014899c72b3ccdd03cffd047c45873dcbcf74d858ccffe71"
+        },
+        "vegetation_validation": {
+          "project_path": "outputs/multicity_2026-11-29/san-francisco/vegetation/district_export/evaluation.json",
+          "sha256": "d639c75ea93d9401953a1875d5f90ec05fb0b8d5aa742197952d116938bc7050"
+        }
+      }
+    },
+    {
+      "city": "detroit",
+      "msa_code": "19820",
+      "national_msa_population_rank": 14,
+      "place_geoids": [
+        "2622000"
+      ],
+      "vegetation": {
+        "city": "detroit",
+        "cohort_id": "selected-municipal-16-2018-v2",
+        "measurement_status": "accepted",
+        "quality_status": "accepted_with_documented_reference",
+        "imagery_year": 2018,
+        "municipal_boundary_year": 2018,
+        "urban_footprint_year": 2020,
+        "population_period": "2014–2018",
+        "population": 677155,
+        "census_land_m2": 359269061,
+        "census_water_m2": 10807740,
+        "resident_density_per_census_land_km2": 1884.8130092671686,
+        "per_capita_income_2018_usd_context": 17338.0,
+        "urban_footprint_polygon_including_water_km2": 358.58868923665506,
+        "municipal_known_land_m2": 359247875,
+        "municipal_observed_land_m2": 359247875,
+        "tree_m2": 107210240,
+        "low_vegetation_m2": 89834750,
+        "green_m2": 197044990,
+        "urban_known_land_m2": 357778734,
+        "urban_observed_land_m2": 357778734,
+        "urban_tree_m2": 106605657,
+        "urban_low_vegetation_m2": 89323943,
+        "urban_green_m2": 195929600,
+        "urban_fraction_of_observed_land_pct": 99.5910508865223,
+        "published_imagery_coverage_pct": 100.0,
+        "green_cover_pct": 54.84931260901683,
+        "tree_cover_pct": 29.84297123539005,
+        "urban_green_cover_pct": 54.76278531412099,
+        "green_m2_per_resident": 290.9894928044539,
+        "green_cover_pct_percentile": 80.0,
+        "tree_cover_pct_percentile": 73.33333333333333,
+        "urban_green_cover_pct_percentile": 80.0,
+        "green_m2_per_resident_percentile": 73.33333333333333,
+        "green_score": 76.66666666666667,
+        "green_rank": 4,
+        "checkpoint_sha256": "cb3b626d58e7b845b1d2adb32e0991ca1026501fde820808275cf73137059466",
+        "native_overlay_receipt_sha256": "69ceb713718da88a9c7a66d92d26d40e8ce12dffea67a7cbc4cf689ff398cdc6",
+        "validation_reference_kind": "interpreted_points",
+        "validation_scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points."
+      },
+      "solar": null,
+      "provenance": {
+        "urban_mask_sha256": "8ba4fe73fe561fd0c9a02d8cbcd964bcf729addb42e0d3bc73f064eb0a83eac1",
+        "municipal_boundary_sha256": "c3c7894a7c06249c4b7e9d6d293b47d247ac3cbbd45dce3a3b8aac90533f69f4",
+        "native_overlay": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/detroit/overlay.json",
+          "sha256": "69ceb713718da88a9c7a66d92d26d40e8ce12dffea67a7cbc4cf689ff398cdc6"
+        },
+        "vegetation_validation": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/detroit/overlay.json",
+          "sha256": "69ceb713718da88a9c7a66d92d26d40e8ce12dffea67a7cbc4cf689ff398cdc6"
+        }
+      }
+    },
+    {
+      "city": "seattle",
+      "msa_code": "42660",
+      "national_msa_population_rank": 15,
+      "place_geoids": [
+        "5363000"
+      ],
+      "vegetation": {
+        "city": "seattle",
+        "cohort_id": "selected-municipal-16-2018-v2",
+        "measurement_status": "accepted",
+        "quality_status": "accepted_with_documented_reference",
+        "imagery_year": 2017,
+        "municipal_boundary_year": 2018,
+        "urban_footprint_year": 2020,
+        "population_period": "2014–2018",
+        "population": 708823,
+        "census_land_m2": 217197934,
+        "census_water_m2": 150755511,
+        "resident_density_per_census_land_km2": 3263.4886849338077,
+        "per_capita_income_2018_usd_context": 55789.0,
+        "urban_footprint_polygon_including_water_km2": 259.0966236153298,
+        "municipal_known_land_m2": 217038199,
+        "municipal_observed_land_m2": 217038199,
+        "tree_m2": 60330240,
+        "low_vegetation_m2": 16207974,
+        "green_m2": 76538214,
+        "urban_known_land_m2": 215955505,
+        "urban_observed_land_m2": 215955505,
+        "urban_tree_m2": 59879506,
+        "urban_low_vegetation_m2": 16159531,
+        "urban_green_m2": 76039037,
+        "urban_fraction_of_observed_land_pct": 99.50115048641737,
+        "published_imagery_coverage_pct": 100.0,
+        "green_cover_pct": 35.26485860675613,
+        "tree_cover_pct": 27.79706073768148,
+        "urban_green_cover_pct": 35.21051107263971,
+        "green_m2_per_resident": 107.97930371898202,
+        "green_cover_pct_percentile": 13.333333333333334,
+        "tree_cover_pct_percentile": 60.0,
+        "urban_green_cover_pct_percentile": 6.666666666666667,
+        "green_m2_per_resident_percentile": 40.0,
+        "green_score": 30.0,
+        "green_rank": 12,
+        "checkpoint_sha256": "f69c9cf7a5f69299dabbe820c9f161bd7de899cb60b8e89ecc89623b72e54c95",
+        "native_overlay_receipt_sha256": "8128b1819d65b3512b76f8ba7cf74cfd76b3f42d2c9e6be1aed31d7ae3235bcf",
+        "validation_reference_kind": "interpreted_points",
+        "validation_scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points."
+      },
+      "solar": null,
+      "provenance": {
+        "urban_mask_sha256": "d58b38e2d1999b4df7575eda21f44605233c366c3f04606bf82029f93274edd0",
+        "municipal_boundary_sha256": "5bd0e97bbc68a5baeea22666e787a429cf0d227d37cbb3cd462a7c6e0343cdd9",
+        "native_overlay": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/seattle/overlay.json",
+          "sha256": "8128b1819d65b3512b76f8ba7cf74cfd76b3f42d2c9e6be1aed31d7ae3235bcf"
+        },
+        "vegetation_validation": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/seattle/overlay.json",
+          "sha256": "8128b1819d65b3512b76f8ba7cf74cfd76b3f42d2c9e6be1aed31d7ae3235bcf"
+        }
+      }
+    },
+    {
+      "city": "san-diego",
+      "msa_code": "41740",
+      "national_msa_population_rank": 18,
+      "place_geoids": [
+        "0666000"
+      ],
+      "vegetation": {
+        "city": "san-diego",
+        "cohort_id": "selected-municipal-16-2018-v2",
+        "measurement_status": "accepted",
+        "quality_status": "accepted_with_documented_reference",
+        "imagery_year": 2016,
+        "municipal_boundary_year": 2018,
+        "urban_footprint_year": 2020,
+        "population_period": "2014–2018",
+        "population": 1401932,
+        "census_land_m2": 843273516,
+        "census_water_m2": 121260166,
+        "resident_density_per_census_land_km2": 1662.4878801482485,
+        "per_capita_income_2018_usd_context": 39066.0,
+        "urban_footprint_polygon_including_water_km2": 689.4676297496349,
+        "municipal_known_land_m2": 842602161,
+        "municipal_observed_land_m2": 842602161,
+        "tree_m2": 135009431,
+        "low_vegetation_m2": 231533156,
+        "green_m2": 366542587,
+        "urban_known_land_m2": 662441306,
+        "urban_observed_land_m2": 662441306,
+        "urban_tree_m2": 105708880,
+        "urban_low_vegetation_m2": 149650219,
+        "urban_green_m2": 255359099,
+        "urban_fraction_of_observed_land_pct": 78.61851496011057,
+        "published_imagery_coverage_pct": 100.0,
+        "green_cover_pct": 43.501263581497035,
+        "tree_cover_pct": 16.022915350676392,
+        "urban_green_cover_pct": 38.54818482590215,
+        "green_m2_per_resident": 261.45532522262135,
+        "green_cover_pct_percentile": 46.666666666666664,
+        "tree_cover_pct_percentile": 0.0,
+        "urban_green_cover_pct_percentile": 33.333333333333336,
+        "green_m2_per_resident_percentile": 66.66666666666667,
+        "green_score": 36.666666666666664,
+        "green_rank": 10,
+        "checkpoint_sha256": "dc3f0b489ea6e6f8a571cb8e7aaabbca2454ae41e3fe42e5b8c3faad308ec571",
+        "native_overlay_receipt_sha256": "7ea499f4fd45888e22bee8910679c54ea14ef51231fce0292ff169a955a1ec6d",
+        "validation_reference_kind": "local_raster",
+        "validation_scope": "Spatially held-out municipal 1 m cores measured against EPA EnviroAtlas San Diego meter-scale urban land cover. NAIP 2016, reference 2014 imagery with 2014–15 LiDAR. Only documented, observed labels enter the comparison."
+      },
+      "solar": null,
+      "provenance": {
+        "urban_mask_sha256": "b021c801651a88529f606f16d4047ea6d72996c595bf801afcbe28f4d4cf73f0",
+        "municipal_boundary_sha256": "f0329628660fdcc15d4dd8fc3bf9d7ba8ab3f38ec80f042fe3a4885b84c82dd0",
+        "native_overlay": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/san-diego/overlay.json",
+          "sha256": "7ea499f4fd45888e22bee8910679c54ea14ef51231fce0292ff169a955a1ec6d"
+        },
+        "vegetation_validation": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/san-diego/overlay.json",
+          "sha256": "7ea499f4fd45888e22bee8910679c54ea14ef51231fce0292ff169a955a1ec6d"
+        }
+      }
+    },
+    {
+      "city": "denver",
+      "msa_code": "19740",
+      "national_msa_population_rank": 19,
+      "place_geoids": [
+        "0820000"
+      ],
+      "vegetation": {
+        "city": "denver",
+        "cohort_id": "selected-municipal-16-2018-v2",
+        "measurement_status": "accepted",
+        "quality_status": "accepted_with_documented_reference",
+        "imagery_year": 2017,
+        "municipal_boundary_year": 2018,
+        "urban_footprint_year": 2020,
+        "population_period": "2014–2018",
+        "population": 693417,
+        "census_land_m2": 397024697,
+        "census_water_m2": 4245400,
+        "resident_density_per_census_land_km2": 1746.5336671486712,
+        "per_capita_income_2018_usd_context": 41196.0,
+        "urban_footprint_polygon_including_water_km2": 291.30938013871616,
+        "municipal_known_land_m2": 396709466,
+        "municipal_observed_land_m2": 396709466,
+        "tree_m2": 77228385,
+        "low_vegetation_m2": 59354403,
+        "green_m2": 136582788,
+        "urban_known_land_m2": 287123754,
+        "urban_observed_land_m2": 287123754,
+        "urban_tree_m2": 76549579,
+        "urban_low_vegetation_m2": 35812375,
+        "urban_green_m2": 112361954,
+        "urban_fraction_of_observed_land_pct": 72.37633044027238,
+        "published_imagery_coverage_pct": 100.0,
+        "green_cover_pct": 34.42892083648944,
+        "tree_cover_pct": 19.46724029015229,
+        "urban_green_cover_pct": 39.13363225252342,
+        "green_m2_per_resident": 196.9706367164347,
+        "green_cover_pct_percentile": 6.666666666666667,
+        "tree_cover_pct_percentile": 6.666666666666667,
+        "urban_green_cover_pct_percentile": 40.0,
+        "green_m2_per_resident_percentile": 60.0,
+        "green_score": 28.333333333333332,
+        "green_rank": 13,
+        "checkpoint_sha256": "2234a3522a79053353ea9ccf9f1073318f2fd8f882dee228f09f5c3d1c3a4039",
+        "native_overlay_receipt_sha256": "8ec30c13c0dbd625b5b33359dc245bce389345d19506005266e2ec301f034aae",
+        "validation_reference_kind": "local_raster",
+        "validation_scope": "Spatially held-out municipal 1 m cores measured against DRCOG 2018 regional 1 m pilot land cover, original UTM raster. NAIP 2017, reference 2018. Only documented, observed labels enter the comparison."
+      },
+      "solar": null,
+      "provenance": {
+        "urban_mask_sha256": "8f3c310a002124da60b7a65eba4fcafffea3951be078798283f61a848a174b43",
+        "municipal_boundary_sha256": "ad593afe407549ea0fb7eeb7ab485c736e28c5cbf6285b3be2f95288da2faca8",
+        "native_overlay": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/denver/overlay.json",
+          "sha256": "8ec30c13c0dbd625b5b33359dc245bce389345d19506005266e2ec301f034aae"
+        },
+        "vegetation_validation": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/denver/overlay.json",
+          "sha256": "8ec30c13c0dbd625b5b33359dc245bce389345d19506005266e2ec301f034aae"
+        }
+      }
+    },
+    {
+      "city": "orlando",
+      "msa_code": "36740",
+      "national_msa_population_rank": 20,
+      "place_geoids": [
+        "1253000"
+      ],
+      "vegetation": {
+        "city": "orlando",
+        "cohort_id": "selected-municipal-16-2018-v2",
+        "measurement_status": "accepted",
+        "quality_status": "accepted_with_documented_reference",
+        "imagery_year": 2017,
+        "municipal_boundary_year": 2018,
+        "urban_footprint_year": 2020,
+        "population_period": "2014–2018",
+        "population": 275690,
+        "census_land_m2": 285216228,
+        "census_water_m2": 22462053,
+        "resident_density_per_census_land_km2": 966.5999790166218,
+        "per_capita_income_2018_usd_context": 29930.0,
+        "urban_footprint_polygon_including_water_km2": 247.63847019417898,
+        "municipal_known_land_m2": 284994972,
+        "municipal_observed_land_m2": 284994972,
+        "tree_m2": 101829992,
+        "low_vegetation_m2": 121487348,
+        "green_m2": 223317340,
+        "urban_known_land_m2": 230732651,
+        "urban_observed_land_m2": 230732651,
+        "urban_tree_m2": 76497531,
+        "urban_low_vegetation_m2": 95852746,
+        "urban_green_m2": 172350277,
+        "urban_fraction_of_observed_land_pct": 80.96025322159016,
+        "published_imagery_coverage_pct": 100.0,
+        "green_cover_pct": 78.3583438096585,
+        "tree_cover_pct": 35.730452114783276,
+        "urban_green_cover_pct": 74.69696042282287,
+        "green_m2_per_resident": 810.0306140955421,
+        "green_cover_pct_percentile": 100.0,
+        "tree_cover_pct_percentile": 80.0,
+        "urban_green_cover_pct_percentile": 100.0,
+        "green_m2_per_resident_percentile": 100.0,
+        "green_score": 95.0,
+        "green_rank": 1,
+        "checkpoint_sha256": "bbdbe744e3e16199fd01e9a152328178dc58fcc546ee674d9257c39fb308b792",
+        "native_overlay_receipt_sha256": "67a40650e44dffed6f6d6b9bebda15cd87fb855bbe574ea053b8aab072dcd22c",
+        "validation_reference_kind": "interpreted_points",
+        "validation_scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points."
+      },
+      "solar": null,
+      "provenance": {
+        "urban_mask_sha256": "cbc98e20c2d1025f49f3a9eaa8eb718033e251a92b1778a1e0036fe6f729c36a",
+        "municipal_boundary_sha256": "19557767c6d4eb5e3cf82ae62bcff6a1ffb484009c5cdb7729da05991866e96f",
+        "native_overlay": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/orlando/overlay.json",
+          "sha256": "67a40650e44dffed6f6d6b9bebda15cd87fb855bbe574ea053b8aab072dcd22c"
+        },
+        "vegetation_validation": {
+          "project_path": "outputs/vegetation_expansion_2026-11-30/context_metrics/native_counts/orlando/overlay.json",
+          "sha256": "67a40650e44dffed6f6d6b9bebda15cd87fb855bbe574ea053b8aab072dcd22c"
+        }
+      }
+    }
+  ]
+}

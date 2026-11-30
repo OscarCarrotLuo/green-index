@@ -1,0 +1,58 @@
+{
+ "schema": "vegetation-3d-view-v1",
+ "city": "detroit",
+ "name": "Detroit",
+ "center": [
+  -83.128052,
+  42.386951
+ ],
+ "view": {
+  "zoom": 15.6,
+  "pitch": 58,
+  "bearing": -28
+ },
+ "bbox": [
+  -83.287803,
+  42.279805,
+  -82.910427,
+  42.45023
+ ],
+ "classes": {
+  "tiles": "data/detroit/vegetation-districts-v1/tiles/{z}/{x}/{y}.png",
+  "zoom": 15,
+  "tree_rgb": [
+   40,
+   115,
+   76
+  ],
+  "low_rgb": [
+   175,
+   199,
+   107
+  ],
+  "summary_sha256": "5737d6a9480d6e69f673390d1eb97b930d9999413185f64db4947bb4ac2c521f"
+ },
+ "buildings": {
+  "source": "openstreetmap",
+  "note": "Context only: OpenStreetMap buildings via OpenFreeMap (OpenMapTiles render_height; a default where no height is mapped)."
+ },
+ "heights": {
+  "tree": "Schematic: trees are placed in the browser about every 7 m inside the U-Net tree canopy of the zoom-15 class tiles near the view; crown and height grow with distance from the canopy edge. The U-Net maps extent, not single trees or height.",
+  "low": "Grass and shrubs are one U-Net class, shown flat on the ground from the class tiles.",
+  "buildings": "OpenStreetMap building heights where mapped; context, not part of the vegetation measurement."
+ },
+ "selection": {
+  "tile": [
+   15,
+   8817,
+   12116
+  ],
+  "tree_share": 0.2766,
+  "grass_shrub_share": 0.2227,
+  "density_centre": [
+   -83.123398,
+   42.387815
+  ],
+  "rule": "z15 tile fully inside the districts with 25–55% tree and ≤35% grass/shrub pixels, closest to the 1/area-weighted district label centre"
+ }
+}

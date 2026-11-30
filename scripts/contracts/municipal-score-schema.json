@@ -1,0 +1,1779 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Green Transition Atlas municipal score feed",
+  "description": "Versioned, fixed-cohort municipal greenery and solar data for the website. All scores are relative to the stated cohort.",
+  "x-delivery": {
+    "file": "municipal_scores.json",
+    "schema_version": "municipal_scores.v1",
+    "private_producer_file": "outputs/vegetation_expansion_2026-11-30/context_metrics/municipal_scores.json",
+    "proposed_site_path": "data/municipal_scores.json",
+    "loader": "Resolve the data path against the site's configured base URL.",
+    "previous_site_interface": "This feed has its own municipal contract. The old msa_indices.json and national-MSA index API are outside this integration.",
+    "source_scripts": [
+      "fetch_acs.py",
+      "prepare_urban_areas.py",
+      "aggregate_native.py",
+      "adopt_city_return.py",
+      "score_metrics.py",
+      "verify_metrics.py"
+    ]
+  },
+  "x-rendering": {
+    "label": "16 selected municipal study regions",
+    "geography": "Archive labels identify the selected metro areas. Metrics represent the measured municipality, with Dallas and Fort Worth combined. Keep the original national MSA populationRank values for navigation. Do not renumber them after filtering.",
+    "greenery": "Render official rankings and composite bars only when status.greenery_ranking_ready=true. Order measured rows by green_rank and display tied ranks faithfully. When false, show the actual progress count and available measured raw values.",
+    "missing": "Use null as unavailable. A measured zero, a zero percentile and a zero three-city score are all valid values. Keep the existing LA/Chicago paused and NYC candidate-review solar states.",
+    "solar": "Show a separate three-region comparison, its sample size, date of each image and primary per-resident population reference. Each raw rate is visible beside the relative score.",
+    "percent_and_display": "Fields ending _pct are percent values. Put a percent sign on these values without scaling them again. Retain at least four decimal places for small PV roof percentages where necessary. Calculate order before formatting.",
+    "economics": "Income and population density are contextual. Population appears in the per-resident denominator. Keep income out of both score formulas.",
+    "sources": "Each raw result has a model/acceptance or overlay hash, scientific support, geographic vintage and reference scope. Official links and frozen evidence hashes are in sources. Audit paths refer to the local project."
+  },
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "municipal_scores.v1"
+    },
+    "cohort_label": {
+      "const": "16 selected municipal study regions"
+    },
+    "contract_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "navigation_population_vintage": {
+      "const": 2025
+    },
+    "sources": {
+      "type": "object",
+      "properties": {
+        "evidence": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "official_urls": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "required": [
+        "evidence",
+        "official_urls"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "$ref": "#/$defs/status"
+    },
+    "cities": {
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/city"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "city": {
+                "const": "new-york"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "city": {
+                "const": "los-angeles"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "city": {
+                "const": "chicago"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "city": {
+                "const": "dallas-fort-worth"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "city": {
+                "const": "houston"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "city": {
+                "const": "atlanta"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "city": {
+                "const": "washington"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "city": {
+                "const": "miami"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "city": {
+                "const": "philadelphia"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "city": {
+                "const": "boston"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "city": {
+                "const": "san-francisco"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "city": {
+                "const": "detroit"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "city": {
+                "const": "seattle"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "city": {
+                "const": "san-diego"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "city": {
+                "const": "denver"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "city": {
+                "const": "orlando"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "cohort_label",
+    "contract_sha256",
+    "navigation_population_vintage",
+    "sources",
+    "status",
+    "cities"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "properties": {
+              "greenery_ranking_ready": {
+                "const": false
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "cities": {
+            "items": {
+              "properties": {
+                "vegetation": {
+                  "properties": {
+                    "green_cover_pct_percentile": {
+                      "type": "null"
+                    },
+                    "tree_cover_pct_percentile": {
+                      "type": "null"
+                    },
+                    "urban_green_cover_pct_percentile": {
+                      "type": "null"
+                    },
+                    "green_m2_per_resident_percentile": {
+                      "type": "null"
+                    },
+                    "green_score": {
+                      "type": "null"
+                    },
+                    "green_rank": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "properties": {
+              "greenery_ranking_ready": {
+                "const": true
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "properties": {
+              "greenery_rows_with_four_measures": {
+                "const": 16
+              },
+              "pending_regions": {
+                "maxItems": 0
+              }
+            }
+          },
+          "cities": {
+            "items": {
+              "properties": {
+                "vegetation": {
+                  "properties": {
+                    "green_cover_pct": {
+                      "type": "number"
+                    },
+                    "tree_cover_pct": {
+                      "type": "number"
+                    },
+                    "urban_green_cover_pct": {
+                      "type": "number"
+                    },
+                    "green_m2_per_resident": {
+                      "type": "number"
+                    },
+                    "green_cover_pct_percentile": {
+                      "type": "number"
+                    },
+                    "tree_cover_pct_percentile": {
+                      "type": "number"
+                    },
+                    "urban_green_cover_pct_percentile": {
+                      "type": "number"
+                    },
+                    "green_m2_per_resident_percentile": {
+                      "type": "number"
+                    },
+                    "green_score": {
+                      "type": "number"
+                    },
+                    "green_rank": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "project_path": {
+          "type": "string",
+          "description": "Project-relative audit evidence; the path is a provenance identifier."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "project_path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "vegetation": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "enum": [
+            "new-york",
+            "los-angeles",
+            "chicago",
+            "dallas-fort-worth",
+            "houston",
+            "atlanta",
+            "washington",
+            "miami",
+            "philadelphia",
+            "boston",
+            "san-francisco",
+            "detroit",
+            "seattle",
+            "san-diego",
+            "denver",
+            "orlando"
+          ]
+        },
+        "cohort_id": {
+          "const": "selected-municipal-16-2018-v2"
+        },
+        "measurement_status": {
+          "enum": [
+            "awaiting accepted vegetation",
+            "accepted"
+          ]
+        },
+        "quality_status": {
+          "enum": [
+            "awaiting_accepted_output",
+            "accepted_with_documented_reference",
+            "accepted_reference_details_pending"
+          ]
+        },
+        "imagery_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "x-unit": "calendar year",
+          "description": "Year of actual accepted vegetation imagery. Pending predictions have null."
+        },
+        "municipal_boundary_year": {
+          "const": 2018
+        },
+        "urban_footprint_year": {
+          "const": 2020
+        },
+        "population_period": {
+          "const": "2014–2018"
+        },
+        "population": {
+          "type": "integer",
+          "minimum": 0,
+          "x-unit": "residents",
+          "description": "ACS five-year total for the matching 2018 place or two-place DFW union."
+        },
+        "census_land_m2": {
+          "type": "integer",
+          "minimum": 0,
+          "x-unit": "m²",
+          "description": "Official 2018 Gazetteer land area."
+        },
+        "census_water_m2": {
+          "type": "integer",
+          "minimum": 0,
+          "x-unit": "m²",
+          "description": "Official 2018 Gazetteer water area."
+        },
+        "resident_density_per_census_land_km2": {
+          "type": "number",
+          "minimum": 0,
+          "x-unit": "residents/km² of Gazetteer land",
+          "description": "Municipal background."
+        },
+        "per_capita_income_2018_usd_context": {
+          "type": "number",
+          "minimum": 0,
+          "x-unit": "2018 inflation-adjusted USD/resident",
+          "description": "Economic context only. DFW pools aggregate income before dividing by total residents."
+        },
+        "urban_footprint_polygon_including_water_km2": {
+          "type": "number",
+          "minimum": 0,
+          "x-unit": "km², including water",
+          "description": "Vector extent of the 2020 Census urban-area union within 2018 city limits. The observed urban land denominator excludes reference water."
+        },
+        "municipal_known_land_m2": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "x-unit": "m²",
+          "description": "Municipal land support under the original accepted reference-water protocol."
+        },
+        "municipal_observed_land_m2": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "x-unit": "m²",
+          "description": "Known municipal land with valid imagery and native class support."
+        },
+        "tree_m2": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "x-unit": "m²",
+          "description": "Observed municipal tree canopy."
+        },
+        "low_vegetation_m2": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "x-unit": "m²",
+          "description": "Observed municipal grass and shrub classes combined."
+        },
+        "green_m2": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "x-unit": "m²",
+          "description": "Tree canopy plus low vegetation on observed municipal land."
+        },
+        "urban_known_land_m2": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "x-unit": "m²",
+          "description": "Known native land inside the statistical urban footprint."
+        },
+        "urban_observed_land_m2": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "x-unit": "m²",
+          "description": "Native observed municipal land inside the statistical urban footprint."
+        },
+        "urban_tree_m2": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "x-unit": "m²",
+          "description": "Observed native canopy inside the urban footprint."
+        },
+        "urban_low_vegetation_m2": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "x-unit": "m²",
+          "description": "Observed native low vegetation inside the urban footprint."
+        },
+        "urban_green_m2": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "x-unit": "m²",
+          "description": "Urban tree plus urban low vegetation."
+        },
+        "urban_fraction_of_observed_land_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "percent, already multiplied by 100",
+          "description": "Share of the city's observed land within the Census urban footprint."
+        },
+        "published_imagery_coverage_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "percent, already multiplied by 100",
+          "description": "Original imagery support measure. The Philadelphia ratio uses its original administrative/reference-pixel domain; the other original cities use expected land."
+        },
+        "green_cover_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "percent, already multiplied by 100",
+          "description": "Component 1. Green m² divided by observed municipal land m² × 100."
+        },
+        "tree_cover_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "percent, already multiplied by 100",
+          "description": "Component 2. Tree m² divided by observed municipal land m² × 100."
+        },
+        "urban_green_cover_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "percent, already multiplied by 100",
+          "description": "Component 3. Urban green m² divided by observed urban land m² × 100."
+        },
+        "green_m2_per_resident": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-unit": "m²/resident",
+          "description": "Component 4. Observed green m² divided by all residents of the same 2018 municipality."
+        },
+        "green_cover_pct_percentile": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "points on the relative 0–100 scale",
+          "description": "Midrank percentile of green_cover_pct over all 16 selected regions."
+        },
+        "tree_cover_pct_percentile": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "points on the relative 0–100 scale",
+          "description": "Midrank percentile of tree_cover_pct over all 16 selected regions."
+        },
+        "urban_green_cover_pct_percentile": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "points on the relative 0–100 scale",
+          "description": "Midrank percentile of urban_green_cover_pct over all 16 selected regions."
+        },
+        "green_m2_per_resident_percentile": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "points on the relative 0–100 scale",
+          "description": "Midrank percentile of green_m2_per_resident over all 16 selected regions."
+        },
+        "green_score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "points on the relative 0–100 scale",
+          "description": "Equal-weighted mean of the four component percentiles."
+        },
+        "green_rank": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 16,
+          "x-unit": "ordinal rank",
+          "description": "Competition rank; ties share rank. One is highest."
+        },
+        "checkpoint_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "native_overlay_receipt_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "validation_reference_kind": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Examples include local_raster and interpreted_points. The producer's held-out reference type."
+        },
+        "validation_scope": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The actual scope and limitations of the city-specific validation."
+        }
+      },
+      "required": [
+        "city",
+        "cohort_id",
+        "measurement_status",
+        "quality_status",
+        "imagery_year",
+        "municipal_boundary_year",
+        "urban_footprint_year",
+        "population_period",
+        "population",
+        "census_land_m2",
+        "census_water_m2",
+        "resident_density_per_census_land_km2",
+        "per_capita_income_2018_usd_context",
+        "urban_footprint_polygon_including_water_km2",
+        "municipal_known_land_m2",
+        "municipal_observed_land_m2",
+        "tree_m2",
+        "low_vegetation_m2",
+        "green_m2",
+        "urban_known_land_m2",
+        "urban_observed_land_m2",
+        "urban_tree_m2",
+        "urban_low_vegetation_m2",
+        "urban_green_m2",
+        "urban_fraction_of_observed_land_pct",
+        "published_imagery_coverage_pct",
+        "green_cover_pct",
+        "tree_cover_pct",
+        "urban_green_cover_pct",
+        "green_m2_per_resident",
+        "green_cover_pct_percentile",
+        "tree_cover_pct_percentile",
+        "urban_green_cover_pct_percentile",
+        "green_m2_per_resident_percentile",
+        "green_score",
+        "green_rank",
+        "checkpoint_sha256",
+        "native_overlay_receipt_sha256",
+        "validation_reference_kind",
+        "validation_scope"
+      ],
+      "additionalProperties": false
+    },
+    "solar": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "enum": [
+            "philadelphia",
+            "san-francisco",
+            "dallas-fort-worth"
+          ]
+        },
+        "cohort_id": {
+          "const": "three-accepted-citywide-solar-v1"
+        },
+        "quality_status": {
+          "const": "accepted_citywide_roof_measurement"
+        },
+        "imagery_year": {
+          "type": "integer",
+          "minimum": 0,
+          "x-unit": "calendar year",
+          "description": "Acquisition year: Philadelphia 2018, San Francisco 2022, DFW 2015."
+        },
+        "municipal_boundary_year": {
+          "const": 2018
+        },
+        "mapped_rooftop_pv_m2": {
+          "type": "number",
+          "minimum": 0,
+          "x-unit": "m²",
+          "description": "Measured native rooftop PV numerator; off-roof candidates are excluded."
+        },
+        "observed_roof_m2": {
+          "type": "number",
+          "minimum": 0,
+          "x-unit": "m²",
+          "description": "Area of valid observed roof under the city-specific published footprint protocol."
+        },
+        "roof_observation_pct_if_published": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "percent, already multiplied by 100",
+          "description": "Observed roof support as share of expected mapped roof, where published."
+        },
+        "roof_utilization_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "percent, already multiplied by 100",
+          "description": "100 × rooftop PV m² / observed roof m²."
+        },
+        "acs_2014_2018_residents": {
+          "type": "integer",
+          "minimum": 0,
+          "x-unit": "residents",
+          "description": "Uniform 2018-boundary resident count for the primary per-capita reference."
+        },
+        "pv_m2_per_2018_resident": {
+          "type": "number",
+          "minimum": 0,
+          "x-unit": "m²/resident",
+          "description": "Primary PV intensity per resident."
+        },
+        "imagery_year_acs_ending_year": {
+          "type": "integer",
+          "minimum": 0,
+          "x-unit": "calendar year",
+          "description": "End year of the five-year ACS population used in temporal sensitivity."
+        },
+        "imagery_year_acs_residents": {
+          "type": "integer",
+          "minimum": 0,
+          "x-unit": "residents",
+          "description": "ACS residents in the imagery-year geographic vintage."
+        },
+        "pv_m2_per_imagery_year_resident": {
+          "type": "number",
+          "minimum": 0,
+          "x-unit": "m²/resident",
+          "description": "Alternate per-resident denominator for the sensitivity."
+        },
+        "roof_utilization_percentile": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "points on the relative 0–100 scale",
+          "description": "Three-region utilization percentile."
+        },
+        "per_resident_percentile": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "points on the relative 0–100 scale",
+          "description": "Three-region primary per-resident percentile."
+        },
+        "solar_reference_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "points on the relative 0–100 scale",
+          "description": "50% utilization percentile + 50% per-resident percentile. Show the three-region comparison size."
+        },
+        "solar_reference_rank": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "x-unit": "ordinal rank",
+          "description": "Competition rank; ties share rank. One is highest."
+        },
+        "sensitivity_imagery_year_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "points on the relative 0–100 scale",
+          "description": "Repeat score with imagery-year ACS residents."
+        },
+        "sensitivity_imagery_year_rank": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "x-unit": "ordinal rank",
+          "description": "Competition rank; ties share rank. One is highest."
+        },
+        "roof_denominator_rule": {
+          "type": "string",
+          "description": "Original city-specific observed roof rule."
+        },
+        "acceptance_path": {
+          "type": "string",
+          "description": "Project-relative accepted result receipt."
+        },
+        "acceptance_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "city",
+        "cohort_id",
+        "quality_status",
+        "imagery_year",
+        "municipal_boundary_year",
+        "mapped_rooftop_pv_m2",
+        "observed_roof_m2",
+        "roof_observation_pct_if_published",
+        "roof_utilization_pct",
+        "acs_2014_2018_residents",
+        "pv_m2_per_2018_resident",
+        "imagery_year_acs_ending_year",
+        "imagery_year_acs_residents",
+        "pv_m2_per_imagery_year_resident",
+        "roof_utilization_percentile",
+        "per_resident_percentile",
+        "solar_reference_score",
+        "solar_reference_rank",
+        "sensitivity_imagery_year_score",
+        "sensitivity_imagery_year_rank",
+        "roof_denominator_rule",
+        "acceptance_path",
+        "acceptance_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "object",
+      "properties": {
+        "cohort_id": {
+          "const": "selected-municipal-16-2018-v2"
+        },
+        "selected_regions": {
+          "const": 16
+        },
+        "greenery_rows_with_four_measures": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16,
+          "x-unit": "regions",
+          "description": "Number with four accepted measures."
+        },
+        "greenery_ranking_ready": {
+          "type": "boolean"
+        },
+        "pending_regions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "new-york",
+              "los-angeles",
+              "chicago",
+              "dallas-fort-worth",
+              "houston",
+              "atlanta",
+              "washington",
+              "miami",
+              "philadelphia",
+              "boston",
+              "san-francisco",
+              "detroit",
+              "seattle",
+              "san-diego",
+              "denver",
+              "orlando"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "greenery_weights": {
+          "type": "object",
+          "properties": {
+            "green_cover_pct": {
+              "const": 0.25
+            },
+            "tree_cover_pct": {
+              "const": 0.25
+            },
+            "urban_green_cover_pct": {
+              "const": 0.25
+            },
+            "green_m2_per_resident": {
+              "const": 0.25
+            }
+          },
+          "required": [
+            "green_cover_pct",
+            "tree_cover_pct",
+            "urban_green_cover_pct",
+            "green_m2_per_resident"
+          ],
+          "additionalProperties": false
+        },
+        "solar_reference_count": {
+          "const": 3
+        },
+        "solar_reference_comparison": {
+          "type": "string",
+          "description": "Semantics of the separate solar comparison."
+        },
+        "geometry": {
+          "type": "string",
+          "description": "Native overlay footprint definition."
+        },
+        "component_sources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "sensitivity": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "calculated",
+                "waiting for all selected regions"
+              ]
+            },
+            "results": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "description": "Eight alternative-weight scenarios and their scores/ranks, rank ranges, and Spearman correlations after all 16 qualify."
+            }
+          },
+          "required": [
+            "status",
+            "results"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cohort_id",
+        "selected_regions",
+        "greenery_rows_with_four_measures",
+        "greenery_ranking_ready",
+        "pending_regions",
+        "greenery_weights",
+        "solar_reference_count",
+        "solar_reference_comparison",
+        "geometry",
+        "component_sources",
+        "sensitivity"
+      ],
+      "additionalProperties": false
+    },
+    "city": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "enum": [
+            "new-york",
+            "los-angeles",
+            "chicago",
+            "dallas-fort-worth",
+            "houston",
+            "atlanta",
+            "washington",
+            "miami",
+            "philadelphia",
+            "boston",
+            "san-francisco",
+            "detroit",
+            "seattle",
+            "san-diego",
+            "denver",
+            "orlando"
+          ]
+        },
+        "msa_code": {
+          "type": "string",
+          "pattern": "^\\d{5}$"
+        },
+        "national_msa_population_rank": {
+          "type": "integer",
+          "minimum": 0,
+          "x-unit": "national MSA population rank",
+          "description": "Original national MSA navigation rank, with gaps after the user selected regions. Preserve populationRank in the navigation data."
+        },
+        "place_geoids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\d{7}$"
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "vegetation": {
+          "$ref": "#/$defs/vegetation"
+        },
+        "solar": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/solar"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "urban_mask_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "municipal_boundary_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "native_overlay": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/evidence"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "vegetation_validation": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/evidence"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "urban_mask_sha256",
+            "municipal_boundary_sha256",
+            "native_overlay",
+            "vegetation_validation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "city",
+        "msa_code",
+        "national_msa_population_rank",
+        "place_geoids",
+        "vegetation",
+        "solar",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "enum": [
+                  "philadelphia",
+                  "san-francisco",
+                  "dallas-fort-worth"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "solar": {
+                "$ref": "#/$defs/solar"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "solar": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "const": "new-york"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vegetation": {
+                "properties": {
+                  "city": {
+                    "const": "new-york"
+                  }
+                }
+              },
+              "national_msa_population_rank": {
+                "const": 1
+              },
+              "msa_code": {
+                "const": "35620"
+              },
+              "place_geoids": {
+                "const": [
+                  "3651000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "const": "los-angeles"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vegetation": {
+                "properties": {
+                  "city": {
+                    "const": "los-angeles"
+                  }
+                }
+              },
+              "national_msa_population_rank": {
+                "const": 2
+              },
+              "msa_code": {
+                "const": "31080"
+              },
+              "place_geoids": {
+                "const": [
+                  "0644000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "const": "chicago"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vegetation": {
+                "properties": {
+                  "city": {
+                    "const": "chicago"
+                  }
+                }
+              },
+              "national_msa_population_rank": {
+                "const": 3
+              },
+              "msa_code": {
+                "const": "16980"
+              },
+              "place_geoids": {
+                "const": [
+                  "1714000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "const": "dallas-fort-worth"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vegetation": {
+                "properties": {
+                  "city": {
+                    "const": "dallas-fort-worth"
+                  }
+                }
+              },
+              "national_msa_population_rank": {
+                "const": 4
+              },
+              "msa_code": {
+                "const": "19100"
+              },
+              "place_geoids": {
+                "const": [
+                  "4819000",
+                  "4827000"
+                ]
+              },
+              "solar": {
+                "properties": {
+                  "city": {
+                    "const": "dallas-fort-worth"
+                  },
+                  "imagery_year": {
+                    "const": 2015
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "const": "houston"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vegetation": {
+                "properties": {
+                  "city": {
+                    "const": "houston"
+                  }
+                }
+              },
+              "national_msa_population_rank": {
+                "const": 5
+              },
+              "msa_code": {
+                "const": "26420"
+              },
+              "place_geoids": {
+                "const": [
+                  "4835000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "const": "atlanta"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vegetation": {
+                "properties": {
+                  "city": {
+                    "const": "atlanta"
+                  }
+                }
+              },
+              "national_msa_population_rank": {
+                "const": 6
+              },
+              "msa_code": {
+                "const": "12060"
+              },
+              "place_geoids": {
+                "const": [
+                  "1304000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "const": "washington"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vegetation": {
+                "properties": {
+                  "city": {
+                    "const": "washington"
+                  }
+                }
+              },
+              "national_msa_population_rank": {
+                "const": 7
+              },
+              "msa_code": {
+                "const": "47900"
+              },
+              "place_geoids": {
+                "const": [
+                  "1150000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "const": "miami"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vegetation": {
+                "properties": {
+                  "city": {
+                    "const": "miami"
+                  }
+                }
+              },
+              "national_msa_population_rank": {
+                "const": 8
+              },
+              "msa_code": {
+                "const": "33100"
+              },
+              "place_geoids": {
+                "const": [
+                  "1245000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "const": "philadelphia"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vegetation": {
+                "properties": {
+                  "city": {
+                    "const": "philadelphia"
+                  }
+                }
+              },
+              "national_msa_population_rank": {
+                "const": 9
+              },
+              "msa_code": {
+                "const": "37980"
+              },
+              "place_geoids": {
+                "const": [
+                  "4260000"
+                ]
+              },
+              "solar": {
+                "properties": {
+                  "city": {
+                    "const": "philadelphia"
+                  },
+                  "imagery_year": {
+                    "const": 2018
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "const": "boston"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vegetation": {
+                "properties": {
+                  "city": {
+                    "const": "boston"
+                  }
+                }
+              },
+              "national_msa_population_rank": {
+                "const": 11
+              },
+              "msa_code": {
+                "const": "14460"
+              },
+              "place_geoids": {
+                "const": [
+                  "2507000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "const": "san-francisco"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vegetation": {
+                "properties": {
+                  "city": {
+                    "const": "san-francisco"
+                  }
+                }
+              },
+              "national_msa_population_rank": {
+                "const": 13
+              },
+              "msa_code": {
+                "const": "41860"
+              },
+              "place_geoids": {
+                "const": [
+                  "0667000"
+                ]
+              },
+              "solar": {
+                "properties": {
+                  "city": {
+                    "const": "san-francisco"
+                  },
+                  "imagery_year": {
+                    "const": 2022
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "const": "detroit"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vegetation": {
+                "properties": {
+                  "city": {
+                    "const": "detroit"
+                  }
+                }
+              },
+              "national_msa_population_rank": {
+                "const": 14
+              },
+              "msa_code": {
+                "const": "19820"
+              },
+              "place_geoids": {
+                "const": [
+                  "2622000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "const": "seattle"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vegetation": {
+                "properties": {
+                  "city": {
+                    "const": "seattle"
+                  }
+                }
+              },
+              "national_msa_population_rank": {
+                "const": 15
+              },
+              "msa_code": {
+                "const": "42660"
+              },
+              "place_geoids": {
+                "const": [
+                  "5363000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "const": "san-diego"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vegetation": {
+                "properties": {
+                  "city": {
+                    "const": "san-diego"
+                  }
+                }
+              },
+              "national_msa_population_rank": {
+                "const": 18
+              },
+              "msa_code": {
+                "const": "41740"
+              },
+              "place_geoids": {
+                "const": [
+                  "0666000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "const": "denver"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vegetation": {
+                "properties": {
+                  "city": {
+                    "const": "denver"
+                  }
+                }
+              },
+              "national_msa_population_rank": {
+                "const": 19
+              },
+              "msa_code": {
+                "const": "19740"
+              },
+              "place_geoids": {
+                "const": [
+                  "0820000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "city": {
+                "const": "orlando"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vegetation": {
+                "properties": {
+                  "city": {
+                    "const": "orlando"
+                  }
+                }
+              },
+              "national_msa_population_rank": {
+                "const": 20
+              },
+              "msa_code": {
+                "const": "36740"
+              },
+              "place_geoids": {
+                "const": [
+                  "1253000"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

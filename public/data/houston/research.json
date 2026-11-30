@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "houston",
+  "name": "Houston",
+  "scope": "Administrative city limits",
+  "bounds": [
+    -95.909743,
+    29.522072,
+    -95.075011,
+    30.131455
+  ],
+  "components": {
+    "vegetation": {
+      "status": "complete",
+      "base": "data/houston/vegetation-districts-v1"
+    },
+    "solar": {
+      "status": "unavailable",
+      "base": "",
+      "message": "Rooftop solar is not part of this study for Houston."
+    }
+  }
+}

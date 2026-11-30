@@ -1,0 +1,58 @@
+{
+  "city": "dallas-fort-worth",
+  "checkpoint_sha256": "18aa318bc656fc176a26d697a0a375b241abaa91e9d02df019d51263b1b71f6b",
+  "selection_sha256": "ce1e790763b4a2350d4d8e92ee43d39e4420ed245161893e90fdaf476a3ea1f1",
+  "test_sites": 8,
+  "test_patches": 32,
+  "test_points": 124,
+  "metrics": {
+    "confusion_matrix": [
+      [
+        45,
+        9,
+        3,
+        0
+      ],
+      [
+        9,
+        25,
+        3,
+        0
+      ],
+      [
+        10,
+        2,
+        18,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "accuracy": 0.7096774193548387,
+    "mean_iou": 0.40323464912280704,
+    "class_iou": {
+      "Other land": 0.5921052631578947,
+      "Tree canopy": 0.5208333333333334,
+      "Grass / shrub": 0.5,
+      "Water": 0.0
+    },
+    "class_f1": {
+      "Other land": 0.743801652892562,
+      "Tree canopy": 0.684931506849315,
+      "Grass / shrub": 0.6666666666666666,
+      "Water": 0.0
+    },
+    "vegetation_iou": 0.6075949367088608,
+    "vegetation_f1": 0.7559055118110236,
+    "valid_pixels": 124,
+    "land_mean_iou": 0.5376461988304094
+  },
+  "annotation_source": "Codex visual interpretation of NAIP RGB; no model predictions shown",
+  "annotation_status": "assistant_interpreted_not_user_reviewed",
+  "previous_test_retired": true,
+  "scope": "Spatially held-out assistant-interpreted NAIP points, not an official raster or user-reviewed reference. Uncertain points excluded; metrics refer only to these points."
+}

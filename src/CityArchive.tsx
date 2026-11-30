@@ -1,10 +1,12 @@
-import {Component,Suspense,lazy,memo,useCallback,useEffect,useRef,useState,type ReactNode,type Dispatch,type SetStateAction,type CSSProperties} from 'react';
+import {Component,Suspense,lazy,memo,useCallback,useEffect,useMemo,useRef,useState,type ReactNode,type Dispatch,type SetStateAction,type CSSProperties} from 'react';
 import {ArrowUpRight,Sun,Leaf,FolderOpen} from 'lucide-react';
 import {cities,type City} from './data';
 import {rack,rackSlot,cityAtSlot,censusRegion} from './regions';
 import {ArchiveFallback} from './ArchiveFallback';
+import {hasSolar,solarState} from './solarAvailability';
+import {useScoreFeed} from './useScoreFeed';
+import type {CardFacts} from './archiveFace';
 const count=cities.length;
-const populationScore=(city:City)=>(city.population/1e6).toFixed(2);
 const ArchiveScene=lazy(()=>import('./ArchiveScene'));
 class SceneBoundary extends Component<{children:ReactNode;onFailure:()=>void},{failed:boolean}>{
   state={failed:false};
@@ -17,6 +19,15 @@ export default memo(function CityArchive({selected,setSelected,onSelect,onCatalo
   const drag=useRef({x:0,until:0,pointer:-1,step:174,moved:false});
   const [dragPosition,setDragPosition]=useState(0),[dragging,setDragging]=useState(false);
   const [desktop,setDesktop]=useState(false),[sceneReady,setSceneReady]=useState(false);
+  // The cards show the published score feed: vegetation index and rank (once released), green and tree cover, and the solar state.
+  const feed=useScoreFeed(),scores=feed.state==='ready'?feed.scores:null;
+  const factsOf=useMemo(()=>(c:City):CardFacts|null=>{if(!scores)return null;const r=scores.rows.find(x=>x.city===c.id),s=scores.solar.find(x=>x.city===c.id);if(!r)return null;
+    return {score:scores.ready?r.score:null,rank:scores.ready?r.rank:null,of:count,green:r.measures.green_cover_pct,tree:r.measures.tree_cover_pct,solar:solarState(c.id),solarPct:s?s.roofUtilizationPct:null}},[scores]);
+  // The rack's WebGL scene and artwork wait until the deck is actually in the viewport (no look-ahead margin), so a cold load at the hero creates no
+  // archive canvas or textures; the matching DOM fallback rack shows meanwhile.
+  const [near,setNear]=useState(false);
+  useEffect(()=>{const el=deck.current;if(!el||near)return;if(typeof IntersectionObserver==='undefined'){setNear(true);return}
+    const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){setNear(true);io.disconnect()}},{rootMargin:'0px',threshold:0.01});io.observe(el);return()=>io.disconnect()},[near]);
   const sceneDidLoad=useCallback(()=>setSceneReady(true),[]);
   const sceneFailed=useCallback(()=>setSceneReady(false),[]);
   useEffect(()=>{
@@ -74,14 +85,14 @@ export default memo(function CityArchive({selected,setSelected,onSelect,onCatalo
         if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);
       }} onPointerCancel={()=>{drag.current.pointer=-1;setDragPosition(0);setDragging(false)}} onLostPointerCapture={()=>{if(drag.current.pointer!==-1){drag.current.pointer=-1;setDragPosition(0);setDragging(false)}}} onClickCapture={e=>{if(Date.now()<drag.current.until){e.preventDefault();e.stopPropagation()}}}>
       <div className="archive-floor" aria-hidden="true"/>
-      {desktop&&<SceneBoundary onFailure={sceneFailed}><Suspense fallback={null}><div className="archive-scene" aria-hidden="true"><ArchiveScene selected={slot} dragPosition={dragPosition} dragging={dragging} scoreOf={populationScore} metricLabel="Metropolitan population" metricUnit="million residents" onReady={sceneDidLoad} onChoose={choose}/></div></Suspense></SceneBoundary>}
+      {desktop&&near&&<SceneBoundary onFailure={sceneFailed}><Suspense fallback={null}><div className="archive-scene" aria-hidden="true"><ArchiveScene selected={slot} dragPosition={dragPosition} dragging={dragging} factsOf={factsOf} onReady={sceneDidLoad} onChoose={choose}/></div></Suspense></SceneBoundary>}
       <span className="archive-announcement" role="status">{city.name}, {censusRegion(city)}, {slot+1} of {count}, selected</span>
       <div className="archive-files" aria-hidden={sceneReady||undefined}>
-        {!sceneReady&&<ArchiveFallback selected={slot} dragPosition={dragPosition} dragging={dragging} onChoose={choose}/>}
+        {!sceneReady&&<ArchiveFallback selected={slot} dragPosition={dragPosition} dragging={dragging} factsOf={factsOf} art={near} onChoose={choose}/>}
       </div>
     </div>
     <div className="archive-footer"><ArchiveRuler selected={selected} onPick={setSelected}/></div>
-    <div className="archive-dossier glass"><div className="dossier-city" key={city.id}><span className="dossier-code">{city.short}</span><div><h3>{city.name}</h3><p>{city.region} · MSA {city.msaCode}</p></div></div><div className="dossier-lenses"><a href={`#/city/${city.id}/solar`}><Sun size={20}/><span>Solar PV</span><ArrowUpRight size={15}/></a><a href={`#/city/${city.id}/vegetation`}><Leaf size={20}/><span>Vegetation</span><ArrowUpRight size={15}/></a></div><button className="dossier-open" onClick={()=>onSelect(city)} aria-label={`Explore ${city.name} map`}><ArrowUpRight size={23}/></button></div>
+    <div className="archive-dossier glass"><div className="dossier-city" key={city.id}><span className="dossier-code">{city.short}</span><div><h3>{city.name}</h3><p>{city.region} · MSA {city.msaCode}</p></div></div><div className="dossier-lenses">{hasSolar(city.id)&&<a href={`#/city/${city.id}/solar`}><Sun size={20}/><span>Solar PV</span><ArrowUpRight size={15}/></a>}<a href={`#/city/${city.id}/vegetation`}><Leaf size={20}/><span>Vegetation</span><ArrowUpRight size={15}/></a></div><button className="dossier-open" onClick={()=>onSelect(city)} aria-label={`Explore ${city.name} map`}><ArrowUpRight size={23}/></button></div>
   </section>;
 });
 // One evenly spaced tick per city, in archive order. Drag along the ruler,

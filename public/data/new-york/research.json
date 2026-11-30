@@ -1,0 +1,23 @@
+{
+ "schema_version": 1,
+ "id": "new-york",
+ "name": "New York",
+ "scope": "Administrative city limits",
+ "bounds": [
+  -74.255713,
+  40.496044000000005,
+  -73.700009,
+  40.915282000000005
+ ],
+ "components": {
+  "vegetation": {
+   "status": "complete",
+   "base": "data/new-york/vegetation-districts-v1"
+  },
+  "solar": {
+   "status": "preliminary",
+   "base": "data/new-york/solar-preliminary-v1",
+   "message": "Citywide solar candidates · 2018 · Citywide model screening. Preliminary map; no citywide PV coverage is published."
+  }
+ }
+}

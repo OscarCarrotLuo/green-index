@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "dallas-fort-worth",
+  "name": "Dallas\u2013Fort Worth",
+  "scope": "Administrative city limits \u00b7 Dallas + Fort Worth",
+  "bounds": [
+    -97.600078,
+    32.550589,
+    -96.555516,
+    33.049164000000005
+  ],
+  "components": {
+    "vegetation": {
+      "status": "complete",
+      "base": "data/dallas-fort-worth/vegetation-districts-v1"
+    },
+    "solar": {
+      "status": "complete",
+      "base": "data/dallas-fort-worth/solar-citywide-2015-v2"
+    }
+  }
+}

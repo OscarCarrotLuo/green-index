@@ -1,0 +1,673 @@
+{
+  "city": "orlando",
+  "checkpoint_sha256": "bbdbe744e3e16199fd01e9a152328178dc58fcc546ee674d9257c39fb308b792",
+  "selection_sha256": "61a1c19bb81f57d9d73940c2ccdfae180f23279bb9171c11ccd0665f46d0352b",
+  "frozen_utc": "2026-11-30T19:30:12.581805+00:00",
+  "test_sites": 8,
+  "test_patches": 8,
+  "metrics": {
+    "confusion_matrix": [
+      [
+        17,
+        3,
+        12,
+        0
+      ],
+      [
+        0,
+        38,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        22,
+        0
+      ],
+      [
+        0,
+        7,
+        0,
+        4
+      ]
+    ],
+    "accuracy": 0.7570093457943925,
+    "mean_iou": 0.5511507407066618,
+    "class_iou": {
+      "Other land": 0.53125,
+      "Tree canopy": 0.7307692307692307,
+      "Grass / shrub": 0.5789473684210527,
+      "Water": 0.36363636363636365
+    },
+    "class_f1": {
+      "Other land": 0.6938775510204082,
+      "Tree canopy": 0.8444444444444444,
+      "Grass / shrub": 0.7333333333333333,
+      "Water": 0.5333333333333333
+    },
+    "vegetation_iou": 0.7441860465116279,
+    "vegetation_f1": 0.8533333333333334,
+    "valid_pixels": 107,
+    "reference_pixels_by_class": {
+      "Other land": 32,
+      "Tree canopy": 39,
+      "Grass / shrub": 25,
+      "Water": 11
+    },
+    "land_mean_iou": 0.6136555330634278,
+    "reference_absent_classes": []
+  },
+  "reference": {
+    "kind": "interpreted_points",
+    "annotator": "Codex direct prediction-blind visual interpretation of native NAIP worksheets",
+    "annotation_status": "assistant_interpreted_not_user_reviewed",
+    "scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+    "official_source_review": "Orlando's public canopy assessment reports canopy and change. Generalized Florida land-use or wetland polygons do not distinguish all four visible surface classes on the 2017 one-metre NAIP cores. The held-out local reference is a blind reading at exact centres, with mixed marsh, shade and borders marked uncertain.",
+    "explicit_train_polygons": 10
+  },
+  "reference_kind": "interpreted_points",
+  "scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+  "source_test": {
+    "confusion_matrix": [
+      [
+        17,
+        3,
+        12,
+        0
+      ],
+      [
+        0,
+        38,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        22,
+        0
+      ],
+      [
+        0,
+        7,
+        0,
+        4
+      ]
+    ],
+    "accuracy": 0.7570093457943925,
+    "mean_iou": 0.5511507407066618,
+    "class_iou": {
+      "Other land": 0.53125,
+      "Tree canopy": 0.7307692307692307,
+      "Grass / shrub": 0.5789473684210527,
+      "Water": 0.36363636363636365
+    },
+    "class_f1": {
+      "Other land": 0.6938775510204082,
+      "Tree canopy": 0.8444444444444444,
+      "Grass / shrub": 0.7333333333333333,
+      "Water": 0.5333333333333333
+    },
+    "vegetation_iou": 0.7441860465116279,
+    "vegetation_f1": 0.8533333333333334,
+    "valid_pixels": 107,
+    "reference_pixels_by_class": {
+      "Other land": 32,
+      "Tree canopy": 39,
+      "Grass / shrub": 25,
+      "Water": 11
+    },
+    "land_mean_iou": 0.6136555330634278,
+    "reference_absent_classes": []
+  },
+  "best_adapted_test": {
+    "confusion_matrix": [
+      [
+        28,
+        1,
+        3,
+        0
+      ],
+      [
+        2,
+        27,
+        10,
+        0
+      ],
+      [
+        0,
+        1,
+        24,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        10
+      ]
+    ],
+    "accuracy": 0.8317757009345794,
+    "mean_iou": 0.751635380401521,
+    "class_iou": {
+      "Other land": 0.8235294117647058,
+      "Tree canopy": 0.6585365853658537,
+      "Grass / shrub": 0.6153846153846154,
+      "Water": 0.9090909090909091
+    },
+    "class_f1": {
+      "Other land": 0.9032258064516129,
+      "Tree canopy": 0.7941176470588235,
+      "Grass / shrub": 0.7619047619047619,
+      "Water": 0.9523809523809523
+    },
+    "vegetation_iou": 0.8985507246376812,
+    "vegetation_f1": 0.9465648854961832,
+    "valid_pixels": 107,
+    "reference_pixels_by_class": {
+      "Other land": 32,
+      "Tree canopy": 39,
+      "Grass / shrub": 25,
+      "Water": 11
+    },
+    "land_mean_iou": 0.6991502041717249,
+    "reference_absent_classes": []
+  },
+  "source_site_confusions": [
+    {
+      "site": "orlando_454016_3155712",
+      "confusion": [
+        [
+          2,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "orlando_481280_3144832",
+      "confusion": [
+        [
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          9,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "orlando_471296_3145856",
+      "confusion": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "orlando_459136_3155072",
+      "confusion": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "site": "orlando_456832_3163008",
+      "confusion": [
+        [
+          1,
+          3,
+          3,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "orlando_470656_3140352",
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "orlando_466816_3158528",
+      "confusion": [
+        [
+          7,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "orlando_464256_3143296",
+      "confusion": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          11,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "adapted_site_confusions": [
+    {
+      "site": "orlando_454016_3155712",
+      "confusion": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "site": "orlando_481280_3144832",
+      "confusion": [
+        [
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "orlando_471296_3145856",
+      "confusion": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "site": "orlando_459136_3155072",
+      "confusion": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "site": "orlando_456832_3163008",
+      "confusion": [
+        [
+          4,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "orlando_470656_3140352",
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          13,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "orlando_466816_3158528",
+      "confusion": [
+        [
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "orlando_464256_3143296",
+      "confusion": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          11,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "chosen_epoch": 0,
+  "failure_examples": [
+    {
+      "site": "orlando_456832_3163008",
+      "core_xy": [
+        240,
+        48
+      ],
+      "reference": "Other land",
+      "predicted": "Tree canopy",
+      "file": "failure_orlando_456832_3163008.png",
+      "sha256": "49c2e4e6a1883cba0d83ffd4957c101192172b2b0245b753718852558b2ae9d1"
+    },
+    {
+      "site": "orlando_454016_3155712",
+      "core_xy": [
+        240,
+        48
+      ],
+      "reference": "Water",
+      "predicted": "Tree canopy",
+      "file": "failure_orlando_454016_3155712.png",
+      "sha256": "a0d6dcb7de76857531c60c5cc12f44a98e0d5abdc05450d76581f924d197b021"
+    }
+  ],
+  "test_points": 107,
+  "annotation_source": "Codex direct prediction-blind visual interpretation of native NAIP worksheets",
+  "annotation_status": "assistant_interpreted_not_user_reviewed"
+}

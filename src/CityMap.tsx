@@ -1,8 +1,8 @@
 import {useEffect,useRef,useState} from 'react';
-import maplibregl, {type Map, type StyleSpecification, type GeoJSONSource} from 'maplibre-gl';
+import maplibregl, {type Map, type StyleSpecification} from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {type City,type Lens} from './data';
-import type {FeatureCollection,Feature,Polygon} from 'geojson';
+import type {FeatureCollection} from 'geojson';
 const EMPTY:FeatureCollection={type:'FeatureCollection',features:[]};
 const mapStyle:StyleSpecification={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{
  satellite:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Imagery © <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics, GIS User Community'},
@@ -26,25 +26,16 @@ export default function CityMap({city,lens,opacity,satellite,command,onInspect}:
  const el=useRef<HTMLDivElement>(null),map=useRef<Map|null>(null),lensRef=useRef(lens),inspectRef=useRef(onInspect);const [ready,setReady]=useState(false),[error,setError]=useState<string|null>(null),[retry,setRetry]=useState(0);
  lensRef.current=lens;inspectRef.current=onInspect;
  useEffect(()=>{
-  if(!el.current)return;let m:Map;let timer:ReturnType<typeof setTimeout>;let lastSignature='';
+  if(!el.current)return;let m:Map;let timer:ReturnType<typeof setTimeout>;
   try{m=new maplibregl.Map({container:el.current,style:mapStyle,center:city.center,zoom:13.7,pitch:0,bearing:0,attributionControl:{compact:true},maxPitch:65,minZoom:3,maxZoom:19,canvasContextAttributes:{preserveDrawingBuffer:true}})}catch{setError('WebGL is unavailable. Try a browser with hardware acceleration enabled.');return}
-  map.current=m;setError(null);setReady(false);m.addControl(new maplibregl.ScaleControl({maxWidth:100,unit:'metric'}),'top-right');
+  map.current=m;setError(null);setReady(false);m.addControl(new maplibregl.ScaleControl({maxWidth:100,unit:'metric'}),'bottom-right');
   timer=setTimeout(()=>{if(!m.areTilesLoaded())setError('Some map tiles are taking longer to load. Check your connection or retry.')},18000);
   m.once('style.load',()=>setReady(true));m.once('load',()=>{clearTimeout(timer);setError(null)});
-  // Sample shapes are derived from contextual building geometry, never treated as detected PV.
-  const sampleRoofs=()=>{
-   if(lensRef.current!=='solar'||!m.isStyleLoaded()||!m.getSource('context'))return;
-   const roofs=m.queryRenderedFeatures({layers:['roof-context']});const seen=new Set<string>();const samples:Feature<Polygon>[]=[];
-   const rings=roofs.flatMap(f=>f.geometry.type==='Polygon'?[f.geometry.coordinates[0]]:f.geometry.type==='MultiPolygon'?f.geometry.coordinates.map(p=>p[0]):[]);
-   for(const ring of rings){if(ring.length<4)continue;const key=JSON.stringify(ring[0]);if(seen.has(key))continue;seen.add(key);const hash=Array.from(key).reduce((a,c)=>Math.imul(a,31)+c.charCodeAt(0)|0,7);if(Math.abs(hash)%17!==0)continue;const points=ring.slice(0,-1);const cx=points.reduce((s,p)=>s+p[0],0)/points.length,cy=points.reduce((s,p)=>s+p[1],0)/points.length;samples.push({type:'Feature',properties:{name:'Illustrative rooftop PV sample',status:'illustrative'},geometry:{type:'Polygon',coordinates:[ring.map(p=>[cx+(p[0]-cx)*.55,cy+(p[1]-cy)*.55])]}});if(samples.length>=500)break}
-   if(el.current)el.current.dataset.solarSamples=String(samples.length);
-   const signature=JSON.stringify(samples.map(s=>s.geometry.coordinates[0][0]));if(signature===lastSignature)return;lastSignature=signature;(m.getSource('solar') as GeoJSONSource).setData({type:'FeatureCollection',features:samples});
-  };
-  m.on('idle',sampleRoofs);
+  // No rooftop PV is drawn for metros without research results: the solar lens keeps the contextual map only.
   m.on('idle',()=>{if(el.current){el.current.dataset.renderedLens=lensRef.current;el.current.dataset.tilesLoaded=String(m.areTilesLoaded())}});
   m.on('movestart',()=>{if(el.current)el.current.dataset.tilesLoaded='false'});
-  m.on('click',e=>{const current=lensRef.current;const ids=current==='solar'?['solar-area']:current==='vegetation'?['green-cover','green-use','green-park']:[];if(!ids.length)return;const fs=m.queryRenderedFeatures(e.point,{layers:ids});if(fs.length){const name=fs[0].properties?.name||fs[0].properties?.class;inspectRef.current(current==='solar'?'Illustrative rooftop PV sample':name?String(name):'Mapped green area')}});
-  m.on('mousemove',e=>{const ids=lensRef.current==='solar'?['solar-area']:lensRef.current==='vegetation'?['green-cover','green-use','green-park']:[];if(m.isStyleLoaded())m.getCanvas().style.cursor=ids.length&&m.queryRenderedFeatures(e.point,{layers:ids}).length?'pointer':''});
+  m.on('click',e=>{const current=lensRef.current;const ids=current==='vegetation'?['green-cover','green-use','green-park']:[];if(!ids.length)return;const fs=m.queryRenderedFeatures(e.point,{layers:ids});if(fs.length){const name=fs[0].properties?.name||fs[0].properties?.class;inspectRef.current(name?String(name):'Mapped green area')}});
+  m.on('mousemove',e=>{const ids=lensRef.current==='vegetation'?['green-cover','green-use','green-park']:[];if(m.isStyleLoaded())m.getCanvas().style.cursor=ids.length&&m.queryRenderedFeatures(e.point,{layers:ids}).length?'pointer':''});
   let errorCount=0;m.on('error',()=>{errorCount++;if(errorCount>8)setError('A map service is unavailable. Retry to reconnect.')});
   return()=>{clearTimeout(timer);m.remove();map.current=null};
  },[city.id,retry]);

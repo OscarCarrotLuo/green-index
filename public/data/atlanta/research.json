@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "atlanta",
+  "name": "Atlanta",
+  "scope": "Administrative city limits",
+  "bounds": [
+    -84.550854,
+    33.647808,
+    -84.28956,
+    33.886823
+  ],
+  "components": {
+    "vegetation": {
+      "status": "complete",
+      "base": "data/atlanta/vegetation-districts-v1"
+    },
+    "solar": {
+      "status": "unavailable",
+      "base": "",
+      "message": "Rooftop solar is not part of this study for Atlanta."
+    }
+  }
+}

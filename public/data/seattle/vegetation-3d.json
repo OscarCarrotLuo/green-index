@@ -1,0 +1,58 @@
+{
+ "schema": "vegetation-3d-view-v1",
+ "city": "seattle",
+ "name": "Seattle",
+ "center": [
+  -122.316284,
+  47.632082
+ ],
+ "view": {
+  "zoom": 15.6,
+  "pitch": 58,
+  "bearing": -28
+ },
+ "bbox": [
+  -122.436941,
+  47.495523,
+  -122.236233,
+  47.734165
+ ],
+ "classes": {
+  "tiles": "data/seattle/vegetation-districts-v1/tiles/{z}/{x}/{y}.png",
+  "zoom": 15,
+  "tree_rgb": [
+   40,
+   115,
+   76
+  ],
+  "low_rgb": [
+   175,
+   199,
+   107
+  ],
+  "summary_sha256": "7e907793800ffbd3525a3b7c3bf81d5f24a69d8a4d92076f55af35f9588ec126"
+ },
+ "buildings": {
+  "source": "openstreetmap",
+  "note": "Context only: OpenStreetMap buildings via OpenFreeMap (OpenMapTiles render_height; a default where no height is mapped)."
+ },
+ "heights": {
+  "tree": "Schematic: trees are placed in the browser about every 7 m inside the U-Net tree canopy of the zoom-15 class tiles near the view; crown and height grow with distance from the canopy edge. The U-Net maps extent, not single trees or height.",
+  "low": "Grass and shrubs are one U-Net class, shown flat on the ground from the class tiles.",
+  "buildings": "OpenStreetMap building heights where mapped; context, not part of the vegetation measurement."
+ },
+ "selection": {
+  "tile": [
+   15,
+   5250,
+   11440
+  ],
+  "tree_share": 0.4736,
+  "grass_shrub_share": 0.0813,
+  "density_centre": [
+   -122.329379,
+   47.633528
+  ],
+  "rule": "z15 tile fully inside the districts with 25–55% tree and ≤35% grass/shrub pixels, closest to the 1/area-weighted district label centre"
+ }
+}

@@ -1,0 +1,342 @@
+{
+  "aggregation": "Disjoint native 1 m pixel centres. Official district counts plus unassigned reproduce city values.",
+  "city": "atlanta",
+  "denominator": "Observed 1 m municipal land after independent 2018 TIGER area-water exclusion. A prediction of water on observed land stays in the denominator.",
+  "division": {
+    "assigned_fraction_of_2018_city_land": 0.9945420581372589,
+    "boundary_vintage": "Official city service as retrieved",
+    "csv": "districts.csv",
+    "features": "districts.geojson",
+    "geometry_sha256": "f4c465e38e332ba0e15b5fb497a0c850b98f1e1262013c9e1158b4080b30e307",
+    "ids": [
+      "atlanta-01",
+      "atlanta-02",
+      "atlanta-03",
+      "atlanta-04",
+      "atlanta-05",
+      "atlanta-06",
+      "atlanta-07",
+      "atlanta-08",
+      "atlanta-09",
+      "atlanta-10",
+      "atlanta-11",
+      "atlanta-12"
+    ],
+    "kind": "council_districts",
+    "label": "Council districts",
+    "official_count": 12,
+    "overlap_m2": 76.1077629327774,
+    "rule": "Pixel centres in official districts clipped to the municipality. Last sorted district ID wins overlaps. Unassigned pixels stay in city totals; at-large representatives have no geographic polygon.",
+    "source": {
+      "layer_metadata_sha256": "62564b903f27a2f69ffe3650d033836558fc1be1df64334c86ad72c1d3602d1b",
+      "official_landing_page": "https://gis.atlantaga.gov/portfolio-4-col-council.html",
+      "published_layer_name": "Council Districts",
+      "publisher": "City of Atlanta Department of City Planning GIS",
+      "query": {
+        "f": "geojson",
+        "outFields": "NAME",
+        "outSR": "4326",
+        "returnGeometry": "true",
+        "where": "1=1"
+      },
+      "raw_bytes": 468474,
+      "raw_feature_count": 12,
+      "raw_sha256": "d64001dda352b0d96aebf3a3161a702379285b8d4d0dfdfc7390ec7587e4902e",
+      "retrieved_utc": "2026-11-30T18:51:42+00:00",
+      "server_last_edit": null,
+      "url": "https://gis.atlantaga.gov/dpcd/rest/services/AdministrativeArea/GeopoliticalArea/MapServer/4",
+      "vintage": "Official city service as retrieved"
+    },
+    "sources": [
+      {
+        "label": "City of Atlanta Department of City Planning GIS",
+        "landing_page": "https://gis.atlantaga.gov/portfolio-4-col-council.html",
+        "sha256": "d64001dda352b0d96aebf3a3161a702379285b8d4d0dfdfc7390ec7587e4902e",
+        "url": "https://gis.atlantaga.gov/dpcd/rest/services/AdministrativeArea/GeopoliticalArea/MapServer/4"
+      }
+    ],
+    "study_scope": "2018 Census municipal limits",
+    "unassigned_vector_land_m2": 1917742.421773605
+  },
+  "evaluation": {
+    "annotation_source": "Codex direct prediction-blind visual interpretation of native NAIP worksheets",
+    "annotation_status": "assistant_interpreted_not_user_reviewed",
+    "class_iou": {
+      "Grass / shrub": 0.4117647058823529,
+      "Other land": 0.9206349206349206,
+      "Tree canopy": 0.717391304347826,
+      "Water": 0.0
+    },
+    "land_mean_iou": 0.6832636436216998,
+    "mean_iou": 0.5124477327162749,
+    "reference_kind": "interpreted_points",
+    "scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+    "test_patches": 8,
+    "test_points": 112,
+    "test_sites": 8,
+    "vegetation_iou": 0.9074074074074074
+  },
+  "evaluation_scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+  "examples": [
+    {
+      "center": [
+        -84.54572146948358,
+        33.692377000913275
+      ],
+      "id": "236_1214",
+      "prediction": "examples/236_1214/prediction.png",
+      "rgb": "examples/236_1214/rgb.webp"
+    },
+    {
+      "center": [
+        -84.54079271667183,
+        33.71997651202469
+      ],
+      "id": "236_1215",
+      "prediction": "examples/236_1215/prediction.png",
+      "rgb": "examples/236_1215/rgb.webp"
+    },
+    {
+      "center": [
+        -84.54000237988501,
+        33.747658225614146
+      ],
+      "id": "236_1216",
+      "prediction": "examples/236_1216/prediction.png",
+      "rgb": "examples/236_1216/rgb.webp"
+    },
+    {
+      "center": [
+        -84.51330381052372,
+        33.667493168757495
+      ],
+      "id": "237_1213",
+      "prediction": "examples/237_1213/prediction.png",
+      "rgb": "examples/237_1213/rgb.webp"
+    },
+    {
+      "center": [
+        -84.53744249684264,
+        33.692212176228985
+      ],
+      "id": "237_1214",
+      "prediction": "examples/237_1214/prediction.png",
+      "rgb": "examples/237_1214/rgb.webp"
+    },
+    {
+      "center": [
+        -84.52837035660626,
+        33.719728393683305
+      ],
+      "id": "237_1215",
+      "prediction": "examples/237_1215/prediction.png",
+      "rgb": "examples/237_1215/rgb.webp"
+    },
+    {
+      "center": [
+        -84.53171813465634,
+        33.74749278003474
+      ],
+      "id": "237_1216",
+      "prediction": "examples/237_1216/prediction.png",
+      "rgb": "examples/237_1216/rgb.webp"
+    },
+    {
+      "center": [
+        -84.51435045527383,
+        33.77484127827192
+      ],
+      "id": "237_1217",
+      "prediction": "examples/237_1217/prediction.png",
+      "rgb": "examples/237_1217/rgb.webp"
+    },
+    {
+      "center": [
+        -84.51385028040922,
+        33.792141865911816
+      ],
+      "id": "237_1218",
+      "prediction": "examples/237_1218/prediction.png",
+      "rgb": "examples/237_1218/rgb.webp"
+    },
+    {
+      "center": [
+        -84.50078912432339,
+        33.670702775135204
+      ],
+      "id": "238_1213",
+      "prediction": "examples/238_1213/prediction.png",
+      "rgb": "examples/238_1213/rgb.webp"
+    },
+    {
+      "center": [
+        -84.49180877348506,
+        33.69475584740362
+      ],
+      "id": "238_1214",
+      "prediction": "examples/238_1214/prediction.png",
+      "rgb": "examples/238_1214/rgb.webp"
+    },
+    {
+      "center": [
+        -84.50352609460869,
+        33.719228413682444
+      ],
+      "id": "238_1215",
+      "prediction": "examples/238_1215/prediction.png",
+      "rgb": "examples/238_1215/rgb.webp"
+    }
+  ],
+  "geography_bundle_sha256": "281e505adce3cd48fef788cc22c33d65b3240a94823d99f4f61bc24fcf1ad32f",
+  "imagery_dates": [
+    "2017-09-20T00:00:00Z",
+    "2017-09-21T00:00:00Z"
+  ],
+  "model": {
+    "architecture": "Lab 8 U-Net \u00b7 4 bands / 4 classes",
+    "checkpoint_sha256": "8a3238108789dd9a232595411841014da6ef19fa56590ab3bdb74fdd05903344",
+    "chosen_epoch": 1,
+    "name": "U-Net",
+    "source": "philadelphia",
+    "training": "locally fine-tuned validated"
+  },
+  "name": "Atlanta",
+  "period": "2017",
+  "processing": {
+    "completed_blocks": 59,
+    "resolution_m": 1,
+    "tile_count": 1270,
+    "total_blocks": 59
+  },
+  "run_identity": "165beca54833b0f0612d545af4fdbef0bed95b8eb50c51b396734a5dbc76a696",
+  "schema_version": 1,
+  "scope": "2018 administrative city boundary",
+  "sources": [
+    {
+      "label": "USDA NAIP 2017",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "label": "U.S. Census TIGER/Line 2018 administrative boundaries and area water",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+    },
+    {
+      "label": "City of Atlanta Department of City Planning GIS",
+      "url": "https://gis.atlantaga.gov/dpcd/rest/services/AdministrativeArea/GeopoliticalArea/MapServer/4"
+    }
+  ],
+  "tiles": {
+    "bounds": [
+      -84.57452371964294,
+      33.619230136482415,
+      -84.26797659800745,
+      33.90225423037688
+    ],
+    "maxzoom": 15,
+    "minzoom": 10,
+    "url": "tiles/{z}/{x}/{y}.png"
+  },
+  "totals": {
+    "district_assignment_pct": 99.45416467562356,
+    "districts": 12,
+    "land_m2": 351367329,
+    "low_vegetation_m2": 74311365,
+    "low_vegetation_pct": 21.14919597433602,
+    "model_water_on_land_m2": 1386067,
+    "observed_land_m2": 351367329,
+    "other_m2": 131026903,
+    "source_coverage_pct": 100.0,
+    "tree_m2": 144642994,
+    "tree_pct": 41.16574936311167,
+    "unobserved_land_m2": 0,
+    "vegetation_m2": 218954359,
+    "vegetation_pct": 62.314945337447696
+  },
+  "unassigned": {
+    "land_m2": 1917887,
+    "low_vegetation_m2": 510712,
+    "model_water_on_land_m2": 19572,
+    "observed_land_m2": 1917887,
+    "other_m2": 567342,
+    "tree_m2": 820261,
+    "urban_expected_land_m2": 1917887,
+    "urban_low_m2": 510712,
+    "urban_model_water_on_land_m2": 19572,
+    "urban_observed_land_m2": 1917887,
+    "urban_other_m2": 567342,
+    "urban_tree_m2": 820261
+  },
+  "urban": {
+    "definition": "Full-resolution original 2020 Census urban area union clipped to the 2018 municipal geometry; water and unobserved pixels excluded later by each native land-validity mask. Projected polygon areas include water and use each native metre grid.",
+    "mask_sha256": "b66349f803cfd8fdf940d4387887c3c232162df96d64179b22c379c81c2d8b55",
+    "mask_year": 2020,
+    "urban_expected_land_m2": 351367329,
+    "urban_low_m2": 74311365,
+    "urban_model_water_on_land_m2": 1386067,
+    "urban_observed_land_m2": 351367329,
+    "urban_other_m2": 131026903,
+    "urban_tree_m2": 144642994,
+    "vegetation_pct": 62.314945337447696
+  },
+  "imagery": {
+    "label": "USDA NAIP 2017",
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2017",
+    "dates": [
+      "2017-09-20T00:00:00Z",
+      "2017-09-21T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 20,
+    "source_item_manifest_sha256": "964890761ca9d3b8aec3c8b8d5c9526cbd9c6f91cc8cba2d920973cf31b0c96d",
+    "priority": "Descending item id; first valid pixels match the inference mosaic, which reads items in ascending id and keeps the last valid pixel",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "ga_m_3308405_se_16_1_20170920_20171207",
+          "ga_m_3308405_sw_16_1_20170921_20171207",
+          "ga_m_3308406_sw_16_1_20170920_20171207",
+          "ga_m_3308412_se_16_1_20170921_20171207",
+          "ga_m_3308413_ne_16_1_20170920_20171207",
+          "ga_m_3308413_nw_16_1_20170921_20171207",
+          "ga_m_3308413_se_16_1_20170920_20171207",
+          "ga_m_3308413_sw_16_1_20170921_20171207",
+          "ga_m_3308414_nw_16_1_20170920_20171207",
+          "ga_m_3308414_se_16_1_20170920_20171207",
+          "ga_m_3308414_sw_16_1_20170920_20171207",
+          "ga_m_3308420_ne_16_1_20170921_20171207",
+          "ga_m_3308420_se_16_1_20170921_20171207",
+          "ga_m_3308421_ne_16_1_20170920_20171207",
+          "ga_m_3308421_nw_16_1_20170921_20171207",
+          "ga_m_3308421_se_16_1_20170920_20171207",
+          "ga_m_3308421_sw_16_1_20170921_20171207",
+          "ga_m_3308422_ne_16_1_20170920_20171207",
+          "ga_m_3308422_nw_16_1_20170920_20171207",
+          "ga_m_3308422_sw_16_1_20170920_20171207"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/vegetation_expansion_2026-11-30/geography/atlanta/naip_items.json (pinned run input, sorted item ids)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id. No expiring search URL is stored."
+    }
+  }
+}

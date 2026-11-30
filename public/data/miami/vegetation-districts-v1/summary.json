@@ -1,0 +1,325 @@
+{
+  "aggregation": "Disjoint native 1 m pixel centres. Official district counts plus unassigned reproduce city values.",
+  "city": "miami",
+  "denominator": "Observed 1 m municipal land after independent 2018 TIGER area-water exclusion. A prediction of water on observed land stays in the denominator.",
+  "division": {
+    "assigned_fraction_of_2018_city_land": 0.9991871518111041,
+    "boundary_vintage": "City-published commission district service as retrieved; official map dated 2025",
+    "csv": "districts.csv",
+    "features": "districts.geojson",
+    "geometry_sha256": "90bfd5974cb0e6ac76f1534ea748d5835c39c09ba2ace3e97af30181cd9c0911",
+    "ids": [
+      "miami-01",
+      "miami-02",
+      "miami-03",
+      "miami-04",
+      "miami-05"
+    ],
+    "kind": "commission_districts",
+    "label": "Commission districts",
+    "official_count": 5,
+    "overlap_m2": 328.3132582604885,
+    "rule": "Pixel centres in official districts clipped to the municipality. Last sorted district ID wins overlaps. Unassigned pixels stay in city totals; at-large representatives have no geographic polygon.",
+    "source": {
+      "layer_metadata_sha256": "db782c9b50b9691be2a9213379f2eceffb21f80b313522c36e9d8061adbed13e",
+      "official_landing_page": "https://www.miami.gov/Maps-Data",
+      "published_layer_name": "Commission District",
+      "publisher": "City of Miami GIS",
+      "query": {
+        "f": "geojson",
+        "outFields": "COMDISTID",
+        "outSR": "4326",
+        "returnGeometry": "true",
+        "where": "1=1"
+      },
+      "raw_bytes": 87193,
+      "raw_feature_count": 5,
+      "raw_sha256": "9078328607e5221bd54a706a169946b88ec3b1ee64c0bffe7d3aef0f3eab7723",
+      "retrieved_utc": "2026-11-30T18:51:42+00:00",
+      "server_last_edit": null,
+      "url": "https://gis.miami.gov/gis/rest/services/BaseMaps/City_of_Miami_Services_Basemap/MapServer/4",
+      "vintage": "City-published commission district service as retrieved; official map dated 2025"
+    },
+    "sources": [
+      {
+        "label": "City of Miami GIS",
+        "landing_page": "https://www.miami.gov/Maps-Data",
+        "sha256": "9078328607e5221bd54a706a169946b88ec3b1ee64c0bffe7d3aef0f3eab7723",
+        "url": "https://gis.miami.gov/gis/rest/services/BaseMaps/City_of_Miami_Services_Basemap/MapServer/4"
+      }
+    ],
+    "study_scope": "2018 Census municipal limits",
+    "unassigned_vector_land_m2": 75731.86255781486
+  },
+  "evaluation": {
+    "annotation_source": "Codex visual interpretation of archived RGB NAIP and selected false-colour NIR contexts. No model predictions shown.",
+    "annotation_status": "assistant_interpreted_not_user_reviewed",
+    "class_iou": {
+      "Grass / shrub": 0.4666666666666667,
+      "Other land": 0.7704918032786885,
+      "Tree canopy": 0.7647058823529411,
+      "Water": 0.7142857142857143
+    },
+    "land_mean_iou": 0.6672881174327654,
+    "mean_iou": 0.6790375166460026,
+    "reference_kind": "interpreted_points",
+    "scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+    "test_patches": 8,
+    "test_points": 112,
+    "test_sites": 8,
+    "vegetation_iou": 0.7627118644067796
+  },
+  "evaluation_scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+  "examples": [
+    {
+      "center": [
+        -80.31677450162111,
+        25.765170989286712
+      ],
+      "id": "185_927",
+      "prediction": "examples/185_927/prediction.png",
+      "rgb": "examples/185_927/rgb.webp"
+    },
+    {
+      "center": [
+        -80.30522645832745,
+        25.77551857672918
+      ],
+      "id": "185_928",
+      "prediction": "examples/185_928/prediction.png",
+      "rgb": "examples/185_928/rgb.webp"
+    },
+    {
+      "center": [
+        -80.2596597645292,
+        25.712880550694067
+      ],
+      "id": "186_925",
+      "prediction": "examples/186_925/prediction.png",
+      "rgb": "examples/186_925/rgb.webp"
+    },
+    {
+      "center": [
+        -80.2634231491181,
+        25.72330187993561
+      ],
+      "id": "186_926",
+      "prediction": "examples/186_926/prediction.png",
+      "rgb": "examples/186_926/rgb.webp"
+    },
+    {
+      "center": [
+        -80.27080360428478,
+        25.7684153526633
+      ],
+      "id": "186_927",
+      "prediction": "examples/186_927/prediction.png",
+      "rgb": "examples/186_927/rgb.webp"
+    },
+    {
+      "center": [
+        -80.2592298119519,
+        25.78222647626425
+      ],
+      "id": "186_928",
+      "prediction": "examples/186_928/prediction.png",
+      "rgb": "examples/186_928/rgb.webp"
+    },
+    {
+      "center": [
+        -80.2590789554354,
+        25.80649739253398
+      ],
+      "id": "186_929",
+      "prediction": "examples/186_929/prediction.png",
+      "rgb": "examples/186_929/rgb.webp"
+    },
+    {
+      "center": [
+        -80.25200488822925,
+        25.71284147141649
+      ],
+      "id": "187_925",
+      "prediction": "examples/187_925/prediction.png",
+      "rgb": "examples/187_925/rgb.webp"
+    },
+    {
+      "center": [
+        -80.24421854446211,
+        25.73360576524691
+      ],
+      "id": "187_926",
+      "prediction": "examples/187_926/prediction.png",
+      "rgb": "examples/187_926/rgb.webp"
+    },
+    {
+      "center": [
+        -80.25555159120684,
+        25.75793594972337
+      ],
+      "id": "187_927",
+      "prediction": "examples/187_927/prediction.png",
+      "rgb": "examples/187_927/rgb.webp"
+    },
+    {
+      "center": [
+        -80.24005944406635,
+        25.785594984303597
+      ],
+      "id": "187_928",
+      "prediction": "examples/187_928/prediction.png",
+      "rgb": "examples/187_928/rgb.webp"
+    },
+    {
+      "center": [
+        -80.23224359756026,
+        25.809825525259505
+      ],
+      "id": "187_929",
+      "prediction": "examples/187_929/prediction.png",
+      "rgb": "examples/187_929/rgb.webp"
+    }
+  ],
+  "geography_bundle_sha256": "a50ab4583517e06cec03478b4c8d7be8e390a5b4c28a19c86297fec4d5301880",
+  "imagery_dates": [
+    "2017-11-19T00:00:00Z",
+    "2017-11-25T00:00:00Z"
+  ],
+  "model": {
+    "architecture": "Lab 8 U-Net \u00b7 4 bands / 4 classes",
+    "checkpoint_sha256": "2c0a6958e71250812b09ecabc825d93a14163955bd8a1623fa059e869b85676a",
+    "chosen_epoch": 4,
+    "name": "U-Net",
+    "source": "philadelphia",
+    "training": "locally fine-tuned validated"
+  },
+  "name": "Miami",
+  "period": "2017",
+  "processing": {
+    "completed_blocks": 31,
+    "resolution_m": 1,
+    "tile_count": 506,
+    "total_blocks": 31
+  },
+  "run_identity": "bcc737e93b141b93983b5df56f7895a7006c4705b9b0018240ee9b4626616e91",
+  "schema_version": 1,
+  "scope": "2018 administrative city boundary",
+  "sources": [
+    {
+      "label": "USDA NAIP 2017",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "label": "U.S. Census TIGER/Line 2018 administrative boundaries and area water",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+    },
+    {
+      "label": "City of Miami GIS",
+      "url": "https://gis.miami.gov/gis/rest/services/BaseMaps/City_of_Miami_Services_Basemap/MapServer/4"
+    }
+  ],
+  "tiles": {
+    "bounds": [
+      -80.3191138049033,
+      25.689474166673918,
+      -80.10357079581266,
+      25.85706369113591
+    ],
+    "maxzoom": 15,
+    "minzoom": 10,
+    "url": "tiles/{z}/{x}/{y}.png"
+  },
+  "totals": {
+    "district_assignment_pct": 99.918736494163,
+    "districts": 5,
+    "land_m2": 93168513,
+    "low_vegetation_m2": 19821438,
+    "low_vegetation_pct": 21.27482489711948,
+    "model_water_on_land_m2": 701738,
+    "observed_land_m2": 93168513,
+    "other_m2": 50866918,
+    "source_coverage_pct": 100.0,
+    "tree_m2": 21778419,
+    "tree_pct": 23.375299549967057,
+    "unobserved_land_m2": 0,
+    "vegetation_m2": 41599857,
+    "vegetation_pct": 44.65012444708654
+  },
+  "unassigned": {
+    "land_m2": 75712,
+    "low_vegetation_m2": 24489,
+    "model_water_on_land_m2": 494,
+    "observed_land_m2": 75712,
+    "other_m2": 39958,
+    "tree_m2": 10771,
+    "urban_expected_land_m2": 73418,
+    "urban_low_m2": 24457,
+    "urban_model_water_on_land_m2": 245,
+    "urban_observed_land_m2": 73418,
+    "urban_other_m2": 37945,
+    "urban_tree_m2": 10771
+  },
+  "urban": {
+    "definition": "Full-resolution original 2020 Census urban area union clipped to the 2018 municipal geometry; water and unobserved pixels excluded later by each native land-validity mask. Projected polygon areas include water and use each native metre grid.",
+    "mask_sha256": "c4c46f91b9e1b9f37dde71d3b5b75c1b0de0b7ce6e0d371e9d8498e9d58f2680",
+    "mask_year": 2020,
+    "urban_expected_land_m2": 93039629,
+    "urban_low_m2": 19801536,
+    "urban_model_water_on_land_m2": 695851,
+    "urban_observed_land_m2": 93039629,
+    "urban_other_m2": 50767461,
+    "urban_tree_m2": 21774781,
+    "vegetation_pct": 44.68667539506203
+  },
+  "imagery": {
+    "label": "USDA NAIP 2017",
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2017",
+    "dates": [
+      "2017-11-19T00:00:00Z",
+      "2017-11-25T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 10,
+    "source_item_manifest_sha256": "5733a1df2d971d95ddd857cb0acda774227923226e67a83466ab88a770049526",
+    "priority": "Descending item id; first valid pixels match the inference mosaic, which reads items in ascending id and keeps the last valid pixel",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "fl_m_2508014_ne_17_1_20171119_20180201",
+          "fl_m_2508014_se_17_1_20171119_20180201",
+          "fl_m_2508014_sw_17_1_20171119_20180201",
+          "fl_m_2508015_ne_17_1_20171119_20180201",
+          "fl_m_2508015_nw_17_1_20171119_20180201",
+          "fl_m_2508015_se_17_1_20171119_20180201",
+          "fl_m_2508015_sw_17_1_20171119_20180201",
+          "fl_m_2508022_ne_17_1_20171125_20180201",
+          "fl_m_2508023_ne_17_1_20171119_20180201",
+          "fl_m_2508023_nw_17_1_20171119_20180201"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/vegetation_expansion_2026-11-30/geography/miami/naip_items.json (pinned run input, sorted item ids)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id. No expiring search URL is stored."
+    }
+  }
+}

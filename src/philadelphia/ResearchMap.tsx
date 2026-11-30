@@ -9,6 +9,9 @@ import type {FootprintTiles} from './solarFootprints';
 import {tileUrl,AREA_COLOR,ROOF_COLOR,type SolarTiles} from './solarModel';
 import {CITY_DETAIL} from './solarCityModel';
 import {addSolarCity,addFootprints,setSolarCityData,showSolarCity,highlightSolarCity,hitSolarCity,type SolarCityLayer,type CityHit,type CityImagery} from './solarCityMap';
+import type {VegImagery} from '../cityResearch/model';
+import {addVeg3d,showVeg3d,nearPilot,VEG3D_MIN_ZOOM,type Veg3dSummary} from './vegetation3d';
+import {attachNaip,naipKey as naipKeyOf,type NaipState} from '../cityResearch/naipSource';
 export type MapCommand={id:number;action:string;center?:[number,number];zoom?:number;minZoom?:number;bounds?:Bounds};
 export type FootprintLayer={base:string;tiles:FootprintTiles|null};
 export type SolarLayer={base:string;tiles:SolarTiles|null;attribution:string;areas:FeatureCollection|null;roofs:FeatureCollection|null;showPV:boolean;showRoofs:boolean;selected:string;hovered:string;live:boolean};
@@ -23,8 +26,8 @@ const solarDetail=(minzoom:number)=>minzoom-.5;
 
 // One map for every Philadelphia lens: switching lenses toggles layers instead
 // of rebuilding the map. Solar footprint tiles join the style once their extent is known.
-export default function ResearchMap({lens,opacity,satellite,command,onSite,districts,districtFill,pixels,tileBounds,selected,hovered,onHover,onDistrict,footprints,solar,onSolarArea,onSolarHover,solarCity,onCityPick,onCityHover,onCityImagery,onZoomBand,tooltip}:{
- lens:Lens;opacity:number;satellite:boolean;command:MapCommand;onSite:(id:string)=>void;districts:FeatureCollection|null;districtFill:ExpressionSpecification|null;pixels:boolean;tileBounds:[number,number,number,number]|null;
+export default function ResearchMap({lens,opacity,satellite,command,onSite,districts,districtFill,pixels,tileBounds,naip=null,onNaipState,veg3d={on:false,summary:null},selected,hovered,onHover,onDistrict,footprints,solar,onSolarArea,onSolarHover,solarCity,onCityPick,onCityHover,onCityImagery,onZoomBand,tooltip}:{
+ lens:Lens;opacity:number;satellite:boolean;command:MapCommand;onSite:(id:string)=>void;districts:FeatureCollection|null;districtFill:ExpressionSpecification|null;pixels:boolean;tileBounds:[number,number,number,number]|null;naip?:VegImagery|null;onNaipState?:(state:NaipState)=>void;veg3d?:{on:boolean;summary:Veg3dSummary|null};
  selected:string;hovered:string;onHover:(id:string)=>void;onDistrict:(id:string)=>void;
  footprints:FootprintLayer;solar:SolarLayer;onSolarArea:(id:string)=>void;onSolarHover:(id:string)=>void;
  solarCity:SolarCityLayer;onCityPick:(hit:CityHit)=>void;onCityHover:(id:string)=>void;onCityImagery:(state:CityImagery)=>void;onZoomBand:(detailVisible:boolean)=>void;tooltip:(properties:Record<string,unknown>,kind:TipKind)=>ReactNode}){
@@ -34,7 +37,9 @@ export default function ResearchMap({lens,opacity,satellite,command,onSite,distr
  const current=useRef({lens,onSite,onHover,onDistrict,onSolarArea,onSolarHover,onZoomBand,hovered,solarHovered:solar.hovered,solarLive,solarMin,...city});
  current.current={lens,onSite,onHover,onDistrict,onSolarArea,onSolarHover,onZoomBand,hovered,solarHovered:solar.hovered,solarLive,solarMin,...city};
  const recheckBand=useRef<()=>void>(()=>{}),recheckImagery=useRef<()=>void>(()=>{});
- const [ready,setReady]=useState(false),[classesReady,setClassesReady]=useState(false),[footprintsReady,setFootprintsReady]=useState(false),[solarReady,setSolarReady]=useState(false),[cityReady,setCityReady]=useState(false),[error,setError]=useState(''),[tip,setTip]=useState<{x:number;y:number;properties:Record<string,unknown>;kind:TipKind}|null>(null);
+ const threeD=lens==='vegetation'&&veg3d.on,pilot=veg3d.summary,view3d=useRef({threeD,pilot});view3d.current={threeD,pilot};
+ const [veg3dReady,setVeg3dReady]=useState(false);
+ const [ready,setReady]=useState(false),[classesReady,setClassesReady]=useState(false),[naipReady,setNaipReady]=useState(false),[footprintsReady,setFootprintsReady]=useState(false),[solarReady,setSolarReady]=useState(false),[cityReady,setCityReady]=useState(false),[error,setError]=useState(''),[tip,setTip]=useState<{x:number;y:number;properties:Record<string,unknown>;kind:TipKind}|null>(null);
  useEffect(()=>{
   if(!container.current)return;
   const style:StyleSpecification={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{
@@ -54,7 +59,7 @@ export default function ResearchMap({lens,opacity,satellite,command,onSite,distr
   ]};
   let m:Map;try{m=new maplibregl.Map({container:container.current,style,center:[-75.14,40],zoom:10.4,attributionControl:{compact:true}})}catch{setError('Interactive map needs WebGL. All research results remain available in the panel.');return}
   // A new map starts without the lazily added footprint and solar layers.
-  map.current=m;setReady(false);setClassesReady(false);setFootprintsReady(false);setSolarReady(false);setCityReady(false);m.addControl(new maplibregl.ScaleControl({unit:'metric'}),'top-right');
+  map.current=m;setReady(false);setVeg3dReady(false);setClassesReady(false);setNaipReady(false);setFootprintsReady(false);setSolarReady(false);setCityReady(false);m.addControl(new maplibregl.ScaleControl({maxWidth:100,unit:'metric'}),'bottom-right');
   // Detail (footprints, or solar imagery and PV) draws from zoom 14, or from the solar tiles' minimum zoom.
   let band=false;const zoomBand=(force=false)=>{const c=current.current,min=c.lens==='solar'&&c.cityLive?CITY_DETAIL:c.lens==='solar'&&c.solarLive&&c.solarMin!=null?c.solarMin:CITY_DETAIL,z=m.getZoom()>=min;if(force||z!==band){band=z;c.onZoomBand(z)}};
   recheckBand.current=()=>zoomBand(true);
@@ -107,11 +112,33 @@ export default function ResearchMap({lens,opacity,satellite,command,onSite,distr
  // The U-Net display tiles join the style once their bounds are known.
  useEffect(()=>{const m=map.current;if(!m||!ready||!tileBounds||!m.getLayer('district-fill'))return;
   if(!m.getSource('classes')){
-   m.addSource('classes',{type:'raster',tiles:[`${location.origin}${vegetationBase}/tiles/{z}/{x}/{y}.png`],tileSize:256,minzoom:10,maxzoom:15,bounds:tileBounds,attribution:'U-Net classes from 2017 NAIP'});
+   m.addSource('classes',{type:'raster',tiles:[`${location.origin}${vegetationBase}/tiles/{z}/{x}/{y}.png`],tileSize:256,minzoom:10,maxzoom:15,bounds:tileBounds,attribution:naip?'U-Net classes':'U-Net classes from 2017 NAIP'});
    m.addLayer({id:'classes',type:'raster',source:'classes',layout:{visibility:'none'},paint:{'raster-resampling':'nearest','raster-opacity':.9}},'district-fill');
   }
   setClassesReady(true);
  },[ready,tileBounds]);
+ // The U-Net's source-year NAIP sits under the classes and districts; the context imagery still shows outside its coverage and zoom range.
+ // Registered at load from the export's frozen NAIP query (cityResearch/naipSource); if it cannot be served, no NAIP layer or credit appears.
+ const naipId=naip&&tileBounds?`${naipKeyOf(naip)}|${tileBounds.join()}`:'';
+ const naipStateRef=useRef(onNaipState);naipStateRef.current=onNaipState;
+ useEffect(()=>{const m=map.current;if(!m||!ready)return;setNaipReady(false);let detach=()=>{};
+  const apply=()=>{if(!m.isStyleLoaded()){m.once('idle',apply);return}
+   detach();if(!naip||!tileBounds){naipStateRef.current?.('off');return}
+   detach=attachNaip(m,{...naip,bounds:tileBounds},()=>m.getLayer('classes')?'classes':'district-fill',st=>{setNaipReady(st==='pending'||st==='ready');naipStateRef.current?.(st)})};
+  apply();return()=>{m.off('idle',apply);detach()}},[ready,naipId]);
+ // The schematic 3D pilot joins the style the first time the vegetation lens asks for it.
+ useEffect(()=>{const m=map.current;if(!m||!ready||!pilot)return;
+  // Sources and layers join as soon as the style accepts them, without waiting for every tile to settle.
+  const add=()=>{try{addVeg3d(m,pilot);setVeg3dReady(true)}catch{m.once('styledata',add)}};
+  add();return()=>{m.off('styledata',add)}},[ready,pilot]);
+ // Entering 3D tilts the camera, flying to the pilot when the view is elsewhere; leaving it lays the map flat again.
+ const was3d=useRef(false);
+ useEffect(()=>{const m=map.current;if(!m||!ready)return;const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1200;
+  if(threeD&&pilot){was3d.current=true;
+   if(nearPilot(m.getCenter(),m.getZoom(),pilot.bbox))m.easeTo({pitch:pilot.view.pitch,bearing:m.getBearing()||pilot.view.bearing,duration});
+   else m.flyTo({center:pilot.center,...pilot.view,duration})}
+  else if(!threeD&&was3d.current){was3d.current=false;m.easeTo({pitch:0,bearing:0,duration:Math.min(duration,700)})}
+ },[ready,threeD,pilot]);
  // Solar roof outlines have no energy, use or height attributes.
  useEffect(()=>{const m=map.current,t=footprints.tiles;if(!m||!ready||!t||!m.getLayer('district-fill'))return;
   if(!m.getSource('solar-footprints'))m.addSource('solar-footprints',{type:'vector',
@@ -164,9 +191,11 @@ export default function ResearchMap({lens,opacity,satellite,command,onSite,distr
   if(!m.getLayer('district-fill'))return;
    const show=(id:string,on:boolean)=>{if(m.getLayer(id))m.setLayoutProperty(id,'visibility',on?'visible':'none')};
    const cityOn=lens==='solar'&&solarCity.live,veg=lens==='vegetation',outline=lens==='satellite'||lens==='solar'&&!cityOn;
-   show('district-fill',veg&&!(pixels&&classesReady));show('district-line',veg||outline);show('district-labels',veg&&!pixels||lens==='satellite');show('district-hover',veg);show('district-selection',veg);
+   // In 3D the district choropleth and class pixels give way to the pilot's extruded vegetation and buildings.
+   show('district-fill',veg&&!threeD&&!(pixels&&classesReady));show('district-line',veg||outline);show('district-labels',veg&&!pixels&&!threeD||lens==='satellite');show('district-hover',veg&&!threeD);show('district-selection',veg);
    const sol=lens==='solar'&&solar.live;
-   show('classes',veg&&pixels);show('sites',lens==='solar'&&!solar.live&&!cityOn);
+   // In 3D the class raster lies on the ground (grass/shrub and canopy footprints) beneath buildings and trees.
+   show('classes',veg&&(pixels||threeD));showVeg3d(m,threeD&&veg3dReady);show('sites',lens==='solar'&&!solar.live&&!cityOn);
    showSolarCity(m,cityOn,solarCity,opacity);
    for(const id of ['solar-rgb','solar-area-fill','solar-area-line','solar-area-hover','solar-area-selection','solar-area-points','solar-area-labels'])show(id,sol);
    show('solar-roof-fill',sol&&solar.showRoofs);show('solar-roof-line',sol&&solar.showRoofs);
@@ -175,16 +204,28 @@ export default function ResearchMap({lens,opacity,satellite,command,onSite,distr
    if(districtFill)m.setPaintProperty('district-fill','fill-color',districtFill);
    m.setPaintProperty('district-fill','fill-opacity',opacity/100);
    m.setPaintProperty('district-labels','text-opacity',1);
-   m.setPaintProperty('district-line','line-color',veg&&!pixels?'#0f151e':'#ecf2fa');m.setPaintProperty('district-line','line-opacity',veg&&!pixels?.85:.32);
-   if(m.getLayer('classes'))m.setPaintProperty('classes','raster-opacity',Math.min(1,opacity/100+.1));
+   const flatDark=veg&&!pixels&&!threeD;
+   m.setPaintProperty('district-line','line-color',flatDark?'#0f151e':'#ecf2fa');m.setPaintProperty('district-line','line-opacity',flatDark?.85:.32);
+   if(m.getLayer('classes'))m.setPaintProperty('classes','raster-opacity',threeD?.62:Math.min(1,opacity/100+.1));
    // Close in on the citywide solar map, context imagery from another year gives way to a neutral ground wherever 2018 tiles have not arrived.
-   const context=satellite?(lens==='satellite'?.9:veg&&pixels?.6:.38):0;
+   const context=satellite?(lens==='satellite'?.9:veg&&(pixels||threeD)?.6:.38):0;
    m.setPaintProperty('imagery','raster-opacity',cityOn?['step',['zoom'],context,CITY_DETAIL,0]:context);
    m.setPaintProperty('imagery','raster-saturation',lens==='satellite'?-.2:-.65);
- },[ready,classesReady,footprintsReady,solarReady,cityReady,lens,opacity,satellite,districtFill,pixels,tileBounds,solar.live,solar.showPV,solar.showRoofs,solarCity.live,solarCity.unit,solarCity.areaFill,solarCity.gridFill,solarCity.grid]);
+   // NAIP is dimmed to the same strength as the context imagery it covers.
+   const naipOn=veg&&naipReady;show('naip',naipOn);
+   if(naipOn){const floor=.07*(1-context);m.setPaintProperty('naip','raster-brightness-min',floor);m.setPaintProperty('naip','raster-brightness-max',context+floor);m.setPaintProperty('naip','raster-saturation',pixels||threeD?-.3:-.65)}
+ },[ready,classesReady,naipReady,footprintsReady,solarReady,cityReady,veg3dReady,threeD,lens,opacity,satellite,districtFill,pixels,tileBounds,solar.live,solar.showPV,solar.showRoofs,solarCity.live,solarCity.unit,solarCity.areaFill,solarCity.gridFill,solarCity.grid]);
+ // 3D loads only the building tiles in view, from zoom 14; say so while they arrive, or when the view is too wide to draw them.
+ const [veg3dState,setVeg3dState]=useState<'loading'|'ready'|'zoom'>('loading');
+ useEffect(()=>{const m=map.current;if(!m||!ready||!threeD||!veg3dReady)return;
+  const check=()=>setVeg3dState(m.getZoom()<VEG3D_MIN_ZOOM?'zoom':m.getSource('veg3d-buildings')&&m.isSourceLoaded('veg3d-buildings')?'ready':'loading');
+  check();m.on('sourcedata',check);m.on('idle',check);m.on('zoomend',check);return()=>{m.off('sourcedata',check);m.off('idle',check);m.off('zoomend',check)}},[ready,threeD,veg3dReady]);
  useEffect(()=>{const m=map.current;if(!m||!ready||!m.getLayer('district-hover'))return;m.setFilter('district-hover',['==',['get','id'],hovered||'']);m.setFilter('district-selection',['==',['get','id'],selected||''])},[ready,hovered,selected]);
  useEffect(()=>{if(lens!=='vegetation'&&lens!=='solar'||pixels)setTip(null)},[lens,pixels]);
  useEffect(()=>{const m=map.current;if(!m||!ready)return;const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:650;
+  const v3=view3d.current;
+  // In 3D, resetting the view frames the pilot again at the same tilt.
+  if(command.action==='reset'&&v3.threeD&&v3.pilot){m.flyTo({center:v3.pilot.center,...v3.pilot.view,duration});return}
   if(command.action==='in')m.zoomIn({duration});else if(command.action==='out')m.zoomOut({duration});else if(command.action==='north')m.easeTo({bearing:0,duration});
   else if(command.action==='site'&&command.center)m.flyTo({center:command.center,zoom:17,padding:window.innerWidth<1000?{top:220,bottom:300,left:25,right:25}:{top:160,bottom:200,left:60,right:520},duration});
   else if(command.action==='point'&&command.center)m.flyTo({center:command.center,zoom:command.zoom??15.5,duration});
@@ -193,5 +234,6 @@ export default function ResearchMap({lens,opacity,satellite,command,onSite,distr
  },[command,ready]);
  return <><div ref={container} className="city-map" aria-label="Philadelphia research map"/>
   {tip&&(lens==='vegetation'&&!pixels||lens==='solar'&&(solar.live||solarCity.live))&&<div className={`phl-tooltip ${tip.x+300>(container.current?.clientWidth??0)-(window.innerWidth>=1000?460:0)?'flip':''}`} style={{left:tip.x,top:tip.y}} role="presentation">{tooltip(tip.properties,tip.kind)}</div>}
+  {threeD&&veg3dState!=='ready'&&!error&&<div className="map-loading veg3d-status" role="status">{veg3dState==='zoom'?'Zoom in to see 3D buildings and trees':'Loading 3D buildings…'}</div>}
   {error&&<div className="phl-map-error" role="alert">{error}</div>}</>;
 }

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "san-diego",
+  "name": "San Diego",
+  "scope": "Administrative city limits",
+  "bounds": [
+    -117.282265,
+    32.541357,
+    -116.905723,
+    33.114185
+  ],
+  "components": {
+    "vegetation": {
+      "status": "complete",
+      "base": "data/san-diego/vegetation-districts-v1"
+    },
+    "solar": {
+      "status": "unavailable",
+      "base": "",
+      "message": "Rooftop solar is not part of this study for San Diego."
+    }
+  }
+}

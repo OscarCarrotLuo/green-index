@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "miami",
+  "name": "Miami",
+  "scope": "Administrative city limits",
+  "bounds": [
+    -80.318608,
+    25.709042,
+    -80.142285,
+    25.855608
+  ],
+  "components": {
+    "vegetation": {
+      "status": "complete",
+      "base": "data/miami/vegetation-districts-v1"
+    },
+    "solar": {
+      "status": "unavailable",
+      "base": "",
+      "message": "Rooftop solar is not part of this study for Miami."
+    }
+  }
+}

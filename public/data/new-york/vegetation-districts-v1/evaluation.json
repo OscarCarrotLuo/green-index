@@ -1,0 +1,54 @@
+{
+  "city": "new-york",
+  "checkpoint_sha256": "ce4ddebca50d4d5ef890e95ab6f19e99e40b787ec41948c9925813f5e0ec62d7",
+  "selection_sha256": "4e59b3f7ebb527dc74b4029b64ccb29ed6bf775dc6c88934372e64111885c6f6",
+  "test_sites": 21,
+  "test_patches": 84,
+  "metrics": {
+    "confusion_matrix": [
+      [
+        2829047,
+        136137,
+        97777,
+        25614
+      ],
+      [
+        111605,
+        820434,
+        184293,
+        259
+      ],
+      [
+        111627,
+        151119,
+        538121,
+        1969
+      ],
+      [
+        16353,
+        2072,
+        5240,
+        473357
+      ]
+    ],
+    "accuracy": 0.8466736929757255,
+    "mean_iou": 0.7072698302982909,
+    "class_iou": {
+      "Other land": 0.8500333517619345,
+      "Tree canopy": 0.5835570897043144,
+      "Grass / shrub": 0.49362287253266995,
+      "Water": 0.9018660071942446
+    },
+    "class_f1": {
+      "Other land": 0.9189384082750507,
+      "Tree canopy": 0.7370205892776213,
+      "Grass / shrub": 0.6609739066135959,
+      "Water": 0.9484012057450204
+    },
+    "vegetation_iou": 0.7840069645611767,
+    "vegetation_f1": 0.8789281433708122,
+    "valid_pixels": 5505024
+  },
+  "reference": "https://data.source.coop/betanyc/nyc-land-cover-2017/land-cover-2017/nyc-land-cover-2017.tif",
+  "scope": "Agreement with the NYC 2016\u20132017 land-cover product on spatially held-out sites, not independent field truth. No test labels enter training or model selection."
+}

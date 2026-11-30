@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState,type KeyboardEvent} from 'react';
 import {ArrowUpRight,Download,MapPin,X} from 'lucide-react';
-import {solarCityBase as V1_BASE,solarCityV2Base as V2_BASE} from './assets';
+import {solarCityCurrentBase as V2_BASE} from './assets';
 import {Segmented} from './Vegetation';
 import {Scale} from './MapScale';
 import {EvaluationCheck} from './Solar';
@@ -21,21 +21,20 @@ const PAGE=12;
 type Picked={id:string;detection:DetectionProps|null;district?:string};
 
 /**
- * Loads the citywide export: the retrained v2 map when it is published and complete, otherwise v1.
+ * Loads the citywide export: the retrained v2 map (currently its reviewed-correction release) when it is published and complete, otherwise v1.
  * Every later file — districts, points, grid, PV outlines, roof lookup, chips, evaluation, downloads — comes from that one folder.
- * `missing` means neither is published, so the solar lens keeps the six-area trial.
+ * `missing` means the current map is not published (the earlier v1/v2 and six-area exports are archived outside the site).
  */
 export function useSolarCity(active:boolean,full:boolean,zoomed:boolean){
- const [summary,setSummary]=useState<CitySummary|null>(null),[missing,setMissing]=useState(false),[error,setError]=useState(''),[retry,setRetry]=useState(0),[base,setBase]=useState(V1_BASE);
+ const [summary,setSummary]=useState<CitySummary|null>(null),[missing,setMissing]=useState(false),[error,setError]=useState(''),[retry,setRetry]=useState(0),[base,setBase]=useState(V2_BASE);
  const [areas,setAreas]=useState<CityDistricts|null>(null),[grid,setGrid]=useState<CityGrid|null>(null),[points,setPoints]=useState<DetectionPoints|null>(null),[detections,setDetections]=useState<Detections|null>(null);
- const [model,setModel]=useState<{evaluation:SolarEvaluation|null;candidates:Candidates|null}|null>(null),[roofFiles,setRoofFiles]=useState<Record<number,RoofBucket|'loading'|'error'>>({});
+ const [model,setModel]=useState<{evaluation:SolarEvaluation|null;baseline?:boolean;candidates:Candidates|null}|null>(null),[roofFiles,setRoofFiles]=useState<Record<number,RoofBucket|'loading'|'error'>>({});
  const [tab,setTab]=useState<Tab>('districts'),[unit,setUnitState]=useState<CityUnit>('districts'),[district,setDistrict]=useState(''),[cell,setCell]=useState(''),[hovered,setHovered]=useState(''),[building,setBuilding]=useState<Picked|null>(null);
  // A dev server answers a missing file with the app shell, so non-JSON counts as not published.
  const get=(url:string,signal:AbortSignal)=>fetch(url,{signal}).then(r=>{if(!r.ok||!r.headers.get('content-type')?.includes('json'))throw Object.assign(Error(url),{status:r.ok?404:r.status});return r.json()});
  useEffect(()=>{if(!active||summary||missing)return;const abort=new AbortController();setError('');
   const use=(folder:string,s:CitySummary)=>{setBase(folder);setSummary(s)};
-  get(`${V2_BASE}/summary.json`,abort.signal).then(raw=>{const s=parseCitySummary(raw);if(!releasedV2(s))throw Error('v2 map not complete');use(V2_BASE,s)})
-   .catch(e=>{if(e.name==='AbortError')throw e;return get(`${V1_BASE}/summary.json`,abort.signal).then(raw=>use(V1_BASE,parseCitySummary(raw)))})
+  get(`${V2_BASE}/summary.json`,abort.signal).then(raw=>{const s=parseCitySummary(raw);if(!releasedV2(s))throw Object.assign(Error('current map not complete'),{status:404});use(V2_BASE,s)})
    .catch(e=>{if(e.name==='AbortError')return;if(e.status===404)setMissing(true);else setError('Citywide solar results could not load.')});
   return()=>abort.abort()},[active,summary,missing,retry]);
  // Districts, blocks and predicted-PV points draw the city view; the block grid is optional.
@@ -48,7 +47,10 @@ export function useSolarCity(active:boolean,full:boolean,zoomed:boolean){
  useEffect(()=>{if(!full||!zoomed||!summary||detections)return;const abort=new AbortController();
   get(`${base}/detections.geojson`,abort.signal).then(d=>setDetections(parseDetections<Detections>(d))).catch(()=>{});return()=>abort.abort()},[full,zoomed,summary,detections]);
  useEffect(()=>{if(!full||tab!=='model'||!summary||model)return;const abort=new AbortController();const optional=(url:string)=>get(url,abort.signal).catch(e=>{if(e.name==='AbortError')throw e;return null});
-  Promise.all([optional(`${base}/evaluation.json`),optional(`${base}/candidates.json`)]).then(([evaluation,candidates])=>setModel({evaluation,candidates})).catch(()=>{});return()=>abort.abort()},[full,tab,summary,model]);
+  // A corrected release is not re-evaluated: its evaluation.json points at the baseline model's checks, shown as baseline.
+  const evaluation=(e:{status?:string;baseline_model_evaluation?:unknown}|null)=>e?.status==='not_evaluated'&&typeof e.baseline_model_evaluation==='string'
+   ?optional(`${base}/${e.baseline_model_evaluation}`).then(b=>({evaluation:b,baseline:!!b})):{evaluation:e as SolarEvaluation|null,baseline:false};
+  Promise.all([optional(`${base}/evaluation.json`).then(evaluation),optional(`${base}/candidates.json`)]).then(([e,candidates])=>setModel({...e,candidates})).catch(()=>{});return()=>abort.abort()},[full,tab,summary,model]);
  const index=useMemo(()=>detectionIndex(points),[points]);
  const areaScale=useMemo(()=>coverageScale((areas?.features??[]).map(f=>f.properties.coverage)),[areas]);
  const gridScale=useMemo(()=>grid?coverageScale(grid.features.map(f=>f.properties.coverage)):null,[grid]);
@@ -99,7 +101,7 @@ export function SolarCityLegend({c,zoomed,imagery,rt}:{c:SolarCityState;zoomed:b
  if(!c.summary)return null;
  const version=rt?mapModel(rt,c.summary.model.checkpoint_sha256):null;
  const scale=c.unit==='grid'&&c.gridScale?c.gridScale:c.areaScale;
- return <div className="phl-legend glass">{zoomed?<>
+ return <div className="phl-legend">{zoomed?<>
   <p>2018 imagery · {version?`${version} model`:'model'} prediction</p>
   <div className="phl-legend-classes"><span><i style={{background:PV_COLOR}}/>Predicted PV</span><span><i className="sol-outline" style={{'--c':FOOTPRINT_COLOR} as React.CSSProperties}/>Building footprints</span></div>
   <p className="research-legend-hint" role="status">{imagery==='loading'?'Loading 2018 imagery…':imagery==='error'?'Some 2018 imagery did not load; blank areas have none':'2018 imagery from PASDA'}</p>
@@ -111,7 +113,7 @@ export function SolarCityLegend({c,zoomed,imagery,rt}:{c:SolarCityState;zoomed:b
  </>}</div>;
 }
 
-export function SolarCityPanel({c,rt,onDistrict,onChip,onData}:{c:SolarCityState;rt:Retraining;onDistrict:(id:string)=>void;onChip:(x:Point)=>void;onData:()=>void}){
+export function SolarCityPanel({c,rt,legend,onDistrict,onChip,onData}:{c:SolarCityState;rt:Retraining;legend?:React.ReactNode;onDistrict:(id:string)=>void;onChip:(x:Point)=>void;onData:()=>void}){
  if(!c.summary||!c.areas)return <div className="phl-empty" role="status">{c.error||'Loading citywide solar results…'}{c.error&&<button className="veg-action" onClick={()=>c.setRetry(n=>n+1)}>Try again</button>}</div>;
  const s=c.summary,t=s.totals,b=c.building,d=c.selectedDistrict,g=c.selectedCell,version=mapModel(rt,s.model.checkpoint_sha256);
  // The card follows the narrowest selection: building, then block or district, then the city.
@@ -121,11 +123,12 @@ export function SolarCityPanel({c,rt,onDistrict,onChip,onData}:{c:SolarCityState
   body=<><RoofFacts r={c.roof(b.id)}/>{det?.district_parts&&det.district_parts.length>1&&<p className="sol-raw">PV across {det.district_parts.length} districts; counted in {name}</p>}</>}
  else if(g){head=[`Grid block ${g.id}`,`${fmt(g.city_km2,2)} km² of city`];
   body=g.coverage==null?<strong className="research-na">No observed roof</strong>:<><strong>{pvShare(g.coverage)}<small>{VALUE}</small></strong><p>PV {m2(g.pv_m2)} of {m2(g.roof_m2)} observed roof</p></>}
- else{const x:DistrictProps|null=d;head=x?[x.name,`${fmt(x.area_km2,1)} km² · ${fmt(x.buildings)} buildings with observed roof`]:['Philadelphia',`${fmt(t.areas)} districts · ${fmt(t.mapped_km2,1)} km² · ${fmt(t.buildings)} buildings with observed roof`];
+ else{const x:DistrictProps|null=d;head=x?[x.name,`${fmt(x.area_km2,1)} km² · ${fmt(x.buildings)} buildings with observed roof`]:['Citywide',`${fmt(t.areas)} districts · ${fmt(t.mapped_km2,1)} km² · ${fmt(t.buildings)} buildings with observed roof`];
   const v=x??t;body=<><strong>{pvShare(v.coverage)}<small>{VALUE}</small></strong><p>PV {m2(v.pv_m2)} of {m2(v.roof_m2)} observed roof</p><p className="sol-raw">{fmt(v.pv_buildings)} buildings with ≥ 1 m² predicted PV</p></>}
  return <>
-  <header className="veg-head"><h2>Rooftop solar</h2><p>Predicted PV / observed roof · {s.period}{version&&` · ${version}`}</p></header>
+  <header className="veg-head"><h2>Rooftop solar</h2><p>Predicted PV / observed roof · {s.period}{version&&` · ${version}`}{s.review_revision&&' · reviewed corrections'}</p></header>
   {c.grid&&<Segmented label="Map" value={c.unit} options={{districts:'Districts',grid:'Grid'}} onChange={c.setUnit}/>}
+  {legend}
   <section className="veg-figure" aria-live="polite">
    <div className="veg-figure-top"><div><b>{head[0]}</b><span>{head[1]}</span></div>{(b||d||g)&&<button aria-label="Back one level" onClick={clear}><X size={16}/></button>}</div>
    {body}
@@ -181,9 +184,9 @@ function CityModelCheck({c,rt,onChip}:{c:SolarCityState;rt:Retraining;onChip:(x:
  // With the retraining comparison published, its review of the same 408 cores replaces the plain chip list,
  // and the map model's own checks (Queens test, eleven-site transfer) stay labelled as v1.
  if(rt.summary&&rt.data)return <>
-  <RetrainComparison r={rt} checkpoint={s.model.checkpoint_sha256} overlap={v2&&fitted!=null?{pv_m2:fitted,total_m2:s.totals.pv_m2}:undefined}/>
+  <RetrainComparison r={rt} checkpoint={s.model.checkpoint_sha256} overlap={v2&&fitted!=null&&!s.review_revision?{pv_m2:fitted,total_m2:s.totals.pv_m2}:undefined} reviewed={!!s.review_revision}/>
   {v2&&chips&&<><h3 className="veg-h">v2 citywide detections · {fmt(chips.length)} chips</h3>
-   <Chips c={c} chips={chips} rule="Largest first, not reviewed. # marks one of the 408 reviewed v1 detections." onChip={onChip} onReview={rank=>setReview(x=>({rank,n:(x?.n??0)+1}))}/></>}
+   <Chips c={c} chips={chips} rule={`Largest first${s.review_revision?'; model prediction with targeted corrections':', not reviewed'}. # marks one of the 408 reviewed v1 detections.`} onChip={onChip} onReview={rank=>setReview(x=>({rank,n:(x?.n??0)+1}))}/></>}
   <ReviewGallery r={rt} where={a=>c.districtOf(a??undefined)?.name??a??''} onShow={onChip} request={review}/>
   {/* The v1 map's own checks belong to the v1 export; a v2 map is compared with v1 above and does not mix in v1 files. */}
   {!v2&&<details className="sol-earlier"><summary>v1 map model · original checks</summary>
@@ -193,6 +196,7 @@ function CityModelCheck({c,rt,onChip}:{c:SolarCityState;rt:Retraining;onChip:(x:
   {rt.error&&<p className="veg-note first" role="status">{rt.error}</p>}
   {verdict?.title&&<div className="sol-verdict" role="note"><b>{verdict.title}</b>{verdict.message&&<p>{verdict.message}</p>}</div>}
   {chips&&<><h3 className="veg-h">Citywide detections · {fmt(chips.length)} chips</h3><Chips c={c} chips={chips} rule={c.model.candidates?.selection} onChip={onChip}/></>}
+  {c.model.baseline&&<h3 className="veg-h">Baseline model check · before review corrections</h3>}
   <EvaluationCheck evaluation={c.model.evaluation} base={c.base} pvColor={PV_COLOR} architecture={s.model.architecture}/>
  </>;
 }

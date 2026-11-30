@@ -1,0 +1,58 @@
+{
+ "schema": "vegetation-3d-view-v1",
+ "city": "miami",
+ "name": "Miami",
+ "center": [
+  -80.205688,
+  25.755372
+ ],
+ "view": {
+  "zoom": 15.6,
+  "pitch": 58,
+  "bearing": -28
+ },
+ "bbox": [
+  -80.318608,
+  25.709042,
+  -80.142285,
+  25.855608
+ ],
+ "classes": {
+  "tiles": "data/miami/vegetation-districts-v1/tiles/{z}/{x}/{y}.png",
+  "zoom": 15,
+  "tree_rgb": [
+   40,
+   115,
+   76
+  ],
+  "low_rgb": [
+   175,
+   199,
+   107
+  ],
+  "summary_sha256": "b6334d936ce0ab923ff737b36d6105e4a023bca05cdc83fe0141b0aa24fb6953"
+ },
+ "buildings": {
+  "source": "openstreetmap",
+  "note": "Context only: OpenStreetMap buildings via OpenFreeMap (OpenMapTiles render_height; a default where no height is mapped)."
+ },
+ "heights": {
+  "tree": "Schematic: trees are placed in the browser about every 7 m inside the U-Net tree canopy of the zoom-15 class tiles near the view; crown and height grow with distance from the canopy edge. The U-Net maps extent, not single trees or height.",
+  "low": "Grass and shrubs are one U-Net class, shown flat on the ground from the class tiles.",
+  "buildings": "OpenStreetMap building heights where mapped; context, not part of the vegetation measurement."
+ },
+ "selection": {
+  "tile": [
+   15,
+   9083,
+   13956
+  ],
+  "tree_share": 0.311,
+  "grass_shrub_share": 0.2356,
+  "density_centre": [
+   -80.217544,
+   25.777638
+  ],
+  "rule": "z15 tile fully inside the districts with 25–55% tree and ≤35% grass/shrub pixels, closest to the 1/area-weighted district label centre"
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "washington",
+  "name": "Washington",
+  "scope": "Administrative city limits",
+  "bounds": [
+    -77.118861,
+    38.807517,
+    -76.909393,
+    38.995845
+  ],
+  "components": {
+    "vegetation": {
+      "status": "complete",
+      "base": "data/washington/vegetation-districts-v1"
+    },
+    "solar": {
+      "status": "unavailable",
+      "base": "",
+      "message": "Rooftop solar is not part of this study for Washington."
+    }
+  }
+}

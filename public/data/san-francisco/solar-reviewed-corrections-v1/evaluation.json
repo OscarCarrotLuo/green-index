@@ -1,0 +1,65 @@
+{
+  "baseline": {
+    "checkpoint_sha256": "ef95153446a712d25ec59c77d5754d1659ede5e17c15fd03e916c6bb9db59742",
+    "metrics": {
+      "threshold": 0.96,
+      "iou": 0.2748814039867267,
+      "precision": 0.915273456041348,
+      "recall": 0.28205857495774284,
+      "dice": 0.4312266272409895,
+      "pixel_accuracy": 0.9805897362188399,
+      "pv_area_bias_fraction": -0.6918313613314263,
+      "tp": 34709,
+      "fp": 3213,
+      "fn": 88347,
+      "tn": 4590823
+    },
+    "scope": "Frozen baseline model evaluation only. Reviewed map accuracy is unmeasured."
+  },
+  "local": {
+    "checkpoint_sha256": "92eb4f132604f9ad65a66bd06cd1ec8195c830d627566808e7ba96d5bb640d74",
+    "metrics": {
+      "threshold": 0.83,
+      "iou": 0.5697519677404255,
+      "precision": 0.7628850286532951,
+      "recall": 0.6923595761279417,
+      "dice": 0.7259133665053507,
+      "pixel_accuracy": 0.9863606645789398,
+      "pv_area_bias_fraction": -0.09244571577168119,
+      "tp": 85199,
+      "fp": 26481,
+      "fn": 37857,
+      "tn": 4567555
+    },
+    "scope": "Frozen baseline model evaluation only. Reviewed map accuracy is unmeasured."
+  },
+  "test_sites": 5,
+  "test_patches": 32,
+  "reference": "AI image-interpreted PV polygons, not user-confirmed field truth",
+  "scope": "Spatially held-out diagnostic ROIs with enriched positives; not a representative citywide accuracy estimate.",
+  "context": "Both checkpoints evaluated with 512px inputs and 384px cores; original global threshold retained for baseline.",
+  "small_roof_check": {
+    "checkpoint_sha256": "92eb4f132604f9ad65a66bd06cd1ec8195c830d627566808e7ba96d5bb640d74",
+    "reference_kind": "image_interpreted_polygons",
+    "test_sites": 12,
+    "test_patches": 48,
+    "threshold": 0.83,
+    "iou": 0.4425704267924072,
+    "precision": 0.7050495971236879,
+    "recall": 0.5431277511251793,
+    "dice": 0.6135858860998198,
+    "pixel_accuracy": 0.9960877084207823,
+    "pv_area_bias_fraction": -0.22966022058459865,
+    "tp": 21963,
+    "fp": 9188,
+    "fn": 18475,
+    "tn": 7021166,
+    "reference": "AI image-interpreted polygons, with uncertain regions ignored; not user-confirmed field observations",
+    "scope": "Fresh small-roof check:6proposals and6random-roof regions, spatially separate from R2development. Diagnostic image interpretation, not a citywide accuracy estimate. Model weights were already frozen before these sites were selected."
+  },
+  "applies_to": "historical_model_checkpoints_only",
+  "corrected_map_evaluation": {
+    "status": "not_evaluated",
+    "independent_test": false
+  }
+}

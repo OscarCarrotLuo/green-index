@@ -10,3 +10,9 @@ dist/
 .impeccable/review/
 .impeccable/cache/
 .vite-cache/
+
+# Local Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/

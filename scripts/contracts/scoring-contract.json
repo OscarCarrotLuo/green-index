@@ -1,0 +1,150 @@
+{
+  "schema_version": "municipal-greenery-2.1",
+  "status": "frozen_definition_before_viewing_new_city_scores",
+  "definition_date": "2026-11-30",
+  "cohort_id": "selected-municipal-16-2018-v2",
+  "unit": "2018 municipal place. Dallas and Fort Worth form one region.",
+  "geoids": {
+    "new-york": [
+      "3651000"
+    ],
+    "los-angeles": [
+      "0644000"
+    ],
+    "chicago": [
+      "1714000"
+    ],
+    "dallas-fort-worth": [
+      "4819000",
+      "4827000"
+    ],
+    "houston": [
+      "4835000"
+    ],
+    "atlanta": [
+      "1304000"
+    ],
+    "washington": [
+      "1150000"
+    ],
+    "miami": [
+      "1245000"
+    ],
+    "philadelphia": [
+      "4260000"
+    ],
+    "boston": [
+      "2507000"
+    ],
+    "san-francisco": [
+      "0667000"
+    ],
+    "detroit": [
+      "2622000"
+    ],
+    "seattle": [
+      "5363000"
+    ],
+    "san-diego": [
+      "0666000"
+    ],
+    "denver": [
+      "0820000"
+    ],
+    "orlando": [
+      "1253000"
+    ]
+  },
+  "scope_control": "Join the registry owner's 2018 place GEOID sets. Preserve original six accepted native grids, predictions, water and land validity masks, denominators and source years. Save input identity and geospatial cross-checks. All qualifying native municipal pixels, including land unassigned to a council or planning district, contribute once. Record geographic and method differences. Census population refers to residents of the whole matching place, including residents outside the Census urban footprint.",
+  "sources": {
+    "official_place_land_water_areas": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2018.html",
+    "acs_population": "https://api.census.gov/data/2018/acs/acs5/groups/B01003.html",
+    "acs_per_capita_income": "https://api.census.gov/data/2018/acs/acs5/groups/B19301.html",
+    "acs_aggregate_income": "https://api.census.gov/data/2018/acs/acs5/groups/B19313.html",
+    "acs_5_year_files": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/",
+    "acs_geography": "https://www.census.gov/programs-surveys/acs/geography-acs/geography-boundaries-by-year.2018.html",
+    "urban_definition": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html",
+    "urban_criteria": "https://www2.census.gov/geo/pdfs/reference/ua/Census_UA_2020FAQs_Feb2023.pdf",
+    "urban_geometry": "https://www2.census.gov/geo/tiger/TIGER2020/UAC/tl_2020_us_uac20.zip",
+    "alternative_landcover": "https://www.mrlc.gov/data/type/land-cover"
+  },
+  "urban_footprint": {
+    "field_label": "Vegetation within the 2020 Census urban area (% of observed urban land inside 2018 city limits)",
+    "year": 2020,
+    "input": "Original national full-resolution 2020 TIGER/Line urban-area polygons; record raw SHA256. Use the geometric union of all UACE20 polygons intersecting the 2018 study region, including multiple named UAs if present. Filter by true intersection, then intersect with the original accepted municipal observed-land mask. Preserve official holes and discontiguous pieces. No buffers, convex hulls, park exclusions, or built-surface filtering.",
+    "concept": "Census uses densely settled blocks, housing density, and qualifying nonresidential areas. An official urban footprint can include trees, yards, playgrounds and parks. It is a statistical urban boundary dated 2–4 years after 2016–2018 vegetation imagery. It need not be contiguous and can exclude large natural areas.",
+    "comparison": "USGS Annual NLCD 2018 classes 21–24 describe predominant developed land cover at 30 m. Class 21 includes landscaped open space, but wooded patches inside an urban neighborhood may be classified as forest and excluded. Census 2020 is the preferred urban envelope. Imperviousness, building-only masks, and the model's residual land class do not measure the requested neighborhood denominator.",
+    "algorithm": "Reproject the source UA geometry to each native measurement grid, apply the native pixel-center rule (all_touched=false), and count observed land, class 1 canopy and class 2 low vegetation inside the union. Use original model validity, city mask, water exclusion and physical cell area. Blocked rasters must use disjoint core windows. Reconcile whole-grid observed/tree/low totals to each accepted city before releasing UA intersections. Preserve area and urban coverage separately. Missing expected imagery remains missing. The UA boundary is not a green-space or public-access dataset."
+  },
+  "acs": {
+    "vegetation_population": "2014–2018 ACS 5-year B01003_001E, 2018 place geography, sum across component places. Store published estimate and 90% MOE/annotation where available.",
+    "income": "Background only. Single places use official 2018-dollar B19301_001E. For DFW divide the two places' summed B19313_001E aggregate income by their summed B01003_001E population; also retain both official per-capita estimates. Ratios use unrounded inputs. Preserve annotations and component MOEs; no invented MOE for pooled income.",
+    "denominator_warning": "Per-resident green area uses mapped vegetation and the population of the entire matching place. Do not extrapolate vegetation over missing imagery or treat this measure as accessible public land."
+  },
+  "green_components": [
+    {
+      "key": "green_cover_pct",
+      "numerator": "100 × (observed native tree area + observed native low vegetation area)",
+      "denominator": "observed municipal land m²",
+      "weight": 0.25
+    },
+    {
+      "key": "tree_cover_pct",
+      "numerator": "100 × observed native tree-canopy area",
+      "denominator": "observed municipal land m²",
+      "weight": 0.25
+    },
+    {
+      "key": "urban_green_cover_pct",
+      "numerator": "100 × (native tree area + native low vegetation area) on observed municipal urban land",
+      "denominator": "observed municipal land m² inside the 2020 Census urban footprint",
+      "weight": 0.25
+    },
+    {
+      "key": "green_m2_per_resident",
+      "numerator": "observed native tree + low vegetation area, m²",
+      "denominator": "2014–2018 ACS resident count",
+      "weight": 0.25
+    }
+  ],
+  "ranking": {
+    "higher_is_better": true,
+    "metric_transformation": "100 * (average ascending ordinal rank - 1) / 15 for the fixed N=16 reference. Exact-value ties share midrank. An all-equal metric gives 50 to each city. Use unrounded measures.",
+    "score": "Weighted mean of the four component percentiles. Tied composite scores share the same competition rank; no tie-break on economics or population.",
+    "completeness": "Publish official percentiles, composites and ranks only with the same 16 selected municipalities and all four valid measures. Until then release available raw measurements; scores and ranks remain null. No imputation or cohort resizing.",
+    "quality": "The accepted release controls which measurements enter. Report source coverage and denominators per row, with no additional arbitrary coverage cutoff. Allow true measured zeros on positive denominators. Negative values, nonpositive denominators and missing support are invalid.",
+    "interpretation": "A relative within-cohort score for selected historical imagery. Tree canopy also contributes to green cover; per-resident area responds to density and city boundaries. The score is not access, statistical significance, causality or an estimate for the entire MSA."
+  },
+  "sensitivity": {
+    "baseline": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "one_at_double_weight": "Four alternatives: selected metric 0.4, other three 0.2 each.",
+    "leave_one_out": "Four alternatives: omitted component 0, other three 1/3 each. Keep the same full reference and same metric percentile values.",
+    "outputs": [
+      "scenario scores and ranks, computed on all 16",
+      "per-city minimum/maximum rank and maximum absolute shift",
+      "Spearman rank correlation vs equal weighting with tied midranks; null if rank variance zero",
+      "component-pair Spearman correlations to show overlap between green and tree shares"
+    ]
+  },
+  "solar": {
+    "cohort_id": "three-accepted-citywide-solar-v1",
+    "city_years": {
+      "philadelphia": 2018,
+      "san-francisco": 2022,
+      "dallas-fort-worth": 2015
+    },
+    "metrics": "Show mapped rooftop PV area m², 100 × PV m² / observed mapped roof m², and PV m² per ACS 2014–2018 resident. Show the fixed population reference beside the three different imagery years. Retain a separate per-resident comparison with the ACS period ending in each imagery year. Dallas and Fort Worth counts and areas add separately before division. Exclude off-roof candidates.",
+    "reference_score": "A separate descriptive reference score within exactly three accepted cities: 50% roof-utilization percentile, 50% mapped PV m² per 2014–2018 resident percentile. Midrank rule at N=3, showing raw values and n=3. Raw PV m² is scale context. Repeat with imagery-year population as a sensitivity. These historical observations are from distinct imagery and model protocols.",
+    "missing": "Other 13 selected regions have null solar statistics and score in this cohort. Preserve paused and candidate-only states. Keep solar separate from the 16-region greenery ranking.",
+    "primary_population_reference": "2014–2018 ACS place population for all three. The solar maps use the 2018 municipal outlines. The 2018 Gazetteer explicitly matches ACS 2018 geography. Store each imagery-year five-year ACS population as a temporal sensitivity.",
+    "scope_evidence": "Census Gazetteers report summed Dallas/Fort Worth land areas of 1,766,075,961 m² in 2015 and 1,772,547,313 m² in 2018. San Francisco reports 121,375,681 m² in 2018 and 121,045,788 m² in 2022. Geography varies across these vintages. The original imagery-year population proposal becomes a separate sensitivity so the primary rate has one municipal boundary vintage."
+  },
+  "cohort_size": 16,
+  "cohort_label": "16 selected municipal study regions",
+  "supersedes": "The previous 20-city reference was withdrawn before score publication."
+}

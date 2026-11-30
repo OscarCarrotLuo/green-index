@@ -1,0 +1,336 @@
+{
+  "aggregation": "Disjoint native 1 m pixel centres. Official district counts plus unassigned reproduce city values.",
+  "city": "boston",
+  "denominator": "Observed 1 m municipal land after independent 2018 TIGER area-water exclusion. A prediction of water on observed land stays in the denominator.",
+  "division": {
+    "assigned_fraction_of_2018_city_land": 0.9858562454463913,
+    "boundary_vintage": "Official Boston council district service as retrieved",
+    "csv": "districts.csv",
+    "features": "districts.geojson",
+    "geometry_sha256": "d5244aebc7b63268f12932729cac43bc206c8adbf7c8cf48264e613cfd51fd28",
+    "ids": [
+      "boston-01",
+      "boston-02",
+      "boston-03",
+      "boston-04",
+      "boston-05",
+      "boston-06",
+      "boston-07",
+      "boston-08",
+      "boston-09"
+    ],
+    "kind": "council_districts",
+    "label": "Council districts",
+    "official_count": 9,
+    "overlap_m2": 1090.2935728281736,
+    "rule": "Pixel centres in official districts clipped to the municipality. Last sorted district ID wins overlaps. Unassigned pixels stay in city totals; at-large representatives have no geographic polygon.",
+    "source": {
+      "layer_metadata_sha256": "d906cb4d2d02fc11617021792a9d35743833ffa6454d2384efeebc089993585f",
+      "official_landing_page": "https://gisportal.boston.gov/arcgis/rest/services/Planning/OpenData/MapServer/4",
+      "published_layer_name": "City Council Districts",
+      "publisher": "City of Boston Planning Department GIS",
+      "query": {
+        "f": "geojson",
+        "outFields": "district",
+        "outSR": "4326",
+        "returnGeometry": "true",
+        "where": "1=1"
+      },
+      "raw_bytes": 362300,
+      "raw_feature_count": 9,
+      "raw_sha256": "556a20771b35f8705097e5062b963ab228e2442679fbcd0ab2f782c1dd622c4e",
+      "retrieved_utc": "2026-11-30T18:51:42+00:00",
+      "server_last_edit": null,
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/Planning/OpenData/MapServer/4",
+      "vintage": "Official Boston council district service as retrieved"
+    },
+    "sources": [
+      {
+        "label": "City of Boston Planning Department GIS",
+        "landing_page": "https://gisportal.boston.gov/arcgis/rest/services/Planning/OpenData/MapServer/4",
+        "sha256": "556a20771b35f8705097e5062b963ab228e2442679fbcd0ab2f782c1dd622c4e",
+        "url": "https://gisportal.boston.gov/arcgis/rest/services/Planning/OpenData/MapServer/4"
+      }
+    ],
+    "study_scope": "2018 Census municipal limits",
+    "unassigned_vector_land_m2": 1770502.8607058998
+  },
+  "evaluation": {
+    "class_iou": {
+      "Grass / shrub": 0.33569703437429793,
+      "Other land": 0.7087572639073777,
+      "Tree canopy": 0.514544397245235,
+      "Water": 0.2992333881464669
+    },
+    "land_mean_iou": 0.5196662318423036,
+    "mean_iou": 0.4645580209183444,
+    "reference_kind": "local_raster",
+    "scope": "Spatially held-out municipal 1 m cores measured against MassGIS 2016 Land Cover/Land Use from the 1 m statewide land-cover classification. NAIP 2018, reference 2016. Only documented, observed labels enter the comparison.",
+    "test_patches": 8,
+    "test_sites": 8,
+    "vegetation_iou": 0.7302850416150678
+  },
+  "evaluation_scope": "Spatially held-out municipal 1 m cores measured against MassGIS 2016 Land Cover/Land Use from the 1 m statewide land-cover classification. NAIP 2018, reference 2016. Only documented, observed labels enter the comparison.",
+  "examples": [
+    {
+      "center": [
+        -71.19161620184165,
+        42.28238808942833
+      ],
+      "id": "103_1524",
+      "prediction": "examples/103_1524/prediction.png",
+      "rgb": "examples/103_1524/rgb.webp"
+    },
+    {
+      "center": [
+        -71.15833026971124,
+        42.262270700688894
+      ],
+      "id": "104_1523",
+      "prediction": "examples/104_1523/prediction.png",
+      "rgb": "examples/104_1523/rgb.webp"
+    },
+    {
+      "center": [
+        -71.16369225089343,
+        42.2829185658796
+      ],
+      "id": "104_1524",
+      "prediction": "examples/104_1524/prediction.png",
+      "rgb": "examples/104_1524/rgb.webp"
+    },
+    {
+      "center": [
+        -71.17813074437223,
+        42.29647770506515
+      ],
+      "id": "104_1525",
+      "prediction": "examples/104_1525/prediction.png",
+      "rgb": "examples/104_1525/rgb.webp"
+    },
+    {
+      "center": [
+        -71.16104800542601,
+        42.34175677310534
+      ],
+      "id": "104_1526",
+      "prediction": "examples/104_1526/prediction.png",
+      "rgb": "examples/104_1526/rgb.webp"
+    },
+    {
+      "center": [
+        -71.16152177712556,
+        42.355580310492776
+      ],
+      "id": "104_1527",
+      "prediction": "examples/104_1527/prediction.png",
+      "rgb": "examples/104_1527/rgb.webp"
+    },
+    {
+      "center": [
+        -71.12948402770017,
+        42.23514474897608
+      ],
+      "id": "105_1522",
+      "prediction": "examples/105_1522/prediction.png",
+      "rgb": "examples/105_1522/rgb.webp"
+    },
+    {
+      "center": [
+        -71.12087744699217,
+        42.25605336382564
+      ],
+      "id": "105_1523",
+      "prediction": "examples/105_1523/prediction.png",
+      "rgb": "examples/105_1523/rgb.webp"
+    },
+    {
+      "center": [
+        -71.14961246439316,
+        42.279725305016676
+      ],
+      "id": "105_1524",
+      "prediction": "examples/105_1524/prediction.png",
+      "rgb": "examples/105_1524/rgb.webp"
+    },
+    {
+      "center": [
+        -71.13646859082297,
+        42.30417809589672
+      ],
+      "id": "105_1525",
+      "prediction": "examples/105_1525/prediction.png",
+      "rgb": "examples/105_1525/rgb.webp"
+    },
+    {
+      "center": [
+        -71.13321411931949,
+        42.345736344479235
+      ],
+      "id": "105_1526",
+      "prediction": "examples/105_1526/prediction.png",
+      "rgb": "examples/105_1526/rgb.webp"
+    },
+    {
+      "center": [
+        -71.1430014113414,
+        42.35938623628601
+      ],
+      "id": "105_1527",
+      "prediction": "examples/105_1527/prediction.png",
+      "rgb": "examples/105_1527/rgb.webp"
+    }
+  ],
+  "geography_bundle_sha256": "4d6a7b27d3c357fb3c6aadea468c3fcb5d9b229b814f35674da3666bdb3cb33c",
+  "imagery_dates": [
+    "2018-08-06T00:00:00Z",
+    "2018-10-16T00:00:00Z",
+    "2018-11-07T00:00:00Z"
+  ],
+  "model": {
+    "architecture": "Lab 8 U-Net \u00b7 4 bands / 4 classes",
+    "checkpoint_sha256": "387e5c09b84024033a7b71ab5ea5a66743ada5fed8684d8d43138b5c09de1ddd",
+    "chosen_epoch": 1,
+    "name": "U-Net",
+    "source": "philadelphia",
+    "training": "locally fine-tuned validated"
+  },
+  "name": "Boston",
+  "period": "2018",
+  "processing": {
+    "completed_blocks": 48,
+    "resolution_m": 1,
+    "tile_count": 1642,
+    "total_blocks": 48
+  },
+  "run_identity": "70bcfa9cabf4b6ca850e22979d995087059dd7aaeaebfe960c9401fd2991f338",
+  "schema_version": 1,
+  "scope": "2018 administrative city boundary",
+  "sources": [
+    {
+      "label": "USDA NAIP 2018",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "label": "U.S. Census TIGER/Line 2018 administrative boundaries and area water",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+    },
+    {
+      "label": "City of Boston Planning Department GIS",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/Planning/OpenData/MapServer/4"
+    }
+  ],
+  "tiles": {
+    "bounds": [
+      -71.23085501311093,
+      42.21087157931309,
+      -70.7404705957864,
+      42.41280992710727
+    ],
+    "maxzoom": 15,
+    "minzoom": 10,
+    "url": "tiles/{z}/{x}/{y}.png"
+  },
+  "totals": {
+    "district_assignment_pct": 98.58555753028212,
+    "districts": 9,
+    "land_m2": 125179075,
+    "low_vegetation_m2": 24041275,
+    "low_vegetation_pct": 19.205506191829585,
+    "model_water_on_land_m2": 5310045,
+    "observed_land_m2": 125179075,
+    "other_m2": 63150432,
+    "source_coverage_pct": 100.0,
+    "tree_m2": 32677323,
+    "tree_pct": 26.104461148958002,
+    "unobserved_land_m2": 0,
+    "vegetation_m2": 56718598,
+    "vegetation_pct": 45.30996734078759
+  },
+  "unassigned": {
+    "land_m2": 1770586,
+    "low_vegetation_m2": 465490,
+    "model_water_on_land_m2": 36110,
+    "observed_land_m2": 1770586,
+    "other_m2": 942205,
+    "tree_m2": 326781,
+    "urban_expected_land_m2": 959807,
+    "urban_low_m2": 173381,
+    "urban_model_water_on_land_m2": 19204,
+    "urban_observed_land_m2": 959807,
+    "urban_other_m2": 666140,
+    "urban_tree_m2": 101082
+  },
+  "urban": {
+    "definition": "Full-resolution original 2020 Census urban area union clipped to the 2018 municipal geometry; water and unobserved pixels excluded later by each native land-validity mask. Projected polygon areas include water and use each native metre grid.",
+    "mask_sha256": "e67e6f0d565faeca23617d9ae548693b4a2578e50594b6436e19dbb0c18317b6",
+    "mask_year": 2020,
+    "urban_expected_land_m2": 122444800,
+    "urban_low_m2": 23173997,
+    "urban_model_water_on_land_m2": 5259518,
+    "urban_observed_land_m2": 122444800,
+    "urban_other_m2": 62443160,
+    "urban_tree_m2": 31568125,
+    "vegetation_pct": 44.70759231915116
+  },
+  "imagery": {
+    "label": "USDA NAIP 2018",
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2018",
+    "dates": [
+      "2018-08-06T00:00:00Z",
+      "2018-11-07T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 19,
+    "source_item_manifest_sha256": "c323ef4b613815c0c641c2fdd45256036086ac597edeeff0b1d997f0f8cac650",
+    "priority": "Descending item id; first valid pixels match the inference mosaic, which reads items in ascending id and keeps the last valid pixel",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "ma_m_4207033_se_19_060_20181016_20190206",
+          "ma_m_4207033_sw_19_060_20181016_20190206",
+          "ma_m_4207041_ne_19_060_20181016_20190206",
+          "ma_m_4207041_nw_19_060_20181016_20190206",
+          "ma_m_4207041_se_19_060_20181016_20190206",
+          "ma_m_4207041_sw_19_060_20181107_20190206",
+          "ma_m_4207042_nw_19_060_20180806_20190206",
+          "ma_m_4207139_se_19_060_20181016_20190207",
+          "ma_m_4207140_se_19_060_20181016_20190207",
+          "ma_m_4207140_sw_19_060_20181016_20190207",
+          "ma_m_4207147_ne_19_060_20181016_20190207",
+          "ma_m_4207147_se_19_060_20181016_20190206",
+          "ma_m_4207147_sw_19_060_20181016_20190206",
+          "ma_m_4207148_ne_19_060_20181016_20190206",
+          "ma_m_4207148_nw_19_060_20181016_20190206",
+          "ma_m_4207148_se_19_060_20181016_20190206",
+          "ma_m_4207148_sw_19_060_20181016_20190206",
+          "ma_m_4207155_ne_19_060_20181016_20190206",
+          "ma_m_4207156_nw_19_060_20181016_20190206"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/vegetation_expansion_2026-11-30/geography/boston/naip_items.json (pinned run input, sorted item ids)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id. No expiring search URL is stored."
+    }
+  }
+}

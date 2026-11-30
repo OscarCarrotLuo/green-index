@@ -1,0 +1,673 @@
+{
+  "city": "seattle",
+  "checkpoint_sha256": "f69c9cf7a5f69299dabbe820c9f161bd7de899cb60b8e89ecc89623b72e54c95",
+  "selection_sha256": "e8ea1ad0654d3354820afbf855a2c7522a829313f7df0bd7c325b92ae8647c58",
+  "frozen_utc": "2026-11-30T19:29:21.504890+00:00",
+  "test_sites": 8,
+  "test_patches": 8,
+  "metrics": {
+    "confusion_matrix": [
+      [
+        41,
+        3,
+        4,
+        0
+      ],
+      [
+        12,
+        37,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        11
+      ]
+    ],
+    "accuracy": 0.8103448275862069,
+    "mean_iou": 0.6940175491986205,
+    "class_iou": {
+      "Other land": 0.6612903225806451,
+      "Tree canopy": 0.6981132075471698,
+      "Grass / shrub": 0.4166666666666667,
+      "Water": 1.0
+    },
+    "class_f1": {
+      "Other land": 0.7961165048543689,
+      "Tree canopy": 0.8222222222222222,
+      "Grass / shrub": 0.5882352941176471,
+      "Water": 1.0
+    },
+    "vegetation_iou": 0.671875,
+    "vegetation_f1": 0.8037383177570093,
+    "valid_pixels": 116,
+    "reference_pixels_by_class": {
+      "Other land": 48,
+      "Tree canopy": 50,
+      "Grass / shrub": 7,
+      "Water": 11
+    },
+    "land_mean_iou": 0.5920233989314939,
+    "reference_absent_classes": []
+  },
+  "reference": {
+    "kind": "interpreted_points",
+    "annotator": "Codex direct prediction-blind visual interpretation of native NAIP worksheets",
+    "annotation_status": "assistant_interpreted_not_user_reviewed",
+    "scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+    "official_source_review": "Seattle's published 2016 municipal canopy product is a canopy-only classification. King County's 2016 vegetation-height catalog describes grass/shrub/tree interpretation but does not expose a numeric all-surface four-class layer for these target cores. The local reference uses direct blind interpretation of 2017 NAIP, with false-colour context to separate artificial turf from adjacent live vegetation. Uncertain waterfront, shaded and ambiguous points are ignored.",
+    "explicit_train_polygons": 9
+  },
+  "reference_kind": "interpreted_points",
+  "scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+  "source_test": {
+    "confusion_matrix": [
+      [
+        36,
+        3,
+        5,
+        4
+      ],
+      [
+        15,
+        32,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        11
+      ]
+    ],
+    "accuracy": 0.7155172413793104,
+    "mean_iou": 0.5252974694151165,
+    "class_iou": {
+      "Other land": 0.5538461538461539,
+      "Tree canopy": 0.5925925925925926,
+      "Grass / shrub": 0.3076923076923077,
+      "Water": 0.6470588235294118
+    },
+    "class_f1": {
+      "Other land": 0.7128712871287128,
+      "Tree canopy": 0.7441860465116279,
+      "Grass / shrub": 0.47058823529411764,
+      "Water": 0.7857142857142857
+    },
+    "vegetation_iou": 0.5846153846153846,
+    "vegetation_f1": 0.7378640776699029,
+    "valid_pixels": 116,
+    "reference_pixels_by_class": {
+      "Other land": 48,
+      "Tree canopy": 50,
+      "Grass / shrub": 7,
+      "Water": 11
+    },
+    "land_mean_iou": 0.48471035137701807,
+    "reference_absent_classes": []
+  },
+  "best_adapted_test": {
+    "confusion_matrix": [
+      [
+        41,
+        3,
+        4,
+        0
+      ],
+      [
+        12,
+        37,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        11
+      ]
+    ],
+    "accuracy": 0.8103448275862069,
+    "mean_iou": 0.6940175491986205,
+    "class_iou": {
+      "Other land": 0.6612903225806451,
+      "Tree canopy": 0.6981132075471698,
+      "Grass / shrub": 0.4166666666666667,
+      "Water": 1.0
+    },
+    "class_f1": {
+      "Other land": 0.7961165048543689,
+      "Tree canopy": 0.8222222222222222,
+      "Grass / shrub": 0.5882352941176471,
+      "Water": 1.0
+    },
+    "vegetation_iou": 0.671875,
+    "vegetation_f1": 0.8037383177570093,
+    "valid_pixels": 116,
+    "reference_pixels_by_class": {
+      "Other land": 48,
+      "Tree canopy": 50,
+      "Grass / shrub": 7,
+      "Water": 11
+    },
+    "land_mean_iou": 0.5920233989314939,
+    "reference_absent_classes": []
+  },
+  "source_site_confusions": [
+    {
+      "site": "seattle_553856_5286016",
+      "confusion": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          6,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "site": "seattle_548992_5265024",
+      "confusion": [
+        [
+          3,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "seattle_552960_5275904",
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          8,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "seattle_548480_5286016",
+      "confusion": [
+        [
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "site": "seattle_553216_5273088",
+      "confusion": [
+        [
+          6,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "seattle_548480_5263616",
+      "confusion": [
+        [
+          8,
+          0,
+          4,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "seattle_546432_5270912",
+      "confusion": [
+        [
+          5,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "site": "seattle_548096_5278592",
+      "confusion": [
+        [
+          7,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "adapted_site_confusions": [
+    {
+      "site": "seattle_553856_5286016",
+      "confusion": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "site": "seattle_548992_5265024",
+      "confusion": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "seattle_552960_5275904",
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "seattle_548480_5286016",
+      "confusion": [
+        [
+          5,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "site": "seattle_553216_5273088",
+      "confusion": [
+        [
+          8,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "seattle_548480_5263616",
+      "confusion": [
+        [
+          10,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "seattle_546432_5270912",
+      "confusion": [
+        [
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "site": "seattle_548096_5278592",
+      "confusion": [
+        [
+          7,
+          0,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "chosen_epoch": 4,
+  "failure_examples": [
+    {
+      "site": "seattle_548096_5278592",
+      "core_xy": [
+        336,
+        240
+      ],
+      "reference": "Tree canopy",
+      "predicted": "Other land",
+      "file": "failure_seattle_548096_5278592.png",
+      "sha256": "ced2f806281c19f9a42d6a0e15639a1fde8626b7342e70760f819bdff0cca5aa"
+    },
+    {
+      "site": "seattle_548480_5263616",
+      "core_xy": [
+        336,
+        240
+      ],
+      "reference": "Other land",
+      "predicted": "Grass / shrub",
+      "file": "failure_seattle_548480_5263616.png",
+      "sha256": "5b2a9e83c8f2d7d4d49ac9093aabfe6395245d5ca66224e25e3280ca338a247c"
+    }
+  ],
+  "test_points": 116,
+  "annotation_source": "Codex direct prediction-blind visual interpretation of native NAIP worksheets",
+  "annotation_status": "assistant_interpreted_not_user_reviewed"
+}

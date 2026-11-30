@@ -1,0 +1,222 @@
+{
+ "city": "san-francisco",
+ "name": "San Francisco",
+ "scope": "citywide",
+ "status": "complete",
+ "period": "2022",
+ "definition": "Reviewed mapped-roof PV area divided by the original observed v3 building-footprint area.",
+ "imagery": {
+  "label": "City and County of San Francisco 2022 orthophotography",
+  "date": "2022",
+  "resolution_m": 0.08,
+  "url": "https://tile.sf.gov/api/tiles/p2022_rgb8cm/{z}/{x}/{y}",
+  "tile_url": "https://tile.sf.gov/api/tiles/p2022_rgb8cm/{z}/{x}/{y}",
+  "tile_size": 512
+ },
+ "model": {
+  "architecture": "Lab 8 U-Net",
+  "input": "512 × 512 RGB / 255; 384 × 384 cores with 64px real context; 0.1524003 m analysis grid",
+  "trained_on": "Own Queens/Philadelphia U-Net adapted using San Francisco image-interpreted PV polygons",
+  "pretrained": false,
+  "threshold": 0.83,
+  "checkpoint_sha256": "92eb4f132604f9ad65a66bd06cd1ec8195c830d627566808e7ba96d5bb640d74",
+  "selected_by": "City-local spatial validation foreground IoU; final test kept separate",
+  "scope": "Baseline v3 model and frozen validation selection."
+ },
+ "roof_mask": {
+  "kind": "building_footprint",
+  "label": "Building footprints",
+  "rule": "Observed image pixels within building footprints and 2018 administrative city limits.",
+  "reference": null
+ },
+ "building_allocation": "Pixel centers; sorted footprint id and district id, last polygon wins overlaps. Each building is counted once in its largest observed-footprint district. Unassigned pixels and buildings remain in city totals.",
+ "totals": {
+  "areas": 11,
+  "districts": 11,
+  "district_assignment_pct": 99.93357216439355,
+  "buildings": 173885,
+  "roof_m2": 32038840.611874767,
+  "pv_m2": 228506.50862592045,
+  "coverage": 0.007132171584923943,
+  "pv_buildings": 8232,
+  "candidate_buildings": 10747,
+  "admin_km2": 600.1335831982695,
+  "land_km2": 121.28588424334772
+ },
+ "assessment": {
+  "coverage_ready": true,
+  "status": "private_reviewed_draft",
+  "title": "V3 model with targeted image-reviewed corrections"
+ },
+ "division": {
+  "kind": "supervisorial_districts",
+  "label": "Supervisorial districts",
+  "features": "areas.geojson",
+  "csv": "areas.csv",
+  "official_count": 11,
+  "boundary_vintage": "2022 redistricting boundaries",
+  "study_scope": "Previously confirmed 2018 municipal scope",
+  "sources": [
+   {
+    "label": "SF Supervisorial districts",
+    "url": "https://data.sf.gov/Geographic-Locations-and-Boundaries/Supervisor-Districts-2022-/f2zs-jevy",
+    "path": "outputs/multicity_2026-11-29/district_sources/sf-districts-raw.geojson",
+    "sha256": "c148d5daac8855976c6fa29ff296cc7f02ada3b51fbeae55d127c12aad1ccca5"
+   }
+  ],
+  "overlap_m2": 1.1920928955078125e-07,
+  "geometry_sha256": "f5d743b108526b783b26d8cb2b260f2e7b20a0a608cb422afede785033986d1e",
+  "rule": "Native raster pixel centers assigned to official district polygons clipped to the study city. Sorted district id, last polygon wins source overlaps. Unassigned pixels are tracked separately and retained in city totals.",
+  "unassigned_vector_land_m2": 638939.2746705317,
+  "unassigned_area_definition": "Vector overlay estimate; native raster counts are reported separately in summary.unassigned"
+ },
+ "unassigned": {
+  "roof_m2": 21282.708371868353,
+  "pv_m2": 43.38589322339934,
+  "buildings": 160,
+  "pv_buildings": 2,
+  "candidate_buildings": 5,
+  "coverage": 0.0020385513190016337
+ },
+ "aggregation": "Native image pixels counted within official district boundaries; unassigned pixels retained in city totals.",
+ "processing": {
+  "inventory_footprint_m2": 32038840.611874767,
+  "reference_covered_footprint_m2": null,
+  "total_blocks": 1925,
+  "completed_blocks": 1925,
+  "imagery_blocks": 397,
+  "expected_roof_m2": 32038840.611874767,
+  "valid_rgb_roof_fraction": 1.0,
+  "prediction_windows": 28160,
+  "scope": "Historical v3 inference. Subsequent private edits are recorded in the review manifest."
+ },
+ "tiles": {
+  "bounds": [
+   -123.10802000000001,
+   37.693065,
+   -122.32791700008723,
+   37.86320299999999
+  ],
+  "rgb": {
+   "url": "https://tile.sf.gov/api/tiles/p2022_rgb8cm/{z}/{x}/{y}",
+   "minzoom": 15,
+   "maxzoom": 19
+  }
+ },
+ "sources": [
+  {
+   "label": "City and County of San Francisco 2022 orthophotography",
+   "url": "https://tile.sf.gov/api/tiles/p2022_rgb8cm/{z}/{x}/{y}"
+  },
+  {
+   "label": "2018 Census TIGER/Line boundaries",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+  },
+  {
+   "label": "SF Supervisorial districts",
+   "url": "https://data.sf.gov/Geographic-Locations-and-Boundaries/Supervisor-Districts-2022-/f2zs-jevy",
+   "path": "outputs/multicity_2026-11-29/district_sources/sf-districts-raw.geojson",
+   "sha256": "c148d5daac8855976c6fa29ff296cc7f02ada3b51fbeae55d127c12aad1ccca5"
+  },
+  {
+   "label": "Building footprints",
+   "url": "https://data.sf.gov/Geographic-Locations-and-Boundaries/Building-Footprints/ynuv-fyni"
+  }
+ ],
+ "display_geometry": {
+  "simplification_m": 0.3048006096012192,
+  "area_values": "Native pixel counts, unchanged by map simplification",
+  "native_file": "detections-native.parquet",
+  "display_features": 10747,
+  "native_geometry_crs": "{\"$schema\": \"https://proj.org/schemas/v0.7/projjson.schema.json\", \"type\": \"ProjectedCRS\", \"name\": \"NAD83 / UTM zone 10N\", \"base_crs\": {\"type\": \"GeographicCRS\", \"name\": \"NAD83\", \"datum\": {\"type\": \"GeodeticReferenceFrame\", \"name\": \"North American Datum 1983\", \"ellipsoid\": {\"name\": \"GRS 1980\", \"semi_major_axis\": 6378137, \"inverse_flattening\": 298.257222101}}, \"coordinate_system\": {\"subtype\": \"ellipsoidal\", \"axis\": [{\"name\": \"Geodetic latitude\", \"abbreviation\": \"Lat\", \"direction\": \"north\", \"unit\": \"degree\"}, {\"name\": \"Geodetic longitude\", \"abbreviation\": \"Lon\", \"direction\": \"east\", \"unit\": \"degree\"}]}, \"id\": {\"authority\": \"EPSG\", \"code\": 4269}, \"remarks\": \"Longitude is POSITIVE EAST. The adjustment included connections to Greenland and Mexico but the system was not adopted there. For applications with an accuracy of better than 1m replaced by NAD83(HARN) in the US and PRVI and by NAD83(CSRS) in Canada.\"}, \"conversion\": {\"name\": \"UTM zone 10N\", \"method\": {\"name\": \"Transverse Mercator\", \"id\": {\"authority\": \"EPSG\", \"code\": 9807}}, \"parameters\": [{\"name\": \"Latitude of natural origin\", \"value\": 0, \"unit\": \"degree\", \"id\": {\"authority\": \"EPSG\", \"code\": 8801}}, {\"name\": \"Longitude of natural origin\", \"value\": -123, \"unit\": \"degree\", \"id\": {\"authority\": \"EPSG\", \"code\": 8802}}, {\"name\": \"Scale factor at natural origin\", \"value\": 0.9996, \"unit\": \"unity\", \"id\": {\"authority\": \"EPSG\", \"code\": 8805}}, {\"name\": \"False easting\", \"value\": 500000, \"unit\": \"metre\", \"id\": {\"authority\": \"EPSG\", \"code\": 8806}}, {\"name\": \"False northing\", \"value\": 0, \"unit\": \"metre\", \"id\": {\"authority\": \"EPSG\", \"code\": 8807}}]}, \"coordinate_system\": {\"subtype\": \"Cartesian\", \"axis\": [{\"name\": \"Easting\", \"abbreviation\": \"E\", \"direction\": \"east\", \"unit\": \"metre\"}, {\"name\": \"Northing\", \"abbreviation\": \"N\", \"direction\": \"north\", \"unit\": \"metre\"}]}, \"scope\": \"Engineering survey, topographic mapping.\", \"area\": \"North America - between 126\\u00b0W and 120\\u00b0W - onshore and offshore. Canada - British Columbia; Northwest Territories; Yukon. United States (USA) - California; Oregon; Washington.\", \"bbox\": {\"south_latitude\": 30.54, \"west_longitude\": -126, \"north_latitude\": 81.8, \"east_longitude\": -119.99}, \"id\": {\"authority\": \"EPSG\", \"code\": 26910}}"
+ },
+ "area_definitions": {
+  "admin_km2": "2018 Census administrative city polygon, including water",
+  "land_km2": "Administrative polygon minus TIGER2018 area-water polygons; contextual land area, not the PV denominator",
+  "roof_m2": "Observed pixels inside the authoritative building-footprint inventory, including represented roofed parking structures and canopies",
+  "pv_m2": "Corrected mapped-roof PV pixels multiplied by the original legacy pixel area."
+ },
+ "baseline_model_evaluation": {
+  "reference_kind": "image_interpreted_polygons",
+  "test_sites": 12,
+  "test_patches": 48,
+  "threshold": 0.83,
+  "iou": 0.4425704267924072,
+  "precision": 0.7050495971236879,
+  "recall": 0.5431277511251793,
+  "dice": 0.6135858860998198,
+  "pixel_accuracy": 0.9960877084207823,
+  "pv_area_bias_fraction": -0.22966022058459865,
+  "tp": 21963,
+  "fp": 9188,
+  "fn": 18475,
+  "tn": 7021166,
+  "reference": "AI image-interpreted polygons, with uncertain regions ignored; not user-confirmed field observations",
+  "scope": "Fresh small-roof check:6proposals and6random-roof regions, spatially separate from R2development. Diagnostic image interpretation, not a citywide accuracy estimate. Model weights were already frozen before these sites were selected.",
+  "previous_diagnostic": {
+   "reference_kind": "image_interpreted_polygons",
+   "test_sites": 5,
+   "test_patches": 32,
+   "threshold": 0.83,
+   "iou": 0.5697519677404255,
+   "precision": 0.7628850286532951,
+   "recall": 0.6923595761279417,
+   "dice": 0.7259133665053507,
+   "pixel_accuracy": 0.9863606645789398,
+   "pv_area_bias_fraction": -0.09244571577168119,
+   "tp": 85199,
+   "fp": 26481,
+   "fn": 37857,
+   "tn": 4567555,
+   "reference": "AI image-interpreted PV polygons, not user-confirmed field truth",
+   "scope": "Spatially held-out diagnostic ROIs with enriched positives; not a representative citywide accuracy estimate.",
+   "baseline": {
+    "threshold": 0.96,
+    "iou": 0.2748814039867267,
+    "precision": 0.915273456041348,
+    "recall": 0.28205857495774284,
+    "dice": 0.4312266272409895,
+    "pixel_accuracy": 0.9805897362188399,
+    "pv_area_bias_fraction": -0.6918313613314263,
+    "tp": 34709,
+    "fp": 3213,
+    "fn": 88347,
+    "tn": 4590823
+   }
+  }
+ },
+ "evaluation": {
+  "scope": "Corrected map accuracy has not been evaluated against an independent end-to-end reference.",
+  "status": "not_evaluated"
+ },
+ "review": {
+  "status": "private_draft",
+  "version": "sf_reviewed_corrections_v1",
+  "scope": "Private draft. Frozen local v3 model values with measured, independently traced AI review edits on observed legacy-roof cells. Unreviewed cells retain the v3 prediction.",
+  "ai_reference": "Frozen Claude extent polygons and paired Claude / independent Codex semantic decisions.",
+  "supplemental_pixels": 453,
+  "supplemental_m2": 10.521311365203374,
+  "supplemental_geometry": "supplemental_reviewed_arrays.geojson",
+  "supplemental_in_numerator": false
+ },
+ "pv_geometry": {
+  "index": "pv/index.json",
+  "cell_m": 0.1524003048006096,
+  "layers": {
+   "roof_pv": {
+    "file": "roof_pv.geojson.gz",
+    "polygons": 10747
+   },
+   "outside_candidates": {
+    "file": "outside_candidates.geojson.gz",
+    "polygons": 0
+   },
+   "unknown_coverage": {
+    "file": "unknown_coverage.geojson.gz",
+    "polygons": 0
+   }
+  },
+  "rule": "Unchanged released display outlines, partitioned for viewport loading. Scientific area totals remain native-raster counts.",
+  "provenance": "pv/provenance.json"
+ }
+}

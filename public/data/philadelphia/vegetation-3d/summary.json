@@ -1,0 +1,60 @@
+{
+ "name": "Philadelphia",
+ "center": [
+  -75.1905,
+  39.9555
+ ],
+ "bbox": [
+  -75.2794333,
+  39.8723704,
+  -74.9572975,
+  40.1377814
+ ],
+ "buildings": {
+  "tiles": "data/philadelphia/vegetation-3d/buildings/{z}/{x}/{y}.pbf",
+  "layer": "buildings",
+  "minzoom": 14,
+  "maxzoom": 14,
+  "tile_count": 141,
+  "bytes": 18809720,
+  "largest_tile_bytes": 579455
+ },
+ "classes": {
+  "tiles": "data/philadelphia/vegetation-2d/tiles/{z}/{x}/{y}.png",
+  "zoom": 15,
+  "bounds": [
+   -75.28285869699164,
+   39.866047965712305,
+   -74.95529830814952,
+   40.138558127925286
+  ],
+  "tree_rgb": [
+   40,
+   115,
+   76
+  ],
+  "low_rgb": [
+   175,
+   199,
+   107
+  ]
+ },
+ "heights": {
+  "buildings": "Official Philadelphia footprint heights (m); buildings without a recorded height use 8 m (e=1).",
+  "tree": "Schematic: the browser places a tree about every 7 m inside the U-Net tree canopy of the zoom-15 class tiles near the view, with crown 2.2-6 m and height 6-18 m growing with distance from the canopy edge. The U-Net maps extent, not single trees or height.",
+  "low": "Grass and shrubs are one U-Net class, shown flat on the ground from the class tiles."
+ },
+ "sources": {
+  "buildings": {
+   "path": "outputs/building_energy_3d/buildings.gpkg",
+   "sha256": "e5c3aa7305455daf3f1acf020c63176a24816669ac32d79286ee80b17f53778f",
+   "label": "City of Philadelphia building footprints with heights"
+  },
+  "classes": {
+   "path": "green-index/public/data/philadelphia/vegetation-2d/tiles",
+   "imagery": "USDA NAIP 2017, U-Net classes, 1 m analysis grid"
+  }
+ },
+ "method": "GDAL MVT, zoom 14, extent 4096 (about 0.6 m), 1-unit simplification; footprints of at least 15 m2.",
+ "script": "scripts/export_vegetation_3d_tiles.py"
+}

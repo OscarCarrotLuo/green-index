@@ -1,0 +1,679 @@
+{
+  "city": "atlanta",
+  "checkpoint_sha256": "8a3238108789dd9a232595411841014da6ef19fa56590ab3bdb74fdd05903344",
+  "selection_sha256": "b1c0917cf11fde551433bb6f638f81ee34c72ba854d36025c4653eefd714d3a5",
+  "frozen_utc": "2026-11-30T19:28:18.640556+00:00",
+  "test_sites": 8,
+  "test_patches": 8,
+  "metrics": {
+    "confusion_matrix": [
+      [
+        58,
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        33,
+        8,
+        0
+      ],
+      [
+        1,
+        1,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "accuracy": 0.875,
+    "mean_iou": 0.5124477327162749,
+    "class_iou": {
+      "Other land": 0.9206349206349206,
+      "Tree canopy": 0.717391304347826,
+      "Grass / shrub": 0.4117647058823529,
+      "Water": 0.0
+    },
+    "class_f1": {
+      "Other land": 0.9586776859504132,
+      "Tree canopy": 0.8354430379746836,
+      "Grass / shrub": 0.5833333333333334,
+      "Water": 0.0
+    },
+    "vegetation_iou": 0.9074074074074074,
+    "vegetation_f1": 0.9514563106796117,
+    "valid_pixels": 112,
+    "reference_pixels_by_class": {
+      "Other land": 59,
+      "Tree canopy": 44,
+      "Grass / shrub": 9,
+      "Water": 0
+    },
+    "land_mean_iou": 0.6832636436216998,
+    "reference_absent_classes": [
+      "Water"
+    ]
+  },
+  "reference": {
+    "kind": "interpreted_points",
+    "annotator": "Codex direct prediction-blind visual interpretation of native NAIP worksheets",
+    "annotation_status": "assistant_interpreted_not_user_reviewed",
+    "scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+    "official_source_review": "The municipal Georgia Tech 2018 canopy assessment provides canopy change and geographic summaries. Its reviewed UTC map services expose imagery, canopy or summary units rather than a verified numeric four-class land-cover reference for these cores. The local reference therefore uses direct interpretation of the 2017 NAIP image at predetermined centres. Mixed shade and edges are ignored.",
+    "explicit_train_polygons": 9
+  },
+  "reference_kind": "interpreted_points",
+  "scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+  "source_test": {
+    "confusion_matrix": [
+      [
+        58,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        38,
+        4,
+        0
+      ],
+      [
+        1,
+        1,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "accuracy": 0.9196428571428571,
+    "mean_iou": 0.5750080914877549,
+    "class_iou": {
+      "Other land": 0.9354838709677419,
+      "Tree canopy": 0.8260869565217391,
+      "Grass / shrub": 0.5384615384615384,
+      "Water": 0.0
+    },
+    "class_f1": {
+      "Other land": 0.9666666666666667,
+      "Tree canopy": 0.9047619047619048,
+      "Grass / shrub": 0.7,
+      "Water": 0.0
+    },
+    "vegetation_iou": 0.9259259259259259,
+    "vegetation_f1": 0.9615384615384616,
+    "valid_pixels": 112,
+    "reference_pixels_by_class": {
+      "Other land": 59,
+      "Tree canopy": 44,
+      "Grass / shrub": 9,
+      "Water": 0
+    },
+    "land_mean_iou": 0.7666774553170065,
+    "reference_absent_classes": [
+      "Water"
+    ]
+  },
+  "best_adapted_test": {
+    "confusion_matrix": [
+      [
+        58,
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        33,
+        8,
+        0
+      ],
+      [
+        1,
+        1,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "accuracy": 0.875,
+    "mean_iou": 0.5124477327162749,
+    "class_iou": {
+      "Other land": 0.9206349206349206,
+      "Tree canopy": 0.717391304347826,
+      "Grass / shrub": 0.4117647058823529,
+      "Water": 0.0
+    },
+    "class_f1": {
+      "Other land": 0.9586776859504132,
+      "Tree canopy": 0.8354430379746836,
+      "Grass / shrub": 0.5833333333333334,
+      "Water": 0.0
+    },
+    "vegetation_iou": 0.9074074074074074,
+    "vegetation_f1": 0.9514563106796117,
+    "valid_pixels": 112,
+    "reference_pixels_by_class": {
+      "Other land": 59,
+      "Tree canopy": 44,
+      "Grass / shrub": 9,
+      "Water": 0
+    },
+    "land_mean_iou": 0.6832636436216998,
+    "reference_absent_classes": [
+      "Water"
+    ]
+  },
+  "source_site_confusions": [
+    {
+      "site": "atlanta_734208_3742336",
+      "confusion": [
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "atlanta_738176_3735424",
+      "confusion": [
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "atlanta_745472_3740160",
+      "confusion": [
+        [
+          4,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "atlanta_736128_3732352",
+      "confusion": [
+        [
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "atlanta_743168_3748352",
+      "confusion": [
+        [
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "atlanta_739072_3726720",
+      "confusion": [
+        [
+          13,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "atlanta_741632_3735552",
+      "confusion": [
+        [
+          11,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "atlanta_739840_3751552",
+      "confusion": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          11,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "adapted_site_confusions": [
+    {
+      "site": "atlanta_734208_3742336",
+      "confusion": [
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "atlanta_738176_3735424",
+      "confusion": [
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "atlanta_745472_3740160",
+      "confusion": [
+        [
+          4,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          5,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "atlanta_736128_3732352",
+      "confusion": [
+        [
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "atlanta_743168_3748352",
+      "confusion": [
+        [
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "atlanta_739072_3726720",
+      "confusion": [
+        [
+          13,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "atlanta_741632_3735552",
+      "confusion": [
+        [
+          11,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "atlanta_739840_3751552",
+      "confusion": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          11,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "chosen_epoch": 1,
+  "failure_examples": [
+    {
+      "site": "atlanta_736128_3732352",
+      "core_xy": [
+        240,
+        240
+      ],
+      "reference": "Tree canopy",
+      "predicted": "Grass / shrub",
+      "file": "failure_atlanta_736128_3732352.png",
+      "sha256": "efe8e23cc29ba11425757853dcd3c79563b98dd821f49f524b152217cc351a1a"
+    },
+    {
+      "site": "atlanta_745472_3740160",
+      "core_xy": [
+        240,
+        144
+      ],
+      "reference": "Tree canopy",
+      "predicted": "Grass / shrub",
+      "file": "failure_atlanta_745472_3740160.png",
+      "sha256": "7c8708e9b9013aa99551b63eac7b43a0ec04b5750942126d0fbb15e3235fecf3"
+    }
+  ],
+  "test_points": 112,
+  "annotation_source": "Codex direct prediction-blind visual interpretation of native NAIP worksheets",
+  "annotation_status": "assistant_interpreted_not_user_reviewed"
+}

@@ -46,7 +46,7 @@ function Rows({v1,v2}:{v1:RunMetrics;v2:RunMetrics}){
 }
 
 /** v1 against v2 on what was actually evaluated, with how each benchmark relates to training. */
-export function RetrainComparison({r,checkpoint,overlap}:{r:Retraining;checkpoint?:string;overlap?:{pv_m2:number;total_m2:number}}){
+export function RetrainComparison({r,checkpoint,overlap,reviewed}:{r:Retraining;checkpoint?:string;overlap?:{pv_m2:number;total_m2:number};reviewed?:boolean}){
  const s=r.summary!,d=r.data!,e=d.evaluation,v1:Run=e.baseline,v2:Run=e.retrained,dev=developmentChips(e,d.review),use=usageCounts(d.review),map=mapModel(r,checkpoint);
  const users=d.review.filter(x=>x.review_source==='user').length,test=d.reduction?.local_test_non_pv,all=d.reduction?.all_reviewed_non_pv;
  const rows=([['v1 · Queens-trained',`${shortSha(v1.checkpoint_sha256)} · threshold ${fmt(v1.threshold,2)}${map==='v1'?' · current map':''}`],
@@ -59,7 +59,8 @@ export function RetrainComparison({r,checkpoint,overlap}:{r:Retraining;checkpoin
   ['Not trained on',`${fmt(use.object_only)} without pixel labels · ${fmt(use.excluded)} uncertain`]] as [string,string|null|undefined][]).filter((x):x is [string,string]=>!!x[1]);
  const still=test?.cores_still_predicted_ge_1m2??0;
  return <>
-  <div className="sol-verdict" role="note">{map==='v2'?<><b>The map shows the retrained v2 model</b><p>Compared below with v1 on v1's 408 detections.</p></>
+  <div className="sol-verdict" role="note">{map==='v2'&&reviewed?<><b>The map shows the retrained v2 model, with reviewed corrections</b><p>Author-rejected non-PV features (AI-traced boundaries) were removed from its output; the model was not retrained. Scores below are baseline, measured before these corrections, and compare v1 on v1's 408 detections.</p></>
+   :map==='v2'?<><b>The map shows the retrained v2 model</b><p>Compared below with v1 on v1's 408 detections.</p></>
    :<><b>The map shows the v1 model</b><p>A retrained v2 is compared below; its citywide map is not published yet.</p></>}</div>
   <h3 className="veg-h">Model change</h3>
   <dl className="phl-facts research-model">{rows.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>

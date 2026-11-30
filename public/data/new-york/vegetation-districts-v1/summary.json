@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "city": "new-york",
+  "name": "New York",
+  "period": "2017",
+  "scope": "2018 administrative city boundary",
+  "model": {
+    "name": "U-Net",
+    "architecture": "Lab 8 U-Net \u00b7 4 bands / 4 classes",
+    "checkpoint_sha256": "ce4ddebca50d4d5ef890e95ab6f19e99e40b787ec41948c9925813f5e0ec62d7",
+    "training": "Philadelphia U-Net initialization; NYC 2017 NAIP and NYC 2016\u20132017 land-cover labels, 60 training sites; spatially held-out local validation and test"
+  },
+  "totals": {
+    "land_m2": 777503471,
+    "observed_land_m2": 777503471,
+    "tree_m2": 195791479,
+    "low_vegetation_m2": 95082638,
+    "vegetation_m2": 290874117,
+    "tree_pct": 25.18207137367236,
+    "low_vegetation_pct": 12.229223604327807,
+    "vegetation_pct": 37.41129497800017,
+    "source_coverage_pct": 100.0,
+    "districts": 51,
+    "district_assignment_pct": 99.99021329127932
+  },
+  "tiles": {
+    "url": "tiles/{z}/{x}/{y}.png",
+    "minzoom": 10,
+    "maxzoom": 15,
+    "bounds": [
+      -74.26666819896373,
+      40.45399584539341,
+      -73.67779432413604,
+      40.92955888352614
+    ]
+  },
+  "denominator": "Observed NAIP pixels inside 2018 city limits, excluding independent 2018 TIGER area-water polygons.",
+  "sources": [
+    {
+      "label": "USDA NAIP 2017",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "label": "2018 Census TIGER/Line boundaries and water",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+    },
+    {
+      "label": "NYC Council districts",
+      "url": "https://data.cityofnewyork.us/City-Government/City-Council-Districts-Water-Areas-Included-/mkqi-d8x3"
+    }
+  ],
+  "examples": [
+    {
+      "id": "183_1459",
+      "rgb": "examples/183_1459/rgb.webp",
+      "prediction": "examples/183_1459/prediction.png",
+      "center": [
+        -74.24123469577063,
+        40.50566459569941
+      ]
+    },
+    {
+      "id": "183_1460",
+      "rgb": "examples/183_1460/rgb.webp",
+      "prediction": "examples/183_1460/prediction.png",
+      "center": [
+        -74.2410006747218,
+        40.52641950010342
+      ]
+    },
+    {
+      "id": "183_1461",
+      "rgb": "examples/183_1461/rgb.webp",
+      "prediction": "examples/183_1461/prediction.png",
+      "center": [
+        -74.24076641000633,
+        40.54717432859844
+      ]
+    },
+    {
+      "id": "184_1459",
+      "rgb": "examples/184_1459/rgb.webp",
+      "prediction": "examples/184_1459/prediction.png",
+      "center": [
+        -74.21853553243717,
+        40.50897273193599
+      ]
+    },
+    {
+      "id": "184_1460",
+      "rgb": "examples/184_1460/rgb.webp",
+      "prediction": "examples/184_1460/prediction.png",
+      "center": [
+        -74.22740105431798,
+        40.526329366669124
+      ]
+    },
+    {
+      "id": "184_1461",
+      "rgb": "examples/184_1461/rgb.webp",
+      "prediction": "examples/184_1461/prediction.png",
+      "center": [
+        -74.2044078282117,
+        40.55384843861796
+      ]
+    },
+    {
+      "id": "184_1462",
+      "rgb": "examples/184_1462/rgb.webp",
+      "prediction": "examples/184_1462/prediction.png",
+      "center": [
+        -74.19500626768288,
+        40.581458275925606
+      ]
+    },
+    {
+      "id": "184_1463",
+      "rgb": "examples/184_1463/rgb.webp",
+      "prediction": "examples/184_1463/prediction.png",
+      "center": [
+        -74.19463275619975,
+        40.612589850626755
+      ]
+    },
+    {
+      "id": "184_1464",
+      "rgb": "examples/184_1464/rgb.webp",
+      "prediction": "examples/184_1464/prediction.png",
+      "center": [
+        -74.19896515692945,
+        40.629916677770915
+      ]
+    },
+    {
+      "id": "185_1459",
+      "rgb": "examples/185_1459/rgb.webp",
+      "prediction": "examples/185_1459/prediction.png",
+      "center": [
+        -74.19130199610377,
+        40.512244756588835
+      ]
+    },
+    {
+      "id": "185_1460",
+      "rgb": "examples/185_1460/rgb.webp",
+      "prediction": "examples/185_1460/prediction.png",
+      "center": [
+        -74.18202738366902,
+        40.52947645818751
+      ]
+    },
+    {
+      "id": "185_1461",
+      "rgb": "examples/185_1461/rgb.webp",
+      "prediction": "examples/185_1461/prediction.png",
+      "center": [
+        -74.19080277953701,
+        40.55375394579225
+      ]
+    }
+  ],
+  "processing": {
+    "completed_blocks": 165,
+    "total_blocks": 165,
+    "resolution_m": 1,
+    "tile_count": 4203
+  },
+  "evaluation_scope": "Agreement with the NYC 2016\u20132017 land-cover product on spatially held-out sites, not independent field truth. No test labels enter training or model selection.",
+  "imagery_dates": [
+    "2017-08-09T00:00:00Z",
+    "2017-08-26T00:00:00Z",
+    "2017-09-10T00:00:00Z"
+  ],
+  "evaluation": {
+    "mean_iou": 0.7072698302982909,
+    "vegetation_iou": 0.7840069645611767,
+    "class_iou": {
+      "Other land": 0.8500333517619345,
+      "Tree canopy": 0.5835570897043144,
+      "Grass / shrub": 0.49362287253266995,
+      "Water": 0.9018660071942446
+    },
+    "test_sites": 21,
+    "test_patches": 84,
+    "scope": "Agreement with the NYC 2016\u20132017 land-cover product on spatially held-out sites, not independent field truth. No test labels enter training or model selection.",
+    "reference_kind": "local_raster"
+  },
+  "division": {
+    "kind": "council_districts",
+    "label": "Council districts",
+    "features": "districts.geojson",
+    "csv": "districts.csv",
+    "official_count": 51,
+    "boundary_vintage": "NYC DCP release 26c, November 2026; water-inclusive boundaries",
+    "study_scope": "Previously confirmed 2018 municipal scope",
+    "sources": [
+      {
+        "label": "NYC Council districts",
+        "url": "https://data.cityofnewyork.us/City-Government/City-Council-Districts-Water-Areas-Included-/mkqi-d8x3",
+        "path": "outputs/multicity_2026-11-29/district_sources/nyc-council-water-raw.geojson",
+        "sha256": "7a1ee80a105b82769d20b5b369a57af9cb8c3851d1179d1d8175e7206858d068"
+      }
+    ],
+    "overlap_m2": 4.0498528480529785,
+    "geometry_sha256": "f21cee6501a98f00540ce37b1b2051a6d4bf6f5cfdd596a97ab70234f8af97da",
+    "rule": "Native raster pixel centers assigned to official district polygons clipped to the study city. Sorted district id, last polygon wins source overlaps. Unassigned pixels are tracked separately and retained in city totals.",
+    "unassigned_vector_land_m2": 76032.39861785881,
+    "unassigned_area_definition": "Vector overlay estimate; native raster counts are reported separately in summary.unassigned"
+  },
+  "unassigned": {
+    "land_m2": 76092,
+    "observed_land_m2": 76092,
+    "tree_m2": 33244,
+    "low_vegetation_m2": 4048,
+    "other_m2": 35089,
+    "model_water_on_land_m2": 3711
+  },
+  "aggregation": "Native 1 m class pixels counted inside official district boundaries; unassigned study pixels remain in citywide totals.",
+  "imagery": {
+    "label": "USDA NAIP 2017",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "ny_m_4007301_se_18_1_20170809_20171207",
+          "ny_m_4007302_se_18_1_20170809_20171207",
+          "ny_m_4007302_sw_18_1_20170809_20171207",
+          "ny_m_4007303_sw_18_1_20170809_20171207",
+          "ny_m_4007309_ne_18_1_20170910_20171207",
+          "ny_m_4007309_nw_18_1_20170809_20171207",
+          "ny_m_4007309_se_18_1_20170809_20171207",
+          "ny_m_4007309_sw_18_1_20170910_20171207",
+          "ny_m_4007310_ne_18_1_20170809_20171207",
+          "ny_m_4007310_nw_18_1_20170809_20171207",
+          "ny_m_4007310_se_18_1_20170809_20171207",
+          "ny_m_4007310_sw_18_1_20170809_20171207",
+          "ny_m_4007311_nw_18_1_20170809_20171207",
+          "ny_m_4007311_sw_18_1_20170809_20171207",
+          "ny_m_4007317_ne_18_1_20170809_20171207",
+          "ny_m_4007317_nw_18_1_20170809_20171207",
+          "ny_m_4007317_se_18_1_20170809_20171207",
+          "ny_m_4007317_sw_18_1_20170809_20171207",
+          "ny_m_4007318_ne_18_1_20170809_20171207",
+          "ny_m_4007318_nw_18_1_20170809_20171207",
+          "ny_m_4007318_se_18_1_20170809_20171207",
+          "ny_m_4007318_sw_18_1_20170809_20171207",
+          "ny_m_4007319_nw_18_1_20170809_20171207",
+          "ny_m_4007319_sw_18_1_20170809_20171207",
+          "ny_m_4007325_ne_18_1_20170809_20171207",
+          "ny_m_4007325_nw_18_1_20170809_20171207",
+          "ny_m_4007325_se_18_1_20170809_20171207",
+          "ny_m_4007325_sw_18_1_20170809_20171207",
+          "ny_m_4007326_ne_18_1_20170809_20171207",
+          "ny_m_4007326_nw_18_1_20170809_20171207",
+          "ny_m_4007327_nw_18_1_20170809_20171207",
+          "ny_m_4007416_se_18_1_20170826_20171207",
+          "ny_m_4007423_se_18_1_20170826_20171207",
+          "ny_m_4007423_sw_18_1_20170826_20171207",
+          "ny_m_4007424_ne_18_1_20170826_20171207",
+          "ny_m_4007424_se_18_1_20170826_20171207",
+          "ny_m_4007424_sw_18_1_20170826_20171207",
+          "ny_m_4007430_se_18_1_20170826_20171207",
+          "ny_m_4007431_ne_18_1_20170826_20171207",
+          "ny_m_4007431_nw_18_1_20170826_20171207",
+          "ny_m_4007431_se_18_1_20170826_20171207",
+          "ny_m_4007431_sw_18_1_20170826_20171207",
+          "ny_m_4007432_ne_18_1_20170826_20171207",
+          "ny_m_4007432_nw_18_1_20170826_20171207",
+          "ny_m_4007432_sw_18_1_20170826_20171207",
+          "ny_m_4007438_ne_18_1_20170826_20171207",
+          "ny_m_4007439_nw_18_1_20170826_20171207"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/multicity_2026-11-29/new-york/historical_basemap.json (query)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id (first valid pixel matches the native inference priority). No expiring search URL is stored."
+    },
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2017",
+    "dates": [
+      "2017-08-09T00:00:00Z",
+      "2017-09-10T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 47,
+    "source_item_manifest_sha256": "69e14eeca8be3686bd5edbeacfa7e6c8fa70ead5ce2770687e23490131121224",
+    "priority": "Descending item id; first valid pixels match the native inference item priority",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement"
+  }
+}

@@ -1,0 +1,681 @@
+{
+  "city": "san-diego",
+  "checkpoint_sha256": "dc3f0b489ea6e6f8a571cb8e7aaabbca2454ae41e3fe42e5b8c3faad308ec571",
+  "selection_sha256": "d21524e71dae6d1ccad97eb3e7540fc53566da6519c38837f19f12dbce28bcdb",
+  "frozen_utc": "2026-11-30T19:29:37.482967+00:00",
+  "test_sites": 8,
+  "test_patches": 8,
+  "metrics": {
+    "confusion_matrix": [
+      [
+        515263,
+        11089,
+        163964,
+        29783
+      ],
+      [
+        16095,
+        92630,
+        53130,
+        833
+      ],
+      [
+        80541,
+        43601,
+        151968,
+        9421
+      ],
+      [
+        146,
+        1302,
+        485,
+        67
+      ]
+    ],
+    "accuracy": 0.6493346252898785,
+    "mean_iou": 0.33950168892475485,
+    "class_iou": {
+      "Other land": 0.6307687411018251,
+      "Tree canopy": 0.4235869764038778,
+      "Grass / shrub": 0.3020572041899386,
+      "Water": 0.0015938340033779766
+    },
+    "class_f1": {
+      "Other land": 0.7735845374073673,
+      "Tree canopy": 0.5950981336931034,
+      "Grass / shrub": 0.4639691761897057,
+      "Water": 0.003182595477864336
+    },
+    "vegetation_iou": 0.5460748505341095,
+    "vegetation_f1": 0.7064015695559134,
+    "valid_pixels": 1170318,
+    "reference_pixels_by_class": {
+      "Other land": 720099,
+      "Tree canopy": 162688,
+      "Grass / shrub": 285531,
+      "Water": 2000
+    },
+    "land_mean_iou": 0.4521376405652138,
+    "reference_absent_classes": []
+  },
+  "reference": {
+    "kind": "local_raster",
+    "title": "EPA EnviroAtlas San Diego meter-scale urban land cover",
+    "source_url": "https://enviroatlas.epa.gov/arcgis/rest/services/Supplemental/Landcover_AllCommunities/ImageServer",
+    "reference_year": "2014 imagery with 2014–15 LiDAR",
+    "source_type": "arc_raster",
+    "naip_year": 2016,
+    "mapping": {
+      "10": 3,
+      "20": 0,
+      "30": 0,
+      "40": 1,
+      "52": 2,
+      "70": 2,
+      "92": 2
+    },
+    "plan_sha256": "460d93ff9e240215be10dcdbe5fa3342cb1f2981c569a1df7541755f434cf413",
+    "scope": "Spatially held-out municipal 1 m cores measured against EPA EnviroAtlas San Diego meter-scale urban land cover. NAIP 2016, reference 2014 imagery with 2014–15 LiDAR. Only documented, observed labels enter the comparison."
+  },
+  "reference_kind": "local_raster",
+  "scope": "Spatially held-out municipal 1 m cores measured against EPA EnviroAtlas San Diego meter-scale urban land cover. NAIP 2016, reference 2014 imagery with 2014–15 LiDAR. Only documented, observed labels enter the comparison.",
+  "source_test": {
+    "confusion_matrix": [
+      [
+        460386,
+        3897,
+        74876,
+        180940
+      ],
+      [
+        20797,
+        61141,
+        69981,
+        10769
+      ],
+      [
+        83974,
+        21874,
+        129097,
+        50586
+      ],
+      [
+        108,
+        272,
+        594,
+        1026
+      ]
+    ],
+    "accuracy": 0.5568144726476052,
+    "mean_iou": 0.29643957716399594,
+    "class_iou": {
+      "Other land": 0.5580585179241143,
+      "Tree canopy": 0.32395843820040165,
+      "Grass / shrub": 0.29954151217452235,
+      "Water": 0.004199840356945496
+    },
+    "class_f1": {
+      "Other land": 0.7163511658954195,
+      "Tree canopy": 0.4893785618236537,
+      "Grass / shrub": 0.4609956809664351,
+      "Water": 0.008364550935305172
+    },
+    "vegetation_iou": 0.5344107695630265,
+    "vegetation_f1": 0.6965680639939947,
+    "valid_pixels": 1170318,
+    "reference_pixels_by_class": {
+      "Other land": 720099,
+      "Tree canopy": 162688,
+      "Grass / shrub": 285531,
+      "Water": 2000
+    },
+    "land_mean_iou": 0.3938528227663461,
+    "reference_absent_classes": []
+  },
+  "best_adapted_test": {
+    "confusion_matrix": [
+      [
+        515263,
+        11089,
+        163964,
+        29783
+      ],
+      [
+        16095,
+        92630,
+        53130,
+        833
+      ],
+      [
+        80541,
+        43601,
+        151968,
+        9421
+      ],
+      [
+        146,
+        1302,
+        485,
+        67
+      ]
+    ],
+    "accuracy": 0.6493346252898785,
+    "mean_iou": 0.33950168892475485,
+    "class_iou": {
+      "Other land": 0.6307687411018251,
+      "Tree canopy": 0.4235869764038778,
+      "Grass / shrub": 0.3020572041899386,
+      "Water": 0.0015938340033779766
+    },
+    "class_f1": {
+      "Other land": 0.7735845374073673,
+      "Tree canopy": 0.5950981336931034,
+      "Grass / shrub": 0.4639691761897057,
+      "Water": 0.003182595477864336
+    },
+    "vegetation_iou": 0.5460748505341095,
+    "vegetation_f1": 0.7064015695559134,
+    "valid_pixels": 1170318,
+    "reference_pixels_by_class": {
+      "Other land": 720099,
+      "Tree canopy": 162688,
+      "Grass / shrub": 285531,
+      "Water": 2000
+    },
+    "land_mean_iou": 0.4521376405652138,
+    "reference_absent_classes": []
+  },
+  "source_site_confusions": [
+    {
+      "site": "san-diego_496384_3604224",
+      "confusion": [
+        [
+          102900,
+          12,
+          841,
+          1302
+        ],
+        [
+          3269,
+          2753,
+          6957,
+          821
+        ],
+        [
+          15170,
+          701,
+          8631,
+          4099
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "san-diego_495232_3603328",
+      "confusion": [
+        [
+          76570,
+          55,
+          1180,
+          2466
+        ],
+        [
+          4630,
+          2961,
+          5819,
+          964
+        ],
+        [
+          31336,
+          1334,
+          8305,
+          11836
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "san-diego_479616_3629312",
+      "confusion": [
+        [
+          47498,
+          54,
+          1588,
+          1762
+        ],
+        [
+          2542,
+          5631,
+          11215,
+          399
+        ],
+        [
+          5315,
+          2369,
+          66569,
+          514
+        ],
+        [
+          108,
+          272,
+          594,
+          1026
+        ]
+      ]
+    },
+    {
+      "site": "san-diego_490752_3626112",
+      "confusion": [
+        [
+          35898,
+          1618,
+          7722,
+          40081
+        ],
+        [
+          979,
+          16298,
+          9482,
+          3092
+        ],
+        [
+          1544,
+          4472,
+          11142,
+          15039
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "san-diego_476672_3636096",
+      "confusion": [
+        [
+          61871,
+          152,
+          4178,
+          3417
+        ],
+        [
+          4654,
+          15546,
+          15943,
+          635
+        ],
+        [
+          6813,
+          9455,
+          20055,
+          3649
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "san-diego_489088_3640832",
+      "confusion": [
+        [
+          85815,
+          1518,
+          6241,
+          17180
+        ],
+        [
+          3625,
+          10982,
+          9191,
+          2056
+        ],
+        [
+          1784,
+          1459,
+          5687,
+          1369
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "san-diego_502016_3660928",
+      "confusion": [
+        [
+          20990,
+          125,
+          37561,
+          55130
+        ],
+        [
+          203,
+          2371,
+          5430,
+          815
+        ],
+        [
+          18250,
+          445,
+          3042,
+          1435
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "san-diego_500608_3661056",
+      "confusion": [
+        [
+          28844,
+          363,
+          15565,
+          59602
+        ],
+        [
+          895,
+          4599,
+          5944,
+          1987
+        ],
+        [
+          3762,
+          1639,
+          5666,
+          12645
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "adapted_site_confusions": [
+    {
+      "site": "san-diego_496384_3604224",
+      "confusion": [
+        [
+          103112,
+          60,
+          1876,
+          7
+        ],
+        [
+          2481,
+          5087,
+          6232,
+          0
+        ],
+        [
+          14323,
+          1532,
+          12739,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "san-diego_495232_3603328",
+      "confusion": [
+        [
+          77600,
+          172,
+          2499,
+          0
+        ],
+        [
+          3489,
+          4113,
+          6772,
+          0
+        ],
+        [
+          33792,
+          2142,
+          16877,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "san-diego_479616_3629312",
+      "confusion": [
+        [
+          48083,
+          151,
+          2359,
+          309
+        ],
+        [
+          2005,
+          9220,
+          8516,
+          46
+        ],
+        [
+          2733,
+          3662,
+          68352,
+          20
+        ],
+        [
+          146,
+          1302,
+          485,
+          67
+        ]
+      ]
+    },
+    {
+      "site": "san-diego_490752_3626112",
+      "confusion": [
+        [
+          53667,
+          4520,
+          17717,
+          9415
+        ],
+        [
+          648,
+          22945,
+          5640,
+          618
+        ],
+        [
+          1735,
+          11550,
+          13590,
+          5322
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "san-diego_476672_3636096",
+      "confusion": [
+        [
+          61065,
+          529,
+          7778,
+          246
+        ],
+        [
+          3104,
+          21188,
+          12336,
+          150
+        ],
+        [
+          5391,
+          16898,
+          17127,
+          556
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "san-diego_489088_3640832",
+      "confusion": [
+        [
+          92289,
+          3414,
+          14382,
+          669
+        ],
+        [
+          3307,
+          15501,
+          7040,
+          6
+        ],
+        [
+          1415,
+          3089,
+          5782,
+          13
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "san-diego_502016_3660928",
+      "confusion": [
+        [
+          39046,
+          1060,
+          59710,
+          13990
+        ],
+        [
+          144,
+          5627,
+          3047,
+          1
+        ],
+        [
+          18284,
+          1532,
+          3308,
+          48
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "san-diego_500608_3661056",
+      "confusion": [
+        [
+          40401,
+          1183,
+          57643,
+          5147
+        ],
+        [
+          917,
+          8949,
+          3547,
+          12
+        ],
+        [
+          2868,
+          3196,
+          14193,
+          3455
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "chosen_epoch": 1,
+  "failure_examples": [
+    {
+      "site": "san-diego_502016_3660928",
+      "core_xy": [
+        140,
+        237
+      ],
+      "reference": "Other land",
+      "predicted": "Grass / shrub",
+      "file": "failure_san-diego_502016_3660928.png",
+      "sha256": "48151c2d759ecf9a6102bae72d4ec70fa8431108d75cbf841db6e60d978e2bd3"
+    },
+    {
+      "site": "san-diego_500608_3661056",
+      "core_xy": [
+        202,
+        215
+      ],
+      "reference": "Other land",
+      "predicted": "Grass / shrub",
+      "file": "failure_san-diego_500608_3661056.png",
+      "sha256": "039262680ce3daf5668421995a5f8b6918564b3e2fed44aa07f3a67eb82a6448"
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "city": "los-angeles",
+  "name": "Los Angeles",
+  "period": "2018",
+  "scope": "2018 administrative city boundary",
+  "model": {
+    "name": "U-Net",
+    "architecture": "Lab 8 U-Net \u00b7 4 bands / 4 classes",
+    "checkpoint_sha256": "263cf41dd676b896c816b2c7654f69845a1dc0828946667ead58a7b2f3caeb92",
+    "training": "Philadelphia initialization; city-specific fine-tuning with 2018 LA NAIP and EPA MULC 2016 reference labels (2014\u20132016 inputs)."
+  },
+  "totals": {
+    "land_m2": 1213096449,
+    "observed_land_m2": 1213096449,
+    "tree_m2": 343603955,
+    "low_vegetation_m2": 150703194,
+    "vegetation_m2": 494307149,
+    "tree_pct": 28.324537202565004,
+    "low_vegetation_pct": 12.42301831187703,
+    "vegetation_pct": 40.747555514442034,
+    "source_coverage_pct": 100.0,
+    "districts": 15,
+    "district_assignment_pct": 99.83776129246587
+  },
+  "tiles": {
+    "url": "tiles/{z}/{x}/{y}.png",
+    "minzoom": 10,
+    "maxzoom": 15,
+    "bounds": [
+      -118.6956253361866,
+      33.69318422792276,
+      -118.11910631120072,
+      34.364387734056194
+    ]
+  },
+  "denominator": "Observed NAIP pixels inside 2018 city limits, excluding independent 2018 TIGER area-water polygons.",
+  "sources": [
+    {
+      "label": "USDA NAIP 2018",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "label": "2018 Census TIGER/Line boundaries and water",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+    },
+    {
+      "label": "LA Council districts",
+      "url": "https://services1.arcgis.com/X1hcdGx5Fxqn4d0j/ArcGIS/rest/services/CouncilDistricts/FeatureServer/0"
+    }
+  ],
+  "examples": [
+    {
+      "id": "112_1231",
+      "rgb": "examples/112_1231/rgb.webp",
+      "prediction": "examples/112_1231/prediction.png",
+      "center": [
+        -118.66087865941913,
+        34.18345499385603
+      ]
+    },
+    {
+      "id": "112_1232",
+      "rgb": "examples/112_1232/rgb.webp",
+      "prediction": "examples/112_1232/prediction.png",
+      "center": [
+        -118.66955061136848,
+        34.200650332746775
+      ]
+    },
+    {
+      "id": "112_1233",
+      "rgb": "examples/112_1233/rgb.webp",
+      "prediction": "examples/112_1233/prediction.png",
+      "center": [
+        -118.66162581822343,
+        34.221533593415494
+      ]
+    },
+    {
+      "id": "113_1230",
+      "rgb": "examples/113_1230/rgb.webp",
+      "prediction": "examples/113_1230/prediction.png",
+      "center": [
+        -118.63535160667988,
+        34.15609679096232
+      ]
+    },
+    {
+      "id": "113_1231",
+      "rgb": "examples/113_1231/rgb.webp",
+      "prediction": "examples/113_1231/prediction.png",
+      "center": [
+        -118.62748847455961,
+        34.18043987405238
+      ]
+    },
+    {
+      "id": "113_1232",
+      "rgb": "examples/113_1232/rgb.webp",
+      "prediction": "examples/113_1232/prediction.png",
+      "center": [
+        -118.65711958507592,
+        34.20428153866816
+      ]
+    },
+    {
+      "id": "113_1233",
+      "rgb": "examples/113_1233/rgb.webp",
+      "prediction": "examples/113_1233/prediction.png",
+      "center": [
+        -118.64925888061035,
+        34.22862578187562
+      ]
+    },
+    {
+      "id": "113_1234",
+      "rgb": "examples/113_1234/rgb.webp",
+      "prediction": "examples/113_1234/prediction.png",
+      "center": [
+        -118.63318996135747,
+        34.26000436104164
+      ]
+    },
+    {
+      "id": "114_1227",
+      "rgb": "examples/114_1227/rgb.webp",
+      "prediction": "examples/114_1227/prediction.png",
+      "center": [
+        -118.5922165570997,
+        34.07702192594226
+      ]
+    },
+    {
+      "id": "114_1228",
+      "rgb": "examples/114_1228/rgb.webp",
+      "prediction": "examples/114_1228/prediction.png",
+      "center": [
+        -118.59234617090769,
+        34.08394568290722
+      ]
+    },
+    {
+      "id": "114_1230",
+      "rgb": "examples/114_1230/rgb.webp",
+      "prediction": "examples/114_1230/prediction.png",
+      "center": [
+        -118.6144649451407,
+        34.15291067776176
+      ]
+    },
+    {
+      "id": "114_1231",
+      "rgb": "examples/114_1231/rgb.webp",
+      "prediction": "examples/114_1231/prediction.png",
+      "center": [
+        -118.62325681908524,
+        34.17703329087012
+      ]
+    }
+  ],
+  "processing": {
+    "completed_blocks": 204,
+    "total_blocks": 204,
+    "resolution_m": 1,
+    "tile_count": 5389
+  },
+  "evaluation_scope": "Spatially held-out agreement with the local reference product. Test sites do not enter training or checkpoint selection.",
+  "imagery_dates": [
+    "2018-07-22T00:00:00Z",
+    "2018-07-23T00:00:00Z"
+  ],
+  "evaluation": {
+    "mean_iou": 0.5931981671727733,
+    "vegetation_iou": 0.6659325013970158,
+    "class_iou": {
+      "Other land": 0.7409247888057757,
+      "Tree canopy": 0.49935634178752264,
+      "Grass / shrub": 0.28916345489197215,
+      "Water": 0.8433480832058228
+    },
+    "test_sites": 16,
+    "test_patches": 63,
+    "scope": "Spatially held-out agreement with the local reference product. Test sites do not enter training or checkpoint selection.",
+    "reference_kind": "local_raster"
+  },
+  "division": {
+    "kind": "council_districts",
+    "label": "Council districts",
+    "features": "districts.geojson",
+    "csv": "districts.csv",
+    "official_count": 15,
+    "boundary_vintage": "Official council districts 2022",
+    "study_scope": "Previously confirmed 2018 municipal scope",
+    "sources": [
+      {
+        "label": "LA Council districts",
+        "url": "https://services1.arcgis.com/X1hcdGx5Fxqn4d0j/ArcGIS/rest/services/CouncilDistricts/FeatureServer/0",
+        "path": "outputs/multicity_2026-11-29/district_sources/la-districts-raw.geojson",
+        "sha256": "4e977cc7f371661237f0264e3c053357c498ef12eea6b553f6c624daff86fe72"
+      }
+    ],
+    "overlap_m2": 55.115012645721436,
+    "geometry_sha256": "f63e9c5ce1bb9e7d3558a600082c35b6d4cbdf2bb103c11e51b4d4e0aaed71a1",
+    "rule": "Native raster pixel centers assigned to official district polygons clipped to the study city. Sorted district id, last polygon wins source overlaps. Unassigned pixels are tracked separately and retained in city totals.",
+    "unassigned_vector_land_m2": 1949798.1490092708,
+    "unassigned_area_definition": "Vector overlay estimate; native raster counts are reported separately in summary.unassigned"
+  },
+  "unassigned": {
+    "land_m2": 1968112,
+    "observed_land_m2": 1968112,
+    "tree_m2": 122050,
+    "low_vegetation_m2": 137137,
+    "other_m2": 1107261,
+    "model_water_on_land_m2": 601664
+  },
+  "aggregation": "Native 1 m class pixels counted inside official district boundaries; unassigned study pixels remain in citywide totals.",
+  "imagery": {
+    "label": "USDA NAIP 2018",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "ca_m_3311805_ne_11_060_20180723_20190208",
+          "ca_m_3311805_nw_11_060_20180722_20190209",
+          "ca_m_3311805_se_11_060_20180723_20190209",
+          "ca_m_3311805_sw_11_060_20180722_20190209",
+          "ca_m_3311806_ne_11_060_20180723_20190209",
+          "ca_m_3311806_nw_11_060_20180723_20190209",
+          "ca_m_3311806_se_11_060_20180723_20190209",
+          "ca_m_3311806_sw_11_060_20180723_20190209",
+          "ca_m_3311807_nw_11_060_20180723_20190209",
+          "ca_m_3311807_sw_11_060_20180723_20190209",
+          "ca_m_3311814_ne_11_060_20180723_20190208",
+          "ca_m_3311814_se_11_060_20180723_20190208",
+          "ca_m_3311814_sw_11_060_20180723_20190208",
+          "ca_m_3311815_nw_11_060_20180723_20190208",
+          "ca_m_3311815_sw_11_060_20180723_20190209",
+          "ca_m_3311822_ne_11_060_20180723_20190209",
+          "ca_m_3311822_nw_11_060_20180723_20190209",
+          "ca_m_3311823_nw_11_060_20180723_20190209",
+          "ca_m_3411843_se_11_060_20180722_20190208",
+          "ca_m_3411844_ne_11_060_20180722_20190209",
+          "ca_m_3411844_se_11_060_20180722_20190209",
+          "ca_m_3411844_sw_11_060_20180722_20190209",
+          "ca_m_3411845_ne_11_060_20180723_20190209",
+          "ca_m_3411845_nw_11_060_20180722_20190209",
+          "ca_m_3411845_se_11_060_20180723_20190209",
+          "ca_m_3411845_sw_11_060_20180722_20190209",
+          "ca_m_3411846_se_11_060_20180723_20190209",
+          "ca_m_3411846_sw_11_060_20180723_20190209",
+          "ca_m_3411847_sw_11_060_20180723_20190208",
+          "ca_m_3411851_ne_11_060_20180722_20190209",
+          "ca_m_3411851_se_11_060_20180722_20190209",
+          "ca_m_3411852_ne_11_060_20180722_20190209",
+          "ca_m_3411852_nw_11_060_20180722_20190209",
+          "ca_m_3411852_se_11_060_20180722_20190209",
+          "ca_m_3411852_sw_11_060_20180722_20190209",
+          "ca_m_3411853_ne_11_060_20180723_20190208",
+          "ca_m_3411853_nw_11_060_20180722_20190208",
+          "ca_m_3411853_se_11_060_20180723_20190208",
+          "ca_m_3411853_sw_11_060_20180722_20190208",
+          "ca_m_3411854_ne_11_060_20180723_20190208",
+          "ca_m_3411854_nw_11_060_20180723_20190208",
+          "ca_m_3411854_se_11_060_20180723_20190208",
+          "ca_m_3411854_sw_11_060_20180723_20190208",
+          "ca_m_3411855_se_11_060_20180723_20190208",
+          "ca_m_3411855_sw_11_060_20180723_20190208",
+          "ca_m_3411860_ne_11_060_20180722_20190208",
+          "ca_m_3411860_nw_11_060_20180722_20190208",
+          "ca_m_3411860_se_11_060_20180722_20190208",
+          "ca_m_3411860_sw_11_060_20180722_20190208",
+          "ca_m_3411861_ne_11_060_20180723_20190208",
+          "ca_m_3411861_nw_11_060_20180722_20190208",
+          "ca_m_3411861_se_11_060_20180723_20190208",
+          "ca_m_3411861_sw_11_060_20180722_20190208",
+          "ca_m_3411862_ne_11_060_20180723_20190209",
+          "ca_m_3411862_nw_11_060_20180723_20190210",
+          "ca_m_3411862_se_11_060_20180723_20190209",
+          "ca_m_3411862_sw_11_060_20180723_20190209",
+          "ca_m_3411863_ne_11_060_20180723_20190209",
+          "ca_m_3411863_nw_11_060_20180723_20190209",
+          "ca_m_3411863_se_11_060_20180723_20190209",
+          "ca_m_3411863_sw_11_060_20180723_20190209"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/multicity_2026-11-29/los-angeles/historical_basemap.json (query)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id (first valid pixel matches the native inference priority). No expiring search URL is stored."
+    },
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2018",
+    "dates": [
+      "2018-07-22T00:00:00Z",
+      "2018-07-23T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 61,
+    "source_item_manifest_sha256": "dc7c3860968377dc2b50c0dc7523d3c045fdce0338d522dbed05d9bdec82d56f",
+    "priority": "Descending item id; first valid pixels match the native inference item priority",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement"
+  }
+}

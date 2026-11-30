@@ -1,0 +1,25 @@
+/* Five-city research maps reuse Philadelphia's frame (philadelphia.css); these rules add only the progress states. */
+/* While a component is running, loading or not yet published, the panel holds a short status block, so it keeps its content height instead of the full column. */
+.phl-workspace .phl-results:has(>.cr-progress,>.phl-empty){bottom:auto}
+.phl-workspace .cr-progress{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.phl-workspace .cr-progress-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.phl-workspace .cr-progress-top b{font-size:var(--fs-sm);font-weight:500;color:var(--ink)}
+.phl-workspace .cr-progress-top span{font-size:var(--fs-sm);color:#c8ced5;font-variant-numeric:tabular-nums}
+.phl-workspace .cr-bar{position:relative;height:6px;margin-top:12px;border-radius:3px;background:#ecf2fa14;overflow:hidden}
+.phl-workspace .cr-bar i{position:absolute;top:0;bottom:0;left:0;border-radius:3px;background:var(--lens-color);transition:width .35s var(--ease)}
+.phl-workspace .phl-results .cr-progress>p{margin-top:10px;line-height:1.6}
+.phl-workspace .cr-progress .veg-note{margin-top:8px}
+.phl-workspace .cr-error b{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--ink)}
+/* A research.json that cannot be read leaves the context map in place with a quiet notice under the title. */
+.cr-export-error{position:absolute;z-index:6;top:calc(var(--header-h) + 150px);left:var(--page-pad);max-width:min(420px,calc(100% - var(--page-pad) * 2));padding:10px 14px;font-size:var(--fs-sm);line-height:1.5;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.phl-workspace .cr-bar i{transition:none}}
+/* Model tab: a local test opens the tab, so its heading needs no top margin; a tile-template source is named, not linked. */
+.phl-workspace .veg-tabpanel>.veg-h.first-h{margin-top:6px}
+.phl-workspace .research-source-text{font-size:var(--fs-sm);color:#d4dae2}
+.phl-workspace .research-probs{margin-bottom:6px}
+/* Secondary counts and notes moved from the collapsed card open first inside the details, set close together. */
+.phl-workspace .cr-extra{margin-top:10px}.phl-workspace .phl-results .cr-extra .veg-note{margin-top:4px}
+
+.prelim-scenes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.prelim-scenes button{border:1px solid #e4eaf233;border-radius:999px;padding:6px 11px;font-size:var(--fs-xs);color:var(--ink);background:#e4eaf20d}.prelim-scenes button[aria-pressed=true]{background:#f4cc7533;border-color:#f4cc75}.prelim-facts{margin:10px 0 0;padding-left:18px;font-size:var(--fs-xs);color:var(--muted);line-height:1.6}
+.prelim-metrics{margin-top:8px;font-size:var(--fs-xs);color:var(--muted)}.prelim-preview{margin:12px 0 0}.prelim-preview img{display:block;width:100%;max-height:180px;object-fit:cover;border-radius:12px}.prelim-preview figcaption{margin-top:6px;font-size:var(--fs-xs);color:var(--muted)}.prelim-toggle{display:block;margin-top:8px;border:1px solid #e4eaf233;border-radius:999px;padding:5px 11px;font-size:var(--fs-xs);color:var(--ink);background:transparent}.prelim-toggle[aria-pressed=true]{background:#e4eaf21a}
+.prelim-badge{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid #f4cc7599;color:#f4cc75;font-size:var(--fs-xs)}.prelim-headline{margin-top:6px;font-size:var(--fs-md);color:var(--ink)}

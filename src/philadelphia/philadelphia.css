@@ -1,20 +1,15 @@
 /* Philadelphia research inherits the atlas tokens. Every rule stays within its route. */
-.phl-workspace{--phl-panel-w:400px;--control-bottom:56px}
+/* Desktop frame: the page title and results panel share a top line; the lens rail, map tools and panel share the bottom baseline. */
+.phl-workspace{--phl-panel-w:400px;--phl-top:134px;--phl-ctrl-right:calc(var(--phl-panel-w) + var(--page-pad) + 16px);--control-bottom:50px}
 .phl-workspace .phl-stage{position:absolute;inset:0}
-/* Docked results panel: the map, legend and controls keep the space to its left. */
-.phl-workspace .phl-results{position:absolute;top:134px;bottom:24px;right:var(--page-pad);width:var(--phl-panel-w);padding:24px 26px 28px;z-index:12;overflow:auto;overscroll-behavior:contain;background:linear-gradient(135deg,#3a424cb8,#141b24ad 55%,#1d252fbd);border:1px solid #ecf2fa24;box-shadow:inset 0 1px 0 #ffffff40,inset 1px 0 0 #ffffff14,0 18px 40px #0006;-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);scrollbar-width:thin;scrollbar-color:#747f8d #202731;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+/* Docked results panel: full height from the title's top line to the baseline. The map, rail and tools keep the space to its left. */
+.phl-workspace .phl-results{position:absolute;top:var(--phl-top);bottom:var(--control-bottom);right:var(--page-pad);width:var(--phl-panel-w);z-index:12;padding:24px 26px 26px;overflow:auto;overscroll-behavior:contain;background:linear-gradient(135deg,#3a424cb8,#141b24ad 55%,#1d252fbd);border:1px solid #ecf2fa24;box-shadow:inset 0 1px 0 #ffffff40,inset 1px 0 0 #ffffff14,0 18px 40px #0006;-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);scrollbar-width:thin;scrollbar-color:#747f8d #202731;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
 .phl-workspace .layer-dock{max-width:calc(100% - var(--phl-panel-w) - var(--page-pad) * 2 - 120px)}
-.phl-workspace .map-control-stack{right:calc(var(--phl-panel-w) + var(--page-pad) + 20px)}
-.phl-workspace .map-control-stack .map-north{position:absolute;bottom:0;right:64px}
-.phl-workspace .maplibregl-ctrl-top-right{top:auto;bottom:var(--control-bottom);right:calc(var(--phl-panel-w) + var(--page-pad) + 104px)}
-.phl-workspace .maplibregl-ctrl-bottom-right{right:auto;left:var(--page-pad);bottom:8px}
-.phl-workspace .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib{max-width:calc(100vw - var(--phl-panel-w) - var(--page-pad) * 3);margin-left:0}
-/* Narrow desktops: the lens rail, scale bar, north arrow and zoom stack cannot share one row beside the panel.
-   The rail tightens to its own width and the scale bar rises above the row. */
-@media(min-width:1000px) and (max-width:1279px){
- .phl-workspace .layer-rail a{padding:12px 10px;gap:6px}
- .phl-workspace .maplibregl-ctrl-top-right{bottom:calc(var(--control-bottom) + 72px)}
-}
+.phl-workspace .map-control-stack{right:var(--phl-ctrl-right)}
+/* The scale and attribution row stays left of the panel. */
+.phl-workspace .maplibregl-ctrl-bottom-right{max-width:calc(100% - var(--phl-panel-w) - var(--page-pad) * 3)}
+/* Narrow desktops: the lens rail tightens so it and the map tools still share one row beside the panel. */
+@media(min-width:1000px) and (max-width:1279px){.phl-workspace .layer-rail a{padding:12px 10px;gap:6px}}
 .phl-workspace .map-loading{left:calc((100% - var(--phl-panel-w)) / 2)}
 
 /* Map legend and hover card. */
@@ -26,7 +21,9 @@
 .phl-workspace .phl-legend-scale span{position:absolute;top:0;transform:translateX(-50%);font-size:var(--fs-xs);color:#c8ced5;font-variant-numeric:tabular-nums}
 .phl-workspace .phl-legend-ends{display:flex;justify-content:space-between;font-size:var(--fs-xs);color:#c8ced5;margin-top:6px}
 .phl-workspace .phl-legend-classes{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:var(--fs-xs);color:#d4dae2;margin-top:8px}
-.phl-workspace .phl-legend-classes span{display:flex;align-items:center;gap:8px}.phl-workspace .phl-legend-classes i{width:12px;height:12px;border-radius:3px;box-shadow:inset 0 0 0 1px #ecf2fa38}
+.phl-workspace .phl-legend-classes span{display:flex;align-items:center;gap:8px}.phl-workspace .phl-legend-classes i{width:16px;height:10px;border-radius:2px;box-shadow:inset 0 0 0 1px #ecf2fa38}
+.phl-workspace .phl-results .phl-legend{position:static;width:auto;margin-top:14px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.phl-workspace .phl-results .phl-legend p{font-size:var(--fs-xs);line-height:1.5;color:#c8ced5;margin-bottom:8px}
 .phl-workspace .phl-tooltip{position:absolute;z-index:20;transform:translate(16px,-50%);display:flex;flex-direction:column;gap:3px;min-width:180px;max-width:260px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#ecf2fa1a,#141b24b8 50%);border:1px solid #ecf2fa24;box-shadow:inset 0 1px 0 #ffffff40,0 10px 24px #0007;-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);pointer-events:none;font-size:var(--fs-xs);color:#c8ced5;line-height:1.45}
 .phl-workspace .phl-tooltip b{font-size:var(--fs-sm);font-weight:500;color:var(--ink)}
 .phl-workspace .phl-tooltip strong{font-size:var(--fs-lg);font-weight:400;color:var(--ink);margin-top:6px;font-variant-numeric:tabular-nums}
@@ -53,7 +50,7 @@
 .phl-workspace .veg-figure-top button{display:grid;place-items:center;flex-shrink:0;width:28px;height:28px;border-radius:50%;background:#ffffff1f;color:#fff}
 .phl-workspace .veg-figure-top button:hover{background:#ffffff33}.phl-workspace .veg-figure :focus-visible{outline-color:#fff}
 .phl-workspace .veg-figure strong{display:block;font-size:var(--fs-xl);line-height:1.1;font-weight:400;letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums}
-.phl-workspace .veg-figure strong small{font-size:var(--fs-md);margin-left:4px;color:#e1f2e7;letter-spacing:0}
+.phl-workspace .veg-figure strong small{display:inline-block;font-size:var(--fs-md);margin-left:4px;color:#e1f2e7;letter-spacing:0}
 .phl-workspace .veg-figure p{margin-top:6px;color:#eef8f1;line-height:1.5}
 .phl-workspace .veg-tabs{display:flex;gap:20px;margin-top:20px;border-bottom:1px solid var(--line)}
 .phl-workspace .veg-tabs button{padding:10px 0;margin-bottom:-1px;border-bottom:2px solid transparent;color:#c8ced5;font-size:var(--fs-sm)}
@@ -160,7 +157,7 @@
 .phl-workspace .sol-verdict p{margin-top:4px;font-size:var(--fs-sm);line-height:1.5;color:#c8ced5}
 .phl-workspace .veg-figure .sol-check{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:0;background:none;color:#e1f2e7;font-size:var(--fs-xs);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#e1f2e766}
 .phl-workspace .veg-figure .sol-check:hover{color:#fff;text-decoration-color:#fff}
-.phl-workspace .phl-legend-classes i.sol-dot{width:9px;height:9px;border-radius:50%;margin:0 1.5px}
+.phl-workspace .phl-legend-classes i.sol-dot{width:9px;height:9px;border-radius:50%;margin:0 3.5px}
 .phl-workspace .veg-action.sol-more{margin:10px 0 4px;padding:8px 14px;font-size:var(--fs-sm)}
 .phl-workspace .veg-diff.sol-review img:first-child{filter:none}
 .phl-workspace .sol-review-thumbs small em{font-style:normal;color:#f4cc75}
@@ -175,11 +172,6 @@
 .phl-workspace .sol-pager button:disabled{opacity:.35}
 .phl-workspace .sol-review-facts{margin-top:10px}
 .phl-workspace .veg-note.sol-earlier-note{margin-top:4px;color:#9aa2ab}
-/* Narrow phones: the legend fills the row the scale bar shares, so the scale bar sits above the zoom buttons instead. */
-@media(max-width:520px){
- .phl-workspace:not(.lens-satellite) .maplibregl-ctrl-top-right{right:var(--page-pad);bottom:calc(var(--control-bottom) + 235px)}
- .phl-workspace:not(.lens-satellite):has(.map-tools button:nth-child(4)) .maplibregl-ctrl-top-right{bottom:calc(var(--control-bottom) + 276px)}
-}
 /* District rows wrap their second line rather than cutting off the counts. */
 .phl-workspace .sol-bars .veg-bar-name small{white-space:normal}
 /* Touch-sized solar controls on phones. */
@@ -201,6 +193,8 @@
 .phl-workspace .research-sources{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .phl-workspace .research-sources a{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);color:var(--green)}
 .phl-workspace .research-sources a:hover{color:var(--ink)}
+/* In the narrower panel the solar value's wording no longer fits beside the number: it takes its own line, flush left. */
+@media(max-width:1100px){.phl-workspace.lens-solar .veg-figure strong small{display:block;margin:6px 0 0}}
 @media(max-width:1100px){.phl-workspace{--phl-panel-w:360px}.phl-workspace .workspace-heading h1{font-size:48px}.phl-workspace .workspace-heading p{max-width:300px}.phl-workspace .phl-results{padding:20px 22px}.phl-workspace .phl-legend{width:260px}}
 /* Keep a usable map width in side-by-side browser windows as well as on phones. */
 @media(max-width:999px){
@@ -210,9 +204,7 @@
  .phl-workspace .workspace-heading h1{font-size:40px}.phl-workspace .workspace-heading p{max-width:none}
  .phl-workspace .layer-dock{max-width:calc(100% - 44px)}.phl-workspace .layer-rail a{padding:10px 9px}
  .phl-workspace .map-control-stack{right:var(--page-pad);bottom:calc(var(--control-bottom) + 90px)}
- .phl-workspace .maplibregl-ctrl-top-right{right:calc(var(--page-pad) + 84px);bottom:calc(var(--control-bottom) + 90px)}
- .phl-workspace .maplibregl-ctrl-bottom-right{left:auto;right:var(--page-pad);bottom:0}
- .phl-workspace .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib{box-sizing:border-box;max-width:calc(100vw - var(--page-pad) * 2);margin-right:0}
+ .phl-workspace .maplibregl-ctrl-bottom-right{max-width:calc(100% - var(--page-pad) * 2);bottom:12px}
  .phl-workspace .phl-legend{left:var(--page-pad);right:var(--page-pad);width:auto;bottom:calc(var(--control-bottom) + 90px);max-width:240px}
  .phl-workspace .map-loading{left:50%}
  .phl-workspace .phl-map-error{top:420px;right:var(--page-pad)}
@@ -223,10 +215,10 @@
 .phl-workspace .veg-figure{background:none;box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0 0}
 .phl-workspace .veg-figure>strong{color:var(--lens-color)}
 .phl-workspace .veg-figure-top b{font-size:var(--fs-sm)}
-.phl-workspace.lens-satellite{--phl-panel-w:0px}
-@media(min-width:1000px){.phl-workspace .phl-results{bottom:auto;max-height:calc(100% - 158px)}}
+/* Satellite has no panel: the map tools return to the page edge. */
+.phl-workspace.lens-satellite{--phl-ctrl-right:var(--page-pad)}
 /* The docked panel starts level with the page heading and ends on the header's right edge. */
-@media(min-width:1000px) and (max-width:1200px){.phl-workspace .phl-results{top:123px;max-height:calc(100% - 147px)}}
+@media(min-width:1000px) and (max-width:1200px){.phl-workspace{--phl-top:123px}}
 @media(max-width:999px){.phl-workspace.lens-satellite .phl-stage{height:100svh}}
 
 
@@ -245,4 +237,9 @@
 .phl-workspace .research-pr{font-size:var(--fs-xs);color:#c8ced5;font-variant-numeric:tabular-nums}
 .phl-workspace .research-matrix{margin-top:12px}
 .phl-workspace .research-matrix>div{grid-template-columns:86px repeat(var(--cols,4),1fr)}
-.phl-workspace .research-ablation>div{grid-template-columns:140px 1fr}
+.phl-workspace .research-ablation>div{grid-template-columns:140px 1fr}/* 3D/2D switch for the vegetation pilot: the north button's glass circle, one step above it. */
+.phl-workspace .map-dimension>b{font-size:var(--fs-xs);font-weight:600;letter-spacing:.04em;line-height:1}
+.phl-workspace .map-dimension[aria-pressed="true"]{color:#a6f3ba;box-shadow:var(--rim),var(--shadow),inset 0 0 0 1px #a6f3ba55}
+.phl-workspace .phl-legend-note{display:block;margin-top:10px;font-size:var(--fs-xs);line-height:1.45;color:#b9c1ca}
+/* Phones and narrow screens draw the legend on the map: the 3D status moves to the free top-right corner. */
+@media(max-width:999px){.phl-workspace .veg3d-status{top:104px;left:auto;right:var(--page-pad);transform:none;max-width:min(60%,320px);text-align:right}}

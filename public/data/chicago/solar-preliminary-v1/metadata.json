@@ -1,0 +1,606 @@
+{
+  "schema_version": 1,
+  "city": "chicago",
+  "has_solar": true,
+  "status": "preliminary_test_sites",
+  "preliminary": true,
+  "label": "Solar test-site predictions",
+  "scope_label": "2018 · 12 held-out sites",
+  "imagery_year": 2018,
+  "public_citywide_pv_index": null,
+  "citywide_pv_coverage_pct": null,
+  "native_analysis_pixel_m": 0.1524003048006096,
+  "coordinate_system": "RFC 7946, WGS84 longitude/latitude",
+  "image_coordinates_order": [
+    "NW",
+    "NE",
+    "SE",
+    "SW"
+  ],
+  "units": {
+    "px": "Native model-positive pixels within the stated layer support."
+  },
+  "model": {
+    "name": "Shared four-city ResNet18 U-Net",
+    "checkpoint_sha256": "949c89d56c5976fd250b4cfa350befa55dc3be74fab21b2aad64313a7a9b5faa",
+    "epoch": 11,
+    "threshold": 0.72,
+    "recipe": "native512",
+    "selection": "Frozen common operating point for transfer comparison."
+  },
+  "coverage": {
+    "geography": "12 sampled Chicago test windows, 48 native cores",
+    "sampling": "Six permit-guided and six random roof sites. Each 768-pixel core covers about 117 × 117 m.",
+    "site_count": 12,
+    "core_count": 48,
+    "positive_prediction_sites": 6,
+    "valid_scored_pixels": 7070477,
+    "unscored_pixels": 7411,
+    "plotted_native_positive_pixels": 19208,
+    "raw_positive_on_unscored_pixels": 731,
+    "citywide_scan": false,
+    "reference_positive_test_sites": 4,
+    "reference_negative_test_sites": 8,
+    "reference_negative_sites_with_sub_1m2_predictions": 2,
+    "reference_negative_sites_with_at_least_1m2_prediction": 0
+  },
+  "metrics": {
+    "scope": "Frozen held-out sample, scored pixels",
+    "precision": 0.8338192419825073,
+    "recall": 0.5091070917702406,
+    "iou": 0.46220888286052353,
+    "predicted_sample_area_m2": 446.1221825669457
+  },
+  "interpretation": "Predictions from a transfer-model diagnostic at 12 test locations. Chicago-specific calibration did not reach its validation precision criterion.",
+  "source_credit": "Cook County GIS 2018 imagery via Illinois State Geological Survey",
+  "map": {
+    "bounds": [
+      -87.78620927,
+      41.6783316,
+      -87.61299914,
+      41.9621498
+    ],
+    "center": [
+      -87.699604,
+      41.820241
+    ],
+    "zoom": 10
+  },
+  "layers": [
+    {
+      "id": "test_sites",
+      "label": "12 evaluation sites",
+      "type": "geojson",
+      "geometry": "Point",
+      "path": "sites.geojson",
+      "meaning": "All 12 test sites, including sites with zero scored predicted pixels."
+    },
+    {
+      "id": "test_windows",
+      "label": "Evaluated image windows",
+      "type": "geojson",
+      "geometry": "Polygon",
+      "path": "coverage.geojson",
+      "meaning": "Full native core windows; individual counts exclude unscored pixels.",
+      "min_zoom": 13
+    },
+    {
+      "id": "prediction",
+      "label": "Predicted PV on scored pixels",
+      "type": "geojson",
+      "geometry": "Polygon",
+      "path": "predictions.geojson",
+      "meaning": "Pixel contours at the frozen shared threshold, limited to the evaluated support.",
+      "min_zoom": 15
+    }
+  ],
+  "scenes": [
+    {
+      "id": "CHI-01",
+      "label": "Test site 01",
+      "sampling": "permit_guided",
+      "predicted_pixels": 847,
+      "scored_pixels": 587593,
+      "unscored_pixels": 2231,
+      "center": [
+        -87.6137086,
+        41.8079222
+      ],
+      "bounds": [
+        -87.61441816,
+        41.80739133,
+        -87.61299914,
+        41.808453
+      ],
+      "corners": [
+        [
+          -87.61441816,
+          41.80844547
+        ],
+        [
+          -87.61300919,
+          41.808453
+        ],
+        [
+          -87.61299914,
+          41.80739885
+        ],
+        [
+          -87.61440809,
+          41.80739133
+        ]
+      ],
+      "image": "images/CHI-01.webp",
+      "image_display_wh": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "CHI-02",
+      "label": "Test site 02",
+      "sampling": "permit_guided",
+      "predicted_pixels": 1102,
+      "scored_pixels": 589824,
+      "unscored_pixels": 0,
+      "center": [
+        -87.7101294,
+        41.9172519
+      ],
+      "bounds": [
+        -87.71084096,
+        41.91672048,
+        -87.70941794,
+        41.91778332
+      ],
+      "corners": [
+        [
+          -87.71084096,
+          41.91777459
+        ],
+        [
+          -87.70942962,
+          41.91778332
+        ],
+        [
+          -87.70941794,
+          41.91672921
+        ],
+        [
+          -87.71082926,
+          41.91672048
+        ]
+      ],
+      "image": "images/CHI-02.webp",
+      "image_display_wh": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "CHI-03",
+      "label": "Test site 03",
+      "sampling": "permit_guided",
+      "predicted_pixels": 13920,
+      "scored_pixels": 585441,
+      "unscored_pixels": 4383,
+      "center": [
+        -87.6370594,
+        41.8975646
+      ],
+      "bounds": [
+        -87.63777015,
+        41.89703366,
+        -87.63634875,
+        41.89809561
+      ],
+      "corners": [
+        [
+          -87.63777015,
+          41.89808778
+        ],
+        [
+          -87.63635922,
+          41.89809561
+        ],
+        [
+          -87.63634875,
+          41.89704148
+        ],
+        [
+          -87.63775966,
+          41.89703366
+        ]
+      ],
+      "image": "images/CHI-03.webp",
+      "image_display_wh": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "CHI-04",
+      "label": "Test site 04",
+      "sampling": "random_roof",
+      "predicted_pixels": 0,
+      "scored_pixels": 589816,
+      "unscored_pixels": 8,
+      "center": [
+        -87.7182467,
+        41.6938378
+      ],
+      "bounds": [
+        -87.71895578,
+        41.6933063,
+        -87.71753762,
+        41.69436924
+      ],
+      "corners": [
+        [
+          -87.71895578,
+          41.69436045
+        ],
+        [
+          -87.71754933,
+          41.69436924
+        ],
+        [
+          -87.71753762,
+          41.69331509
+        ],
+        [
+          -87.71894404,
+          41.6933063
+        ]
+      ],
+      "image": "images/CHI-04.webp",
+      "image_display_wh": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "CHI-05",
+      "label": "Test site 05",
+      "sampling": "permit_guided",
+      "predicted_pixels": 3301,
+      "scored_pixels": 589822,
+      "unscored_pixels": 2,
+      "center": [
+        -87.7200694,
+        41.9173533
+      ],
+      "bounds": [
+        -87.72078099,
+        41.91682186,
+        -87.71935781,
+        41.91788481
+      ],
+      "corners": [
+        [
+          -87.72078099,
+          41.91787596
+        ],
+        [
+          -87.71936965,
+          41.91788481
+        ],
+        [
+          -87.71935781,
+          41.91683071
+        ],
+        [
+          -87.72076913,
+          41.91682186
+        ]
+      ],
+      "image": "images/CHI-05.webp",
+      "image_display_wh": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "CHI-06",
+      "label": "Test site 06",
+      "sampling": "permit_guided",
+      "predicted_pixels": 33,
+      "scored_pixels": 589340,
+      "unscored_pixels": 484,
+      "center": [
+        -87.6807837,
+        41.9585781
+      ],
+      "bounds": [
+        -87.6814954,
+        41.9580469,
+        -87.68007193,
+        41.95910938
+      ],
+      "corners": [
+        [
+          -87.6814954,
+          41.959101
+        ],
+        [
+          -87.68008314,
+          41.95910938
+        ],
+        [
+          -87.68007193,
+          41.95805527
+        ],
+        [
+          -87.68148417,
+          41.9580469
+        ]
+      ],
+      "image": "images/CHI-06.webp",
+      "image_display_wh": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "CHI-07",
+      "label": "Test site 07",
+      "sampling": "random_roof",
+      "predicted_pixels": 0,
+      "scored_pixels": 589824,
+      "unscored_pixels": 0,
+      "center": [
+        -87.7854986,
+        41.7857508
+      ],
+      "bounds": [
+        -87.78620927,
+        41.7852189,
+        -87.78478799,
+        41.78628264
+      ],
+      "corners": [
+        [
+          -87.78620927,
+          41.78627301
+        ],
+        [
+          -87.78480084,
+          41.78628264
+        ],
+        [
+          -87.78478799,
+          41.78522853
+        ],
+        [
+          -87.78619639,
+          41.7852189
+        ]
+      ],
+      "image": "images/CHI-07.webp",
+      "image_display_wh": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "CHI-08",
+      "label": "Test site 08",
+      "sampling": "permit_guided",
+      "predicted_pixels": 5,
+      "scored_pixels": 589630,
+      "unscored_pixels": 194,
+      "center": [
+        -87.7669358,
+        41.9206338
+      ],
+      "bounds": [
+        -87.76764779,
+        41.92010203,
+        -87.76622378,
+        41.92116555
+      ],
+      "corners": [
+        [
+          -87.76764779,
+          41.92115612
+        ],
+        [
+          -87.76623639,
+          41.92116555
+        ],
+        [
+          -87.76622378,
+          41.92011146
+        ],
+        [
+          -87.76763516,
+          41.92010203
+        ]
+      ],
+      "image": "images/CHI-08.webp",
+      "image_display_wh": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "CHI-09",
+      "label": "Test site 09",
+      "sampling": "random_roof",
+      "predicted_pixels": 0,
+      "scored_pixels": 589822,
+      "unscored_pixels": 2,
+      "center": [
+        -87.7071528,
+        41.7047796
+      ],
+      "bounds": [
+        -87.70786187,
+        41.70424816,
+        -87.70644365,
+        41.70531096
+      ],
+      "corners": [
+        [
+          -87.70786187,
+          41.7053023
+        ],
+        [
+          -87.70645519,
+          41.70531096
+        ],
+        [
+          -87.70644365,
+          41.70425681
+        ],
+        [
+          -87.70785031,
+          41.70424816
+        ]
+      ],
+      "image": "images/CHI-09.webp",
+      "image_display_wh": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "CHI-10",
+      "label": "Test site 10",
+      "sampling": "random_roof",
+      "predicted_pixels": 0,
+      "scored_pixels": 589722,
+      "unscored_pixels": 102,
+      "center": [
+        -87.7127988,
+        41.7457793
+      ],
+      "bounds": [
+        -87.71350837,
+        41.74524791,
+        -87.71208914,
+        41.74631078
+      ],
+      "corners": [
+        [
+          -87.71350837,
+          41.74630205
+        ],
+        [
+          -87.71210079,
+          41.74631078
+        ],
+        [
+          -87.71208914,
+          41.74525665
+        ],
+        [
+          -87.7134967,
+          41.74524791
+        ]
+      ],
+      "image": "images/CHI-10.webp",
+      "image_display_wh": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "CHI-11",
+      "label": "Test site 11",
+      "sampling": "random_roof",
+      "predicted_pixels": 0,
+      "scored_pixels": 589819,
+      "unscored_pixels": 5,
+      "center": [
+        -87.6385855,
+        41.6788626
+      ],
+      "bounds": [
+        -87.63929377,
+        41.6783316,
+        -87.63787721,
+        41.67939358
+      ],
+      "corners": [
+        [
+          -87.63929377,
+          41.67938577
+        ],
+        [
+          -87.63788762,
+          41.67939358
+        ],
+        [
+          -87.63787721,
+          41.67833942
+        ],
+        [
+          -87.63928333,
+          41.6783316
+        ]
+      ],
+      "image": "images/CHI-11.webp",
+      "image_display_wh": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "CHI-12",
+      "label": "Test site 12",
+      "sampling": "random_roof",
+      "predicted_pixels": 0,
+      "scored_pixels": 589824,
+      "unscored_pixels": 0,
+      "center": [
+        -87.7839364,
+        41.9616179
+      ],
+      "bounds": [
+        -87.78464901,
+        41.96108608,
+        -87.7832238,
+        41.9621498
+      ],
+      "corners": [
+        [
+          -87.78464901,
+          41.96214016
+        ],
+        [
+          -87.78323671,
+          41.9621498
+        ],
+        [
+          -87.7832238,
+          41.96109572
+        ],
+        [
+          -87.78463607,
+          41.96108608
+        ]
+      ],
+      "image": "images/CHI-12.webp",
+      "image_display_wh": [
+        768,
+        768
+      ]
+    }
+  ],
+  "preview": {
+    "path": "preview.webp",
+    "site": "CHI-03",
+    "source_image": "images/CHI-03.webp",
+    "native_mask_size_wh": [
+      768,
+      768
+    ],
+    "display_wh": [
+      640,
+      640
+    ],
+    "label": "Chicago held-out prediction example",
+    "selection": "An illustration selected for visible model-positive pixels; coverage and totals refer to the separately listed map layer."
+  }
+}

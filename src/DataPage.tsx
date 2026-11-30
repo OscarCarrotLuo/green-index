@@ -3,18 +3,15 @@ import {ArrowUpRight,Download,Search} from 'lucide-react';
 import {cities,populationSource,satelliteThumbnail} from './data';
 import {censusRegion,regionOrder,type Region} from './regions';
 import {SOURCE_LINKS} from './philadelphia/data';
-import {researchAsset,solarCityBase,solarCityV2Base,solarRetrainBase,vegetationBase} from './philadelphia/assets';
+import {solarCityCurrentBase,solarRetrainBase,vegetationBase} from './philadelphia/assets';
 
 const fmt=(n:number,d=1)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 
 export default function DataPage({focus}:{focus:string}){
  const [query,setQuery]=useState(''),[region,setRegion]=useState<Region|'all'>('all');
  const search=useRef<HTMLInputElement>(null),page=useRef<HTMLElement>(null);
- // The retrained v2 solar map's downloads appear once its complete export is published; v1 downloads always stay.
- const [solarV2,setSolarV2]=useState(false);
- useEffect(()=>{const abort=new AbortController();fetch(`${solarCityV2Base}/summary.json`,{signal:abort.signal}).then(r=>r.ok&&r.headers.get('content-type')?.includes('json')?r.json():null)
-  .then(s=>setSolarV2(!!s&&s.status==='complete'&&s.processing?.completed_blocks===s.processing?.total_blocks)).catch(()=>{});return()=>abort.abort()},[]);
- const solarV1=solarV2?' (v1)':'';
+ // Philadelphia downloads: the current solar map (retrained v2 with reviewed corrections) and the small v1-vs-v2 review files. The six-area trial and the
+ // earlier v1/v2 map folders are archived outside the published site.
  // --lead is the height above the grid (heading and toolbar). The snapped layout
  // sizes card rows so the first view holds the lead plus two rows, and every
  // later view three rows.
@@ -46,9 +43,9 @@ export default function DataPage({focus}:{focus:string}){
   <section className="data-notes" aria-labelledby="data-notes-title">
    <h2 id="data-notes-title">About the data</h2>
    <div className="data-notes-grid">
-    <div className="frost-smoke"><h3>Population catalog</h3><p>Census Vintage 2025, July 1 estimates. Metropolitan divisions and counties are excluded. Map centers are navigation anchors, not MSA boundaries.</p><a href={populationSource.url} target="_blank" rel="noreferrer">Census source<ArrowUpRight size={14}/></a></div>
-    <div className="frost-smoke"><h3>Research layers</h3><p>Solar: model-predicted PV share of observed roof. Vegetation: tree and grass/shrub share of observed land. A layer stays pending until validated, comparable results exist.</p><a href="#/method">How each layer is measured<ArrowUpRight size={14}/></a></div>
-    <div id="data-exports" className="green-surface"><h3>Philadelphia pilot exports</h3><ul>{[[`${vegetationBase}/districts.csv`,'Vegetation by planning district'],[`${vegetationBase}/official_tracts.csv`,'Official vegetation by tract'],[`${vegetationBase}/model_tracts.csv`,'U-Net vegetation by tract'],[`${vegetationBase}/test_report.json`,'Vegetation held-out evaluation'],...(solarV2?[[`${solarCityV2Base}/areas.csv`,'Predicted rooftop PV by district (v2)'],[`${solarCityV2Base}/buildings.csv`,'Predicted rooftop PV by building (v2)'],[`${solarCityV2Base}/detections.geojson`,'Predicted PV outlines (v2)']]:[]),[`${solarCityBase}/areas.csv`,`Predicted rooftop PV by district${solarV1}`],[`${solarCityBase}/buildings.csv`,`Predicted rooftop PV by building${solarV1}`],[`${solarCityBase}/detections.geojson`,`Predicted PV outlines${solarV1}`],[`${solarRetrainBase}/candidate_comparison.csv`,'Solar review of the 408 v1 detections'],[`${solarRetrainBase}/evaluation.json`,'Solar evaluation, v1 vs v2'],[researchAsset('data/philadelphia/solar/areas.csv'),'Rooftop PV by trial area'],[researchAsset('data/philadelphia/solar/roofs.geojson'),'Rooftop PV by building (trial areas)'],[researchAsset('data/philadelphia/solar/evaluation.json'),'Solar evaluation (trial areas)'],[researchAsset('data/philadelphia/solar_development_comparison.csv'),'Solar development comparison (early pilot)']].map(([href,label])=><li key={href}><a href={href} download><Download size={14}/>{label}</a></li>)}</ul></div>
+    <div className="frost-smoke"><h3>Population catalog</h3><p>Sixteen selected study areas, drawn from the 20 largest U.S. metros; each keeps its national population rank. Census Vintage 2025, July 1 estimates. Metropolitan divisions and counties are excluded. Map centers are navigation anchors, not MSA boundaries.</p><a href={populationSource.url} target="_blank" rel="noreferrer">Census source<ArrowUpRight size={14}/></a></div>
+    <div className="frost-smoke"><h3>Research layers</h3><p>Solar: model-predicted PV share of observed roof in Philadelphia, and of observed building-footprint area in the five research cities. Vegetation: tree and grass/shrub share of observed land. A layer stays pending until validated, comparable results exist.</p><a href="#/method">How each layer is measured<ArrowUpRight size={14}/></a></div>
+    <div id="data-exports" className="green-surface"><h3>Philadelphia pilot exports</h3><ul>{[[`${vegetationBase}/districts.csv`,'Vegetation by planning district, official and U-Net'],[`${vegetationBase}/districts.geojson`,'Planning district boundaries with vegetation values'],[`${vegetationBase}/test_report.json`,'Vegetation held-out evaluation'],[`${solarCityCurrentBase}/areas.csv`,'Predicted rooftop PV by district (v2, reviewed corrections)'],[`${solarCityCurrentBase}/buildings.csv`,'Predicted rooftop PV by building (v2, reviewed corrections)'],[`${solarCityCurrentBase}/detections.geojson`,'Predicted PV outlines (v2, reviewed corrections)'],[`${solarCityCurrentBase}/provenance.json`,'Reviewed-correction provenance (v2)'],[`${solarRetrainBase}/candidate_comparison.csv`,'Solar review of the 408 v1 detections'],[`${solarRetrainBase}/evaluation.json`,'Solar evaluation, v1 vs v2']].map(([href,label])=><li key={href}><a href={href} download><Download size={14}/>{label}</a></li>)}</ul></div>
     <div className="frost-smoke"><h3>Official sources</h3><ul>{[...SOURCE_LINKS,{label:'Planning districts',url:'https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Planning_Districts/FeatureServer/0'},{label:'2017 NAIP imagery',url:'https://planetarycomputer.microsoft.com/dataset/naip'}].map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}<ArrowUpRight size={14}/></a></li>)}</ul></div>
    </div>
   </section>

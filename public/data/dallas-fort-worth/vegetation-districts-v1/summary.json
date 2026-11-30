@@ -1,0 +1,384 @@
+{
+  "schema_version": 1,
+  "city": "dallas-fort-worth",
+  "name": "Dallas\u2013Fort Worth",
+  "period": "2016",
+  "scope": "2018 administrative city boundary \u00b7 Dallas and Fort Worth combined",
+  "model": {
+    "name": "U-Net",
+    "architecture": "Lab 8 U-Net \u00b7 4 bands / 4 classes",
+    "checkpoint_sha256": "18aa318bc656fc176a26d697a0a375b241abaa91e9d02df019d51263b1b71f6b",
+    "training": "Own U-Net initialization and local NAIP 2016 point/polygon fine-tuning. Codex image interpretation; not user-reviewed. Final check uses 8 fresh spatial sites."
+  },
+  "totals": {
+    "land_m2": 1772677123,
+    "observed_land_m2": 1772677123,
+    "tree_m2": 448242929,
+    "low_vegetation_m2": 415714480,
+    "vegetation_m2": 863957409,
+    "tree_pct": 25.286213895591633,
+    "low_vegetation_pct": 23.45122383575771,
+    "vegetation_pct": 48.737437731349345,
+    "source_coverage_pct": 100.0,
+    "districts": 24,
+    "district_assignment_pct": 99.4776512947643
+  },
+  "tiles": {
+    "url": "tiles/{z}/{x}/{y}.png",
+    "minzoom": 10,
+    "maxzoom": 15,
+    "bounds": [
+      -97.61822916649228,
+      32.51544658769761,
+      -96.45911088922635,
+      33.05959159607636
+    ]
+  },
+  "denominator": "Observed NAIP pixels inside 2018 city limits, excluding independent 2018 TIGER area-water polygons.",
+  "sources": [
+    {
+      "label": "USDA NAIP 2016",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "label": "2018 Census TIGER/Line boundaries and water",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+    },
+    {
+      "label": "Dallas Council districts",
+      "url": "https://gis.dallascityhall.com/arcgis/rest/services/Basemap/CouncilAreas/MapServer/0"
+    },
+    {
+      "label": "Fort Worth Council districts",
+      "url": "https://mapit.fortworthtexas.gov/ags/rest/services/CIVIC/OpenData_Boundaries/MapServer/2"
+    }
+  ],
+  "examples": [
+    {
+      "id": "205_1178",
+      "rgb": "examples/205_1178/rgb.webp",
+      "prediction": "examples/205_1178/prediction.png",
+      "center": [
+        -97.58869743580517,
+        32.72166510789561
+      ]
+    },
+    {
+      "id": "205_1179",
+      "rgb": "examples/205_1179/rgb.webp",
+      "prediction": "examples/205_1179/prediction.png",
+      "center": [
+        -97.58438191742086,
+        32.73547058349115
+      ]
+    },
+    {
+      "id": "205_1180",
+      "rgb": "examples/205_1180/rgb.webp",
+      "prediction": "examples/205_1180/prediction.png",
+      "center": [
+        -97.58388876182569,
+        32.76663670311284
+      ]
+    },
+    {
+      "id": "206_1177",
+      "rgb": "examples/206_1177/rgb.webp",
+      "prediction": "examples/206_1177/prediction.png",
+      "center": [
+        -97.56876762755462,
+        32.68680379923488
+      ]
+    },
+    {
+      "id": "206_1178",
+      "rgb": "examples/206_1178/rgb.webp",
+      "prediction": "examples/206_1178/prediction.png",
+      "center": [
+        -97.56013286909763,
+        32.7144132347785
+      ]
+    },
+    {
+      "id": "206_1179",
+      "rgb": "examples/206_1179/rgb.webp",
+      "prediction": "examples/206_1179/prediction.png",
+      "center": [
+        -97.55154851096032,
+        32.73855894974895
+      ]
+    },
+    {
+      "id": "206_1180",
+      "rgb": "examples/206_1180/rgb.webp",
+      "prediction": "examples/206_1180/prediction.png",
+      "center": [
+        -97.57979012976813,
+        32.76659030465259
+      ]
+    },
+    {
+      "id": "207_1175",
+      "rgb": "examples/207_1175/rgb.webp",
+      "prediction": "examples/207_1175/prediction.png",
+      "center": [
+        -97.52037091929,
+        32.64121639928949
+      ]
+    },
+    {
+      "id": "207_1176",
+      "rgb": "examples/207_1176/rgb.webp",
+      "prediction": "examples/207_1176/prediction.png",
+      "center": [
+        -97.52434996889015,
+        32.6481903170305
+      ]
+    },
+    {
+      "id": "207_1177",
+      "rgb": "examples/207_1177/rgb.webp",
+      "prediction": "examples/207_1177/prediction.png",
+      "center": [
+        -97.54004678558015,
+        32.68993631912616
+      ]
+    },
+    {
+      "id": "207_1178",
+      "rgb": "examples/207_1178/rgb.webp",
+      "prediction": "examples/207_1178/prediction.png",
+      "center": [
+        -97.53151642208859,
+        32.7106178197
+      ]
+    },
+    {
+      "id": "207_1179",
+      "rgb": "examples/207_1179/rgb.webp",
+      "prediction": "examples/207_1179/prediction.png",
+      "center": [
+        -97.54750740541405,
+        32.7350486749492
+      ]
+    }
+  ],
+  "processing": {
+    "completed_blocks": 348,
+    "total_blocks": 348,
+    "resolution_m": 1,
+    "tile_count": 8624
+  },
+  "evaluation_scope": "Spatially held-out assistant-interpreted NAIP points, not an official raster or user-reviewed reference. Uncertain points excluded; metrics refer only to these points.",
+  "imagery_dates": [
+    "2016-09-11T00:00:00Z",
+    "2016-09-20T00:00:00Z",
+    "2016-10-02T00:00:00Z"
+  ],
+  "evaluation": {
+    "mean_iou": 0.40323464912280704,
+    "vegetation_iou": 0.6075949367088608,
+    "class_iou": {
+      "Other land": 0.5921052631578947,
+      "Tree canopy": 0.5208333333333334,
+      "Grass / shrub": 0.5
+    },
+    "test_sites": 8,
+    "test_patches": 32,
+    "scope": "Spatially held-out assistant-interpreted NAIP points, not an official raster or user-reviewed reference. Uncertain points excluded; metrics refer only to these points.",
+    "reference_kind": "interpreted_points",
+    "test_points": 124,
+    "annotation_source": "Codex visual interpretation of NAIP RGB; no model predictions shown",
+    "annotation_status": "Not reviewed by the user",
+    "land_mean_iou": 0.5376461988304094
+  },
+  "division": {
+    "kind": "council_districts",
+    "label": "Council districts",
+    "features": "districts.geojson",
+    "csv": "districts.csv",
+    "official_count": 24,
+    "boundary_vintage": "Dallas effective May 2023; current Fort Worth districts, retrieved November 2026",
+    "study_scope": "Previously confirmed 2018 municipal scope",
+    "sources": [
+      {
+        "label": "Dallas Council districts",
+        "url": "https://gis.dallascityhall.com/arcgis/rest/services/Basemap/CouncilAreas/MapServer/0",
+        "path": "outputs/multicity_2026-11-29/district_sources/dallas-districts-raw.geojson",
+        "sha256": "9666d983b70940f76bce5706a030e2ef2bb0ca74a6004c05cbd510985762f892"
+      },
+      {
+        "label": "Fort Worth Council districts",
+        "url": "https://mapit.fortworthtexas.gov/ags/rest/services/CIVIC/OpenData_Boundaries/MapServer/2",
+        "path": "outputs/multicity_2026-11-29/district_sources/fw-districts-raw.geojson",
+        "sha256": "55e44d17dba8b46ea019687dfc45199f1b0094d91ff4b348294bd1fe3564a3e0"
+      }
+    ],
+    "overlap_m2": 36398.25036883354,
+    "geometry_sha256": "7c7844382c0381dd3411caff2b29779129d0c401922ce22c97606543af9f7e70",
+    "rule": "Native raster pixel centers assigned to official district polygons clipped to the study city. Sorted district id, last polygon wins source overlaps. Unassigned pixels are tracked separately and retained in city totals.",
+    "unassigned_vector_land_m2": 9172457.876426391,
+    "unassigned_area_definition": "Vector overlay estimate; native raster counts are reported separately in summary.unassigned"
+  },
+  "unassigned": {
+    "land_m2": 9259556,
+    "observed_land_m2": 9259556,
+    "tree_m2": 1786208,
+    "low_vegetation_m2": 3922255,
+    "other_m2": 3314293,
+    "model_water_on_land_m2": 236800
+  },
+  "aggregation": "Native 1 m class pixels counted inside official district boundaries; unassigned study pixels remain in citywide totals.",
+  "imagery": {
+    "label": "USDA NAIP 2016",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "tx_m_3209601_ne_14_1_20160911",
+          "tx_m_3209601_nw_14_1_20160920",
+          "tx_m_3209601_se_14_1_20160911",
+          "tx_m_3209601_sw_14_1_20160920",
+          "tx_m_3209602_ne_14_1_20160911",
+          "tx_m_3209602_nw_14_1_20160911",
+          "tx_m_3209602_se_14_1_20160911",
+          "tx_m_3209602_sw_14_1_20160911",
+          "tx_m_3209603_nw_14_1_20160911",
+          "tx_m_3209603_se_14_1_20160911",
+          "tx_m_3209603_sw_14_1_20160911",
+          "tx_m_3209604_ne_14_1_20161002",
+          "tx_m_3209604_se_14_1_20161002",
+          "tx_m_3209604_sw_14_1_20160911",
+          "tx_m_3209605_nw_14_1_20161002",
+          "tx_m_3209605_sw_14_1_20161002",
+          "tx_m_3209609_ne_14_1_20160911",
+          "tx_m_3209609_se_14_1_20160911",
+          "tx_m_3209609_sw_14_1_20161002",
+          "tx_m_3209610_ne_14_1_20160911",
+          "tx_m_3209610_nw_14_1_20160911",
+          "tx_m_3209610_se_14_1_20160911",
+          "tx_m_3209610_sw_14_1_20160911",
+          "tx_m_3209611_ne_14_1_20160911",
+          "tx_m_3209611_nw_14_1_20160911",
+          "tx_m_3209611_se_14_1_20160911",
+          "tx_m_3209611_sw_14_1_20160911",
+          "tx_m_3209612_ne_14_1_20161002",
+          "tx_m_3209612_nw_14_1_20160911",
+          "tx_m_3209612_se_14_1_20161002",
+          "tx_m_3209613_nw_14_1_20161002",
+          "tx_m_3209613_sw_14_1_20161002",
+          "tx_m_3209617_ne_14_1_20160911",
+          "tx_m_3209617_nw_14_1_20161002",
+          "tx_m_3209617_se_14_1_20160911",
+          "tx_m_3209617_sw_14_1_20161002",
+          "tx_m_3209618_ne_14_1_20160911",
+          "tx_m_3209618_nw_14_1_20160911",
+          "tx_m_3209618_se_14_1_20160911",
+          "tx_m_3209618_sw_14_1_20160911",
+          "tx_m_3209619_ne_14_1_20160911",
+          "tx_m_3209619_nw_14_1_20160911",
+          "tx_m_3209619_se_14_1_20160911",
+          "tx_m_3209619_sw_14_1_20160911",
+          "tx_m_3209620_ne_14_1_20161002",
+          "tx_m_3209620_nw_14_1_20160911",
+          "tx_m_3209620_se_14_1_20161002",
+          "tx_m_3209620_sw_14_1_20160911",
+          "tx_m_3209625_nw_14_1_20161002",
+          "tx_m_3209626_ne_14_1_20160911",
+          "tx_m_3209627_nw_14_1_20160911",
+          "tx_m_3209705_ne_14_1_20160920",
+          "tx_m_3209705_se_14_1_20161002",
+          "tx_m_3209705_sw_14_1_20161002",
+          "tx_m_3209706_ne_14_1_20160920",
+          "tx_m_3209706_nw_14_1_20160920",
+          "tx_m_3209706_se_14_1_20160920",
+          "tx_m_3209706_sw_14_1_20161002",
+          "tx_m_3209707_nw_14_1_20160920",
+          "tx_m_3209712_ne_14_1_20161002",
+          "tx_m_3209712_se_14_1_20161002",
+          "tx_m_3209712_sw_14_1_20161002",
+          "tx_m_3209713_ne_14_1_20161002",
+          "tx_m_3209713_nw_14_1_20161002",
+          "tx_m_3209713_se_14_1_20161002",
+          "tx_m_3209713_sw_14_1_20161002",
+          "tx_m_3209714_ne_14_1_20160920",
+          "tx_m_3209714_nw_14_1_20161002",
+          "tx_m_3209714_se_14_1_20160920",
+          "tx_m_3209714_sw_14_1_20161002",
+          "tx_m_3209715_ne_14_1_20160920",
+          "tx_m_3209715_se_14_1_20160920",
+          "tx_m_3209715_sw_14_1_20160920",
+          "tx_m_3209716_ne_14_1_20161002",
+          "tx_m_3209716_nw_14_1_20160920",
+          "tx_m_3209716_se_14_1_20161002",
+          "tx_m_3209716_sw_14_1_20160920",
+          "tx_m_3209720_ne_14_1_20161002",
+          "tx_m_3209720_nw_14_1_20161002",
+          "tx_m_3209720_se_14_1_20161002",
+          "tx_m_3209720_sw_14_1_20161002",
+          "tx_m_3209721_ne_14_1_20161002",
+          "tx_m_3209721_nw_14_1_20161002",
+          "tx_m_3209721_se_14_1_20161002",
+          "tx_m_3209721_sw_14_1_20161002",
+          "tx_m_3209722_ne_14_1_20160920",
+          "tx_m_3209722_nw_14_1_20161002",
+          "tx_m_3209722_se_14_1_20160920",
+          "tx_m_3209722_sw_14_1_20161002",
+          "tx_m_3209723_ne_14_1_20160920",
+          "tx_m_3209723_nw_14_1_20160920",
+          "tx_m_3209723_sw_14_1_20160920",
+          "tx_m_3209724_se_14_1_20161002",
+          "tx_m_3209729_ne_14_1_20161002",
+          "tx_m_3209729_nw_14_1_20161002",
+          "tx_m_3209730_ne_14_1_20160920",
+          "tx_m_3209730_nw_14_1_20161002",
+          "tx_m_3209730_se_14_1_20160920",
+          "tx_m_3209730_sw_14_1_20161002",
+          "tx_m_3209731_nw_14_1_20160920",
+          "tx_m_3209731_sw_14_1_20160920",
+          "tx_m_3209732_ne_14_1_20161002",
+          "tx_m_3309657_se_14_1_20160911",
+          "tx_m_3309658_se_14_1_20160911",
+          "tx_m_3309658_sw_14_1_20160911",
+          "tx_m_3309660_se_14_1_20161002",
+          "tx_m_3309661_sw_14_1_20161002",
+          "tx_m_3309761_se_14_1_20161002",
+          "tx_m_3309762_se_14_1_20160920",
+          "tx_m_3309762_sw_14_1_20160920",
+          "tx_m_3309763_sw_14_1_20160920"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/multicity_2026-11-29/dallas-fort-worth/historical_basemap.json (query)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id (first valid pixel matches the native inference priority). No expiring search URL is stored."
+    },
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2016",
+    "dates": [
+      "2016-09-11T00:00:00Z",
+      "2016-10-02T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 111,
+    "source_item_manifest_sha256": "6d6bb50d5d93318cf8bd953260e6a889b82140bbb598730e9653da9790c20692",
+    "priority": "Descending item id; first valid pixels match the native inference item priority",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement"
+  }
+}

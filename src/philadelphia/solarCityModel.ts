@@ -11,17 +11,19 @@ export type CitySummary={
  scope:'citywide';status:string;period:string;definition:string;
  imagery:{label:string;date?:string;resolution_m?:number;url?:string;tile_url?:string};
  model:SolarSummary['model']&{initialization?:string;external_pretrained?:boolean;model_version?:string;checkpoint_path?:string};assessment?:Assessment;
- roof_mask:{label?:string;rule?:string};areas_rule?:string;building_allocation?:string;
+ roof_mask:{label?:string;rule?:string;kind?:string};areas_rule?:string;building_allocation?:string;
  totals:CityTotals;processing?:Processing;
  tiles:{bounds:[number,number,number,number];rgb:ZoomRange&{url?:string};roofs?:ZoomRange&{url?:string;source_layer?:string}};
  roof_lookup?:RoofLookup;years?:Record<string,unknown>;sources:Link[];metadata?:Record<string,unknown>;
  /** A retrained-model map names its version; `previous` repeats the published v1 model and totals as exported, never recomputed here. */
  version?:number;model_version?:string;previous?:{version?:number;checkpoint_sha256?:string;threshold?:number;totals?:Partial<CityTotals>};
- retraining?:{base?:string;checkpoint_sha256?:string;review_source?:string};development_overlap?:Record<string,number>;development_overlap_definition?:string};
+ retraining?:{base?:string;checkpoint_sha256?:string;review_source?:string};development_overlap?:Record<string,number>;development_overlap_definition?:string;
+ /** Reviewed non-PV corrections applied to this map's model output; the model is unchanged and its checks stay baseline. */
+ review_revision?:{id?:string;reference?:string;corrected_accuracy?:number|null;baseline_model_evidence?:string}};
 /** Observed roof for footprints without predicted PV, split into small files read on demand. A missing id means no observed roof in 2018. */
 export type RoofLookup={template:string;buckets:number;pixel_area_m2:number;bucket_rule?:string};
 export type RoofBucket=Record<string,number>;
-export type DistrictProps=AreaProps&{candidate_buildings?:number;expected_roof_m2?:number};
+export type DistrictProps=AreaProps&{candidate_buildings?:number;expected_roof_m2?:number;roof_observed_fraction?:number|null};
 export type CityDistricts=FeatureCollection<Geometry,DistrictProps>;
 /** One feature per building with any predicted PV pixel. `building_id` is the building-tile id; `id` is the footprint objectid. */
 /** `district_parts` splits the building's PV by the districts its pixels lie in; `area_id` is the one district that counts the building. */
@@ -29,7 +31,7 @@ export type DistrictPart={area_id:string;pv_m2:number;roof_m2:number};
 export type DetectionProps={id:string;building_id:string;area_id?:string;area?:string;roof_m2:number;pv_m2:number;coverage:number|null;center?:[number,number];district_parts?:DistrictPart[]};
 export type Detections=FeatureCollection<Geometry,DetectionProps>;
 export type DetectionPoints=FeatureCollection<Point,DetectionProps>;
-export type GridProps={id:string;city_km2:number;roof_m2:number;pv_m2:number;coverage:number|null;status?:string};
+export type GridProps={id:string;city_km2:number;roof_m2:number;pv_m2:number;coverage:number|null;status?:string;roof_observed_fraction?:number|null};
 export type CityGrid=FeatureCollection<Geometry,GridProps>;
 export type Chip={id:string;pv_pixels:number;pv_m2:number;peak?:number;center:[number,number];area_id?:string|null;rgb:string;prediction:string;
  /** v2 only: set when the chip is one of the 408 reviewed v1 cores. */

@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "city": "chicago",
+  "name": "Chicago",
+  "period": "2017",
+  "scope": "2018 administrative city boundary",
+  "model": {
+    "name": "U-Net",
+    "architecture": "Lab 8 U-Net \u00b7 4 bands / 4 classes",
+    "checkpoint_sha256": "0f8c4e8e51b2fcded43a8ed8b7f888b195bb36097548e148f48226788f552655",
+    "training": "Philadelphia initialization; city-specific fine-tuning with 2017 Chicago NAIP and UVM/Morton Arboretum land-cover labels."
+  },
+  "totals": {
+    "land_m2": 588469929,
+    "observed_land_m2": 588469929,
+    "tree_m2": 132570338,
+    "low_vegetation_m2": 85797854,
+    "vegetation_m2": 218368192,
+    "tree_pct": 22.527971518490286,
+    "low_vegetation_pct": 14.57981959176711,
+    "vegetation_pct": 37.107791110257395,
+    "source_coverage_pct": 100.0,
+    "districts": 50,
+    "district_assignment_pct": 99.76861978277908
+  },
+  "tiles": {
+    "url": "tiles/{z}/{x}/{y}.png",
+    "minzoom": 10,
+    "maxzoom": 15,
+    "bounds": [
+      -87.956061566163,
+      41.61979836578291,
+      -87.50743472937747,
+      42.03762627580325
+    ]
+  },
+  "denominator": "Observed NAIP pixels inside 2018 city limits, excluding independent 2018 TIGER area-water polygons.",
+  "sources": [
+    {
+      "label": "USDA NAIP 2017",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "label": "2018 Census TIGER/Line boundaries and water",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+    },
+    {
+      "label": "Chicago Wards",
+      "url": "https://data.cityofchicago.org/Facilities-Geographic-Boundaries/Boundaries-Wards-2023-/p293-wvbd"
+    }
+  ],
+  "examples": [
+    {
+      "id": "137_1512",
+      "rgb": "examples/137_1512/rgb.webp",
+      "prediction": "examples/137_1512/prediction.png",
+      "center": [
+        -87.93420092751525,
+        41.967519675814216
+      ]
+    },
+    {
+      "id": "137_1513",
+      "rgb": "examples/137_1513/rgb.webp",
+      "prediction": "examples/137_1513/prediction.png",
+      "center": [
+        -87.93919030513213,
+        41.99168862562978
+      ]
+    },
+    {
+      "id": "137_1514",
+      "rgb": "examples/137_1514/rgb.webp",
+      "prediction": "examples/137_1514/prediction.png",
+      "center": [
+        -87.93480788976778,
+        42.00901695431622
+      ]
+    },
+    {
+      "id": "138_1511",
+      "rgb": "examples/138_1511/rgb.webp",
+      "prediction": "examples/138_1511/prediction.png",
+      "center": [
+        -87.90152090562087,
+        41.95048827057506
+      ]
+    },
+    {
+      "id": "138_1512",
+      "rgb": "examples/138_1512/rgb.webp",
+      "prediction": "examples/138_1512/prediction.png",
+      "center": [
+        -87.88322946895262,
+        41.967923150790305
+      ]
+    },
+    {
+      "id": "138_1513",
+      "rgb": "examples/138_1513/rgb.webp",
+      "prediction": "examples/138_1513/prediction.png",
+      "center": [
+        -87.91137734410114,
+        41.99191281895877
+      ]
+    },
+    {
+      "id": "138_1514",
+      "rgb": "examples/138_1514/rgb.webp",
+      "prediction": "examples/138_1514/prediction.png",
+      "center": [
+        -87.90235056018064,
+        42.009276704643376
+      ]
+    },
+    {
+      "id": "139_1511",
+      "rgb": "examples/139_1511/rgb.webp",
+      "prediction": "examples/139_1511/prediction.png",
+      "center": [
+        -87.8551027487673,
+        41.94392628482009
+      ]
+    },
+    {
+      "id": "139_1512",
+      "rgb": "examples/139_1512/rgb.webp",
+      "prediction": "examples/139_1512/prediction.png",
+      "center": [
+        -87.84620444822886,
+        41.97166057568936
+      ]
+    },
+    {
+      "id": "139_1513",
+      "rgb": "examples/139_1513/rgb.webp",
+      "prediction": "examples/139_1513/prediction.png",
+      "center": [
+        -87.85565786459881,
+        41.985424631492336
+      ]
+    },
+    {
+      "id": "140_1510",
+      "rgb": "examples/140_1510/rgb.webp",
+      "prediction": "examples/140_1510/prediction.png",
+      "center": [
+        -87.80851911337251,
+        41.923512409764
+      ]
+    },
+    {
+      "id": "140_1511",
+      "rgb": "examples/140_1511/rgb.webp",
+      "prediction": "examples/140_1511/prediction.png",
+      "center": [
+        -87.81341341356377,
+        41.94422921625446
+      ]
+    }
+  ],
+  "processing": {
+    "completed_blocks": 100,
+    "total_blocks": 100,
+    "resolution_m": 1,
+    "tile_count": 2930
+  },
+  "evaluation_scope": "Spatially held-out agreement with the local reference product. Test sites do not enter training or checkpoint selection.",
+  "imagery_dates": [
+    "2017-08-16T00:00:00Z",
+    "2017-09-01T00:00:00Z",
+    "2017-09-03T00:00:00Z"
+  ],
+  "evaluation": {
+    "mean_iou": 0.6253122775259181,
+    "vegetation_iou": 0.6245976071323179,
+    "class_iou": {
+      "Other land": 0.7919229380583348,
+      "Tree canopy": 0.5772537318945784,
+      "Grass / shrub": 0.34506707923953567,
+      "Water": 0.7870053609112239
+    },
+    "test_sites": 16,
+    "test_patches": 64,
+    "scope": "Spatially held-out agreement with the local reference product. Test sites do not enter training or checkpoint selection.",
+    "reference_kind": "local_raster"
+  },
+  "division": {
+    "kind": "wards",
+    "label": "Wards",
+    "features": "districts.geojson",
+    "csv": "districts.csv",
+    "official_count": 50,
+    "boundary_vintage": "May 2023 ward boundaries",
+    "study_scope": "Previously confirmed 2018 municipal scope",
+    "sources": [
+      {
+        "label": "Chicago Wards",
+        "url": "https://data.cityofchicago.org/Facilities-Geographic-Boundaries/Boundaries-Wards-2023-/p293-wvbd",
+        "path": "outputs/multicity_2026-11-29/district_sources/chicago-raw.json",
+        "sha256": "a464a4062f880e3e98cad905af033bcbb8caeca8178824719668a466054e14bc"
+      }
+    ],
+    "overlap_m2": 0.5934745073318481,
+    "geometry_sha256": "8e483b7db25f2434ae280c6ea3b8b7f5deb035db39ee766c5b7a4c2ee3256cd5",
+    "rule": "Native raster pixel centers assigned to official district polygons clipped to the study city. Sorted district id, last polygon wins source overlaps. Unassigned pixels are tracked separately and retained in city totals.",
+    "unassigned_vector_land_m2": 1346591.6191452679,
+    "unassigned_area_definition": "Vector overlay estimate; native raster counts are reported separately in summary.unassigned"
+  },
+  "unassigned": {
+    "land_m2": 1361603,
+    "observed_land_m2": 1361603,
+    "tree_m2": 188270,
+    "low_vegetation_m2": 284333,
+    "other_m2": 695384,
+    "model_water_on_land_m2": 193616
+  },
+  "aggregation": "Native 1 m class pixels counted inside official district boundaries; unassigned study pixels remain in citywide totals.",
+  "imagery": {
+    "label": "USDA NAIP 2017",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "il_m_4108701_ne_16_1_20170816_20170927",
+          "il_m_4108701_nw_16_1_20170903_20170927",
+          "il_m_4108702_ne_16_1_20170903_20170927",
+          "il_m_4108702_nw_16_1_20170816_20170927",
+          "il_m_4108702_se_16_1_20170903_20170927",
+          "il_m_4108702_sw_16_1_20170901_20170927",
+          "il_m_4108703_ne_16_1_20170903_20170927",
+          "il_m_4108703_nw_16_1_20170903_20170927",
+          "il_m_4108703_se_16_1_20170903_20170927",
+          "il_m_4108703_sw_16_1_20170903_20170927",
+          "il_m_4108704_sw_16_1_20170903_20170927",
+          "il_m_4108710_ne_16_1_20170903_20170927",
+          "il_m_4108710_se_16_1_20170903_20170927",
+          "il_m_4108711_ne_16_1_20170903_20170927",
+          "il_m_4108711_nw_16_1_20170903_20170927",
+          "il_m_4108711_se_16_1_20170903_20170927",
+          "il_m_4108711_sw_16_1_20170903_20170927",
+          "il_m_4108712_nw_16_1_20170903_20170927",
+          "il_m_4108712_se_16_1_20170903_20170927",
+          "il_m_4108712_sw_16_1_20170903_20170927",
+          "il_m_4108719_ne_16_1_20170903_20170927",
+          "il_m_4108719_nw_16_1_20170903_20170927",
+          "il_m_4108719_se_16_1_20170903_20170927",
+          "il_m_4108719_sw_16_1_20170901_20170927",
+          "il_m_4108720_ne_16_1_20170903_20170927",
+          "il_m_4108720_nw_16_1_20170903_20170927",
+          "il_m_4108720_se_16_1_20170901_20170927",
+          "il_m_4108720_sw_16_1_20170903_20170927",
+          "il_m_4208757_se_16_1_20170903_20170927",
+          "il_m_4208757_sw_16_1_20170903_20170927",
+          "il_m_4208758_se_16_1_20170903_20170927",
+          "il_m_4208758_sw_16_1_20170903_20170927",
+          "il_m_4208759_se_16_1_20170903_20170927",
+          "il_m_4208759_sw_16_1_20170903_20170927"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/multicity_2026-11-29/chicago/historical_basemap.json (query)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id (first valid pixel matches the native inference priority). No expiring search URL is stored."
+    },
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2017",
+    "dates": [
+      "2017-08-16T00:00:00Z",
+      "2017-09-03T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 34,
+    "source_item_manifest_sha256": "ea8363b83883f0f04172e5d63a76c047090953595e7305abce8ba87d0a65cb50",
+    "priority": "Descending item id; first valid pixels match the native inference item priority",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement"
+  }
+}

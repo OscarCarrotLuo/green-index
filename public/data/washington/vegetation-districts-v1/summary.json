@@ -1,0 +1,334 @@
+{
+  "aggregation": "Disjoint native 1 m pixel centres. Official district counts plus unassigned reproduce city values.",
+  "city": "washington",
+  "denominator": "Observed 1 m municipal land after independent 2018 TIGER area-water exclusion. A prediction of water on observed land stays in the denominator.",
+  "division": {
+    "assigned_fraction_of_2018_city_land": 0.999868619447431,
+    "boundary_vintage": "2012 ward boundaries, effective for the 2018 period",
+    "csv": "districts.csv",
+    "features": "districts.geojson",
+    "geometry_sha256": "6f550ca46863356a916c072c2f4ffc414bd410bc3e61b8bdcb2811ef0ae4cbaa",
+    "ids": [
+      "washington-01",
+      "washington-02",
+      "washington-03",
+      "washington-04",
+      "washington-05",
+      "washington-06",
+      "washington-07",
+      "washington-08"
+    ],
+    "kind": "wards",
+    "label": "Wards",
+    "official_count": 8,
+    "overlap_m2": 5.960464477539062e-07,
+    "rule": "Pixel centres in official districts clipped to the municipality. Last sorted district ID wins overlaps. Unassigned pixels stay in city totals; at-large representatives have no geographic polygon.",
+    "source": {
+      "layer_metadata_sha256": "b216e4a68af3de0bd6d5a0638b094830767fdc35d909b3abb316f8b9e283a76f",
+      "official_landing_page": "https://open.dc.gov/opendatadc-starterkit/dcopendata_ward_leaflet.html",
+      "published_layer_name": "Ward - 2012",
+      "publisher": "District of Columbia Office of Planning / OCTO",
+      "query": {
+        "f": "geojson",
+        "outFields": "WARD",
+        "outSR": "4326",
+        "returnGeometry": "true",
+        "where": "1=1"
+      },
+      "raw_bytes": 928609,
+      "raw_feature_count": 8,
+      "raw_sha256": "3df92a17ed710bdac4eb1bf86d6c8220c24370bd1d224cd9c4f69fb662465f6c",
+      "retrieved_utc": "2026-11-30T18:51:42+00:00",
+      "server_last_edit": null,
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries_WebMercator/MapServer/31",
+      "vintage": "2012 ward boundaries, effective for the 2018 period"
+    },
+    "sources": [
+      {
+        "label": "District of Columbia Office of Planning / OCTO",
+        "landing_page": "https://open.dc.gov/opendatadc-starterkit/dcopendata_ward_leaflet.html",
+        "sha256": "3df92a17ed710bdac4eb1bf86d6c8220c24370bd1d224cd9c4f69fb662465f6c",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries_WebMercator/MapServer/31"
+      }
+    ],
+    "study_scope": "2018 Census municipal limits",
+    "unassigned_vector_land_m2": 20801.839882188797
+  },
+  "evaluation": {
+    "class_iou": {
+      "Grass / shrub": 0.41034207482651114,
+      "Other land": 0.7340183137685868,
+      "Tree canopy": 0.6747532066348801,
+      "Water": 0.7752956636005256
+    },
+    "land_mean_iou": 0.6063711984099928,
+    "mean_iou": 0.648602314707626,
+    "reference_kind": "local_raster",
+    "scope": "Spatially held-out municipal 1 m cores measured against Chesapeake Bay Program / Chesapeake Conservancy 2017/18 high-resolution land cover v2. NAIP 2018, reference 2017\u20132018. Only documented, observed labels enter the comparison.",
+    "test_patches": 8,
+    "test_sites": 8,
+    "vegetation_iou": 0.7932886120555673
+  },
+  "evaluation_scope": "Spatially held-out municipal 1 m cores measured against Chesapeake Bay Program / Chesapeake Conservancy 2017/18 high-resolution land cover v2. NAIP 2018, reference 2017\u20132018. Only documented, observed labels enter the comparison.",
+  "examples": [
+    {
+      "center": [
+        -77.12029687441543,
+        38.935387308548215
+      ],
+      "id": "102_1403",
+      "prediction": "examples/102_1403/prediction.png",
+      "rgb": "examples/102_1403/rgb.webp"
+    },
+    {
+      "center": [
+        -77.10187192849936,
+        38.911501294163095
+      ],
+      "id": "103_1402",
+      "prediction": "examples/103_1402/prediction.png",
+      "rgb": "examples/103_1402/rgb.webp"
+    },
+    {
+      "center": [
+        -77.11133919233343,
+        38.93208984314046
+      ],
+      "id": "103_1403",
+      "prediction": "examples/103_1403/prediction.png",
+      "rgb": "examples/103_1403/rgb.webp"
+    },
+    {
+      "center": [
+        -77.0942402019411,
+        38.95315742379338
+      ],
+      "id": "103_1404",
+      "prediction": "examples/103_1404/prediction.png",
+      "rgb": "examples/103_1404/rgb.webp"
+    },
+    {
+      "center": [
+        -77.05681146615785,
+        38.884624606273334
+      ],
+      "id": "104_1401",
+      "prediction": "examples/104_1401/prediction.png",
+      "rgb": "examples/104_1401/rgb.webp"
+    },
+    {
+      "center": [
+        -77.0663622368993,
+        38.9086755153243
+      ],
+      "id": "104_1402",
+      "prediction": "examples/104_1402/prediction.png",
+      "rgb": "examples/104_1402/rgb.webp"
+    },
+    {
+      "center": [
+        -77.08034727471733,
+        38.932646519191245
+      ],
+      "id": "104_1403",
+      "prediction": "examples/104_1403/prediction.png",
+      "rgb": "examples/104_1403/rgb.webp"
+    },
+    {
+      "center": [
+        -77.07672714849976,
+        38.9603902967428
+      ],
+      "id": "104_1404",
+      "prediction": "examples/104_1404/prediction.png",
+      "rgb": "examples/104_1404/rgb.webp"
+    },
+    {
+      "center": [
+        -77.05075005691458,
+        38.98160930117546
+      ],
+      "id": "104_1405",
+      "prediction": "examples/104_1405/prediction.png",
+      "rgb": "examples/104_1405/rgb.webp"
+    },
+    {
+      "center": [
+        -77.01484166603846,
+        38.80923679629661
+      ],
+      "id": "105_1398",
+      "prediction": "examples/105_1398/prediction.png",
+      "rgb": "examples/105_1398/rgb.webp"
+    },
+    {
+      "center": [
+        -77.02407331249528,
+        38.822917186384586
+      ],
+      "id": "105_1399",
+      "prediction": "examples/105_1399/prediction.png",
+      "rgb": "examples/105_1399/rgb.webp"
+    },
+    {
+      "center": [
+        -77.01168719432084,
+        38.854271182125395
+      ],
+      "id": "105_1400",
+      "prediction": "examples/105_1400/prediction.png",
+      "rgb": "examples/105_1400/rgb.webp"
+    }
+  ],
+  "geography_bundle_sha256": "6023374607e38657d4e8ac6ad73e90db88cfe386fa8f9132a5852ee0d80f9ff3",
+  "imagery_dates": [
+    "2018-10-19T00:00:00Z",
+    "2018-10-25T00:00:00Z"
+  ],
+  "model": {
+    "architecture": "Lab 8 U-Net \u00b7 4 bands / 4 classes",
+    "checkpoint_sha256": "725011fbe111f20f77ae1eb8b62789b21265cb462e500a6e3b9ecfd1da23654e",
+    "chosen_epoch": 12,
+    "name": "U-Net",
+    "source": "chicago",
+    "training": "locally fine-tuned validated"
+  },
+  "name": "Washington",
+  "period": "2018",
+  "processing": {
+    "completed_blocks": 31,
+    "resolution_m": 1,
+    "tile_count": 912,
+    "total_blocks": 31
+  },
+  "run_identity": "a99ea509804dc7b43df124f8a691b73b025de12b75192da05ba61fd364ddfac1",
+  "schema_version": 1,
+  "scope": "2018 administrative city boundary",
+  "sources": [
+    {
+      "label": "USDA NAIP 2018",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "label": "U.S. Census TIGER/Line 2018 administrative boundaries and area water",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html"
+    },
+    {
+      "label": "District of Columbia Office of Planning / OCTO",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries_WebMercator/MapServer/31"
+    }
+  ],
+  "tiles": {
+    "bounds": [
+      -77.15554650824858,
+      38.780898114119125,
+      -76.90143643456123,
+      39.00653204399982
+    ],
+    "maxzoom": 15,
+    "minzoom": 10,
+    "url": "tiles/{z}/{x}/{y}.png"
+  },
+  "totals": {
+    "district_assignment_pct": 99.98685046881774,
+    "districts": 8,
+    "land_m2": 158332641,
+    "low_vegetation_m2": 26175223,
+    "low_vegetation_pct": 16.531792076909777,
+    "model_water_on_land_m2": 263922,
+    "observed_land_m2": 158332641,
+    "other_m2": 74281854,
+    "source_coverage_pct": 100.0,
+    "tree_m2": 57611642,
+    "tree_pct": 36.386459315107366,
+    "unobserved_land_m2": 0,
+    "vegetation_m2": 83786865,
+    "vegetation_pct": 52.91825139201714
+  },
+  "unassigned": {
+    "land_m2": 20820,
+    "low_vegetation_m2": 5544,
+    "model_water_on_land_m2": 614,
+    "observed_land_m2": 20820,
+    "other_m2": 4190,
+    "tree_m2": 10472,
+    "urban_expected_land_m2": 20820,
+    "urban_low_m2": 5544,
+    "urban_model_water_on_land_m2": 614,
+    "urban_observed_land_m2": 20820,
+    "urban_other_m2": 4190,
+    "urban_tree_m2": 10472
+  },
+  "urban": {
+    "definition": "Full-resolution original 2020 Census urban area union clipped to the 2018 municipal geometry; water and unobserved pixels excluded later by each native land-validity mask. Projected polygon areas include water and use each native metre grid.",
+    "mask_sha256": "cce7e223d554a829b18992a640d3953f18d2b2d2e69c068887d78d8017d7fc05",
+    "mask_year": 2020,
+    "urban_expected_land_m2": 158332641,
+    "urban_low_m2": 26175223,
+    "urban_model_water_on_land_m2": 263922,
+    "urban_observed_land_m2": 158332641,
+    "urban_other_m2": 74281854,
+    "urban_tree_m2": 57611642,
+    "vegetation_pct": 52.91825139201714
+  },
+  "imagery": {
+    "label": "USDA NAIP 2018",
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2018",
+    "dates": [
+      "2018-10-19T00:00:00Z",
+      "2018-10-25T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 19,
+    "source_item_manifest_sha256": "a86558e732754fb98ea4380527589caceed09462368e776c258e4bd612f99895",
+    "priority": "Descending item id; first valid pixels match the inference mosaic, which reads items in ascending id and keeps the last valid pixel",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "md_m_3807601_nw_18_060_20181019_20190211",
+          "md_m_3807601_se_18_060_20181019_20190211",
+          "md_m_3807601_sw_18_060_20181019_20190211",
+          "md_m_3807609_ne_18_060_20181019_20190211",
+          "md_m_3807609_nw_18_060_20181019_20190211",
+          "md_m_3807707_ne_18_060_20181019_20190212",
+          "md_m_3807708_ne_18_060_20181019_20190212",
+          "md_m_3807708_nw_18_060_20181025_20190212",
+          "md_m_3807708_se_18_060_20181019_20190212",
+          "md_m_3807708_sw_18_060_20181025_20190212",
+          "md_m_3807716_ne_18_060_20181019_20190211",
+          "md_m_3807716_se_18_060_20181019_20190211",
+          "md_m_3907764_se_18_060_20181019_20190212",
+          "va_m_3807707_ne_18_060_20181019_20190212",
+          "va_m_3807708_nw_18_060_20181025_20190212",
+          "va_m_3807708_se_18_060_20181019_20190212",
+          "va_m_3807708_sw_18_060_20181025_20190212",
+          "va_m_3807716_ne_18_060_20181019_20190211",
+          "va_m_3807716_se_18_060_20181019_20190211"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/vegetation_expansion_2026-11-30/geography/washington/naip_items.json (pinned run input, sorted item ids)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id. No expiring search URL is stored."
+    }
+  }
+}

@@ -5,11 +5,15 @@ import {useResearch} from './research';
 import {currentIndexScore} from './ranking';
 const PhiladelphiaWorkspace=lazy(()=>import('./philadelphia/Workspace'));
 const CityMap=lazy(()=>import('./CityMap'));
+const ResearchGate=lazy(()=>import('./cityResearch/Gate'));
+import {isResearchCity} from './cityResearch/cities';
 import {CityLensNav} from './CityLensNav';
 
 export type Back={href:string;label:string};
 export default function Workspace(props:{city:City;lens:Lens;back:Back;onData:()=>void}){
  if(props.city.id==='philadelphia')return <Suspense fallback={<main className="workspace"><div className="map-loading">Opening Philadelphia research…</div></main>}><PhiladelphiaWorkspace lens={props.lens} back={props.back} onData={props.onData}/></Suspense>;
+ // Five-city research maps open from research.json; without it a city keeps its context map.
+ if(isResearchCity(props.city.id))return <Suspense fallback={<main className="workspace"><div className="map-loading">Opening {props.city.name}…</div></main>}><ResearchGate {...props} fallback={<ContextWorkspace {...props}/>}/></Suspense>;
  return <ContextWorkspace {...props}/>;
 }
 function ContextWorkspace({city,lens,back}:{city:City;lens:Lens;back:Back;onData:()=>void}){
@@ -18,7 +22,8 @@ function ContextWorkspace({city,lens,back}:{city:City;lens:Lens;back:Back;onData
  const {row}=useResearch(city.msaCode);
  const raw=row?(lens==='solar'?row.solar_share:lens==='vegetation'?row.vegetation_share:currentIndexScore(row)):null;
  const metric=typeof raw==='number'&&Number.isFinite(raw)?(raw*(lens==='solar'||lens==='vegetation'?100:1)).toFixed(1):'—';
- const caption={satellite:'',solar:'Illustrative rooftop samples',vegetation:'Mapped green cover & parks'}[lens];
+ // No research export is published for this study area yet: the map is context only, and says so.
+ const caption={satellite:'',solar:'Context map · no rooftop solar analysis for this study area',vegetation:'OpenStreetMap green areas for context · vegetation results not yet published'}[lens];
  const control=(action:string)=>setCommand(c=>({id:c.id+1,action}));
  return <main className={`workspace context-workspace lens-${lens}`} style={{'--lens-color':info.color} as React.CSSProperties}>
   <Suspense fallback={<div className="map-loading">Opening {city.name}…</div>}><CityMap city={city} lens={lens} opacity={75} satellite command={command} onInspect={name=>setInspect({lens,name})}/></Suspense><div className="workspace-vignette"/>

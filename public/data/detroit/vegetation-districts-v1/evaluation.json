@@ -1,0 +1,679 @@
+{
+  "city": "detroit",
+  "checkpoint_sha256": "cb3b626d58e7b845b1d2adb32e0991ca1026501fde820808275cf73137059466",
+  "selection_sha256": "7e176b597250a313a06aeaa4851921c9f836944c7bdc6151a76171df8e68f335",
+  "frozen_utc": "2026-11-30T19:29:01.448849+00:00",
+  "test_sites": 8,
+  "test_patches": 8,
+  "metrics": {
+    "confusion_matrix": [
+      [
+        40,
+        5,
+        5,
+        1
+      ],
+      [
+        2,
+        20,
+        6,
+        0
+      ],
+      [
+        0,
+        6,
+        28,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "accuracy": 0.7787610619469026,
+    "mean_iou": 0.47243992904370263,
+    "class_iou": {
+      "Other land": 0.7547169811320755,
+      "Tree canopy": 0.5128205128205128,
+      "Grass / shrub": 0.6222222222222222,
+      "Water": 0.0
+    },
+    "class_f1": {
+      "Other land": 0.8602150537634409,
+      "Tree canopy": 0.6779661016949152,
+      "Grass / shrub": 0.7671232876712328,
+      "Water": 0.0
+    },
+    "vegetation_iou": 0.8333333333333334,
+    "vegetation_f1": 0.9090909090909091,
+    "valid_pixels": 113,
+    "reference_pixels_by_class": {
+      "Other land": 51,
+      "Tree canopy": 28,
+      "Grass / shrub": 34,
+      "Water": 0
+    },
+    "land_mean_iou": 0.6299199053916035,
+    "reference_absent_classes": [
+      "Water"
+    ]
+  },
+  "reference": {
+    "kind": "interpreted_points",
+    "annotator": "Codex direct prediction-blind visual interpretation of native NAIP worksheets",
+    "annotation_status": "assistant_interpreted_not_user_reviewed",
+    "scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+    "official_source_review": "The available SEMCOG regional image services describe 2010 land cover, eight years before the 2018 Detroit NAIP target; the 2015 regional service maps land use. The four-class target reference therefore uses blind 2018 NAIP point interpretations. Small urban crowns, deep shade and roof edges were left uncertain where their surface could not be resolved.",
+    "explicit_train_polygons": 9
+  },
+  "reference_kind": "interpreted_points",
+  "scope": "Spatially held-out local NAIP point interpretations. Unobserved and uncertain centres are ignored. Scores refer only to the reviewed points.",
+  "source_test": {
+    "confusion_matrix": [
+      [
+        39,
+        4,
+        6,
+        2
+      ],
+      [
+        0,
+        20,
+        6,
+        2
+      ],
+      [
+        1,
+        8,
+        25,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "accuracy": 0.7433628318584071,
+    "mean_iou": 0.4483695652173913,
+    "class_iou": {
+      "Other land": 0.75,
+      "Tree canopy": 0.5,
+      "Grass / shrub": 0.5434782608695652,
+      "Water": 0.0
+    },
+    "class_f1": {
+      "Other land": 0.8571428571428571,
+      "Tree canopy": 0.6666666666666666,
+      "Grass / shrub": 0.704225352112676,
+      "Water": 0.0
+    },
+    "vegetation_iou": 0.8194444444444444,
+    "vegetation_f1": 0.9007633587786259,
+    "valid_pixels": 113,
+    "reference_pixels_by_class": {
+      "Other land": 51,
+      "Tree canopy": 28,
+      "Grass / shrub": 34,
+      "Water": 0
+    },
+    "land_mean_iou": 0.5978260869565217,
+    "reference_absent_classes": [
+      "Water"
+    ]
+  },
+  "best_adapted_test": {
+    "confusion_matrix": [
+      [
+        40,
+        5,
+        5,
+        1
+      ],
+      [
+        2,
+        20,
+        6,
+        0
+      ],
+      [
+        0,
+        6,
+        28,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "accuracy": 0.7787610619469026,
+    "mean_iou": 0.47243992904370263,
+    "class_iou": {
+      "Other land": 0.7547169811320755,
+      "Tree canopy": 0.5128205128205128,
+      "Grass / shrub": 0.6222222222222222,
+      "Water": 0.0
+    },
+    "class_f1": {
+      "Other land": 0.8602150537634409,
+      "Tree canopy": 0.6779661016949152,
+      "Grass / shrub": 0.7671232876712328,
+      "Water": 0.0
+    },
+    "vegetation_iou": 0.8333333333333334,
+    "vegetation_f1": 0.9090909090909091,
+    "valid_pixels": 113,
+    "reference_pixels_by_class": {
+      "Other land": 51,
+      "Tree canopy": 28,
+      "Grass / shrub": 34,
+      "Water": 0
+    },
+    "land_mean_iou": 0.6299199053916035,
+    "reference_absent_classes": [
+      "Water"
+    ]
+  },
+  "source_site_confusions": [
+    {
+      "site": "detroit_315648_4697472",
+      "confusion": [
+        [
+          6,
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "detroit_325376_4699392",
+      "confusion": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "detroit_335872_4689152",
+      "confusion": [
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "detroit_336896_4695424",
+      "confusion": [
+        [
+          4,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "detroit_317184_4690048",
+      "confusion": [
+        [
+          1,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "detroit_320512_4691840",
+      "confusion": [
+        [
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "detroit_334336_4691584",
+      "confusion": [
+        [
+          5,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          4,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "detroit_332544_4698624",
+      "confusion": [
+        [
+          11,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "adapted_site_confusions": [
+    {
+      "site": "detroit_315648_4697472",
+      "confusion": [
+        [
+          6,
+          3,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "detroit_325376_4699392",
+      "confusion": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "detroit_335872_4689152",
+      "confusion": [
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "detroit_336896_4695424",
+      "confusion": [
+        [
+          4,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "detroit_317184_4690048",
+      "confusion": [
+        [
+          1,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "detroit_320512_4691840",
+      "confusion": [
+        [
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "detroit_334336_4691584",
+      "confusion": [
+        [
+          5,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          3,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "site": "detroit_332544_4698624",
+      "confusion": [
+        [
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "chosen_epoch": 1,
+  "failure_examples": [
+    {
+      "site": "detroit_315648_4697472",
+      "core_xy": [
+        336,
+        240
+      ],
+      "reference": "Other land",
+      "predicted": "Tree canopy",
+      "file": "failure_detroit_315648_4697472.png",
+      "sha256": "e80048933ced0ac43c4827ddd4e23e6b4c031de0c126726085ee71b4d7766110"
+    },
+    {
+      "site": "detroit_334336_4691584",
+      "core_xy": [
+        144,
+        240
+      ],
+      "reference": "Other land",
+      "predicted": "Grass / shrub",
+      "file": "failure_detroit_334336_4691584.png",
+      "sha256": "f6ff055f18615518d0a5fda0e88d1d7b2fb0a0400c4fd3cbfe9952579d9bcd1c"
+    }
+  ],
+  "test_points": 113,
+  "annotation_source": "Codex direct prediction-blind visual interpretation of native NAIP worksheets",
+  "annotation_status": "assistant_interpreted_not_user_reviewed"
+}

@@ -1,5 +1,5 @@
 {
-  "scope": "City of Philadelphia; 2018 census tracts",
+  "scope": "Philadelphia study area, aggregated directly to 18 planning districts",
   "imagery_year": 2017,
   "reference_product_year": 2018,
   "labels": [
@@ -56,5 +56,130 @@
     "src/vegetation_2d.py": "9652fdfb8ff0f6c1664ce97350ecac202f4c58bbf3866eb339e5237b4c687cb4",
     "scripts/prepare_vegetation_2d.py": "a5e6765397518cef5e9f7bcd9e56786d0a1a33ee256255cde61368b89345613a",
     "scripts/infer_vegetation_2d.py": "882401d97e4854e8338f1ae1ed43add81fb167af083e7a9dd9f92f2676c472e8"
+  },
+  "district_aggregation": {
+    "unit": "planning_districts",
+    "aggregation": "native_1m_pixels",
+    "assignment": "Observed pixels on the aligned 1 m grid are counted directly inside planning-district polygons. Official and U-Net shares use the same reference-water and imagery-validity mask. No whole-tract allocation.",
+    "citywide": {
+      "official": {
+        "tree_pct": 20.19750417838648,
+        "low_vegetation_pct": 23.33205926540908,
+        "vegetation_pct": 43.52956344379556,
+        "land_area_km2": 347.707783,
+        "vegetation_area_km2": 151.35568,
+        "tree_area_km2": 70.228294,
+        "low_vegetation_area_km2": 81.127386,
+        "source_coverage_pct": 99.86897771736263
+      },
+      "model": {
+        "tree_pct": 19.549868689594447,
+        "low_vegetation_pct": 23.783344245705308,
+        "vegetation_pct": 43.333212935299755,
+        "land_area_km2": 347.707783,
+        "vegetation_area_km2": 150.672954,
+        "tree_area_km2": 67.976415,
+        "low_vegetation_area_km2": 82.696539,
+        "source_coverage_pct": 99.86897771736263
+      }
+    },
+    "unassigned": {
+      "polygon_pixels": 1386650,
+      "observed_pixels": 987407,
+      "land_m2": 14103,
+      "model_tree_m2": 5311,
+      "model_low_m2": 3148,
+      "official_tree_m2": 6926,
+      "official_low_m2": 2357
+    },
+    "division": {
+      "kind": "planning_districts",
+      "label": "Planning districts",
+      "features": "districts.geojson",
+      "csv": "districts.csv",
+      "official_count": 18,
+      "boundary_vintage": "Philadelphia2035 planning districts; existing project source",
+      "study_scope": "Previously confirmed 2018 municipal scope",
+      "sources": [
+        {
+          "label": "Philadelphia planning districts",
+          "path": "green-index/data-sources/philadelphia/planning_districts.geojson",
+          "sha256": "fce0942aaa2df6fc5ce3bf6368ca34918dded866872d8fd4406f7d35c4299dd9"
+        }
+      ],
+      "overlap_m2": 0.3492475748062134,
+      "unassigned_land_m2": 1386927.6728651586,
+      "geometry_sha256": "f61a9bcd57f6bc3a090e0119352004128aaada103621c02445b9c95c9abb0060",
+      "rule": "Native raster pixel centers assigned to official district polygons clipped to the study city. Sorted district id, last polygon wins source overlaps. Unassigned pixels are tracked separately and retained in city totals."
+    }
+  },
+  "district_source_sha256": "f61a9bcd57f6bc3a090e0119352004128aaada103621c02445b9c95c9abb0060",
+  "aggregation_code_sha256": "4c407d0fa74f0fa52f7bfe9ecd2e1aff93139c021f87e014e3508081135a0215",
+  "aligned_reference_sha256": "b9cd9a3ba1c1cff0ebceafbcdb97a55e3f9a94bbcad26004672c4041c86c4677",
+  "prediction_sha256": "b339084e3685f5a7414a1ef81ebf823d14d7be97990a0cf54633da309dc07d72",
+  "historical_basemap": {
+    "label": "USDA NAIP 2017",
+    "registration": {
+      "api": "https://planetarycomputer.microsoft.com/api/data/v1/mosaic/register",
+      "query": {
+        "collections": [
+          "naip"
+        ],
+        "ids": [
+          "pa_m_3907506_ne_18_1_20170611_20171207",
+          "pa_m_3907506_se_18_1_20170611_20171207",
+          "pa_m_3907507_ne_18_1_20170611_20171207",
+          "pa_m_3907507_nw_18_1_20170611_20171207",
+          "pa_m_3907507_se_18_1_20170611_20171207",
+          "pa_m_3907507_sw_18_1_20170611_20171207",
+          "pa_m_3907508_ne_18_1_20170611_20171207",
+          "pa_m_3907508_nw_18_1_20170611_20171207",
+          "pa_m_3907514_ne_18_1_20170611_20171207",
+          "pa_m_3907515_nw_18_1_20170611_20171207",
+          "pa_m_4007449_sw_18_1_20170612_20171207",
+          "pa_m_4007457_nw_18_1_20170612_20171207",
+          "pa_m_4007457_sw_18_1_20170612_20171207",
+          "pa_m_4007556_se_18_1_20170801_20171207",
+          "pa_m_4007562_ne_18_1_20170910_20171207",
+          "pa_m_4007562_se_18_1_20170910_20171207",
+          "pa_m_4007563_ne_18_1_20170612_20171207",
+          "pa_m_4007563_nw_18_1_20170612_20171207",
+          "pa_m_4007563_se_18_1_20170612_20171207",
+          "pa_m_4007563_sw_18_1_20170612_20171207",
+          "pa_m_4007564_ne_18_1_20170612_20171207",
+          "pa_m_4007564_nw_18_1_20170612_20171207",
+          "pa_m_4007564_se_18_1_20170612_20171207",
+          "pa_m_4007564_sw_18_1_20170611_20171207"
+        ],
+        "sortby": [
+          {
+            "field": "id",
+            "direction": "desc"
+          }
+        ]
+      },
+      "tile_params": {
+        "collection": "naip",
+        "assets": "image",
+        "asset_bidx": "image|1,2,3",
+        "rescale": "0,255"
+      },
+      "frozen_query": "outputs/multicity_2026-11-29/philadelphia/historical_basemap.json (query)",
+      "rule": "Registered by the page at load: the exact NAIP item ids, descending id (first valid pixel matches the native inference priority). No expiring search URL is stored."
+    },
+    "tile_size": 256,
+    "minzoom": 11,
+    "maxzoom": 18,
+    "period": "2017",
+    "dates": [
+      "2017-06-11T00:00:00Z",
+      "2017-09-10T00:00:00Z"
+    ],
+    "attribution": "USDA Farm Service Agency \u00b7 Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "source_items": 24,
+    "source_item_manifest_sha256": "c1ddb4a0cb48827cafa291cd77b5eb4a178cb156b39e1fedcc3a8c0c6f6ca294",
+    "priority": "Descending item id; first valid pixels match the native inference item priority",
+    "rendering": "RGB bands 1,2,3; byte range 0\u2013255; no colour enhancement"
   }
 }

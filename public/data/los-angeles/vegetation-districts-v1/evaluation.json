@@ -1,0 +1,72 @@
+{
+  "city": "los-angeles",
+  "checkpoint_sha256": "263cf41dd676b896c816b2c7654f69845a1dc0828946667ead58a7b2f3caeb92",
+  "selection_sha256": "278fc1eb69ca19015712bac1cba311ad0dfaef280927cc127a2a15a42c5a63a2",
+  "test_sites": 16,
+  "test_patches": 63,
+  "metrics": {
+    "confusion_matrix": [
+      [
+        1990939,
+        200568,
+        182847,
+        910
+      ],
+      [
+        118672,
+        697453,
+        149808,
+        4
+      ],
+      [
+        191136,
+        229674,
+        306635,
+        10
+      ],
+      [
+        2028,
+        525,
+        311,
+        20393
+      ]
+    ],
+    "accuracy": 0.7369218260505539,
+    "mean_iou": 0.5931981671727733,
+    "class_iou": {
+      "Other land": 0.7409247888057757,
+      "Tree canopy": 0.49935634178752264,
+      "Grass / shrub": 0.28916345489197215,
+      "Water": 0.8433480832058228
+    },
+    "class_f1": {
+      "Other land": 0.8511852936668548,
+      "Tree canopy": 0.6660942804192809,
+      "Grass / shrub": 0.44860634824030615,
+      "Water": 0.9150177233364741
+    },
+    "vegetation_iou": 0.6659325013970158,
+    "vegetation_f1": 0.7994711680558232,
+    "valid_pixels": 4091913
+  },
+  "reference": {
+    "url": "https://enviroatlas.epa.gov/arcgis/rest/services/Supplemental/Landcover_AllCommunities/ImageServer",
+    "label": "EPA EnviroAtlas LA County MULC 2016; UVM 2014 ortho / 2016 NAIP and LiDAR",
+    "years": "2014\u20132016 reference, 2018 NAIP input",
+    "raster_id": 498,
+    "mapping": {
+      "10": 3,
+      "20": 0,
+      "30": 0,
+      "40": 1,
+      "52": 2,
+      "70": 2,
+      "92": 2
+    },
+    "diagnostic": [
+      -118.25,
+      34.05
+    ]
+  },
+  "scope": "Spatially held-out agreement with the local reference product. Test sites do not enter training or checkpoint selection."
+}

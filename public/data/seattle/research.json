@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "seattle",
+  "name": "Seattle",
+  "scope": "Administrative city limits",
+  "bounds": [
+    -122.436941,
+    47.495523,
+    -122.236233,
+    47.734165
+  ],
+  "components": {
+    "vegetation": {
+      "status": "complete",
+      "base": "data/seattle/vegetation-districts-v1"
+    },
+    "solar": {
+      "status": "unavailable",
+      "base": "",
+      "message": "Rooftop solar is not part of this study for Seattle."
+    }
+  }
+}

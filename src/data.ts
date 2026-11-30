@@ -10,7 +10,7 @@ export const populationSource = {
   "asOf": "2025-07-01",
   "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-metro-and-micro-statistical-areas.html",
   "download": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv",
-  "selection": "20 largest metropolitan statistical areas by July 1, 2025 population; metropolitan divisions and counties excluded",
+  "selection": "16 selected study areas drawn from the 20 largest metropolitan statistical areas by July 1, 2025 population (not the 16 largest); each keeps its national MSA population rank; metropolitan divisions and counties excluded",
   "navigationCenters": "Representative central-city locations; not MSA centroids or boundaries"
 };
 export const cities: City[] = [
@@ -150,21 +150,6 @@ export const cities: City[] = [
     "populationRank": 9
   },
   {
-    "id": "phoenix",
-    "name": "Phoenix",
-    "region": "AZ",
-    "msaCode": "38060",
-    "msaName": "Phoenix-Mesa-Chandler, AZ",
-    "center": [
-      -112.074,
-      33.4484
-    ],
-    "short": "PHX",
-    "description": "Explore the metropolitan landscape through solar and vegetation.",
-    "population": 5228938,
-    "populationRank": 10
-  },
-  {
     "id": "boston",
     "name": "Boston",
     "region": "MA · NH",
@@ -178,21 +163,6 @@ export const cities: City[] = [
     "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 5034221,
     "populationRank": 11
-  },
-  {
-    "id": "riverside",
-    "name": "Riverside",
-    "region": "CA",
-    "msaCode": "40140",
-    "msaName": "Riverside-San Bernardino-Ontario, CA",
-    "center": [
-      -117.3962,
-      33.9533
-    ],
-    "short": "RIV",
-    "description": "Explore the metropolitan landscape through solar and vegetation.",
-    "population": 4769007,
-    "populationRank": 12
   },
   {
     "id": "san-francisco",
@@ -238,36 +208,6 @@ export const cities: City[] = [
     "description": "Explore the metropolitan landscape through solar and vegetation.",
     "population": 4161883,
     "populationRank": 15
-  },
-  {
-    "id": "minneapolis",
-    "name": "Minneapolis",
-    "region": "MN · WI",
-    "msaCode": "33460",
-    "msaName": "Minneapolis-St. Paul-Bloomington, MN-WI",
-    "center": [
-      -93.265,
-      44.9778
-    ],
-    "short": "MSP",
-    "description": "Explore the metropolitan landscape through solar and vegetation.",
-    "population": 3790295,
-    "populationRank": 16
-  },
-  {
-    "id": "tampa",
-    "name": "Tampa",
-    "region": "FL",
-    "msaCode": "45300",
-    "msaName": "Tampa-St. Petersburg-Clearwater, FL",
-    "center": [
-      -82.4572,
-      27.9506
-    ],
-    "short": "TPA",
-    "description": "Explore the metropolitan landscape through solar and vegetation.",
-    "population": 3418895,
-    "populationRank": 17
   },
   {
     "id": "san-diego",

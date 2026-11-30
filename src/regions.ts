@@ -6,9 +6,9 @@ export const regionOrder=['Northeast','Midwest','South','West'] as const;
 export type Region=typeof regionOrder[number];
 const regionOf:Record<string,Region>={
   'new-york':'Northeast',philadelphia:'Northeast',boston:'Northeast',
-  chicago:'Midwest',detroit:'Midwest',minneapolis:'Midwest',
-  'dallas-fort-worth':'South',houston:'South',atlanta:'South',washington:'South',miami:'South',tampa:'South',orlando:'South',
-  'los-angeles':'West',phoenix:'West',riverside:'West','san-francisco':'West',seattle:'West','san-diego':'West',denver:'West',
+  chicago:'Midwest',detroit:'Midwest',
+  'dallas-fort-worth':'South',houston:'South',atlanta:'South',washington:'South',miami:'South',orlando:'South',
+  'los-angeles':'West','san-francisco':'West',seattle:'West','san-diego':'West',denver:'West',
 };
 export const censusRegion=(city:City)=>regionOf[city.id];
 
