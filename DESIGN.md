@@ -16,7 +16,7 @@ colors:
   satellite: "#e2e9e3"
   solar: "#f4cc75"
   buildings: "#b3bfdc"
-  pv-cell: "#203040"
+  leaf-shade: "#3e9e66"
   vegetation: "#a8dbaf"
 typography:
   display:
@@ -168,7 +168,7 @@ These semantic colors appear in layer icons, legends and geographic context. The
 - **Muted Silver** supports body copy and secondary information.
 - **Fine Line** is the translucent divider color.
 - **Satellite** is the neutral accent for the satellite lens.
-- **PV Cell** is the slate fill in the flat leaf-and-module mark; the existing **Buildings** silver-blue color draws its module frame lines. These are identity details, not a new surface palette.
+- **Leaf Shade** is the shaded side of the leaf mark, beside its Harmony Green lit side. It is an identity detail, not a new surface palette.
 
 **The Selection Rule.** Use Harmony Green and the green file material to identify interaction and selection; they do not certify environmental performance. Data availability uses shape instead: a hollow ring is pending, a filled dot is attached data.
 
@@ -214,7 +214,7 @@ Fine inset lines describe transparent edges. Vertical separators divide nearby i
 
 ### Brand mark
 
-One flat leaf at 45°, with a short stem. Its lower half is a photovoltaic module: PV Cell slate divided by Buildings silver-blue frame lines, while the upper half stays Harmony Green, and one Harmony Green outline encloses both halves, so the panel is part of the leaf rather than a second icon beside it. Pure SVG geometry in a 32-unit box, legible from 16px (favicon, on a dark rounded square) to the 27px desktop header mark inside the existing glass circle (23px in the narrow header). It replaces the earlier cube.
+One flat leaf at 45° with a pointed tip, drawn from two mirrored curves and cut by a single curved midrib that leans toward its upper edge and stops short of the tip; from there the tone boundary runs on to the tip. The upper side is lit in Harmony Green and the lower side sits in Leaf Shade, so the leaf reads as sunlit: light stands for the solar half of the atlas without a second icon. The midrib cut is real transparency, so the mark sits on any glass. It follows the habits of strong leaf marks: one bold silhouette, a negative-space midrib, geometric curves and a two-tone split for light, with no stem, veins or outline to blur at small sizes. Pure SVG geometry in a 32-unit box, legible from 16px (favicon, on a dark rounded square) to the 27px desktop header mark inside the existing glass circle (23px in the narrow header). It replaces the earlier leaf-and-module mark.
 
 ### Buttons
 

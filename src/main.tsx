@@ -10,10 +10,12 @@ import './styles.css';
 
 /** The brand mark: one leaf whose lower half is a photovoltaic module (slate cells, silver frame lines), drawn as flat geometry. */
 const DataPage=lazy(()=>import('./DataPage')),MethodPage=lazy(()=>import('./MethodPage'));
-const LEAF='M5 27C5 12 12 5 27 5C27 20 20 27 5 27Z';
-function Mark(){return <svg viewBox="0 0 32 32" aria-hidden="true" className="brand-mark"><defs><clipPath id="agi-leaf"><path d={LEAF}/></clipPath></defs>
- <path d={LEAF} fill="#8bebaa"/><g clipPath="url(#agi-leaf)"><path d="M0 32L32 0V32Z" fill="#203040"/><path d="M12 20l12 12M20 12l12 12M8 30L30 8" stroke="#b3bfdc" strokeWidth="1.1" fill="none"/></g>
- <path d={LEAF} fill="none" stroke="#8bebaa" strokeWidth="1.1"/><path d="M5.2 26.8L2.5 29.5" stroke="#8bebaa" strokeWidth="1.9" strokeLinecap="round"/></svg>}
+/** The leaf mark: one leaf built from two mirrored curves, cut by a curved midrib. The upper side is lit (Harmony Green) and the lower side in
+ *  shade (Leaf Shade), so the leaf reads as sunlit; the cut is real transparency, so the mark sits on any glass. */
+const LEAF='M6 26C5.5 15.5 15.5 7.5 26 6C24.5 16.5 16.5 26.5 6 26Z',MIDRIB='M6 26C10.5 19.5 16.5 13.5 22.5 9.5';
+function Mark(){return <svg viewBox="0 0 32 32" aria-hidden="true" className="brand-mark"><defs><clipPath id="agi-leaf"><path d={LEAF}/></clipPath>
+ <mask id="agi-midrib" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><path d={MIDRIB} stroke="#000" strokeWidth="1.6" fill="none" strokeLinecap="round"/></mask></defs>
+ <g clipPath="url(#agi-leaf)" mask="url(#agi-midrib)"><rect width="32" height="32" fill="#3e9e66"/><path d={`${MIDRIB}L26 6L32 0H0V26Z`} fill="#8bebaa"/></g></svg>}
 type Section='atlas'|'data';
 const pageOf=(hash:string)=>{const p=hash.split('/');return p[1]==='data'?'data':p[1]==='method'?'method':p[1]==='city'||cities.some(c=>c.id===p[1])?'city':'atlas'};
 // A city map belongs to the section it was opened from (Atlas or Data). The
