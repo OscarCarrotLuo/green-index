@@ -7,6 +7,7 @@ import {researchAsset,vegetationBase as base} from './assets';
 import type {Bounds} from './mapLayout';
 import {parseVegImagery} from '../cityResearch/model';
 import {VEG3D_COLORS,type Veg3dSummary} from './vegetation3d';
+import {undot} from '../text';
 export type Metric='vegetation'|'tree'|'low_vegetation';
 export type Source='official'|'model'|'difference';
 type Tab='districts'|'model'|'examples';
@@ -92,7 +93,7 @@ const unit=(v:VegetationState)=>v.source==='difference'?'pp':'%';
 
 export function DistrictTooltip({v,properties}:{v:VegetationState;properties:Record<string,unknown>}){
  const p=properties as DistrictProps;
- return <><b>{p.name}</b><span>{p.places}</span><strong>{shown(v,v.valueOf(p))}<small>{unit(v)}</small></strong><em>{context(v,p)}</em></>;
+ return <><b>{p.name}</b><span>{undot(p.places)}</span><strong>{shown(v,v.valueOf(p))}<small>{unit(v)}</small></strong><em>{context(v,p)}</em></>;
 }
 
 /** `naipShown`: the source-year NAIP is drawn under the pixels; otherwise no imagery year is named (context imagery keeps its own credit). */
@@ -129,7 +130,7 @@ export function VegetationPanel({v,legend,onDistrict,onExample,onData}:{v:Vegeta
   }}/>
   {legend}
   <section className="veg-figure" aria-live="polite">
-   <div className="veg-figure-top"><div><b>{p?p.name:'Citywide'}</b>{p&&<span>{p.places}</span>}</div>{p&&<button aria-label="Back to citywide" onClick={()=>onDistrict('')}><X size={16}/></button>}</div>
+   <div className="veg-figure-top"><div><b>{p?p.name:'Citywide'}</b>{p&&<span>{undot(p.places)}</span>}</div>{p&&<button aria-label="Back to citywide" onClick={()=>onDistrict('')}><X size={16}/></button>}</div>
    <strong>{shown(v,p?v.valueOf(p):v.cityValue)}<small>{unit(v)}</small></strong>
    <p>{context(v,p)}</p>
   </section>

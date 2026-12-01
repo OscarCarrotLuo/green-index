@@ -1,0 +1,20 @@
+export type Language='en'|'zh';
+export type Context={city?:string;cities?:string[];districtIds?:string[];metric?:string;intent?:string};
+export type AskInput={question?:string;presetId?:string;language?:Language;context?:Context;history?:{role:'user'|'assistant';content:string}[]};
+export type MetricValue={key:string;label:string;value:number;unit:string};
+export type MapAction={label:string;href:string;city?:string;layer?:'vegetation'|'solar';metric?:string;districtIds?:string[];bounds?:[[number,number],[number,number]]};
+export type Answer={version:1;title:string;answer:string;language:Language;rows:{id:string;label:string;city:string;metrics:MetricValue[]}[];
+ sources:{label:string;href:string;year?:string}[];actions:MapAction[];followUps:{label:string;question:string;presetId?:string}[];context:Context;engine:'preset'|'data'|'ai'};
+export type District={id:string;name:string;aliases:string[];municipality:string;land_m2:number;tree_m2:number;low_vegetation_m2:number;green_cover_pct:number;tree_cover_pct:number;low_vegetation_pct:number;bounds:[[number,number],[number,number]]};
+export type CityKnowledge={id:string;name:string;aliases:string[];imageryYear:string;metrics:Record<string,number>;districts:District[];sources:Answer['sources'];solarStatus:'complete'|'preliminary'|'unavailable';solar:Record<string,any>|null};
+export type Knowledge={version:1;updatedAt:string;cohortSize:number;cities:CityKnowledge[];method:Record<string,any>;accuracy:Record<string,any>;solarImprovement:Record<string,any>};
+export type Query={intent:string;cities?:string[];districts?:string[];metric?:string;limit?:number;sort?:'asc'|'desc'};
+export type Preset={id:string;category:string;question:Record<Language,string>;answers:Record<Language,Answer>};
+export type PresetFile={version:1;updatedAt:string;items:Preset[]};
+export const PRESET_DEFINITIONS:{id:string;category:string;question:Record<Language,string>;query:Query}[];
+export const QUERY_INTENTS:string[];
+export const QUERY_METRICS:string[];
+export function answerQuestion(knowledge:Knowledge,input?:AskInput):Answer|null;
+export function resolveQuery(knowledge:Knowledge,query?:Query,language?:Language):Answer;
+export function findCities(knowledge:Knowledge,question:string):string[];
+

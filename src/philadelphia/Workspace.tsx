@@ -1,4 +1,6 @@
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
+import {useMapRequest} from '../ask/store';
+import {unionBounds} from '../ask/askModel';
 import {useWide} from '../useWide';
 import {ArrowLeft,Plus,Minus,Maximize2} from 'lucide-react';
 import {lenses,type Lens} from '../data';
@@ -37,7 +39,7 @@ export default function PhiladelphiaWorkspace({lens,back,onData,view3d=false}:{l
  // The vegetation lens has a schematic 3D pilot; its data loads the first time 3D is opened.
  // #/city/philadelphia/vegetation/3d opens straight in 3D (the homepage tour links there); the address follows the view.
  const [threeD,setThreeD]=useState(view3d&&lens==='vegetation'),v3=useVegetation3d(lens==='vegetation'&&threeD);
- useEffect(()=>{if(lens!=='vegetation'||!location.hash.startsWith('#/city/philadelphia/vegetation'))return;const want=`#/city/philadelphia/vegetation${threeD?'/3d':''}`;if(location.hash!==want)history.replaceState(history.state,'',want)},[threeD,lens]);
+ useEffect(()=>{if(lens!=='vegetation'||!location.hash.startsWith('#/city/philadelphia/vegetation'))return;const [path,query]=location.hash.split('?'),want=`#/city/philadelphia/vegetation${threeD?'/3d':''}`;if(path!==want)history.replaceState(history.state,'',want+(query?`?${query}`:''))},[threeD,lens]);
  // One map serves every lens, so a lens change returns to the whole city in 2D.
  const [shownLens,setShownLens]=useState(lens);
  if(shownLens!==lens){setShownLens(lens);setThreeD(false);v.setPixels(false);c.setDistrict('');c.setCell('');c.setBuilding(null);setCommand(c=>({id:c.id+1,action:'reset'}))}
@@ -52,6 +54,17 @@ export default function PhiladelphiaWorkspace({lens,back,onData,view3d=false}:{l
  // Leaving 3D returns to the flat citywide district map.
  const toggle3d=()=>{if(threeD){setThreeD(false);control('reset')}else setThreeD(true)};
  const panel={...v,setPixels,changeSource};
+ // Ask Atlas map actions (and addresses such as #/city/philadelphia/vegetation?metric=tree&districts=…) set the metric, select a single
+ // district and frame the requested districts, once the districts have loaded. Each request applies once.
+ const mapReq=useMapRequest('philadelphia',lens==='solar'?'solar':'vegetation'),appliedReq=useRef(0);
+ useEffect(()=>{if(!mapReq||appliedReq.current===mapReq.n)return;const ids=mapReq.districtIds;
+  // Ask Atlas answers use the atlas's U-Net values, so the map opens on the U-Net layer to show the same numbers.
+  if(lens==='vegetation'&&v.districts){appliedReq.current=mapReq.n;setThreeD(false);v.changeSource('model');
+   if(mapReq.metric==='vegetation'||mapReq.metric==='tree'||mapReq.metric==='low_vegetation')v.setMetric(mapReq.metric);
+   v.setSelected(ids.length===1?ids[0]:'');const b=mapReq.bounds??unionBounds(ids.map(districtBounds));if(b)control('area',{bounds:b,zoom:14})}
+  else if(lens==='solar'&&city&&c.areas){appliedReq.current=mapReq.n;
+   if(ids.length===1)chooseCityDistrict(ids[0]);else{const b=mapReq.bounds??unionBounds(ids.map(id=>{const f=c.areas?.features.find(x=>x.properties.id===id);return f?boundsOf(f.geometry as Geometry):undefined}));if(b)control('area',{bounds:b,zoom:14})}}
+ },[mapReq,lens,v.districts,c.areas,city]);
  // A district from the list opens framed at city scale, where the choropleth still reads; clearing it returns to the city.
  const chooseCityDistrict=(id:string)=>{c.setDistrict(id);c.setCell('');c.setBuilding(null);const f=c.areas?.features.find(x=>x.properties.id===id);if(f)control('area',{bounds:boundsOf(f.geometry as Geometry),zoom:13.5});else control('reset')};
  // On the map a pick selects in place; a predicted-PV point at city scale also flies to its building.

@@ -1,4 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
+import {useMapRequest} from '../ask/store';
+import {unionBounds} from '../ask/askModel';
 import {ArrowLeft,Plus,Minus,Maximize2} from 'lucide-react';
 import type {Geometry} from 'geojson';
 import {lenses,type City,type Lens} from '../data';
@@ -44,6 +46,16 @@ export default function CityResearchWorkspace({city,research,lens,back,onData}:{
  const toggle3d=()=>{if(threeD){setThreeD(false);control('reset')}else{v.setPixels(false);setThreeD(true)}};
  const setPixels:typeof v.setPixels=on=>{if(threeD){setThreeD(false);if(!on)control('reset')}v.setPixels(on)};
  const panelV={...v,setPixels};
+ // Ask Atlas map actions (and addresses such as #/city/<id>/vegetation?metric=tree&districts=…) set the metric, select a single district and
+ // frame the requested districts, once the export has loaded. Each request applies once.
+ const mapReq=useMapRequest(city.id,lens==='solar'?'solar':'vegetation'),appliedReq=useRef(0);
+ useEffect(()=>{if(!mapReq||appliedReq.current===mapReq.n)return;const ids=mapReq.districtIds;
+  if(lens==='vegetation'&&v.summary){appliedReq.current=mapReq.n;setThreeD(false);
+   if(mapReq.metric==='vegetation'||mapReq.metric==='tree'||mapReq.metric==='low_vegetation')v.setMetric(mapReq.metric);
+   v.setSelected(ids.length===1?ids[0]:'');const b=mapReq.bounds??unionBounds(ids.map(areaBounds));if(b)control('area',{bounds:b,zoom:14})}
+  else if(lens==='solar'&&s.summary){appliedReq.current=mapReq.n;
+   if(ids.length===1&&s.areas)chooseSolarArea(ids[0]);else{const b=mapReq.bounds??unionBounds(ids.map(id=>{const f=s.areas?.features.find(x=>x.properties.id===id);return f?boundsOf(f.geometry as Geometry):undefined}));if(b)control('area',{bounds:b,zoom:14})}}
+ },[mapReq,lens,v.summary,v.areas,s.summary,s.areas]);
  const chooseSolarArea=(id:string)=>{s.setArea(id);s.setCell('');const f=s.areas?.features.find(x=>x.properties.id===id);if(f)control('area',{bounds:boundsOf(f.geometry as Geometry),zoom:14});else control('reset')};
  // Opening the preliminary product frames it (its own map bounds, else its samples); a sample flies to its place.
  const framePrelim=()=>{const b=pre.data&&prelimFrame(pre.data);if(pre.data?.map.center&&pre.data.map.zoom!=null&&!b)control('point',{center:pre.data.map.center,zoom:pre.data.map.zoom});else if(b)control('area',{bounds:[[b[0],b[1]],[b[2],b[3]]],zoom:17});else control('reset')};

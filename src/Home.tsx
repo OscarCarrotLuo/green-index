@@ -18,6 +18,8 @@ const LABELS=STORY_STEPS.map(s=>s.label),TEXT_KEYS=STORY_STEPS.map(s=>s.text);
 /** A research-story step from the lazily loaded story chunk; until it arrives, an empty step holds its place. */
 const Story=({name}:{name:StoryStepName})=><Suspense fallback={<section className="story" aria-busy="true"/>}><StoryStep name={name}/></Suspense>;
 const PRELIM_SOLAR=Object.values(SOLAR_STATES).filter(s=>s==='preliminary').length;
+/** Scrolling on from the closing step opens Ask Atlas. */
+const toAsk=()=>{location.hash='/ask'};
 
 export default function Home({selected,setSelected,onSelect,onCatalog}:{selected:number;setSelected:Dispatch<SetStateAction<number>>;onSelect:(city:City)=>void;onCatalog:()=>void}){
  const [hovered,setHovered]=useState<number|null>(null);
@@ -33,9 +35,9 @@ export default function Home({selected,setSelected,onSelect,onCatalog}:{selected
  const feed=useScoreFeed(),counts=feed.state==='ready'?{veg:feed.scores.measured,solar:feed.scores.solar.length}:null;
  // The homepage is a step deck (see Deck): each section is one full-screen step.
  const goRef=useRef<(i:number)=>void>(()=>{});
- // Sixteen steps (STORY_STEPS): the atlas, the card rack and the ranking, then the research story. The ranking chart and the ranking table
+ // Seventeen steps (STORY_STEPS): the atlas, the card rack and the ranking, then the research story. The ranking chart and the ranking table
  // share their text, so that text stays put while the chart turns into the table.
- return <Deck labels={LABELS} textKeys={TEXT_KEYS} api={g=>{goRef.current=g}}>
+ return <Deck labels={LABELS} textKeys={TEXT_KEYS} api={g=>{goRef.current=g}} onEnd={toAsk}>
   <section ref={hero} className="hero" aria-label="United States metropolitan atlas">
    <div className="hero-copy"><h1>The green <br/>transition,<br/><em>mapped.</em></h1><p className="two-tone">Sixteen U.S. study areas <strong>on one map.</strong>{counts&&<> Vegetation in {countWord(counts.veg)}; <strong>rooftop solar in {countWord(counts.solar)}{PRELIM_SOLAR>0&&<>, preliminary in {countWord(PRELIM_SOLAR)} more</>}.</strong></>}</p>
     <a className="explore-action" href="#/1" onClick={e=>{e.preventDefault();goRef.current(1)}}>Explore the atlas <span><ArrowDown size={18}/></span></a></div>
@@ -57,6 +59,7 @@ export default function Home({selected,setSelected,onSelect,onCatalog}:{selected
   <Story name="before-after"/>
   <Story name="efficiency"/>
   <Story name="agents"/>
+  <Story name="closing"/>
  </Deck>;
 }
 

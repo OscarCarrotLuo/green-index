@@ -14,20 +14,21 @@ const sha=(p:string)=>createHash('sha256').update(readFileSync(pub(p))).digest('
 /** The published file behind a story asset exists and is byte-identical to the manifest's checksum. */
 const checkAsset=(url:string,a:Asset)=>{const p=url.replace(/^\//,'');assert.ok(existsSync(pub(p)),p);if(a.sha256)assert.equal(sha(p),a.sha256,p)};
 
-test('the homepage has sixteen steps with short unique labels; only the ranking chart and table share their text',()=>{
- assert.equal(STORY_STEPS.length,16);
- assert.equal(new Set(STORY_STEPS.map(s=>s.label)).size,16);
+test('the homepage has seventeen steps with short unique labels; only the ranking chart and table share their text',()=>{
+ assert.equal(STORY_STEPS.length,17);
+ assert.equal(new Set(STORY_STEPS.map(s=>s.label)).size,17);
  assert.ok(STORY_STEPS.every(s=>s.label.length<=20));
  const keys=STORY_STEPS.map(s=>s.text);
  assert.deepEqual(keys.map((k,i)=>keys.indexOf(k)!==i?i:-1).filter(i=>i>=0),[3]);assert.equal(keys[2],keys[3]);
  assert.equal(STORY_STEPS[7].label,'Vegetation in 3D');
  assert.deepEqual(STORY_STEPS.slice(11,13).map(s=>s.label),['Review and labels','Vision model pilot']);
+ assert.deepEqual(STORY_STEPS.slice(-2).map(s=>s.label),['Agent workflow','Keep exploring']);
 });
 
 test('Home renders the steps in the story order, with the one 3D tour after validation',()=>{
  const src=readFileSync(new URL('../src/Home.tsx',import.meta.url),'utf8');
  const order=['<section ref={hero}','<CityArchive','<CityRanking','<VegetationTable','<Story name="image-to-district"','<Story name="cities"','<Story name="validation"','<TourSection/>',
-  '<Story name="solar"','<Story name="places"','<Story name="errors"','<Story name="labels"','<Story name="vlm"','<Story name="before-after"','<Story name="efficiency"','<Story name="agents"'];
+  '<Story name="solar"','<Story name="places"','<Story name="errors"','<Story name="labels"','<Story name="vlm"','<Story name="before-after"','<Story name="efficiency"','<Story name="agents"','<Story name="closing"'];
  const at=order.map(s=>src.indexOf(s));
  assert.ok(at.every(i=>i>0),String(at));assert.deepEqual([...at].sort((a,b)=>a-b),at);
  assert.equal(src.split('<TourSection/>').length,2,'one tour');

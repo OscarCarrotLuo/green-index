@@ -332,3 +332,76 @@ html.deck-mode,html.deck-mode body{overflow:hidden;height:100%;overscroll-behavi
 @media(max-width:480px){.site-header{padding:0 14px;gap:8px}.brand{gap:8px;min-width:0;flex:0 1 auto}.brand-symbol{width:30px;height:30px;flex:none}
  .brand>span:last-child{font-size:13px;line-height:1.08;max-width:84px;white-space:normal}.site-header nav{padding:3px;gap:0;flex:none}.site-header nav a{padding:8px 9px}}
 @media(max-width:350px){.brand>span:last-child{display:none}.site-header nav a{padding:8px 8px}}
+/* Ask Atlas: the header question field (a round link below 760px), the phone button, and the #/ask page. */
+.ask-slot{min-width:auto}
+.ask-entry{display:flex;align-items:center;width:228px;padding:10px 18px;border-radius:999px;background:#c8ced50d;box-shadow:inset 0 1px 1px #0003,inset 0 -1px 0 #b7bdc429;color:var(--green);cursor:text;transition:box-shadow .2s,background .2s}
+.ask-entry input{flex:1;min-width:0;font:inherit;font-size:var(--fs-sm);color:var(--ink);background:none;border:0;outline:none;padding:0}.ask-entry input::placeholder{color:#c8ced5}
+.ask-entry:hover{background:#c8ced516}.ask-entry:focus-within,.ask-entry.current{box-shadow:inset 0 0 0 1px #8bebaa66}
+.ask-entry-icon{display:none}.ask-fab{display:none}
+@media(max-width:1200px){.ask-entry{width:190px}}
+@media(max-width:1000px){.ask-entry{width:160px}}
+@media(max-width:760px){.catalog-action.ask-slot{display:flex}.ask-entry{display:none}.ask-entry-icon{display:block;padding:9px 14px;border-radius:999px;font-size:var(--fs-xs);white-space:nowrap;color:#dfe5ec;background:#e2e8f00a;box-shadow:inset 0 1px 0 #e7ecf430,inset 0 -1px 0 #e7ecf414}.ask-entry-icon[aria-current]{box-shadow:inset 0 0 0 1px #8bebaa77}}
+@media(max-width:480px){.catalog-action.ask-slot{display:none}.ask-fab{display:block;position:fixed;right:16px;bottom:18px;z-index:30;padding:13px 18px;border-radius:999px;font-size:var(--fs-sm);font-weight:500;color:#0b2416;background:#8bebaa;box-shadow:0 10px 26px #0009,inset 0 1px 0 #ffffffa0}}
+.ask-page>section{max-width:880px;margin-left:auto;margin-right:auto}
+.ask-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(28px,7vh,84px) 0 8px}
+.ask-hero h1{font-size:clamp(46px,6vw,72px);font-weight:450;letter-spacing:-.04em;line-height:1}
+.ask-lede{font-size:var(--fs-md);color:var(--muted);margin-top:16px;line-height:1.6}
+.ask-form{display:flex;align-items:center;gap:12px;width:100%;max-width:720px;margin-top:30px;padding:8px 8px 8px 24px;border-radius:999px}
+.ask-form input{flex:1;min-width:0;font:inherit;font-size:var(--fs-md);color:var(--ink);background:none;border:0;outline:none;padding:10px 0}.ask-form input::placeholder{color:#9aa1a9}
+.ask-form:focus-within{box-shadow:inset 0 1px 0 #ffffff33,0 0 0 2px #8bebaa77,0 14px 34px #0005}
+.ask-form button{font:inherit;font-size:var(--fs-sm);font-weight:500;padding:12px 22px;border-radius:999px;background:#8bebaa;color:#0b2416;flex:none;transition:background .2s}.ask-form button:hover{background:#a6f2bf}.ask-form button:disabled{background:#e2e8f014;color:#7f878f;cursor:default}
+.ask-hero>.ask-chips{justify-content:center;max-width:780px;margin-top:22px}
+.ask-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ask-chip{text-align:left;font:inherit;font-size:var(--fs-sm);line-height:1.35;padding:8px 14px;border-radius:999px;background:#e2e8f00a;box-shadow:inset 0 0 0 1px #e4eaf221;color:#dfe5ec;transition:background .2s,box-shadow .2s}
+.ask-chip:hover,.ask-chip:focus-visible{background:#e2e8f01a;box-shadow:inset 0 0 0 1px #8bebaa77;outline:none}
+.ask-foot{font-size:var(--fs-xs);color:#8f979f;margin-top:22px}.ask-foot a{color:#b9e9c8;text-decoration:underline;text-decoration-color:#8bebaa55;text-underline-offset:3px}
+.ask-results{margin-top:44px;scroll-margin-top:calc(var(--header-h) + 12px);padding-bottom:40px}
+.ask-results-head{display:flex;justify-content:flex-end;margin-bottom:12px}
+.ask-reset{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:var(--fs-xs);color:#c9d0d7;padding:7px 12px;border-radius:999px;background:#e2e8f008}.ask-reset:hover{color:var(--ink);background:#e2e8f014}
+.ask-turns{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.ask-turn{padding:22px 24px;border-radius:20px;background:linear-gradient(140deg,#e2e7ef0d,#1a212a18);box-shadow:inset 0 1px 0 #d9dee626,inset 0 -1px 0 #d9dee616}
+.ask-q{font-size:var(--fs-sm);color:#9cddb1;margin-bottom:12px}
+.ask-wait{font-size:var(--fs-sm);color:var(--muted)}.ask-turn .ask-wait::after{content:'';display:inline-block;width:6px;height:6px;margin-left:8px;border-radius:50%;background:var(--green);animation:ask-pulse 1s ease-in-out infinite}
+.ask-hero>.ask-wait{margin-top:22px}.ask-note{font-size:var(--fs-sm);color:var(--muted);margin-top:22px}
+@keyframes ask-pulse{50%{opacity:.25}}
+.ask-answer h2{font-size:var(--fs-lg);font-weight:450;letter-spacing:-.015em;line-height:1.25}.ask-answer>p{font-size:var(--fs-md);line-height:1.65;color:#d3d9e0;margin-top:10px;max-width:72ch}
+.ask-bars{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:#0b111870;box-shadow:inset 0 0 0 1px #e4eaf214}.ask-bars figcaption{font-size:var(--fs-xs);color:var(--muted);margin-bottom:10px}
+.ask-bars ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ask-bars li{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 76px;gap:12px;align-items:center;font-size:var(--fs-sm);color:#c9d0d7}
+.ask-bars li>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ask-bars li b{text-align:right;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}.ask-bars .bar-track i{background:var(--green)}
+.ask-table-wrap{margin-top:18px;overflow-x:auto;border-radius:14px;background:#0b111870;box-shadow:inset 0 0 0 1px #e4eaf214;padding:4px 16px}
+.ask-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.ask-table th,.ask-table td{padding:10px 0 10px 14px;text-align:right;white-space:nowrap}.ask-table th{font-weight:400;font-size:var(--fs-xs);color:var(--muted)}
+.ask-table thead th:first-child,.ask-table tbody th{text-align:left;padding-left:0}.ask-table tbody th{color:var(--ink);font-weight:500;font-size:var(--fs-sm);white-space:normal}.ask-table tbody>tr>*{border-top:1px solid #e4eaf212}.ask-table td{color:#dfe5ec}
+.ask-sources{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:14px;font-size:var(--fs-xs);line-height:1.5;color:#8f979f}
+.ask-sources a{color:#b9e9c8;display:inline-flex;align-items:center;gap:2px;text-decoration:underline;text-decoration-color:#8bebaa55;text-underline-offset:3px}
+.ask-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ask-actions button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:var(--fs-sm);font-weight:500;padding:9px 15px;border-radius:999px;color:#0b2416;background:#8bebaa}.ask-actions button:hover{background:#a6f2bf}
+.ask-follow{margin-top:16px}.ask-follow .ask-chip{font-size:var(--fs-xs);padding:6px 12px}
+.ask-error>p{font-size:var(--fs-md);color:#d3d9e0;line-height:1.6;margin-bottom:12px}
+.ask-page :focus-visible{outline:2px solid #8bebaa;outline-offset:2px}.ask-page .ask-form input:focus-visible{outline:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:760px){.ask-hero{padding-top:18px}.ask-hero h1{font-size:44px}.ask-lede{font-size:var(--fs-sm)}.ask-form{margin-top:22px;padding-left:16px}.ask-form input{font-size:var(--fs-sm)}.ask-form button{padding:11px 16px}
+ .ask-turn{padding:18px 16px}.ask-answer>p{font-size:var(--fs-sm)}.ask-bars li{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) 64px;font-size:var(--fs-xs)}.ask-chip{font-size:var(--fs-xs)}}
+@media(prefers-reduced-motion:reduce){.ask-turn .ask-wait::after{animation:none}}
+/* Step 17: the closing screen. Three rows divided by hairlines (no icons, no cards), then a cue that the scroll continues into Ask Atlas. */
+.closing-figure{padding:0;background:none;box-shadow:none}
+.closing-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.closing-row{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) auto;gap:30px;align-items:center;padding:32px 2px;border-bottom:1px solid var(--line)}
+.closing-row b{font-size:var(--fs-xl);font-weight:450;letter-spacing:-.025em;line-height:1.1;color:var(--ink)}
+.closing-row span{font-size:var(--fs-md);line-height:1.55;color:var(--muted);max-width:46ch}
+.closing-row em{display:inline-flex;align-items:center;gap:7px;font-style:normal;font-size:var(--fs-sm);font-weight:500;white-space:nowrap;color:#dfe5ec;padding:10px 16px;border-radius:999px;background:#e2e8f00a;box-shadow:inset 0 1px 0 #e7ecf430,inset 0 -1px 0 #e7ecf414;transition:background .2s,color .2s}
+.closing-row:hover em,.closing-row:focus-visible em{background:#dee4ec1c;color:var(--ink)}
+.closing-row.primary em{background:#8bebaa;color:#0b2416;box-shadow:inset 0 1px 0 #ffffff80}.closing-row.primary:hover em{background:#a6f2bf}
+.closing-next{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:24px;font-size:var(--fs-xs);color:var(--muted)}
+.closing-next svg{animation:closing-nudge 1.8s ease-in-out infinite}@keyframes closing-nudge{50%{transform:translateY(3px)}}
+@media(max-width:1000px){.closing-row{grid-template-columns:1fr;gap:8px;padding:22px 0}.closing-row em{justify-self:start;margin-top:8px}.closing-next{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.closing-next svg{animation:none}}
+/* The Ask Atlas page rises in, as the story steps do. */
+.ask-hero{animation:deck-rise .8s cubic-bezier(.22,.7,.2,1) both}@media(prefers-reduced-motion:reduce){.ask-hero{animation:none}}
+/* The header: Atlas, Data and Methodology sit at the true centre on wide screens. */
+@media(min-width:761px){.site-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.site-header>.brand{justify-self:start}.site-header>.catalog-action{justify-self:end}}
+/* City archives: heading, cards, ruler and bar stay together, centred in the step, on any screen height. */
+@media(min-width:761px) and (min-height:640px){.deck-slide>.archives{justify-content:center}.deck-slide>.archives .archive-dossier{margin-top:10px}}
+/* Phones: the last content of a step scrolls clear of the floating Ask Atlas button. */
+@media(max-width:480px){.story{padding-bottom:92px}}

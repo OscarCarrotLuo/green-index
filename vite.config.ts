@@ -10,5 +10,5 @@ export default defineConfig({
  resolve:{dedupe:['react','react-dom','@react-three/fiber','three']},
  optimizeDeps:{include:['react','react-dom','react-dom/client','@react-three/fiber','@react-three/drei','three']},
  build:{chunkSizeWarningLimit:1300},
- server:{host:'127.0.0.1',port:5173},
+ server:{host:'127.0.0.1',port:5173,proxy:{'/api/atlas':{target:'http://127.0.0.1:8769',changeOrigin:true}}},
 });
