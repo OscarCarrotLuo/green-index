@@ -6,6 +6,7 @@ import CityRanking,{VegetationTable} from './CityRanking';
 import {cities,type City} from './data';
 import {useScoreFeed,countWord} from './useScoreFeed';
 import {SOLAR_STATES} from './solarAvailability';
+import {Deck} from './Deck';
 import {useAutoAdvance} from './useAutoAdvance';
 const HeroMap=memo(NationalMap);
 const TourDemo=lazy(()=>import('./TourDemo'));
@@ -23,11 +24,13 @@ export default function Home({selected,setSelected,onSelect,onCatalog}:{selected
  const shown=useDeferredValue(hovered??heroIndex);
  const city=cities[shown];
  const feed=useScoreFeed(),counts=feed.state==='ready'?{veg:feed.scores.measured,solar:feed.scores.solar.length}:null;
- return <main className="home">
+ // The homepage is a step deck (see Deck): each section is one full-screen step.
+ const goRef=useRef<(i:number)=>void>(()=>{});
+ // The ranking chart and the ranking table share their text, so that text stays put while the chart turns into the table.
+ return <Deck labels={['Atlas','City archives','Vegetation ranking','Ranking table','Vegetation in 3D']} textKeys={['hero','archives','ranking','ranking','tour']} api={g=>{goRef.current=g}}>
   <section ref={hero} className="hero" aria-label="United States metropolitan atlas">
-   <div className="hero-copy"><h1>American <em>Green</em><br/>Index</h1><p className="hero-subtitle">Mapping Urban Vegetation and Rooftop Solar across U.S. Cities</p>
-    {counts&&<p className="hero-meta">{countWord(cities.length)[0].toUpperCase()+countWord(cities.length).slice(1)} study areas · urban vegetation in {countWord(counts.veg)} · rooftop solar in {countWord(counts.solar)}{PRELIM_SOLAR>0&&<>, preliminary in {countWord(PRELIM_SOLAR)}</>}</p>}
-    <a className="explore-action" href="#city-archives" onClick={e=>{e.preventDefault();document.getElementById('city-archives')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}}>Explore the atlas <span><ArrowDown size={18}/></span></a></div>
+   <div className="hero-copy"><h1>The green <br/>transition,<br/><em>mapped.</em></h1><p className="two-tone">Sixteen selected U.S. study areas <strong>on one shared map.</strong>{counts&&<> Measured so far: <strong>urban vegetation in {countWord(counts.veg)}, rooftop solar in {countWord(counts.solar)}{PRELIM_SOLAR>0&&<>, with preliminary solar maps in {countWord(PRELIM_SOLAR)} more</>}.</strong></>}</p>
+    <a className="explore-action" href="#/1" onClick={e=>{e.preventDefault();goRef.current(1)}}>Explore the atlas <span><ArrowDown size={18}/></span></a></div>
    <div className="national-map"><HeroMap selected={shown} onSelect={onSelect} onPreview={setHovered}/></div>
    <div className="map-selection glass"><span className="locator-icon"><MapPin size={19}/></span><div key={city.id} className="locator-copy"><strong>{city.name}</strong><span>{city.region} <i/> MSA {city.msaCode}</span></div><button onClick={()=>onSelect(city)} aria-label={`Open ${city.name} map`}><ArrowUpRight size={20}/></button></div>
   </section>
@@ -35,7 +38,7 @@ export default function Home({selected,setSelected,onSelect,onCatalog}:{selected
   <CityRanking onSelect={onSelect}/>
   <VegetationTable onSelect={onSelect}/>
   <TourSection/>
- </main>;
+ </Deck>;
 }
 
 /** A looping 3D tour of Philadelphia's Center City and University City: the map loads only when this section is reached, and the camera moves

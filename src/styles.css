@@ -64,7 +64,7 @@
 .score-context{padding:6px 0 10px;border-bottom:1px solid var(--line)}.score-note{margin-top:10px}
 .score-all>summary{cursor:pointer;list-style:none}.score-all>summary::-webkit-details-marker{display:none}
 /* Homepage redesign (Dec 2026): title and subtitle, neutral city bar, ranking focus, data table, 3D tour. */
-.hero h1{font-size:clamp(52px,4.6vw,var(--fs-2xl))}.hero-subtitle{font-size:var(--fs-md);line-height:1.55;color:var(--ink);margin-top:22px;max-width:420px}.hero-meta{font-size:var(--fs-sm);line-height:1.6;color:var(--muted);margin-top:12px;max-width:420px}
+.hero-subtitle{font-size:var(--fs-md);line-height:1.55;color:var(--ink);margin-top:22px;max-width:420px}.hero-meta{font-size:var(--fs-sm);line-height:1.6;color:var(--muted);margin-top:12px;max-width:420px}
 .archive-dossier{width:100%;text-align:left;cursor:pointer;border:0;border-radius:16px;color:var(--ink);background:linear-gradient(140deg,#e2e7ef0d,#1a212a18);box-shadow:inset 0 1px 0 #d9dee626,inset 0 -1px 0 #d9dee616;transition:background .25s}
 .archive-dossier:hover,.archive-dossier:focus-visible{background:linear-gradient(140deg,#e2e7ef17,#1a212a22)}
 .archive-dossier .dossier-code{color:#c9d2dc}.dossier-city>span:last-child{display:flex;flex-direction:column}.dossier-city b{font-weight:500;font-size:var(--fs-lg);letter-spacing:-.02em}.dossier-city small{font-size:var(--fs-sm);color:var(--muted);margin-top:5px}
@@ -88,3 +88,39 @@
  .ranking-focus{flex-wrap:wrap;row-gap:10px}.ranking-focus>span{flex:1 1 40%;padding:0 8px}.ranking-focus>span:first-child{flex-basis:100%}
  .table-head h2,.tour-head h2{font-size:var(--fs-lg)}.table-panel{padding:6px 12px}.tour-stage{height:62vh}.tour-note{right:18px;max-width:none;top:12px}.tour-head p{margin-left:0;flex-basis:100%}
  .archive-dossier{flex-direction:column;align-items:stretch;gap:14px}.dossier-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}.dossier-stats>span{border-left:0;padding:0}.dossier-city b{font-size:var(--fs-md)}}
+/* Homepage step deck (switching as in the course's “How Philadelphia Grows”): no page scroll, one step per gesture, rise-in / fade-out. */
+html.deck-mode,html.deck-mode body{overflow:hidden;height:100%;overscroll-behavior:none;scroll-snap-type:none}
+.home.deck{position:fixed;left:0;right:0;bottom:0;top:var(--deck-top,var(--header-h));overflow:hidden;margin:0;max-width:none}
+.deck-slide{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;display:none;scrollbar-width:none}.deck-slide::-webkit-scrollbar{display:none}
+.deck-slide.on,.deck-slide.off{display:block}.deck-slide.off{pointer-events:none;animation:deck-leave .52s var(--deck-ease) both}
+.deck-slide.on{animation:deck-rise .9s var(--deck-ease) both}.home.deck[data-dir=up] .deck-slide.on{animation-name:deck-rise-up}
+.deck-slide>section{min-height:100%;margin-top:0;margin-bottom:0;scroll-snap-align:none}
+.home.deck{--deck-ease:cubic-bezier(.22,.7,.2,1)}
+@keyframes deck-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes deck-rise-up{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@keyframes deck-leave{from{opacity:1}to{opacity:0}}
+.deck-dots{position:fixed;z-index:20;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px}
+.deck-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #b2b8bf99;background:transparent;cursor:pointer;transition:background .3s,border-color .3s}
+.deck-dots button.on{background:#9cddb1;border-color:#9cddb1}.deck-dots button:hover{border-color:var(--ink)}
+@media(max-width:760px){.deck-dots{right:8px;gap:8px}.deck-dots button{width:7px;height:7px}}
+@media(prefers-reduced-motion:reduce){.deck-slide.on,.deck-slide.off{animation:none}.deck-slide.off{display:none}}
+/* Site header: title and subtitle (the subtitle shows where the header has room). */
+.brand>span:last-child{white-space:nowrap}.brand-atlas{letter-spacing:.01em}
+@media(max-width:1100px){.brand-atlas{display:none}}
+/* Deck switching as on the reference page: figure and text switch separately. Slides themselves do not move; inside them the figure
+   crossfades in place (1 s) and the text rises in (0.9 s); when both steps carry the same text, it does not move at all. */
+.deck-slide.on,.deck-slide.off{animation:none}.deck-slide.on{z-index:2}.deck-slide.off{z-index:1}
+.deck-slide :is(.national-map,.map-selection,.archive-deck,.archive-footer,.archive-dossier,.ranking-chart,.tour-stage){animation:none}
+.deck-slide.on :is(.national-map,.map-selection,.archive-deck,.archive-footer,.archive-dossier,.ranking-chart,.tour-stage){animation:deck-fade-in 1s var(--deck-ease) both}
+.deck-slide.off :is(.national-map,.map-selection,.archive-deck,.archive-footer,.archive-dossier,.ranking-chart,.tour-stage){animation:deck-fade-out .9s var(--deck-ease) both}
+.deck-slide.on :is(.hero-copy,.archive-heading,.ranking-title,.tour-head){animation:deck-rise .9s var(--deck-ease) both}
+.home.deck[data-dir=up] .deck-slide.on :is(.hero-copy,.archive-heading,.ranking-title,.tour-head){animation-name:deck-rise-up}
+.deck-slide.off :is(.hero-copy,.archive-heading,.ranking-title,.tour-head){animation:deck-fade-out .4s var(--deck-ease) both}
+.home.deck.same-text .deck-slide.on :is(.hero-copy,.archive-heading,.ranking-title,.tour-head),.home.deck .deck-slide.on.text-still :is(.hero-copy,.archive-heading,.ranking-title,.tour-head){animation:none}
+.home.deck.same-text .deck-slide.off :is(.hero-copy,.archive-heading,.ranking-title,.tour-head){animation:none;visibility:hidden}
+@keyframes deck-fade-in{from{opacity:0}to{opacity:1}}@keyframes deck-fade-out{from{opacity:1}to{opacity:0}}
+/* The two ranking steps share one full-height row, so their text sits at exactly the same place. */
+.deck-slide>.city-ranking{height:100%;grid-template-rows:minmax(0,1fr);align-items:center}
+@media(max-width:760px){.deck-slide>.city-ranking{height:auto}}
+@media(prefers-reduced-motion:reduce){.deck-slide :is(.national-map,.map-selection,.archive-deck,.archive-footer,.archive-dossier,.ranking-chart,.tour-stage,.hero-copy,.archive-heading,.ranking-title,.tour-head){animation:none!important}}
+.home.deck[data-dir=up] .deck-slide.on{animation:none}

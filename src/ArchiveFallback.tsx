@@ -37,7 +37,16 @@ export function ArchiveFallback({onChoose,factsOf,art,...props}:Props){
    if(progress!==target){last=time;schedule()}else last=0;
   }
   function schedule(){if(alive&&!frame)frame=requestAnimationFrame(draw)}
-  wake.current=schedule;repaint.current=()=>{painted.length=0;schedule()};
+  // Faces are painted in idle time even while the rack is hidden (an inactive homepage step), a few per idle slice, so showing the step only
+  // moves them instead of painting sixteen canvases inside its transition.
+  const ric=(fn:(d?:IdleDeadline)=>void)=>typeof requestIdleCallback==='function'?requestIdleCallback(fn,{timeout:2000}):window.setTimeout(()=>fn(),50);
+  const cancelRic=(id:number)=>{if(typeof cancelIdleCallback==='function')cancelIdleCallback(id);else clearTimeout(id)};
+  let idleId=0;
+  const prepaint=(deadline?:IdleDeadline)=>{idleId=0;if(!alive)return;const sel=live.current.selected;
+   for(let i=0;i<rack.length;i++){if(painted[i]!==undefined)continue;const active=i===sel;drawFile(rack[i],active,facts.current(rack[i]),images[i],canvases[i]);painted[i]=active;if(!deadline||deadline.timeRemaining()<4)break}
+   if(painted.filter(x=>x!==undefined).length<rack.length)idleId=ric(prepaint)};
+  wake.current=schedule;repaint.current=()=>{painted.length=0;schedule();if(!idleId)idleId=ric(prepaint)};
+  idleId=ric(prepaint);
   const resize=new ResizeObserver(schedule);resize.observe(box);motion.addEventListener('change',schedule);
   draw(performance.now());
   // Satellite artwork downloads only once the rack nears the viewport (`art`); the WebGL scene reuses the same image URLs.
@@ -47,7 +56,7 @@ export function ArchiveFallback({onChoose,factsOf,art,...props}:Props){
     image.onload=()=>{if(alive){images[i]=image;painted[i]=undefined;schedule()}};image.src=satelliteThumbnail(city)});
   })};
   document.fonts.ready.then(()=>{if(alive){painted.length=0;schedule()}});
-  return()=>{alive=false;wake.current=()=>{};repaint.current=()=>{};loadArt.current=()=>{};cancelAnimationFrame(artFrame);cancelAnimationFrame(frame);resize.disconnect();motion.removeEventListener('change',schedule);
+  return()=>{alive=false;cancelRic(idleId);wake.current=()=>{};repaint.current=()=>{};loadArt.current=()=>{};cancelAnimationFrame(artFrame);cancelAnimationFrame(frame);resize.disconnect();motion.removeEventListener('change',schedule);
    canvases.forEach(c=>{c.width=c.height=0})};
  },[]);
  useLayoutEffect(()=>{if(art)loadArt.current()},[art]);

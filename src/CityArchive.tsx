@@ -28,7 +28,9 @@ export default memo(function CityArchive({selected,setSelected,onSelect,onCatalo
   // archive canvas or textures; the matching DOM fallback rack shows meanwhile.
   const [near,setNear]=useState(false);
   useEffect(()=>{const el=deck.current;if(!el||near)return;if(typeof IntersectionObserver==='undefined'){setNear(true);return}
-    const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){setNear(true);io.disconnect()}},{rootMargin:'0px',threshold:0.01});io.observe(el);return()=>io.disconnect()},[near]);
+    // Started just after the homepage step transition (0.9 s), so the one-time scene setup never lands inside the animation; the DOM rack shows meanwhile.
+    let timer:ReturnType<typeof setTimeout>|undefined;
+    const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();timer=setTimeout(()=>setNear(true),950)}},{rootMargin:'0px',threshold:0.01});io.observe(el);return()=>{io.disconnect();clearTimeout(timer)}},[near]);
   const sceneDidLoad=useCallback(()=>setSceneReady(true),[]);
   const sceneFailed=useCallback(()=>setSceneReady(false),[]);
   useEffect(()=>{

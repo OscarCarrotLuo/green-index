@@ -22,13 +22,8 @@ export default memo(function CityRanking({onSelect}:{onSelect:(city:City)=>void}
  const section=useRef<HTMLElement>(null);
  useAutoAdvance(section,()=>setFocus(i=>(i+1)%Math.max(1,ranked.length)),{ms:3200,idleMs:6000,enabled:hover===null&&ranked.length>0});
  const shown=hover??focus,row=ranked[shown]??null;
- const status=l.state==='loading'?'Loading scores…':l.state==='error'?'Scores unavailable':s!.ready?`${N} study areas · vegetation only`:`${s!.measured} of ${N} study areas measured · ranking pending`;
  return <section ref={section} className="city-ranking" aria-label="Vegetation ranking">
-  <div className="ranking-title"><h2>Vegetation ranking</h2><span className="ranking-status"><span className={`status-dot ${s?.ready?'filled':''}`}/>{status}</span>
-   {l.state==='error'&&<p className="ranking-note">The score feed could not be read ({l.message}).</p>}
-   {s&&!s.ready&&<p className="ranking-note">Ranks appear only when all {N} study areas have four accepted measures; nothing is estimated in the meantime.</p>}
-   {s?.ready&&<p className="ranking-note">Four vegetation measures, 25% each, as percentiles within the {N} selected study areas. A relative score of model estimates, not access or a whole-metro measure.</p>}
-  </div>
+  <RankingText l={l}/>
   {s&&(s.ready?<figure className="ranking-chart glass">
     <figcaption className="chart-head"><span>{N} study areas, ranked</span><span>Index / 100</span></figcaption>
     <div className="chart-plot" onMouseLeave={()=>setHover(null)}>
@@ -43,6 +38,16 @@ export default memo(function CityRanking({onSelect}:{onSelect:(city:City)=>void}
  </section>;
 });
 
+/** The ranking steps' text, identical on the chart and the table steps so it stays still while the figure changes. */
+function RankingText({l}:{l:ReturnType<typeof useScoreFeed>}){
+ const s=l.state==='ready'?l.scores:null;
+ const status=l.state==='loading'?'Loading scores…':l.state==='error'?'Scores unavailable':s!.ready?`${N} study areas · vegetation only`:`${s!.measured} of ${N} study areas measured · ranking pending`;
+ return <div className="ranking-title"><h2>Vegetation ranking</h2><span className="ranking-status"><span className={`status-dot ${s?.ready?'filled':''}`}/>{status}</span>
+  {l.state==='error'&&<p className="ranking-note">The score feed could not be read ({l.message}).</p>}
+  {s&&!s.ready&&<p className="ranking-note">Ranks appear only when all {N} study areas have four accepted measures; nothing is estimated in the meantime.</p>}
+  {s?.ready&&<p className="ranking-note">Four vegetation measures, 25% each, as percentiles within the {N} selected study areas. A relative score of model estimates, not access or a whole-metro measure.</p>}
+ </div>;
+}
 /** The focused city's measures, one line under the chart. */
 function FocusBar({row}:{row:GreenRow}){
  return <div className="ranking-focus" aria-live="polite" key={row.city}>
@@ -58,8 +63,7 @@ export const VegetationTable=memo(function VegetationTable({onSelect}:{onSelect:
  if(l.state!=='ready')return null;
  const s=l.scores,rows=s.ready?byRank(s):s.rows;
  return <section className="city-ranking ranking-table-page" aria-label="Vegetation ranking table">
-  <div className="ranking-title"><h2>Vegetation ranking</h2><span className="ranking-status"><span className={`status-dot ${s.ready?'filled':''}`}/>{s.ready?`${N} study areas · vegetation only`:`${s.measured} of ${N} study areas measured · ranking pending`}</span>
-   <p className="ranking-note">Share of observed non-water land, model estimates; Philadelphia uses its U-Net totals. Select a row to open the city.</p></div>
+  <RankingText l={l}/>
   <figure className="ranking-chart glass table-panel"><figcaption className="chart-head"><span>{N} study areas{s.ready?', ranked':''}</span><span>Index / 100</span></figcaption>
    <div className="score-scroll"><table className="veg-table">
     <thead><tr>{s.ready&&<th>Rank</th>}<th>Study area</th><th>Imagery</th>{GREEN_MEASURES.map(k=><th key={k}>{LABEL[k]}</th>)}{s.ready&&<th>Index</th>}</tr></thead>
