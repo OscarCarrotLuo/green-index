@@ -35,6 +35,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm build
+        env:
+          VITE_ATLAS_AGENT_URL: https://ask-atlas-5070.tail39518a.ts.net/api/atlas
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
