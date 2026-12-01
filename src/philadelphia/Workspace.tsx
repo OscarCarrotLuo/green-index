@@ -79,9 +79,10 @@ export default function PhiladelphiaWorkspace({lens,back,onData,view3d=false}:{l
  // On a phone the panel sits below the map: bring the map back into view.
  const showChip=(chip:{center:[number,number]})=>{control('point',{center:chip.center,zoom:19});if(window.innerWidth<1000)window.scrollTo({top:0,behavior:'smooth'})};
  // The six-area trial and the v1/v2 maps are archived outside the site; without the current map the solar lens keeps the small early-development panel.
- // On desktop the legend sits under the panel's map selector; on a phone it stays on the map above the lens rail.
+ // The legend sits under the panel's map selector. Below 1000px the solar legend stays on the map above the lens rail; the vegetation legend
+ // (whose 3D note is long) stays in the panel at every width, so it never covers the map.
  const legend=lens==='vegetation'&&v.districts?<VegetationLegend v={v} pilot={threeD?{summary:v3.summary,error:v3.error}:null} naipShown={naipState==='ready'}/>:city&&c.summary?<SolarCityLegend c={c} zoomed={zoomed} imagery={cityImagery} rt={rt}/>:null;
- const panelLegend=wide?legend:null;
+ const inPanel=wide||lens==='vegetation',panelLegend=inPanel?legend:null;
  return <main className={`workspace phl-workspace lens-${lens}`} style={{'--lens-color':lenses[lens].color} as React.CSSProperties}>
   <div className="phl-stage">
    <ResearchMap lens={lens} opacity={opacity} satellite command={command} onSite={setSite}
@@ -93,7 +94,7 @@ export default function PhiladelphiaWorkspace({lens,back,onData,view3d=false}:{l
     tooltip={(properties,kind)=>kind==='city'?<SolarCityTooltip c={c} hit={{kind:properties.__hit as NonNullable<CityHit>['kind'],properties}}/>:<DistrictTooltip v={v} properties={properties}/>}/>
    <div className="workspace-vignette"/>
    <div className="workspace-heading"><a href={back.href} className="back-link"><ArrowLeft size={16}/>{back.label}</a><h1>Philadelphia</h1></div>
-   {!wide&&legend}
+   {!inPanel&&legend}
    <CityLensNav city="philadelphia" lens={lens}/>
    <div className="map-control-stack">{lens==='vegetation'&&<button className="map-north map-dimension" aria-pressed={threeD} aria-label={threeD?'Return to the 2D map':'Show the 3D vegetation pilot'} title={threeD?'2D map':'3D vegetation pilot'} onClick={toggle3d}><b>{threeD?'2D':'3D'}</b></button>}<button className="map-north" aria-label="Reset map to north" onClick={()=>control('north')}><span>N</span><svg viewBox="0 0 22 30" aria-hidden="true"><path d="m11 2 8 24-8-5-8 5Z" fill="none" stroke="currentColor"/><path d="m11 2 0 19-8 5Z" fill="currentColor"/></svg></button><div className="map-tools glass"><button aria-label="Zoom in" onClick={()=>control('in')}><Plus size={20}/></button><button aria-label="Zoom out" onClick={()=>control('out')}><Minus size={20}/></button><button aria-label="Reset map view" onClick={()=>control('reset')}><Maximize2 size={18}/></button></div></div>
 

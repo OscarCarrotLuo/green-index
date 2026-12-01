@@ -23,7 +23,7 @@ import './cityResearch.css';
 
 const titles:Record<Lens,string>={satellite:'Research',vegetation:'Vegetation & tree canopy',solar:'Rooftop solar research'};
 
-// A five-city research map: Philadelphia's frame (title, docked panel, legend in the panel on desktop and on the map on a phone,
+// A five-city research map: Philadelphia's frame (title, docked panel, vegetation legend always in the panel, solar legend in the panel on desktop and on the map below 1000px,
 // lens rail and map tools on one baseline), driven by research.json. A component shows citywide values only once complete.
 export default function CityResearchWorkspace({city,research,lens,back,onData}:{city:City;research:Research;lens:Lens;back:Back;onData:()=>void}){
  const wide=useWide(),[naipState,setNaipState]=useState<NaipState>('off'),[zoomed,setZoomed]=useState(false),[sourceImagery,setSourceImagery]=useState(false),[command,setCommand]=useState<MapCommand>({id:0,action:'reset'});
@@ -75,7 +75,7 @@ export default function CityResearchWorkspace({city,research,lens,back,onData}:{
  const solarLayer:SolarCityLayer={live:solarLive,imagery:sourceTiles,imageryZoom:s.summary&&sourceTiles?imageryZoom(s.summary):null,imageryTileSize:s.summary?imageryTileSize(s.summary):undefined,
   bounds:s.summary?.tiles.bounds??null,attribution:s.summary?.imagery.label??'',areas:s.areas,grid:s.grid,points:s.points,detections:s.detections,unit:s.unit,
   areaFill:s.areaScale.fill,gridFill:s.gridScale?.fill??null,selected:s.unit==='grid'?s.cell:s.area,hovered:s.hovered,building:''};
- const legend=vegLive?(threeD?<Veg3dLegend pilot={v3}/>:<VegetationLegend v={v} naipShown={naipState==='ready'}/>):solarLive?<SolarLegend s={s} zoomed={zoomed} source={sourceImagery} sourceAvailable={!!sourceTiles} inPanel={wide}/>:null,panelLegend=wide?legend:null;
+ const legend=vegLive?(threeD?<Veg3dLegend pilot={v3}/>:<VegetationLegend v={v} naipShown={naipState==='ready'}/>):solarLive?<SolarLegend s={s} zoomed={zoomed} source={sourceImagery} sourceAvailable={!!sourceTiles} inPanel={wide}/>:null,inPanel=wide||lens==='vegetation',panelLegend=inPanel?legend:null;
  return <main className={`workspace phl-workspace research-city lens-${lens}`} style={{'--lens-color':lenses[lens].color} as React.CSSProperties}>
   <div className="phl-stage">
    <CityResearchMap name={city.name} bounds={frameBounds(research)} lens={lens} command={command}
@@ -84,7 +84,7 @@ export default function CityResearchWorkspace({city,research,lens,back,onData}:{
     tooltip={(properties,kind)=>kind==='tract'?<AreaTooltip v={v} properties={properties}/>:kind==='prelim'?<PrelimTooltip properties={properties} layers={pre.data?.layers??[]}/>:<SolarTooltip s={s} properties={properties}/>}/>
    <div className="workspace-vignette"/>
    <div className="workspace-heading"><a href={back.href} className="back-link"><ArrowLeft size={16}/>{back.label}</a><h1>{city.name}</h1><p>{research.scope}</p></div>
-   {!wide&&legend}
+   {!inPanel&&legend}
    <CityLensNav city={city.id} lens={lens}/>
    <div className="map-control-stack">{vegLive&&<button className="map-north map-dimension" aria-pressed={threeD} aria-label={threeD?'Return to the 2D map':'Show the 3D vegetation view'} title={threeD?'2D map':'3D vegetation view'} onClick={toggle3d}><b>{threeD?'2D':'3D'}</b></button>}<button className="map-north" aria-label="Reset map to north" onClick={()=>control('north')}><span>N</span><svg viewBox="0 0 22 30" aria-hidden="true"><path d="m11 2 8 24-8-5-8 5Z" fill="none" stroke="currentColor"/><path d="m11 2 0 19-8 5Z" fill="currentColor"/></svg></button><div className="map-tools glass"><button aria-label="Zoom in" onClick={()=>control('in')}><Plus size={20}/></button><button aria-label="Zoom out" onClick={()=>control('out')}><Minus size={20}/></button><button aria-label="Reset map view" onClick={()=>control('reset')}><Maximize2 size={18}/></button></div></div>
   </div>

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {parseVeg3d,nearPilot,treesFromTile,tilesNear,pixelMetres,crown,mul4} from '../src/philadelphia/vegetation3dModel.ts';
 
 // Synthetic fixtures for parsing and placement rules only: not the published data.
@@ -77,4 +78,11 @@ test('column-major matrix product matches a hand-built translate-then-scale',()=
  const T=[1,0,0,0,0,1,0,0,0,0,1,0,5,6,7,1],S=[2,0,0,0,0,3,0,0,0,0,4,0,0,0,0,1],M=mul4(T,S);
  const p=[1,1,1,1],out=[0,1,2,3].map(r=>[0,1,2,3].reduce((s,c)=>s+M[c*4+r]*p[c],0));
  assert.deepEqual(out,[7,9,11,1]);
+});
+
+test('the vegetation legend, 3D key included, sits in the results panel at every width, never over the map',()=>{
+ for(const p of ['philadelphia/Workspace.tsx','cityResearch/Workspace.tsx']){
+  const s=readFileSync(new URL(`../src/${p}`,import.meta.url),'utf8');
+  assert.match(s,/inPanel=wide\|\|lens==='vegetation',panelLegend=inPanel\?legend:null/,p);assert.match(s,/\{!inPanel&&legend\}/,p);assert.doesNotMatch(s,/\{!wide&&legend\}/,p);
+ }
 });
