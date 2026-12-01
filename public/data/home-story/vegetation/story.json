@@ -1,0 +1,394 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "source_kind": "existing_project_exports",
+  "imagery_edited": false,
+  "philadelphia_cases": [
+    {
+      "id": "p_12416_10368",
+      "city": "philadelphia",
+      "year": 2017,
+      "reference_year": 2018,
+      "split": "test",
+      "spatial_block": "12288_10240",
+      "center": [
+        -75.15938487925884,
+        40.025431156574506
+      ],
+      "assets": {
+        "rgb": {
+          "path": "data/philadelphia/vegetation-2d/gallery/p_12416_10368_rgb.png",
+          "sha256": "d5b8147c0c1d830927d549763efdcad71086ee2740814fc6b59c0e8f9e862fd9",
+          "width": 256,
+          "height": 256,
+          "origin": "Existing scientific export; unchanged pixels"
+        },
+        "reference": {
+          "path": "data/philadelphia/vegetation-2d/gallery/p_12416_10368_reference.png",
+          "sha256": "e6d7a32d0fca62dc2b960c6a5cc36da40e64d6d506ca8a49b4553522544fdec5",
+          "width": 256,
+          "height": 256,
+          "origin": "Existing scientific export; unchanged pixels"
+        },
+        "unet": {
+          "path": "data/philadelphia/vegetation-2d/gallery/p_12416_10368_unet.png",
+          "sha256": "083bce96ba235c5b875ea809687c63ff0b463a3a48ce019d4bb653531d4b370f",
+          "width": 256,
+          "height": 256,
+          "origin": "Existing scientific export; unchanged pixels"
+        },
+        "random_forest": {
+          "path": "data/philadelphia/vegetation-2d/gallery/p_12416_10368_random_forest.png",
+          "sha256": "f2200b2f6ddb219ea54e21b51719343465586b7178c687ccb3b88944727ecda8",
+          "width": 256,
+          "height": 256,
+          "origin": "Existing scientific export; unchanged pixels"
+        }
+      },
+      "caption_en": "Philadelphia · NAIP 2017 · 2018 land-cover reference",
+      "reference_kind": "official_land_cover_raster",
+      "alignment": "Same 256 × 256 native 1 m window for RGB, reference, U-Net and Random Forest."
+    },
+    {
+      "id": "p_10368_19584",
+      "city": "philadelphia",
+      "year": 2017,
+      "reference_year": 2018,
+      "split": "test",
+      "spatial_block": "10240_18432",
+      "center": [
+        -75.05139211690398,
+        40.0439813335309
+      ],
+      "assets": {
+        "rgb": {
+          "path": "data/philadelphia/vegetation-2d/gallery/p_10368_19584_rgb.png",
+          "sha256": "46329985b1a4dde40a31708d4155d4b0a3e2493b5ddedde1401ff527ce93b9e5",
+          "width": 256,
+          "height": 256,
+          "origin": "Existing scientific export; unchanged pixels"
+        },
+        "reference": {
+          "path": "data/philadelphia/vegetation-2d/gallery/p_10368_19584_reference.png",
+          "sha256": "55a0f1298d6a35d2f1767f231fc015e6351365c149fa3b7c1814a51022a1ffac",
+          "width": 256,
+          "height": 256,
+          "origin": "Existing scientific export; unchanged pixels"
+        },
+        "unet": {
+          "path": "data/philadelphia/vegetation-2d/gallery/p_10368_19584_unet.png",
+          "sha256": "8aff1fc44ca8669ef6bc17cfc1fb442fa3fd80f9d8ef5120c71c964364c3203c",
+          "width": 256,
+          "height": 256,
+          "origin": "Existing scientific export; unchanged pixels"
+        },
+        "random_forest": {
+          "path": "data/philadelphia/vegetation-2d/gallery/p_10368_19584_random_forest.png",
+          "sha256": "87c9b920037296804a5f1d53d9a67ec91abd70bef5cebb90f9ed7d03eb4b7b0b",
+          "width": 256,
+          "height": 256,
+          "origin": "Existing scientific export; unchanged pixels"
+        }
+      },
+      "caption_en": "Philadelphia · NAIP 2017 · 2018 land-cover reference",
+      "reference_kind": "official_land_cover_raster",
+      "alignment": "Same 256 × 256 native 1 m window for RGB, reference, U-Net and Random Forest."
+    },
+    {
+      "id": "p_14464_10368",
+      "city": "philadelphia",
+      "year": 2017,
+      "reference_year": 2018,
+      "split": "test",
+      "spatial_block": "14336_10240",
+      "center": [
+        -75.15934195932297,
+        40.006979203430035
+      ],
+      "assets": {
+        "rgb": {
+          "path": "data/philadelphia/vegetation-2d/gallery/p_14464_10368_rgb.png",
+          "sha256": "10c0f98ee6d46c2456df26293a7653dde23e15e1b4925e92b302b46b36feb41f",
+          "width": 256,
+          "height": 256,
+          "origin": "Existing scientific export; unchanged pixels"
+        },
+        "reference": {
+          "path": "data/philadelphia/vegetation-2d/gallery/p_14464_10368_reference.png",
+          "sha256": "b320e60bf44861d080555a91344653ead775244afd0742d44603c1575409aeb2",
+          "width": 256,
+          "height": 256,
+          "origin": "Existing scientific export; unchanged pixels"
+        },
+        "unet": {
+          "path": "data/philadelphia/vegetation-2d/gallery/p_14464_10368_unet.png",
+          "sha256": "1b19c38cf1a02c1d8b5f29faa2beef1bfb75d73a0ee05301f3d6b8be185eb933",
+          "width": 256,
+          "height": 256,
+          "origin": "Existing scientific export; unchanged pixels"
+        },
+        "random_forest": {
+          "path": "data/philadelphia/vegetation-2d/gallery/p_14464_10368_random_forest.png",
+          "sha256": "f2830f43fc25c10a1dfea9bea1ca632b7d250ea3b51252062c1019fa3a5e4f3b",
+          "width": 256,
+          "height": 256,
+          "origin": "Existing scientific export; unchanged pixels"
+        }
+      },
+      "caption_en": "Philadelphia · NAIP 2017 · 2018 land-cover reference",
+      "reference_kind": "official_land_cover_raster",
+      "alignment": "Same 256 × 256 native 1 m window for RGB, reference, U-Net and Random Forest."
+    }
+  ],
+  "multicity_samples": [
+    {
+      "id": "p_12416_10368",
+      "city": "philadelphia",
+      "name": "Philadelphia",
+      "year": 2017,
+      "assets": {
+        "rgb": {
+          "path": "data/philadelphia/vegetation-2d/gallery/p_12416_10368_rgb.png",
+          "sha256": "d5b8147c0c1d830927d549763efdcad71086ee2740814fc6b59c0e8f9e862fd9",
+          "width": 256,
+          "height": 256,
+          "origin": "Existing scientific export; unchanged pixels"
+        },
+        "prediction": {
+          "path": "data/philadelphia/vegetation-2d/gallery/p_12416_10368_unet.png",
+          "sha256": "083bce96ba235c5b875ea809687c63ff0b463a3a48ce019d4bb653531d4b370f",
+          "width": 256,
+          "height": 256,
+          "origin": "Existing scientific export; unchanged pixels"
+        }
+      },
+      "split": "test",
+      "center": [
+        -75.15938487925884,
+        40.025431156574506
+      ],
+      "caption_en": "A wooded edge beside developed land",
+      "city_metrics": {
+        "green_cover_pct": 43.333212935299755,
+        "tree_cover_pct": 19.549868689594447,
+        "urban_green_cover_pct": 43.33361996770067,
+        "green_m2_per_resident": 95.63367188779338,
+        "green_score": 33.333333333333336,
+        "green_rank": 11
+      },
+      "metric_scope": "Citywide observed land; photo shows one local sample"
+    },
+    {
+      "id": "185_1460",
+      "city": "new-york",
+      "name": "New York",
+      "year": 2017,
+      "center": [
+        -74.18202738366902,
+        40.52947645818751
+      ],
+      "assets": {
+        "rgb": {
+          "path": "data/new-york/vegetation-districts-v1/examples/185_1460/rgb.webp",
+          "sha256": "3057fc277774615b342c3ac5ce5fdf4ad8ce052ac245d43eeb535746b2fdaa38",
+          "width": 384,
+          "height": 384,
+          "origin": "Existing scientific export; unchanged pixels"
+        },
+        "prediction": {
+          "path": "data/new-york/vegetation-districts-v1/examples/185_1460/prediction.png",
+          "sha256": "f3a0a12cd43036145024c8b228e25aac182720b3ed678324b87ee0d108d8be4f",
+          "width": 384,
+          "height": 384,
+          "origin": "Existing scientific export; unchanged pixels"
+        }
+      },
+      "split": "citywide_inference_example",
+      "caption_en": "Homes and canopy in Staten Island",
+      "city_metrics": {
+        "green_cover_pct": 37.41129497800017,
+        "tree_cover_pct": 25.18207137367236,
+        "urban_green_cover_pct": 36.3411841025194,
+        "green_m2_per_resident": 34.448603002020555,
+        "green_score": 20.0,
+        "green_rank": 15
+      },
+      "metric_scope": "Citywide observed land; photo shows one local sample"
+    },
+    {
+      "id": "238_1215",
+      "city": "atlanta",
+      "name": "Atlanta",
+      "year": 2017,
+      "center": [
+        -84.50352609460869,
+        33.719228413682444
+      ],
+      "assets": {
+        "rgb": {
+          "path": "data/atlanta/vegetation-districts-v1/examples/238_1215/rgb.webp",
+          "sha256": "3193c8c51c6327212defcb8dae4f26d67997dda4ce5004b88c2cf18d979f805e",
+          "width": 384,
+          "height": 384,
+          "origin": "Existing scientific export; unchanged pixels"
+        },
+        "prediction": {
+          "path": "data/atlanta/vegetation-districts-v1/examples/238_1215/prediction.png",
+          "sha256": "71e451517f2a3d71e955ed032b2df99f743408d575115d41427a449fa1899abb",
+          "width": 384,
+          "height": 384,
+          "origin": "Existing scientific export; unchanged pixels"
+        }
+      },
+      "split": "citywide_inference_example",
+      "caption_en": "Low vegetation and canopy beside a highway",
+      "city_metrics": {
+        "green_cover_pct": 62.314945337447696,
+        "tree_cover_pct": 41.16574936311167,
+        "urban_green_cover_pct": 62.314945337447696,
+        "green_m2_per_resident": 456.48301174802725,
+        "green_score": 95.0,
+        "green_rank": 1
+      },
+      "metric_scope": "Citywide observed land; photo shows one local sample"
+    },
+    {
+      "id": "177_1360",
+      "city": "san-francisco",
+      "name": "San Francisco",
+      "year": 2018,
+      "center": [
+        -122.50119997996065,
+        37.75963787176373
+      ],
+      "assets": {
+        "rgb": {
+          "path": "data/san-francisco/vegetation-districts-v1/examples/177_1360/rgb.webp",
+          "sha256": "934007d9fdc9c08913049149342e5270a087ade1c0692e47f17e9d7e3bcd6633",
+          "width": 384,
+          "height": 384,
+          "origin": "Existing scientific export; unchanged pixels"
+        },
+        "prediction": {
+          "path": "data/san-francisco/vegetation-districts-v1/examples/177_1360/prediction.png",
+          "sha256": "b3b12d5a4daa7a4ca0cb59759b3a42e6cde7bc777b420801dcf721193919675c",
+          "width": 384,
+          "height": 384,
+          "origin": "Existing scientific export; unchanged pixels"
+        }
+      },
+      "split": "citywide_inference_example",
+      "caption_en": "Street trees within a compact urban grid",
+      "city_metrics": {
+        "green_cover_pct": 27.810080265316163,
+        "tree_cover_pct": 20.495272659531814,
+        "urban_green_cover_pct": 27.805875943888346,
+        "green_m2_per_resident": 38.767732436520454,
+        "green_score": 6.666666666666667,
+        "green_rank": 16
+      },
+      "metric_scope": "Citywide observed land; photo shows one local sample"
+    }
+  ],
+  "pipeline": {
+    "input": "NAIP RGB + near infrared",
+    "model": "Four-band, four-class U-Net (Lab 8)",
+    "classes": [
+      "Other land",
+      "Tree canopy",
+      "Grass / shrub",
+      "Water"
+    ],
+    "analysis_resolution_m": 1,
+    "aggregation": "Repeat across the city; count native class pixels inside district polygons",
+    "district_count": 18,
+    "districts": "data/philadelphia/vegetation-2d/districts-display.geojson.gz",
+    "district_values": "data/philadelphia/vegetation-2d/districts.csv"
+  },
+  "quality": {
+    "study": "Philadelphia",
+    "input_year": 2017,
+    "reference_product_year": 2018,
+    "reference_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1587",
+    "naip_url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "reference_label": "2018 official land-cover reference",
+    "official": {
+      "tree_pct": 20.19750417838648,
+      "low_vegetation_pct": 23.33205926540908,
+      "vegetation_pct": 43.52956344379556,
+      "land_area_km2": 347.707783,
+      "vegetation_area_km2": 151.35568,
+      "tree_area_km2": 70.228294,
+      "low_vegetation_area_km2": 81.127386,
+      "source_coverage_pct": 99.86897771736263
+    },
+    "unet": {
+      "model": "unet",
+      "tree_pct": 19.549868689594447,
+      "low_vegetation_pct": 23.783344245705308,
+      "vegetation_pct": 43.333212935299755,
+      "tree_area_km2": 67.976415,
+      "low_vegetation_area_km2": 82.696539,
+      "vegetation_area_km2": 150.672954,
+      "land_area_km2": 347.707783,
+      "source_coverage_pct": 99.86897771736263,
+      "reference_tree_pct_1m": 20.19750417838648,
+      "reference_low_vegetation_pct_1m": 23.33205926540908,
+      "resolution_m": 1,
+      "windows": 2700,
+      "elapsed_seconds": 170.22999811172485,
+      "prediction_sha256": "b339084e3685f5a7414a1ef81ebf823d14d7be97990a0cf54633da309dc07d72",
+      "selection_sha256": "c9c96d18931e527f57d2f95193c2664f4bebe2d9602f2798578d629f53f32a54",
+      "inference_scope": "City of Philadelphia, including training and held-out spatial blocks; inference totals are not independent validation",
+      "denominator": "Observed city land on the 1 m grid; water excluded using the same official reference mask for both models and reference",
+      "name": "U-Net",
+      "districts": 18
+    },
+    "test_spatial_blocks": 24,
+    "test_patches": 187,
+    "minimum_cross_split_gap_m": 256,
+    "binary_vegetation_iou": [
+      {
+        "name": "NDVI",
+        "value": 0.82448925468915
+      },
+      {
+        "name": "Random Forest",
+        "value": 0.8108124239941967
+      },
+      {
+        "name": "U-Net",
+        "value": 0.8198078087158638
+      }
+    ],
+    "four_class_mean_iou": [
+      {
+        "name": "Random Forest",
+        "value": 0.6110475304926105
+      },
+      {
+        "name": "U-Net",
+        "value": 0.6883720535161202
+      }
+    ],
+    "class_iou": {
+      "Other land": 0.8387017637991991,
+      "Tree canopy": 0.6168798461803786,
+      "Grass / shrub": 0.582296678639323,
+      "Water": 0.71560992544558
+    },
+    "caption_en": "Reference agreement on 24 spatially held-out blocks",
+    "takeaway_en": "NDVI is a strong vegetation baseline. U-Net also separates tree canopy and grass/shrub.",
+    "source_paths": [
+      "data/philadelphia/vegetation-2d/summary.json",
+      "data/philadelphia/vegetation-2d/test_report.json"
+    ],
+    "official_is_field_ground_truth": false
+  },
+  "display_notes": [
+    "Resolve asset paths through BASE_URL.",
+    "Philadelphia masks are full class-color images; other city prediction PNGs have transparent non-vegetation pixels. Overlay them on their paired RGB rather than a black background.",
+    "Same width and height per pair. Keep alignment; do not independently crop one layer.",
+    "City metrics describe observed city land; each photograph is one local sample."
+  ]
+}

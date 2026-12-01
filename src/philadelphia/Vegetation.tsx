@@ -133,7 +133,7 @@ export function VegetationPanel({v,legend,onDistrict,onExample,onData}:{v:Vegeta
    <strong>{shown(v,p?v.valueOf(p):v.cityValue)}<small>{unit(v)}</small></strong>
    <p>{context(v,p)}</p>
   </section>
-  <details className="city-analysis"><summary>Districts, models & examples</summary>
+  <details className="city-analysis"><summary>Districts, models and examples</summary>
   <div className="veg-tabs" role="tablist" aria-label="Vegetation results">{(Object.keys(tabs) as Tab[]).map(t=><button key={t} role="tab" id={`veg-tab-${t}`} aria-selected={v.tab===t} aria-controls="veg-tabpanel" tabIndex={v.tab===t?0:-1} onClick={()=>v.setTab(t)} onKeyDown={e=>{const order=Object.keys(tabs) as Tab[];const i=order.indexOf(t);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=order[(i+(e.key==='ArrowRight'?1:order.length-1))%order.length];v.setTab(next);(e.currentTarget.parentElement?.querySelector(`#veg-tab-${next}`) as HTMLElement)?.focus()}}}>{tabs[t]}</button>)}</div>
   <div id="veg-tabpanel" role="tabpanel" aria-labelledby={`veg-tab-${v.tab}`} className="veg-tabpanel">
    {v.tab==='districts'?<DistrictList v={v} onDistrict={onDistrict} onData={onData}/>:!v.summary?<p className="veg-note" role="status">{v.summaryError?<>Model details unavailable. <button onClick={()=>v.setRetry(n=>n+1)}>Retry</button></>:'Loading model details…'}</p>:v.tab==='model'?<ModelCheck v={v} onDistrict={onDistrict}/>:<Examples v={v} onExample={onExample}/>}
@@ -192,7 +192,7 @@ function ModelCheck({v,onDistrict}:{v:VegetationState;onDistrict:(id:string)=>vo
     <div role="row"><span role="columnheader">Official ↓ · U-Net →</span>{CLASSES.map(([label])=><span key={label} role="columnheader">{label}</span>)}</div>
     {cm.map((row,i)=>{const total=row.reduce((a,b)=>a+b,0);return <div role="row" key={i}><span role="rowheader">{CLASSES[i][0]}</span>{row.map((n,j)=>{const share=total?n/total:0;return <span role="cell" key={j} className={i===j?'hit':''} style={{background:`rgba(${i===j?'127,197,129':'236,242,250'},${(.08+share*.62).toFixed(3)})`}}>{fmt(share*100,0)}%</span>})}</div>})}
    </div>
-   <p className="veg-note">Each row is an official class and sums to 100%. The largest confusions are {misses.map(x=>`${x.from.toLowerCase()} read as ${x.to.toLowerCase()} (${fmt(x.share*100,0)}%)`).join(' and ')}. Scores measure agreement with the official 2018 land cover, not field validation; the model was chosen before the test set was opened.</p></>}
+   <p className="veg-note">Each row is an official class and sums to 100%. The largest confusions are {misses.map(x=>`${x.from.toLowerCase()} read as ${x.to.toLowerCase()} (${fmt(x.share*100,0)}%)`).join(' and ')}.</p></>}
   <div className="veg-links"><a href={`${base}/test_report.json`} download><Download size={14}/>Test report (JSON)</a><a href={`${base}/provenance.json`} download><Download size={14}/>Provenance (JSON)</a></div>
  </>;
 }
@@ -217,7 +217,7 @@ function Examples({v,onExample}:{v:VegetationState;onExample:(example:Example)=>
  const examples=v.summary!.examples,current=examples[v.example],model=v.exampleModel==='unet'?'U-Net':'Random Forest';
  const diff=useDisagreement(researchAsset(current.reference),researchAsset(current[v.exampleModel]));
  return <>
-  <p className="veg-note first">Six held-out test patches, 256 × 256 m each, chosen in ID order rather than by accuracy.</p>
+  <p className="veg-note first">Six held-out test patches, 256 × 256 m each, in ID order.</p>
   <div className="veg-thumbs">{examples.map((x,i)=><button key={x.id} aria-pressed={v.example===i} aria-label={`Test patch ${i+1}`} onClick={()=>v.setExample(i)}><img src={researchAsset(x.rgb)} alt="" loading="lazy"/></button>)}</div>
   <div className="veg-segment compact" role="group" aria-label="Prediction method"><div>{(['unet','random_forest'] as const).map(k=><button key={k} aria-pressed={v.exampleModel===k} onClick={()=>v.setExampleModel(k)}>{k==='unet'?'U-Net':'Random Forest'}</button>)}</div></div>
   <div className="veg-pair"><figure><img src={researchAsset(current.reference)} alt="Official reference classes"/><figcaption>Official reference</figcaption></figure><figure><img src={researchAsset(current[v.exampleModel])} alt={`${model} predicted classes`}/><figcaption>{model}</figcaption></figure></div>

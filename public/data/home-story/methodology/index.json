@@ -1,0 +1,503 @@
+{
+ "schema_version": 1,
+ "status": "ready",
+ "source": "outputs/homepage_story_2026-11-30/METHODOLOGY_EVIDENCE_GUIDE.json (index block, copied unchanged)",
+ "prepared_utc": "2026-12-01T02:51:44.285125+00:00",
+ "scope": {
+  "regions": 16,
+  "municipal_places": 17,
+  "geography": "2018 administrative city boundaries; Dallas and Fort Worth combined",
+  "districts": 254,
+  "vegetation_analysis_grid": "1 m",
+  "population": "2014\u20132018 ACS B01003",
+  "income_context": "2018-dollar ACS B19301; pooled income/population for DFW",
+  "urban_area": "2020 Census Urban Area intersected with the2018 municipality and observed land",
+  "navigation": "MSA catalog labels and population ranks are navigation context"
+ },
+ "index": {
+  "feed": "data/municipal_scores.json",
+  "weights": {
+   "green_cover_pct": 0.25,
+   "tree_cover_pct": 0.25,
+   "urban_green_cover_pct": 0.25,
+   "green_m2_per_resident": 0.25
+  },
+  "percentile_formula": "100 \u00d7 (average ascending rank \u2212 1) / 15",
+  "composite": "Mean of the four component percentiles",
+  "ties": "Competition ranks; equal scores share a rank",
+  "income_role": "Context column",
+  "sensitivity": {
+   "status": "calculated",
+   "results": {
+    "scenarios": {
+     "double_green_cover_pct": {
+      "weights": {
+       "green_cover_pct": 0.4,
+       "tree_cover_pct": 0.2,
+       "urban_green_cover_pct": 0.2,
+       "green_m2_per_resident": 0.2
+      },
+      "scores": {
+       "new-york": 21.333333333333332,
+       "los-angeles": 41.333333333333336,
+       "chicago": 21.333333333333332,
+       "dallas-fort-worth": 65.33333333333333,
+       "houston": 88.0,
+       "atlanta": 94.66666666666667,
+       "washington": 70.66666666666667,
+       "miami": 44.0,
+       "philadelphia": 34.666666666666664,
+       "boston": 50.666666666666664,
+       "san-francisco": 5.333333333333333,
+       "detroit": 77.33333333333333,
+       "seattle": 26.666666666666668,
+       "san-diego": 38.666666666666664,
+       "denver": 24.0,
+       "orlando": 96.0
+      },
+      "ranks": {
+       "new-york": 14,
+       "los-angeles": 9,
+       "chicago": 14,
+       "dallas-fort-worth": 6,
+       "houston": 3,
+       "atlanta": 2,
+       "washington": 5,
+       "miami": 8,
+       "philadelphia": 11,
+       "boston": 7,
+       "san-francisco": 16,
+       "detroit": 4,
+       "seattle": 12,
+       "san-diego": 10,
+       "denver": 13,
+       "orlando": 1
+      },
+      "spearman_vs_equal": 0.9955817378497791
+     },
+     "omit_green_cover_pct": {
+      "weights": {
+       "green_cover_pct": 0.0,
+       "tree_cover_pct": 0.3333333333333333,
+       "urban_green_cover_pct": 0.3333333333333333,
+       "green_m2_per_resident": 0.3333333333333333
+      },
+      "scores": {
+       "new-york": 17.77777777777778,
+       "los-angeles": 46.666666666666664,
+       "chicago": 22.22222222222222,
+       "dallas-fort-worth": 64.44444444444444,
+       "houston": 88.88888888888889,
+       "atlanta": 95.55555555555556,
+       "washington": 68.88888888888889,
+       "miami": 37.77777777777778,
+       "philadelphia": 31.11111111111111,
+       "boston": 44.44444444444444,
+       "san-francisco": 8.88888888888889,
+       "detroit": 75.55555555555556,
+       "seattle": 35.55555555555556,
+       "san-diego": 33.333333333333336,
+       "denver": 35.55555555555556,
+       "orlando": 93.33333333333333
+      },
+      "ranks": {
+       "new-york": 15,
+       "los-angeles": 7,
+       "chicago": 14,
+       "dallas-fort-worth": 6,
+       "houston": 3,
+       "atlanta": 1,
+       "washington": 5,
+       "miami": 9,
+       "philadelphia": 13,
+       "boston": 8,
+       "san-francisco": 16,
+       "detroit": 4,
+       "seattle": 10,
+       "san-diego": 12,
+       "denver": 10,
+       "orlando": 2
+      },
+      "spearman_vs_equal": 0.9720176730486009
+     },
+     "double_tree_cover_pct": {
+      "weights": {
+       "green_cover_pct": 0.2,
+       "tree_cover_pct": 0.4,
+       "urban_green_cover_pct": 0.2,
+       "green_m2_per_resident": 0.2
+      },
+      "scores": {
+       "new-york": 24.0,
+       "los-angeles": 48.0,
+       "chicago": 22.666666666666668,
+       "dallas-fort-worth": 61.333333333333336,
+       "houston": 89.33333333333333,
+       "atlanta": 96.0,
+       "washington": 73.33333333333333,
+       "miami": 40.0,
+       "philadelphia": 29.333333333333332,
+       "boston": 49.333333333333336,
+       "san-francisco": 9.333333333333334,
+       "detroit": 76.0,
+       "seattle": 36.0,
+       "san-diego": 29.333333333333332,
+       "denver": 24.0,
+       "orlando": 92.0
+      },
+      "ranks": {
+       "new-york": 13,
+       "los-angeles": 8,
+       "chicago": 15,
+       "dallas-fort-worth": 6,
+       "houston": 3,
+       "atlanta": 1,
+       "washington": 5,
+       "miami": 9,
+       "philadelphia": 11,
+       "boston": 7,
+       "san-francisco": 16,
+       "detroit": 4,
+       "seattle": 10,
+       "san-diego": 11,
+       "denver": 13,
+       "orlando": 2
+      },
+      "spearman_vs_equal": 0.9845249541326118
+     },
+     "omit_tree_cover_pct": {
+      "weights": {
+       "green_cover_pct": 0.3333333333333333,
+       "tree_cover_pct": 0.0,
+       "urban_green_cover_pct": 0.3333333333333333,
+       "green_m2_per_resident": 0.3333333333333333
+      },
+      "scores": {
+       "new-york": 13.333333333333334,
+       "los-angeles": 35.55555555555556,
+       "chicago": 20.0,
+       "dallas-fort-worth": 71.11111111111111,
+       "houston": 86.66666666666667,
+       "atlanta": 93.33333333333333,
+       "washington": 64.44444444444444,
+       "miami": 44.44444444444444,
+       "philadelphia": 40.0,
+       "boston": 46.666666666666664,
+       "san-francisco": 2.2222222222222223,
+       "detroit": 77.77777777777777,
+       "seattle": 20.0,
+       "san-diego": 48.888888888888886,
+       "denver": 35.55555555555556,
+       "orlando": 100.0
+      },
+      "ranks": {
+       "new-york": 15,
+       "los-angeles": 11,
+       "chicago": 13,
+       "dallas-fort-worth": 5,
+       "houston": 3,
+       "atlanta": 2,
+       "washington": 6,
+       "miami": 9,
+       "philadelphia": 10,
+       "boston": 8,
+       "san-francisco": 16,
+       "detroit": 4,
+       "seattle": 13,
+       "san-diego": 7,
+       "denver": 11,
+       "orlando": 1
+      },
+      "spearman_vs_equal": 0.9550481590987012
+     },
+     "double_urban_green_cover_pct": {
+      "weights": {
+       "green_cover_pct": 0.2,
+       "tree_cover_pct": 0.2,
+       "urban_green_cover_pct": 0.4,
+       "green_m2_per_resident": 0.2
+      },
+      "scores": {
+       "new-york": 18.666666666666668,
+       "los-angeles": 38.666666666666664,
+       "chicago": 22.666666666666668,
+       "dallas-fort-worth": 65.33333333333333,
+       "houston": 88.0,
+       "atlanta": 94.66666666666667,
+       "washington": 70.66666666666667,
+       "miami": 44.0,
+       "philadelphia": 36.0,
+       "boston": 50.666666666666664,
+       "san-francisco": 5.333333333333333,
+       "detroit": 77.33333333333333,
+       "seattle": 25.333333333333332,
+       "san-diego": 36.0,
+       "denver": 30.666666666666668,
+       "orlando": 96.0
+      },
+      "ranks": {
+       "new-york": 15,
+       "los-angeles": 9,
+       "chicago": 14,
+       "dallas-fort-worth": 6,
+       "houston": 3,
+       "atlanta": 2,
+       "washington": 5,
+       "miami": 8,
+       "philadelphia": 10,
+       "boston": 7,
+       "san-francisco": 16,
+       "detroit": 4,
+       "seattle": 13,
+       "san-diego": 10,
+       "denver": 12,
+       "orlando": 1
+      },
+      "spearman_vs_equal": 0.9926362297496318
+     },
+     "omit_urban_green_cover_pct": {
+      "weights": {
+       "green_cover_pct": 0.3333333333333333,
+       "tree_cover_pct": 0.3333333333333333,
+       "urban_green_cover_pct": 0.0,
+       "green_m2_per_resident": 0.3333333333333333
+      },
+      "scores": {
+       "new-york": 22.22222222222222,
+       "los-angeles": 51.111111111111114,
+       "chicago": 20.0,
+       "dallas-fort-worth": 64.44444444444444,
+       "houston": 88.88888888888889,
+       "atlanta": 95.55555555555556,
+       "washington": 68.88888888888889,
+       "miami": 37.77777777777778,
+       "philadelphia": 28.88888888888889,
+       "boston": 44.44444444444444,
+       "san-francisco": 8.88888888888889,
+       "detroit": 75.55555555555556,
+       "seattle": 37.77777777777778,
+       "san-diego": 37.77777777777778,
+       "denver": 24.444444444444443,
+       "orlando": 93.33333333333333
+      },
+      "ranks": {
+       "new-york": 14,
+       "los-angeles": 7,
+       "chicago": 15,
+       "dallas-fort-worth": 6,
+       "houston": 3,
+       "atlanta": 1,
+       "washington": 5,
+       "miami": 9,
+       "philadelphia": 12,
+       "boston": 8,
+       "san-francisco": 16,
+       "detroit": 4,
+       "seattle": 9,
+       "san-diego": 9,
+       "denver": 13,
+       "orlando": 2
+      },
+      "spearman_vs_equal": 0.9845042579891832
+     },
+     "double_green_m2_per_resident": {
+      "weights": {
+       "green_cover_pct": 0.2,
+       "tree_cover_pct": 0.2,
+       "urban_green_cover_pct": 0.2,
+       "green_m2_per_resident": 0.4
+      },
+      "scores": {
+       "new-york": 16.0,
+       "los-angeles": 45.333333333333336,
+       "chicago": 20.0,
+       "dallas-fort-worth": 68.0,
+       "houston": 88.0,
+       "atlanta": 94.66666666666667,
+       "washington": 65.33333333333333,
+       "miami": 38.666666666666664,
+       "philadelphia": 33.333333333333336,
+       "boston": 42.666666666666664,
+       "san-francisco": 6.666666666666667,
+       "detroit": 76.0,
+       "seattle": 32.0,
+       "san-diego": 42.666666666666664,
+       "denver": 34.666666666666664,
+       "orlando": 96.0
+      },
+      "ranks": {
+       "new-york": 15,
+       "los-angeles": 7,
+       "chicago": 14,
+       "dallas-fort-worth": 5,
+       "houston": 3,
+       "atlanta": 2,
+       "washington": 6,
+       "miami": 10,
+       "philadelphia": 12,
+       "boston": 8,
+       "san-francisco": 16,
+       "detroit": 4,
+       "seattle": 13,
+       "san-diego": 8,
+       "denver": 11,
+       "orlando": 1
+      },
+      "spearman_vs_equal": 0.9779086892488954
+     },
+     "omit_green_m2_per_resident": {
+      "weights": {
+       "green_cover_pct": 0.3333333333333333,
+       "tree_cover_pct": 0.3333333333333333,
+       "urban_green_cover_pct": 0.3333333333333333,
+       "green_m2_per_resident": 0.0
+      },
+      "scores": {
+       "new-york": 26.666666666666668,
+       "los-angeles": 40.0,
+       "chicago": 24.444444444444443,
+       "dallas-fort-worth": 60.0,
+       "houston": 88.88888888888889,
+       "atlanta": 95.55555555555556,
+       "washington": 77.77777777777777,
+       "miami": 46.666666666666664,
+       "philadelphia": 33.333333333333336,
+       "boston": 57.77777777777778,
+       "san-francisco": 6.666666666666667,
+       "detroit": 77.77777777777777,
+       "seattle": 26.666666666666668,
+       "san-diego": 26.666666666666668,
+       "denver": 17.77777777777778,
+       "orlando": 93.33333333333333
+      },
+      "ranks": {
+       "new-york": 11,
+       "los-angeles": 9,
+       "chicago": 14,
+       "dallas-fort-worth": 6,
+       "houston": 3,
+       "atlanta": 1,
+       "washington": 4,
+       "miami": 8,
+       "philadelphia": 10,
+       "boston": 7,
+       "san-francisco": 16,
+       "detroit": 4,
+       "seattle": 11,
+       "san-diego": 11,
+       "denver": 15,
+       "orlando": 2
+      },
+      "spearman_vs_equal": 0.96898502598413
+     }
+    },
+    "city_rank_range": {
+     "new-york": {
+      "equal_rank": 15,
+      "best_rank": 11,
+      "worst_rank": 15,
+      "maximum_absolute_rank_shift": 4
+     },
+     "los-angeles": {
+      "equal_rank": 8,
+      "best_rank": 7,
+      "worst_rank": 11,
+      "maximum_absolute_rank_shift": 3
+     },
+     "chicago": {
+      "equal_rank": 14,
+      "best_rank": 13,
+      "worst_rank": 15,
+      "maximum_absolute_rank_shift": 1
+     },
+     "dallas-fort-worth": {
+      "equal_rank": 6,
+      "best_rank": 5,
+      "worst_rank": 6,
+      "maximum_absolute_rank_shift": 1
+     },
+     "houston": {
+      "equal_rank": 3,
+      "best_rank": 3,
+      "worst_rank": 3,
+      "maximum_absolute_rank_shift": 0
+     },
+     "atlanta": {
+      "equal_rank": 1,
+      "best_rank": 1,
+      "worst_rank": 2,
+      "maximum_absolute_rank_shift": 1
+     },
+     "washington": {
+      "equal_rank": 5,
+      "best_rank": 4,
+      "worst_rank": 6,
+      "maximum_absolute_rank_shift": 1
+     },
+     "miami": {
+      "equal_rank": 9,
+      "best_rank": 8,
+      "worst_rank": 10,
+      "maximum_absolute_rank_shift": 1
+     },
+     "philadelphia": {
+      "equal_rank": 11,
+      "best_rank": 10,
+      "worst_rank": 13,
+      "maximum_absolute_rank_shift": 2
+     },
+     "boston": {
+      "equal_rank": 7,
+      "best_rank": 7,
+      "worst_rank": 8,
+      "maximum_absolute_rank_shift": 1
+     },
+     "san-francisco": {
+      "equal_rank": 16,
+      "best_rank": 16,
+      "worst_rank": 16,
+      "maximum_absolute_rank_shift": 0
+     },
+     "detroit": {
+      "equal_rank": 4,
+      "best_rank": 4,
+      "worst_rank": 4,
+      "maximum_absolute_rank_shift": 0
+     },
+     "seattle": {
+      "equal_rank": 12,
+      "best_rank": 9,
+      "worst_rank": 13,
+      "maximum_absolute_rank_shift": 3
+     },
+     "san-diego": {
+      "equal_rank": 10,
+      "best_rank": 7,
+      "worst_rank": 12,
+      "maximum_absolute_rank_shift": 3
+     },
+     "denver": {
+      "equal_rank": 13,
+      "best_rank": 10,
+      "worst_rank": 15,
+      "maximum_absolute_rank_shift": 3
+     },
+     "orlando": {
+      "equal_rank": 1,
+      "best_rank": 1,
+      "worst_rank": 2,
+      "maximum_absolute_rank_shift": 1
+     }
+    },
+    "component_correlations": {
+     "green_cover_pct__tree_cover_pct": 0.7235294117647059,
+     "green_cover_pct__urban_green_cover_pct": 0.9411764705882353,
+     "green_cover_pct__green_m2_per_resident": 0.7205882352941176,
+     "tree_cover_pct__urban_green_cover_pct": 0.6352941176470588,
+     "tree_cover_pct__green_m2_per_resident": 0.5176470588235295,
+     "urban_green_cover_pct__green_m2_per_resident": 0.75
+    }
+   }
+  }
+ }
+}

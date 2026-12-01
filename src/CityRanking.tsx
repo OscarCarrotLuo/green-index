@@ -45,7 +45,7 @@ function RankingText({l}:{l:ReturnType<typeof useScoreFeed>}){
  return <div className="ranking-title"><h2>Vegetation ranking</h2><span className="ranking-status"><span className={`status-dot ${s?.ready?'filled':''}`}/>{status}</span>
   {l.state==='error'&&<p className="ranking-note">The score feed could not be read ({l.message}).</p>}
   {s&&!s.ready&&<p className="ranking-note">Ranks appear only when all {N} study areas have four accepted measures; nothing is estimated in the meantime.</p>}
-  {s?.ready&&<p className="ranking-note">Four vegetation measures, 25% each, as percentiles within the {N} selected study areas. A relative score of model estimates, not access or a whole-metro measure.</p>}
+  {s?.ready&&<p className="ranking-note">Four vegetation measures, 25% each, as percentiles within the {N} study areas. <a href="#/method/index">Methodology</a></p>}
  </div>;
 }
 /** The focused city's measures, one line under the chart. */

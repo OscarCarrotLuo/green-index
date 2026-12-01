@@ -126,14 +126,14 @@ export function SolarCityPanel({c,rt,legend,onDistrict,onChip,onData}:{c:SolarCi
  else{const x:DistrictProps|null=d;head=x?[x.name,`${fmt(x.area_km2,1)} km² · ${fmt(x.buildings)} buildings with observed roof`]:['Citywide',`${fmt(t.areas)} districts · ${fmt(t.mapped_km2,1)} km² · ${fmt(t.buildings)} buildings with observed roof`];
   const v=x??t;body=<><strong>{pvShare(v.coverage)}<small>{VALUE}</small></strong><p>PV {m2(v.pv_m2)} of {m2(v.roof_m2)} observed roof</p><p className="sol-raw">{fmt(v.pv_buildings)} buildings with ≥ 1 m² predicted PV</p></>}
  return <>
-  <header className="veg-head"><h2>Rooftop solar</h2><p>Predicted PV / observed roof · {s.period}{version&&` · ${version}`}{s.review_revision&&' · reviewed corrections'}</p></header>
+  <header className="veg-head"><h2>Rooftop solar</h2><p>Predicted PV / observed roof · {s.period}{s.review_revision&&' · reviewed map'}</p></header>
   {c.grid&&<Segmented label="Map" value={c.unit} options={{districts:'Districts',grid:'Grid'}} onChange={c.setUnit}/>}
   {legend}
   <section className="veg-figure" aria-live="polite">
    <div className="veg-figure-top"><div><b>{head[0]}</b><span>{head[1]}</span></div>{(b||d||g)&&<button aria-label="Back one level" onClick={clear}><X size={16}/></button>}</div>
    {body}
   </section>
-  <details className="city-analysis"><summary>Districts & model details</summary>
+  <details className="city-analysis"><summary>Districts and model</summary>
   <div className="veg-tabs" role="tablist" aria-label="Citywide solar results">{(Object.keys(tabs) as Tab[]).map(k=><button key={k} role="tab" id={`solc-tab-${k}`} aria-selected={c.tab===k} aria-controls="solc-tabpanel" tabIndex={c.tab===k?0:-1} onClick={()=>c.setTab(k)} onKeyDown={(e:KeyboardEvent<HTMLButtonElement>)=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const order=Object.keys(tabs) as Tab[],next=order[(order.indexOf(k)+(e.key==='ArrowRight'?1:order.length-1))%order.length];c.setTab(next);(e.currentTarget.parentElement?.querySelector(`#solc-tab-${next}`) as HTMLElement)?.focus()}}>{tabs[k]}</button>)}</div>
   <div id="solc-tabpanel" role="tabpanel" aria-labelledby={`solc-tab-${c.tab}`} className="veg-tabpanel">
    {c.tab==='districts'?<DistrictList c={c} onDistrict={onDistrict} onData={onData}/>:c.tab==='model'?<CityModelCheck c={c} rt={rt} onChip={onChip}/>:<CityParameters c={c} version={version} onData={onData}/>}

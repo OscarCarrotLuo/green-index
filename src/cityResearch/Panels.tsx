@@ -77,7 +77,7 @@ export function VegetationPanel({v,legend,onArea,onExample,onData}:{v:Vegetation
    {value==null?<strong className="research-na">No observed land</strong>:<strong>{pct(value)}<small>%</small></strong>}
   </section>
   {/* The collapsed card keeps the value, its land denominator and year; the model/test line opens with the details. */}
-  <details className="city-analysis" onToggle={settleClosed}><summary>{div?`${div.label}, model & examples`:'Model & examples'}</summary>
+  <details className="city-analysis" onToggle={settleClosed}><summary>{div?`${div.label}, model and examples`:'Model and examples'}</summary>
    <div className="cr-extra"><p className="veg-note">{METRICS[metric]} · {s.model.name} prediction · {testNote(s.evaluation)}</p></div>
    <Tabs id="crveg" label="Vegetation results" tabs={tabs} value={tab} onChange={k=>v.setTab(k as typeof v.tab)}/>
    <div id="crveg-panel" role="tabpanel" aria-labelledby={`crveg-${tab}`} className="veg-tabpanel">
@@ -232,7 +232,7 @@ export function SolarPanel({s,legend,onArea,onData}:{s:SolarExport;legend:ReactN
    <div className="veg-figure-top"><div><b>{head[0]}</b><span>{head[1]}</span></div>{(a||g)&&<button aria-label="Back one level" onClick={clear}><X size={16}/></button>}</div>
    {body}
   </section>
-  <details className="city-analysis" onToggle={settleClosed}><summary>{div?`${div.label} & model details`:'Model details'}</summary>
+  <details className="city-analysis" onToggle={settleClosed}><summary>{div?`${div.label} and model`:'Model'}</summary>
    {extra.length>0&&<div className="cr-extra">{extra.map(l=><p key={l} className="veg-note">{l}</p>)}</div>}
    {div?<>
     <Tabs id="crsol" label="Solar results" tabs={{areas:div.label,parameters:'Parameters'}} value={s.tab} onChange={s.setTab}/>
@@ -249,7 +249,7 @@ function SolarAreas({s,label,csv,features,onArea}:{s:SolarExport;label:string;cs
  return <>
   <h3 className="veg-h">Predicted PV coverage · {label.toLowerCase()}, highest first</h3>
   <ol className="veg-bars sol-bars" aria-label={`Predicted PV coverage by ${label.toLowerCase()}`}>{s.ranked.slice(0,shown).map(a=><li key={a.id}><button aria-pressed={!grid&&s.area===a.id} className={!grid&&s.hovered===a.id?'hover':''} onMouseEnter={()=>!grid&&s.setHovered(a.id)} onMouseLeave={()=>!grid&&s.setHovered('')} onFocus={()=>!grid&&s.setHovered(a.id)} onBlur={()=>!grid&&s.setHovered('')} onClick={()=>onArea(s.area===a.id?'':a.id)}>
-   <span className="veg-bar-name">{a.name}<small>PV {m2(a.pv_m2)} of {m2(a.roof_m2)} {d.area}{a.buildings!=null&&` · ${fmt(a.pv_buildings)} ${a.pv_buildings===1?d.pvOne:d.pvMany} with PV`}</small></span>
+   <span className="veg-bar-name">{a.name}<small>PV {m2(a.pv_m2)} of {m2(a.roof_m2)}{a.buildings!=null&&` · ${fmt(a.pv_buildings)} ${a.pv_buildings===1?d.pvOne:d.pvMany} with PV`}</small></span>
    <span className="veg-bar"><i style={{width:`${(a.coverage??0)/top*100}%`,background:s.areaScale.palette.at(-1)}}/></span>
    <b>{pvShare(a.coverage)}</b></button></li>)}</ol>
   {shown<s.ranked.length&&<button className="veg-action sol-more" onClick={()=>setShown(n=>n+PAGE*2)}>Show {fmt(Math.min(PAGE*2,s.ranked.length-shown))} more · {fmt(s.ranked.length-shown)} left</button>}

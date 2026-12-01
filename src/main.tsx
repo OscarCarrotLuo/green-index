@@ -1,16 +1,19 @@
-import {useCallback,useEffect,useState} from 'react';
+import {useCallback,useEffect,useState,lazy,Suspense} from 'react';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import Home from './Home';
 import Workspace from './Workspace';
-import DataPage from './DataPage';
-import MethodPage from './MethodPage';
 import {Globe2,Search} from 'lucide-react';
 import {cities,lenses,type City,type Lens} from './data';
 import {shownLens} from './solarAvailability';
 import './styles.css';
 
-function Mark(){return <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 27 10v10L15 27 3 20V10Z"/><path d="m15 3 0 24M3 10l12 7 12-7M3 20l12-7 12 7"/></svg>}
+/** The brand mark: one leaf whose lower half is a photovoltaic module (slate cells, silver frame lines), drawn as flat geometry. */
+const DataPage=lazy(()=>import('./DataPage')),MethodPage=lazy(()=>import('./MethodPage'));
+const LEAF='M5 27C5 12 12 5 27 5C27 20 20 27 5 27Z';
+function Mark(){return <svg viewBox="0 0 32 32" aria-hidden="true" className="brand-mark"><defs><clipPath id="agi-leaf"><path d={LEAF}/></clipPath></defs>
+ <path d={LEAF} fill="#8bebaa"/><g clipPath="url(#agi-leaf)"><path d="M0 32L32 0V32Z" fill="#203040"/><path d="M12 20l12 12M20 12l12 12M8 30L30 8" stroke="#b3bfdc" strokeWidth="1.1" fill="none"/></g>
+ <path d={LEAF} fill="none" stroke="#8bebaa" strokeWidth="1.1"/><path d="M5.2 26.8L2.5 29.5" stroke="#8bebaa" strokeWidth="1.9" strokeLinecap="round"/></svg>}
 type Section='atlas'|'data';
 const pageOf=(hash:string)=>{const p=hash.split('/');return p[1]==='data'?'data':p[1]==='method'?'method':p[1]==='city'||cities.some(c=>c.id===p[1])?'city':'atlas'};
 // A city map belongs to the section it was opened from (Atlas or Data). The
@@ -40,7 +43,7 @@ function App(){
  useEffect(()=>{document.title=activeCity?`${activeCity.name} · American Green Index`:page==='data'?'Data · American Green Index':page==='method'?'Methodology · American Green Index':'American Green Index'},[activeCity,page]);
  const current=(p:string)=>p===page||(page==='city'&&p===section)?{className:'current','aria-current':'page' as const}:{};
  return <><header className={`site-header ${page==='city'?'over-map':''}`}><a href="#/" className="brand" aria-label="American Green Index home"><span className="brand-symbol"><Mark/></span><span>American Green Index<span className="brand-atlas">Mapping Urban Vegetation and Rooftop Solar across U.S. Cities</span></span></a><nav aria-label="Main navigation"><a href="#/" {...current('atlas')}><Globe2 size={15}/>Atlas</a><a href="#/data" {...current('data')}>Data</a><a href="#/method" {...current('method')}>Methodology</a></nav><a href="#/data/find" className="catalog-action" aria-label="Find a city"><Search size={16}/><span>Find a city</span></a></header>
- {page==='data'?<DataPage focus={parts[2]??''}/>:page==='method'?<MethodPage focus={parts[2]??''}/>:activeCity?<Workspace key={activeCity.id} city={activeCity} lens={activeLens} back={section==='data'?{href:`#/data/${activeCity.id}`,label:'Back to data'}:{href:'#/',label:'Back to atlas'}} onData={()=>{location.hash=`/data/${activeCity.id}`}}/>:<Home selected={selected} setSelected={setSelected} onSelect={openCity} onCatalog={openCatalog}/>}
+ {page==='data'?<Suspense fallback={<main className="page"/>}><DataPage focus={parts[2]??''}/></Suspense>:page==='method'?<Suspense fallback={<main className="page"/>}><MethodPage focus={parts[2]??''}/></Suspense>:activeCity?<Workspace key={activeCity.id} city={activeCity} lens={activeLens} back={section==='data'?{href:`#/data/${activeCity.id}`,label:'Back to data'}:{href:'#/',label:'Back to atlas'}} onData={()=>{location.hash=`/data/${activeCity.id}`}}/>:<Home selected={selected} setSelected={setSelected} onSelect={openCity} onCatalog={openCatalog}/>}
  </>;
 }
 // Routes manage their own scroll position (top, or a focused card or section).

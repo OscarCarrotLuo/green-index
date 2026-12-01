@@ -72,7 +72,7 @@ export function SolarPanel({s,legend,onArea,onData}:{s:SolarState;legend?:React.
    {s.ready?<><strong>{coverage(t.coverage)}<small>of observed roof</small></strong><p>PV {m2(t.pv_m2)} of {m2(t.roof_m2)} observed roof</p></>
    :<><strong className="research-na">Coverage not estimated</strong>{sum.assessment?.title&&<p>{sum.assessment.title}</p>}<p className="sol-raw">{RAW}: PV {m2(t.pv_m2)} of {m2(t.roof_m2)} observed roof</p></>}
   </section>
-  <details className="city-analysis"><summary>Study areas & model details</summary>
+  <details className="city-analysis"><summary>Study areas and model</summary>
   <div className="veg-tabs" role="tablist" aria-label="Solar results">{(Object.keys(tabs) as Tab[]).map(k=><button key={k} role="tab" id={`sol-tab-${k}`} aria-selected={s.tab===k} aria-controls="sol-tabpanel" tabIndex={s.tab===k?0:-1} onClick={()=>s.setTab(k)} onKeyDown={(e:KeyboardEvent<HTMLButtonElement>)=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const order=Object.keys(tabs) as Tab[],next=order[(order.indexOf(k)+(e.key==='ArrowRight'?1:order.length-1))%order.length];s.setTab(next);(e.currentTarget.parentElement?.querySelector(`#sol-tab-${next}`) as HTMLElement)?.focus()}}>{tabs[k]}</button>)}</div>
   <div id="sol-tabpanel" role="tabpanel" aria-labelledby={`sol-tab-${s.tab}`} className="veg-tabpanel">
    {s.tab==='areas'?<AreaList s={s} onArea={onArea} onData={onData}/>:s.tab==='model'?<ModelCheck s={s}/>:<Parameters s={s} onData={onData}/>}

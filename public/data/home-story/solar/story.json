@@ -1,0 +1,1353 @@
+{
+  "schema_version": 1,
+  "ready": true,
+  "cases": [
+    {
+      "id": "phl-measured-array",
+      "city": "philadelphia",
+      "year": 2018,
+      "split": "development_validation_and_map",
+      "role": "released_map_example",
+      "title_en": "Philadelphia · module rows",
+      "caption_en": "A reviewed-map tile contains 722.0 m² of mapped rooftop PV. Its visible module rows also appeared in Philadelphia development validation.",
+      "native_bbox": {
+        "crs": "EPSG:2272",
+        "order": "west,south,east,north",
+        "bounds": [
+          2699088.0,
+          225904.0,
+          2699200.0,
+          226016.0
+        ]
+      },
+      "source": {
+        "imagery": "Philadelphia aerial imagery 2018",
+        "imagery_url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2018/MapServer",
+        "product": "solar-reviewed-corrections-v3"
+      },
+      "assets": {
+        "rgb": {
+          "path": "cases/phl-measured-array/rgb.webp",
+          "sha256": "c3e9e57e573dfdaeabbaaac800f2520754c953f15c2049dcfddc17a76f3b2bf3",
+          "width": 224,
+          "height": 224,
+          "role": "Historical RGB"
+        },
+        "overlay": {
+          "path": "cases/phl-measured-array/overlay.webp",
+          "sha256": "cf81f215c19cad62e25d145f25df2f133c1171c9e582d2c6068412fed1adf5f5",
+          "width": 224,
+          "height": 224,
+          "role": "Released map on historical RGB"
+        },
+        "map_mask": {
+          "path": "cases/phl-measured-array/map_mask.png",
+          "sha256": "ea6979e89843936361c58e3b27b4d3bb643d6e3d7b674df5083ddfc1bc37affe",
+          "width": 224,
+          "height": 224,
+          "role": "Released mapped rooftop PV"
+        }
+      },
+      "chip_mapped_m2": 721.9988633525653,
+      "chip_mapped_pixels": 31086,
+      "center_wgs84": [
+        -75.14458314982889,
+        39.924032780426295
+      ],
+      "review": "AI image review identified discrete module rows."
+    },
+    {
+      "id": "sf-measured-array",
+      "city": "san-francisco",
+      "year": 2022,
+      "split": "targeted_map_review",
+      "role": "released_map_example",
+      "title_en": "San Francisco · rooftop rows",
+      "caption_en": "Repeated module rows are visible on several roofs. This 2022 map tile contains 350.8 m² of mapped rooftop PV after targeted review.",
+      "native_bbox": {
+        "crs": "EPSG:26910",
+        "order": "west,south,east,north",
+        "bounds": [
+          550338.2270764541,
+          4181903.378206756,
+          550396.7487934974,
+          4181961.8999237996
+        ]
+      },
+      "source": {
+        "imagery": "City and County of San Francisco 2022 orthophotography",
+        "imagery_url": "https://tile.sf.gov/api/tiles/p2022_rgb8cm/{z}/{x}/{y}",
+        "product": "solar-reviewed-corrections-v1"
+      },
+      "assets": {
+        "rgb": {
+          "path": "cases/sf-measured-array/rgb.webp",
+          "sha256": "ecd0124eb78ec14aefcb2167e7297dda5fdb92d0e04b59dac74b2fca1373994b",
+          "width": 384,
+          "height": 384,
+          "role": "Historical RGB"
+        },
+        "map_mask": {
+          "path": "cases/sf-measured-array/map_mask.png",
+          "sha256": "1ba818f5df792fbc0516a8c0d3737a3ee72f1efdd8f9644d16226c070034fccf",
+          "width": 384,
+          "height": 384,
+          "role": "Released map mask"
+        },
+        "overlay": {
+          "path": "cases/sf-measured-array/overlay.webp",
+          "sha256": "c6b84b6057b59997cb7e41118d8d2ea6b5294d8c5007dd8a55fa9627df2c942d",
+          "width": 384,
+          "height": 384,
+          "role": "Released rooftop map over historical RGB"
+        }
+      },
+      "chip_mapped_m2": 350.80328225172576,
+      "chip_mapped_pixels": 15104,
+      "center_wgs84": [
+        -122.42804235112104,
+        37.78334336014284
+      ],
+      "reviewed_window_pixels_in_tile": {
+        "original": 3962,
+        "corrected": 3457
+      },
+      "full_reviewed_site_mapped_pixels": {
+        "original": 5477,
+        "corrected": 6962
+      },
+      "reviewer": "AI-assisted image interpretation. The release applied reviewed geometry directly to the map."
+    },
+    {
+      "id": "dfw-measured-array",
+      "city": "dallas-fort-worth",
+      "year": 2015,
+      "split": "held_out_test_location_and_city_map",
+      "role": "released_map_example",
+      "title_en": "Dallas–Fort Worth · rooftop arrays",
+      "caption_en": "The released 2015 rooftop map marks 354.1 m² in this crop. The photo covers part of one held-out site; the chart summarizes all 12 sites.",
+      "native_bbox": {
+        "crs": "EPSG:32614",
+        "order": "west,south,east,north",
+        "bounds": [
+          714421.7999999999,
+          3635951.0999999996,
+          714516.8999999999,
+          3636046.1999999997
+        ]
+      },
+      "source": {
+        "imagery": "StratMap 2015 DFW orthophotography (TxGIO)",
+        "imagery_url": "https://data.geographic.texas.gov/collection/?c=1849447b-4f62-4318-81d3-9fef9c31482c",
+        "product": "solar-citywide-2015-v2"
+      },
+      "assets": {
+        "rgb": {
+          "path": "cases/dfw-measured-array/rgb.webp",
+          "sha256": "8a2e762cf905e9aa861fa8d18b7e9dda113c3e03fd7ba9b47464ca75dfaa111a",
+          "width": 317,
+          "height": 317,
+          "role": "Historical RGB"
+        },
+        "overlay": {
+          "path": "cases/dfw-measured-array/overlay.webp",
+          "sha256": "0adaddfdd3c06183a061081fb29d6b817d0a7f2dc6e7c9ef804990bfd7043fc0",
+          "width": 317,
+          "height": 317,
+          "role": "Released rooftop prediction over original 2015 aerial imagery"
+        },
+        "map_mask": {
+          "path": "cases/dfw-measured-array/map_mask.png",
+          "sha256": "a2b0ce1e37686dcd7d0ace43c7e6f511e1e2a409407df9b305c0e24f48bcc611",
+          "width": 317,
+          "height": 317,
+          "role": "Released rooftop prediction"
+        }
+      },
+      "chip_mapped_m2": 354.06,
+      "chip_mapped_pixels": 3934,
+      "photo_crop_xyxy": [
+        318,
+        246,
+        635,
+        563
+      ],
+      "center_wgs84": [
+        -96.70849611376501,
+        32.841104920963666
+      ],
+      "image_review": "Image interpretation identified visible PV at this site. The overlay comes from the separate released rooftop map."
+    },
+    {
+      "id": "nyc-candidate",
+      "city": "new-york",
+      "year": 2018,
+      "split": "citywide_inference_example",
+      "role": "candidate_screening",
+      "title_en": "New York · Manhattan candidate",
+      "caption_en": "Teal marks a 2018 model candidate. This is one native window from a citywide screening run; installation and material are unconfirmed.",
+      "native_bbox": {
+        "crs": "EPSG:32618",
+        "order": "west,south,east,north",
+        "bounds": [
+          589196.6471932944,
+          4518695.859791719,
+          589255.1689103377,
+          4518754.381508762
+        ]
+      },
+      "source": {
+        "imagery": "NYC and New York State 2018 orthophotography",
+        "product": "Citywide solar candidates",
+        "imagery_url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer"
+      },
+      "assets": {
+        "rgb": {
+          "path": "cases/nyc-candidate/rgb.webp",
+          "sha256": "96436f94d3bfcc11296cd860408769228351f236eb15b68e7e44de69b9952999",
+          "width": 384,
+          "height": 384,
+          "role": "Historical RGB"
+        },
+        "overlay": {
+          "path": "cases/nyc-candidate/overlay.webp",
+          "sha256": "96ada48750776d495e909a342da0bc16ec97f46f027edc2e8d5cf50deb24e33e",
+          "width": 384,
+          "height": 384,
+          "role": "Historical RGB with the archived model output"
+        },
+        "map_mask": {
+          "path": "cases/nyc-candidate/map_mask.png",
+          "sha256": "ca9576fb9206a61ef02da68699f58a460b13b384202deacc85cd4c1db97c8bbf",
+          "width": 384,
+          "height": 384,
+          "role": "Native model-positive pixels"
+        }
+      },
+      "citywide_pv_coverage_pct": null,
+      "sample_positive_native_pixels": 3300,
+      "city_scope_en": "2018 · Citywide model screening",
+      "map_bounds_wgs84": [
+        -73.94238662,
+        40.81442713,
+        -73.94168446,
+        40.8149606
+      ],
+      "center_wgs84": [
+        -73.9420355,
+        40.8146939
+      ],
+      "model": {
+        "name": "Shared context ResNet18 U-Net",
+        "checkpoint_sha256": "949c89d56c5976fd250b4cfa350befa55dc3be74fab21b2aad64313a7a9b5faa",
+        "epoch": 11,
+        "threshold": 0.5,
+        "recipe": "shared_only"
+      }
+    },
+    {
+      "id": "la-control",
+      "city": "los-angeles",
+      "year": 2017,
+      "split": "engineering_control",
+      "role": "native_control_prediction",
+      "title_en": "Los Angeles · one control block",
+      "caption_en": "The 2017 local model marked 942,255 rooftop pixels in this verified scan block in Council District 14.",
+      "native_bbox": {
+        "crs": "EPSG:32611",
+        "order": "west,south,east,north",
+        "bounds": [
+          389169.41833883664,
+          3770554.229108458,
+          389754.635509271,
+          3771139.446278892
+        ]
+      },
+      "source": {
+        "imagery": "Los Angeles County LARIAC5, 2017",
+        "product": "Solar prediction sample",
+        "imagery_url": "https://utility.arcgis.com/usrsvcs/servers/2a21a26708cf4fdaa3b2ee6d859afcc4/rest/services/LARIAC5/LARIAC5_WebMercator/ImageServer"
+      },
+      "assets": {
+        "rgb": {
+          "path": "cases/la-control/rgb.webp",
+          "sha256": "d1b36fed4301a7e67783eccae96d9ea84f7de4aba09a9c4cd4f72903138214c6",
+          "width": 640,
+          "height": 640,
+          "role": "Historical RGB"
+        },
+        "overlay": {
+          "path": "cases/la-control/overlay.webp",
+          "sha256": "6b344da262361df15f8d9af14cb470a84762ee03346972914279a72a73f2ae9d",
+          "width": 640,
+          "height": 640,
+          "role": "Historical RGB with the archived model output"
+        },
+        "map_mask": {
+          "path": "cases/la-control/map_mask.png",
+          "sha256": "0b0a0a21682ef556268c130f4310550eeca11e0109692bd4f0108e4e694fe604",
+          "width": 3840,
+          "height": 3840,
+          "role": "Full 3840-pixel control mask. Teal is rooftop PV and amber is unobserved."
+        }
+      },
+      "citywide_pv_coverage_pct": null,
+      "sample_positive_native_pixels": 942255,
+      "city_scope_en": "2017 · One verified scan block",
+      "map_bounds_wgs84": [
+        -118.20116856,
+        34.06987297,
+        -118.19475317,
+        34.0752116
+      ],
+      "center_wgs84": [
+        -118.1979608,
+        34.0725423
+      ],
+      "model": {
+        "name": "Los Angeles local ResNet18 U-Net",
+        "checkpoint_sha256": "56b4bff9c2303b61d5d62798ec8cf01ce22ef46fb00a4c0df62215cf11278f9f",
+        "threshold": 0.83,
+        "role": "Native control prediction; material interpretation is pending."
+      }
+    },
+    {
+      "id": "chi-test-site",
+      "city": "chicago",
+      "year": 2018,
+      "split": "held_out_test",
+      "role": "frozen_transfer_prediction",
+      "title_en": "Chicago · held-out test site",
+      "caption_en": "At this 2018 test site, the frozen shared model marked 13,920 scored pixels. The full Chicago sample contains 12 sites.",
+      "native_bbox": {
+        "crs": "EPSG:32616",
+        "order": "west,south,east,north",
+        "bounds": [
+          447097.07899415796,
+          4638540.716281432,
+          447214.1224282448,
+          4638657.759715519
+        ]
+      },
+      "source": {
+        "imagery": "Cook County GIS 2018 imagery via Illinois State Geological Survey",
+        "product": "Solar test-site predictions",
+        "imagery_url": "https://data.isgs.illinois.edu/arcgis/rest/services/Imagery/IL_Cook_2018/ImageServer"
+      },
+      "assets": {
+        "rgb": {
+          "path": "cases/chi-test-site/rgb.webp",
+          "sha256": "f9e64518fc8587a1127210abfe5829ae568ac601b84aac03d454cb67797f08d7",
+          "width": 768,
+          "height": 768,
+          "role": "Historical RGB"
+        },
+        "overlay": {
+          "path": "cases/chi-test-site/overlay.webp",
+          "sha256": "09a2fb222948eb61ade95821b27becd1ce8cd7f399965e9edffd1c51fb07602e",
+          "width": 768,
+          "height": 768,
+          "role": "Historical RGB with the archived model output"
+        },
+        "map_mask": {
+          "path": "cases/chi-test-site/map_mask.png",
+          "sha256": "45cb18a51a4121ffc6ee17a6c5e1c0f07f49779de02765e6224d30c2227b05c6",
+          "width": 768,
+          "height": 768,
+          "role": "Native model-positive pixels"
+        }
+      },
+      "citywide_pv_coverage_pct": null,
+      "sample_positive_native_pixels": 13920,
+      "city_scope_en": "2018 · 12 held-out sites",
+      "map_bounds_wgs84": [
+        -87.63777015,
+        41.89703366,
+        -87.63634875,
+        41.89809561
+      ],
+      "center_wgs84": [
+        -87.6370594,
+        41.8975646
+      ],
+      "model": {
+        "name": "Shared four-city ResNet18 U-Net",
+        "checkpoint_sha256": "949c89d56c5976fd250b4cfa350befa55dc3be74fab21b2aad64313a7a9b5faa",
+        "epoch": 11,
+        "threshold": 0.72,
+        "recipe": "native512",
+        "selection": "Frozen common operating point for transfer comparison."
+      }
+    },
+    {
+      "id": "phl-blue-cover",
+      "city": "philadelphia",
+      "year": 2018,
+      "split": "development_test",
+      "role": "development_test_false_positive",
+      "title_en": "A blue canopy that looked like a panel",
+      "caption_en": "The baseline marked 258 pixels on a blue roof covering. The user confirmed non-PV. V2 marked zero in this development test chip.",
+      "native_bbox": {
+        "crs": "EPSG:2272",
+        "order": "west,south,east,north",
+        "bounds": [
+          2700656.0,
+          273056.0,
+          2700768.0,
+          273168.0
+        ]
+      },
+      "source": {
+        "imagery": "Philadelphia aerial imagery 2018 (PASDA)",
+        "imagery_url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2018/MapServer",
+        "product": "Philadelphia V1/V2 retraining gallery"
+      },
+      "assets": {
+        "rgb": {
+          "path": "cases/phl-blue-cover/rgb.webp",
+          "sha256": "fce115a9e1499d6fd3dc10be210c0212293e4d1e95e08c2d05963f753165a24a",
+          "width": 224,
+          "height": 224,
+          "role": "Historical RGB"
+        },
+        "v1_mask": {
+          "path": "cases/phl-blue-cover/v1_mask.png",
+          "sha256": "67f728435224ac50e72f6d7c93ec46d3218886eeb93bdfbe582781be858c894b",
+          "width": 224,
+          "height": 224,
+          "role": "V1 original positive-pixel prediction mask"
+        },
+        "v1_overlay": {
+          "path": "cases/phl-blue-cover/v1_overlay.webp",
+          "sha256": "133a9d99bad1ec405f90f3a0e5c2d82c645a1e42859312aee5938040018b5533",
+          "width": 224,
+          "height": 224,
+          "role": "V1 model prediction on the same aerial image"
+        },
+        "v2_mask": {
+          "path": "cases/phl-blue-cover/v2_mask.png",
+          "sha256": "d3d589cda239bf04cec415f158659414cd181aab2fcae3c3ccffeee1b6236d33",
+          "width": 224,
+          "height": 224,
+          "role": "V2 original positive-pixel prediction mask"
+        },
+        "v2_overlay": {
+          "path": "cases/phl-blue-cover/v2_overlay.webp",
+          "sha256": "35260f181cfad514996491ca53a2b954dfe910f23d66a7db531f3750191f7213",
+          "width": 224,
+          "height": 224,
+          "role": "V2 model prediction on the same aerial image"
+        },
+        "label_mask": {
+          "path": "cases/phl-blue-cover/label_mask.png",
+          "sha256": "16af3bdc21c9571a06cdad3f836022094a29275b4ae3b6f0d5eaeb24bb22b096",
+          "width": 224,
+          "height": 224,
+          "role": "Native scored reference classes from the training protocol"
+        },
+        "label_overlay": {
+          "path": "cases/phl-blue-cover/label_overlay.webp",
+          "sha256": "95d23ca44966ee8169e04f13ec93c9d9627ce425297271f1a9da57b10be8217a",
+          "width": 224,
+          "height": 224,
+          "role": "Orange shows the locations scored as background"
+        },
+        "overlay": {
+          "path": "cases/phl-blue-cover/overlay.webp",
+          "sha256": "133a9d99bad1ec405f90f3a0e5c2d82c645a1e42859312aee5938040018b5533",
+          "width": 224,
+          "height": 224,
+          "role": "V1 model prediction on the same aerial image"
+        }
+      },
+      "review_rank": 83,
+      "displayed_core_px": [
+        224,
+        224
+      ],
+      "split_assignment": "test",
+      "reviewer": "user",
+      "object_decision": "non_pv_visible",
+      "v1_positive_pixels": 258,
+      "v2_positive_pixels": 0,
+      "v1_area_m2": 5.992270049056226,
+      "v2_area_m2": 0.0,
+      "center_wgs84": [
+        -75.1339145434762,
+        40.05322564782294
+      ],
+      "supervision": {
+        "role": "reviewed_false_positive_pixels",
+        "positive_px": 0,
+        "background_px": 258,
+        "ignored_px": 49918,
+        "values": {
+          "0": "scored background",
+          "1": "scored PV interior",
+          "255": "unscored"
+        }
+      }
+    },
+    {
+      "id": "phl-glass",
+      "city": "philadelphia",
+      "year": 2018,
+      "split": "development_validation",
+      "role": "validation_false_positive",
+      "title_en": "Cross-braced glazing",
+      "caption_en": "The reviewer confirmed a non-PV roof structure. The grid and diagonal braces still drew a positive model response.",
+      "native_bbox": {
+        "crs": "EPSG:2272",
+        "order": "west,south,east,north",
+        "bounds": [
+          2748144.0,
+          286384.0,
+          2748256.0,
+          286496.0
+        ]
+      },
+      "source": {
+        "imagery": "Philadelphia aerial imagery 2018 (PASDA)",
+        "imagery_url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2018/MapServer",
+        "product": "Philadelphia V1/V2 retraining gallery"
+      },
+      "assets": {
+        "rgb": {
+          "path": "cases/phl-glass/rgb.webp",
+          "sha256": "9e7c2222d9dddf07073a6b607365f44af7aaf2145b0261913b90e9c570750b0e",
+          "width": 224,
+          "height": 224,
+          "role": "Historical RGB"
+        },
+        "v1_mask": {
+          "path": "cases/phl-glass/v1_mask.png",
+          "sha256": "4e6c375ce57217af94e05ec4373f9d022b8c1070c6c9b7add4028609134fd001",
+          "width": 224,
+          "height": 224,
+          "role": "V1 original positive-pixel prediction mask"
+        },
+        "v1_overlay": {
+          "path": "cases/phl-glass/v1_overlay.webp",
+          "sha256": "8ea6019322fa27a05408f70b4d062b40e7bd2716eaaca4a5b3388939f6ec6b51",
+          "width": 224,
+          "height": 224,
+          "role": "V1 model prediction on the same aerial image"
+        },
+        "v2_mask": {
+          "path": "cases/phl-glass/v2_mask.png",
+          "sha256": "c8b9f2666f1d8165aa6c9a31e40293d73254cd5585308b953ebc61ba7ac42625",
+          "width": 224,
+          "height": 224,
+          "role": "V2 original positive-pixel prediction mask"
+        },
+        "v2_overlay": {
+          "path": "cases/phl-glass/v2_overlay.webp",
+          "sha256": "d90f10c04d62fff67e739142dec4f04fa13616e4f1efcbf36df586f6ac9cee85",
+          "width": 224,
+          "height": 224,
+          "role": "V2 model prediction on the same aerial image"
+        },
+        "label_mask": {
+          "path": "cases/phl-glass/label_mask.png",
+          "sha256": "1ea7b9c2993572e770b6b89b82b4b24e99f9435515231c4df46b1ec20e51aeba",
+          "width": 224,
+          "height": 224,
+          "role": "Native scored reference classes from the training protocol"
+        },
+        "label_overlay": {
+          "path": "cases/phl-glass/label_overlay.webp",
+          "sha256": "67e598c3e4faa91a926bc329d700a6e45e06da5c99e32c59c4780fd044b0689c",
+          "width": 224,
+          "height": 224,
+          "role": "Orange shows the locations scored as background"
+        },
+        "overlay": {
+          "path": "cases/phl-glass/overlay.webp",
+          "sha256": "d90f10c04d62fff67e739142dec4f04fa13616e4f1efcbf36df586f6ac9cee85",
+          "width": 224,
+          "height": 224,
+          "role": "V2 model prediction on the same aerial image"
+        }
+      },
+      "review_rank": 119,
+      "displayed_core_px": [
+        224,
+        224
+      ],
+      "split_assignment": "valid",
+      "reviewer": "user",
+      "object_decision": "non_pv_visible",
+      "v1_positive_pixels": 155,
+      "v2_positive_pixels": 2175,
+      "v1_area_m2": 3.6000072000143994,
+      "v2_area_m2": 50.51623006471819,
+      "center_wgs84": [
+        -74.96285838441634,
+        40.085906886667146
+      ],
+      "supervision": {
+        "role": "reviewed_false_positive_pixels",
+        "positive_px": 0,
+        "background_px": 155,
+        "ignored_px": 50021,
+        "values": {
+          "0": "scored background",
+          "1": "scored PV interior",
+          "255": "unscored"
+        }
+      },
+      "review_scope": "The prior human material decision applies to the original object. Reuse in the later VLM pilot supplied no training labels or map updates."
+    },
+    {
+      "id": "phl-partial-array",
+      "city": "philadelphia",
+      "year": 2018,
+      "split": "development_test",
+      "role": "before_after_development_test",
+      "title_en": "When only part of an array is marked",
+      "caption_en": "On the same image, V1 marked 3,183 pixels and V2 marked 4,221. The gold reference shows which array interiors were scored.",
+      "native_bbox": {
+        "crs": "EPSG:2272",
+        "order": "west,south,east,north",
+        "bounds": [
+          2667840.0,
+          213136.0,
+          2667952.0,
+          213248.0
+        ]
+      },
+      "source": {
+        "imagery": "Philadelphia aerial imagery 2018 (PASDA)",
+        "imagery_url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2018/MapServer",
+        "product": "Philadelphia V1/V2 retraining gallery"
+      },
+      "assets": {
+        "rgb": {
+          "path": "cases/phl-partial-array/rgb.webp",
+          "sha256": "a0efc7f9eff15da0623b546bb4224339071795cd2370a0c16b7039842aace614",
+          "width": 224,
+          "height": 224,
+          "role": "Historical RGB"
+        },
+        "v1_mask": {
+          "path": "cases/phl-partial-array/v1_mask.png",
+          "sha256": "b7d375a5092b7f24d030058d2bd5bea94303bf2ba2dd560f1891679220563fed",
+          "width": 224,
+          "height": 224,
+          "role": "V1 original positive-pixel prediction mask"
+        },
+        "v1_overlay": {
+          "path": "cases/phl-partial-array/v1_overlay.webp",
+          "sha256": "3d2a1a9bf4e91f0124e9eb18da818779e11f1d0804d7ee5edd7d3417caf6b351",
+          "width": 224,
+          "height": 224,
+          "role": "V1 model prediction on the same aerial image"
+        },
+        "v2_mask": {
+          "path": "cases/phl-partial-array/v2_mask.png",
+          "sha256": "e714334febbd92e6c5e3e67195214f571c1946ff10821ab19b85da9e3ad54515",
+          "width": 224,
+          "height": 224,
+          "role": "V2 original positive-pixel prediction mask"
+        },
+        "v2_overlay": {
+          "path": "cases/phl-partial-array/v2_overlay.webp",
+          "sha256": "10001e86043c5f2b1fde5104a621deec5424cf4561168a6e172f2c2a5811a0c6",
+          "width": 224,
+          "height": 224,
+          "role": "V2 model prediction on the same aerial image"
+        },
+        "label_mask": {
+          "path": "cases/phl-partial-array/label_mask.png",
+          "sha256": "b06cb90f33cf4147c1cf231946ed003c48a48e217fbc415b3135893308aa5587",
+          "width": 224,
+          "height": 224,
+          "role": "Native scored reference classes from the training protocol"
+        },
+        "label_overlay": {
+          "path": "cases/phl-partial-array/label_overlay.webp",
+          "sha256": "f84b0c3a79e0c106bed98fbdf59ecb8f5f3e3a1c107abe349843f3abe4425834",
+          "width": 224,
+          "height": 224,
+          "role": "Gold shows AI-traced PV interiors"
+        },
+        "overlay": {
+          "path": "cases/phl-partial-array/overlay.webp",
+          "sha256": "10001e86043c5f2b1fde5104a621deec5424cf4561168a6e172f2c2a5811a0c6",
+          "width": 224,
+          "height": 224,
+          "role": "V2 model prediction on the same aerial image"
+        }
+      },
+      "review_rank": 6,
+      "displayed_core_px": [
+        224,
+        224
+      ],
+      "split_assignment": "test",
+      "reviewer": "AI image review",
+      "object_decision": "pv_visible",
+      "v1_positive_pixels": 3183,
+      "v2_positive_pixels": 4221,
+      "v1_area_m2": 73.92788979126344,
+      "v2_area_m2": 98.03632510490826,
+      "center_wgs84": [
+        -75.25720046950248,
+        39.891543907600614
+      ],
+      "supervision": {
+        "role": "ai_traced_arrays_and_reviewed_scene_background_v2",
+        "positive_px": 6170,
+        "background_px": 33349,
+        "ignored_px": 10657,
+        "values": {
+          "0": "scored background",
+          "1": "scored PV interior",
+          "255": "unscored"
+        }
+      }
+    },
+    {
+      "id": "phl-confirmed-404",
+      "city": "philadelphia",
+      "year": 2018,
+      "split": "train",
+      "role": "human_object_label_training",
+      "title_en": "A reviewer resolves a tiny target",
+      "caption_en": "The user confirmed PV at rank 404. An AI-assisted trace supplied the training pixels shown in gold.",
+      "native_bbox": {
+        "crs": "EPSG:2272",
+        "order": "west,south,east,north",
+        "bounds": [
+          2739184.0,
+          274512.0,
+          2739296.0,
+          274624.0
+        ]
+      },
+      "source": {
+        "imagery": "Philadelphia aerial imagery 2018 (PASDA)",
+        "imagery_url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2018/MapServer",
+        "product": "Philadelphia V1/V2 retraining gallery"
+      },
+      "assets": {
+        "rgb": {
+          "path": "cases/phl-confirmed-404/rgb.webp",
+          "sha256": "63521e69fbd2c7d294eced9d6bcde5a785030726905165667b96df0c427e1178",
+          "width": 224,
+          "height": 224,
+          "role": "Historical RGB"
+        },
+        "v1_mask": {
+          "path": "cases/phl-confirmed-404/v1_mask.png",
+          "sha256": "60eda880e9846cef02200aadef3c964a1e4e2a159d9d1a8fb8ef236bbdc51675",
+          "width": 224,
+          "height": 224,
+          "role": "V1 original positive-pixel prediction mask"
+        },
+        "v1_overlay": {
+          "path": "cases/phl-confirmed-404/v1_overlay.webp",
+          "sha256": "42bcecc5a5af23f06a094e32548c1b78fca9512c2b54c3879cb65385ccd50950",
+          "width": 224,
+          "height": 224,
+          "role": "V1 model prediction on the same aerial image"
+        },
+        "v2_mask": {
+          "path": "cases/phl-confirmed-404/v2_mask.png",
+          "sha256": "4ae135df664d9035a2fb2796ecc0a599d062fdc2dce04038937fff451025bcfd",
+          "width": 224,
+          "height": 224,
+          "role": "V2 original positive-pixel prediction mask"
+        },
+        "v2_overlay": {
+          "path": "cases/phl-confirmed-404/v2_overlay.webp",
+          "sha256": "a657cc2151f48a65183dda44e719456f27554a26ad91c6143d88241b73a4554d",
+          "width": 224,
+          "height": 224,
+          "role": "V2 model prediction on the same aerial image"
+        },
+        "label_mask": {
+          "path": "cases/phl-confirmed-404/label_mask.png",
+          "sha256": "b786067847c69da20ca97607a06fd43b354eb823146c8d9d38762d46a2427ade",
+          "width": 224,
+          "height": 224,
+          "role": "Native scored reference classes from the training protocol"
+        },
+        "label_overlay": {
+          "path": "cases/phl-confirmed-404/label_overlay.webp",
+          "sha256": "d2df4d86afad45ad634c5249c501349c50c67b7986964f404a2e9a42c0a69f78",
+          "width": 224,
+          "height": 224,
+          "role": "Gold shows AI-traced PV interiors"
+        },
+        "overlay": {
+          "path": "cases/phl-confirmed-404/overlay.webp",
+          "sha256": "d2df4d86afad45ad634c5249c501349c50c67b7986964f404a2e9a42c0a69f78",
+          "width": 224,
+          "height": 224,
+          "role": "Gold shows AI-traced PV interiors"
+        }
+      },
+      "review_rank": 404,
+      "displayed_core_px": [
+        224,
+        224
+      ],
+      "split_assignment": "train",
+      "reviewer": "user",
+      "object_decision": "pv_visible",
+      "v1_positive_pixels": 1,
+      "v2_positive_pixels": 386,
+      "v1_area_m2": 0.023225852903318706,
+      "v2_area_m2": 8.965179220681021,
+      "center_wgs84": [
+        -74.9961981357027,
+        40.054027789150545
+      ],
+      "supervision": {
+        "role": "ai_traced_arrays_and_reviewed_scene_background_v2",
+        "positive_px": 780,
+        "background_px": 45090,
+        "ignored_px": 4306,
+        "values": {
+          "0": "scored background",
+          "1": "scored PV interior",
+          "255": "unscored"
+        }
+      },
+      "review_scope": "The human decision concerned the originally flagged object. The V1 and V2 masks are model outputs, and the gold reference is an AI-assisted trace."
+    },
+    {
+      "id": "phl-uncertain-337",
+      "city": "philadelphia",
+      "year": 2018,
+      "split": "excluded_uncertain",
+      "role": "withheld_uncertain_label",
+      "title_en": "An uncertain object stays unscored",
+      "caption_en": "Eight baseline pixels prompted review. The user kept the object uncertain, so it supplied no training or evaluation target.",
+      "native_bbox": {
+        "crs": "EPSG:2272",
+        "order": "west,south,east,north",
+        "bounds": [
+          2684416.0,
+          265888.0,
+          2684528.0,
+          266000.0
+        ]
+      },
+      "source": {
+        "imagery": "Philadelphia aerial imagery 2018 (PASDA)",
+        "imagery_url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2018/MapServer",
+        "product": "Philadelphia V1/V2 retraining gallery"
+      },
+      "assets": {
+        "rgb": {
+          "path": "cases/phl-uncertain-337/rgb.webp",
+          "sha256": "faac07110cf93b713750d8df27e65e1bc431dd60dc06f6a15ecd7330e2c6722c",
+          "width": 224,
+          "height": 224,
+          "role": "Historical RGB"
+        },
+        "v1_mask": {
+          "path": "cases/phl-uncertain-337/v1_mask.png",
+          "sha256": "252660da43773b4f2d20ec7b30d8194b2c23392c1df1f3fb13837a5c9431e9ca",
+          "width": 224,
+          "height": 224,
+          "role": "V1 original positive-pixel prediction mask"
+        },
+        "v1_overlay": {
+          "path": "cases/phl-uncertain-337/v1_overlay.webp",
+          "sha256": "0d651a72a341800957bc34ccd70ea075833964a42f84412ceef127b19a39bd91",
+          "width": 224,
+          "height": 224,
+          "role": "V1 model prediction on the same aerial image"
+        },
+        "v2_mask": {
+          "path": "cases/phl-uncertain-337/v2_mask.png",
+          "sha256": "d3d589cda239bf04cec415f158659414cd181aab2fcae3c3ccffeee1b6236d33",
+          "width": 224,
+          "height": 224,
+          "role": "V2 original positive-pixel prediction mask"
+        },
+        "v2_overlay": {
+          "path": "cases/phl-uncertain-337/v2_overlay.webp",
+          "sha256": "765b66408e38a4238397c5eecd3cf55f630b697d9aff4a7aa68e83f8d1b198cc",
+          "width": 224,
+          "height": 224,
+          "role": "V2 model prediction on the same aerial image"
+        },
+        "overlay": {
+          "path": "cases/phl-uncertain-337/overlay.webp",
+          "sha256": "3f49bccb0f1396730ccc23df2dec9796ea2ce6564dd8ef392dfdddff7f1b73c0",
+          "width": 224,
+          "height": 224,
+          "role": "Teal is the baseline prediction. The gold box locates the unresolved object."
+        }
+      },
+      "review_rank": 337,
+      "displayed_core_px": [
+        224,
+        224
+      ],
+      "split_assignment": "test",
+      "reviewer": "user",
+      "object_decision": "uncertain",
+      "v1_positive_pixels": 8,
+      "v2_positive_pixels": 0,
+      "v1_area_m2": 0.18580682322654965,
+      "v2_area_m2": 0.0,
+      "center_wgs84": [
+        -75.19279345911202,
+        40.03478091136576
+      ],
+      "display_locator_xyxy": [
+        74,
+        196,
+        102,
+        222
+      ],
+      "reference_role": "No dense label was created or scored. The gold locator surrounds the eight original V1 model pixels."
+    },
+    {
+      "id": "phl-hard-negative",
+      "city": "philadelphia",
+      "year": 2018,
+      "split": "train",
+      "role": "human_object_label_training",
+      "title_en": "A corrected hard negative",
+      "caption_en": "The user revised the roof strips from uncertain to non-PV. The 6,402 original false-positive pixels became scored background for training.",
+      "native_bbox": {
+        "crs": "EPSG:2272",
+        "order": "west,south,east,north",
+        "bounds": [
+          2679264.0,
+          213584.0,
+          2679376.0,
+          213696.0
+        ]
+      },
+      "source": {
+        "imagery": "Philadelphia aerial imagery 2018 (PASDA)",
+        "imagery_url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2018/MapServer",
+        "product": "Philadelphia V1/V2 retraining gallery"
+      },
+      "assets": {
+        "rgb": {
+          "path": "cases/phl-hard-negative/rgb.webp",
+          "sha256": "0ebe085a0c325301719f28f1b2b815a2101ecbd151555b84ef593dedacf96174",
+          "width": 224,
+          "height": 224,
+          "role": "Historical RGB"
+        },
+        "v1_mask": {
+          "path": "cases/phl-hard-negative/v1_mask.png",
+          "sha256": "ea67812edc20f2fc32c6aa6011274659ade480f3cea3bfb80773843c8217dc8e",
+          "width": 224,
+          "height": 224,
+          "role": "V1 original positive-pixel prediction mask"
+        },
+        "v1_overlay": {
+          "path": "cases/phl-hard-negative/v1_overlay.webp",
+          "sha256": "2ab588714e02095f796f4c4a475a1e7eeb4ff4c9dd62b21df27fa7de14c93462",
+          "width": 224,
+          "height": 224,
+          "role": "V1 model prediction on the same aerial image"
+        },
+        "v2_mask": {
+          "path": "cases/phl-hard-negative/v2_mask.png",
+          "sha256": "d3d589cda239bf04cec415f158659414cd181aab2fcae3c3ccffeee1b6236d33",
+          "width": 224,
+          "height": 224,
+          "role": "V2 original positive-pixel prediction mask"
+        },
+        "v2_overlay": {
+          "path": "cases/phl-hard-negative/v2_overlay.webp",
+          "sha256": "e62d28d508434bcaa5bc68b12a4491a62b2b6a402817842e6edae172fff1df76",
+          "width": 224,
+          "height": 224,
+          "role": "V2 model prediction on the same aerial image"
+        },
+        "label_mask": {
+          "path": "cases/phl-hard-negative/label_mask.png",
+          "sha256": "a64687afe4e86b9a2a71ddf297b633277dd20a99a4841b08538586ca980205aa",
+          "width": 224,
+          "height": 224,
+          "role": "Native scored reference classes from the training protocol"
+        },
+        "label_overlay": {
+          "path": "cases/phl-hard-negative/label_overlay.webp",
+          "sha256": "2433a1a06a20bd2cd99d30046ee053128548f19c132eaeccfb4dcd0d70b697fe",
+          "width": 224,
+          "height": 224,
+          "role": "Orange shows the locations scored as background"
+        },
+        "overlay": {
+          "path": "cases/phl-hard-negative/overlay.webp",
+          "sha256": "2433a1a06a20bd2cd99d30046ee053128548f19c132eaeccfb4dcd0d70b697fe",
+          "width": 224,
+          "height": 224,
+          "role": "Orange shows the locations scored as background"
+        }
+      },
+      "review_rank": 2,
+      "displayed_core_px": [
+        224,
+        224
+      ],
+      "split_assignment": "train",
+      "reviewer": "user",
+      "object_decision": "non_pv_visible",
+      "v1_positive_pixels": 6402,
+      "v2_positive_pixels": 0,
+      "v1_area_m2": 148.69191028704637,
+      "v2_area_m2": 0.0,
+      "center_wgs84": [
+        -75.21653285420501,
+        39.891881134775396
+      ],
+      "supervision": {
+        "role": "reviewed_false_positive_pixels",
+        "positive_px": 0,
+        "background_px": 6402,
+        "ignored_px": 43774,
+        "values": {
+          "0": "scored background",
+          "1": "scored PV interior",
+          "255": "unscored"
+        }
+      }
+    },
+    {
+      "id": "vlm-glass",
+      "city": "philadelphia",
+      "year": 2018,
+      "split": "curated_blind_vlm_pilot",
+      "role": "object_classification_error",
+      "title_en": "The vision–language model also saw panels",
+      "caption_en": "Luna called the boxed, cross-braced roof structure PV. The prior human review identified it as non-PV; the pilot left the reference and map unchanged.",
+      "native_bbox": {
+        "crs": "EPSG:2272",
+        "order": "west,south,east,north",
+        "bounds": [
+          2748136.0,
+          286376.0,
+          2748264.0,
+          286504.0
+        ]
+      },
+      "source": {
+        "imagery": "Philadelphia aerial imagery 2018 (PASDA)",
+        "imagery_url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2018/MapServer",
+        "product": "Independent Luna CLI visual review pilot"
+      },
+      "assets": {
+        "rgb": {
+          "path": "cases/vlm-glass/rgb.webp",
+          "sha256": "24b1c8417e3d5c50040fdbc411c44ddaf13fd586b7e24c88a8ca482b13f89db3",
+          "width": 256,
+          "height": 256,
+          "role": "Unmarked original historical photo"
+        },
+        "overlay": {
+          "path": "cases/vlm-glass/overlay.webp",
+          "sha256": "d3b0976f6a74af891eb26980015e7131a376f85fd8b5aee5bb61b65ceef14275",
+          "width": 256,
+          "height": 256,
+          "role": "Exact boxed context image shown to Luna"
+        },
+        "detail": {
+          "path": "cases/vlm-glass/detail.webp",
+          "sha256": "69fb2fed3504c4b87bc2c38802893a596433c5cc121f04d3cd55ac1cbeb2dc28",
+          "width": 660,
+          "height": 708,
+          "role": "Actual enlarged detail shown to Luna; sixfold nearest-neighbor zoom"
+        }
+      },
+      "target_box_xyxy": [
+        151,
+        20,
+        239,
+        114
+      ],
+      "reference": "Prior user decision: non-PV",
+      "model_decision": "PV",
+      "associated_case": "phl-glass",
+      "image_role": "Unmarked historical photo and exact boxed visual prompt. The box identifies the target of a textual material classification."
+    },
+    {
+      "id": "sf-missed-array",
+      "city": "san-francisco",
+      "year": 2022,
+      "split": "targeted_map_review",
+      "role": "targeted_extent_correction",
+      "title_en": "An array added during review",
+      "caption_en": "The original map had zero marked pixels in the reviewed windows. Image review added 11,115 roof pixels across the full site. This crop shows the traced portion inside one tile.",
+      "native_bbox": {
+        "crs": "EPSG:26910",
+        "order": "west,south,east,north",
+        "bounds": [
+          553615.4432308864,
+          4180147.726695453,
+          553673.9649479298,
+          4180206.2484124964
+        ]
+      },
+      "source": {
+        "imagery": "City and County of San Francisco 2022 orthophotography",
+        "imagery_url": "https://tile.sf.gov/api/tiles/p2022_rgb8cm/{z}/{x}/{y}",
+        "product": "solar-reviewed-corrections-v1"
+      },
+      "assets": {
+        "rgb": {
+          "path": "cases/sf-missed-array/rgb.webp",
+          "sha256": "6815909c688d570728edb711a5f9c57500e2a558e5f023230a774aa0ad4b3990",
+          "width": 384,
+          "height": 384,
+          "role": "Historical RGB"
+        },
+        "before_review_overlay": {
+          "path": "cases/sf-missed-array/before_review_overlay.webp",
+          "sha256": "ca1570d48dbf3fef4850bc7935afda6babd7b828337d1b4c54ad7ed7161afadd",
+          "width": 384,
+          "height": 384,
+          "role": "Original detection inside the reviewed windows"
+        },
+        "after_review_overlay": {
+          "path": "cases/sf-missed-array/after_review_overlay.webp",
+          "sha256": "355f2cbf32995ffc9042f8e8adf3b7d2a5bd43f63f56ad14a7e570b3e4d0891e",
+          "width": 384,
+          "height": 384,
+          "role": "Reviewed PV extent in the same windows"
+        },
+        "map_mask": {
+          "path": "cases/sf-missed-array/reviewed_mask.png",
+          "sha256": "137b5191787c97557552b394708b9f3effde32a3e9d3c159f3381bf44fab6c1b",
+          "width": 384,
+          "height": 384,
+          "role": "Reviewed PV in this crop"
+        },
+        "overlay": {
+          "path": "cases/sf-missed-array/overlay.webp",
+          "sha256": "355f2cbf32995ffc9042f8e8adf3b7d2a5bd43f63f56ad14a7e570b3e4d0891e",
+          "width": 384,
+          "height": 384,
+          "role": "Gold shows the reviewed addition to the map"
+        }
+      },
+      "chip_mapped_m2": 275.8766807856196,
+      "chip_mapped_pixels": 11878,
+      "center_wgs84": [
+        -122.39065631686013,
+        37.767398242759995
+      ],
+      "reviewed_window_pixels_in_tile": {
+        "original": 0,
+        "corrected": 10647
+      },
+      "full_reviewed_site_mapped_pixels": {
+        "original": 0,
+        "corrected": 11115
+      },
+      "reviewer": "AI-assisted image interpretation. The release applied reviewed geometry directly to the map."
+    }
+  ],
+  "chapters": {
+    "solar_results": [
+      "phl-measured-array",
+      "sf-measured-array",
+      "dfw-measured-array"
+    ],
+    "solar_places": [
+      "phl-measured-array",
+      "sf-measured-array",
+      "dfw-measured-array",
+      "nyc-candidate",
+      "la-control",
+      "chi-test-site"
+    ],
+    "solar_errors": [
+      "phl-blue-cover",
+      "phl-glass",
+      "sf-missed-array"
+    ],
+    "solar_annotation": [
+      "phl-confirmed-404",
+      "phl-uncertain-337",
+      "phl-hard-negative",
+      "vlm-glass"
+    ],
+    "solar_before_after": [
+      "phl-partial-array"
+    ]
+  },
+  "city_measurements": [
+    {
+      "city": "philadelphia",
+      "year": "2018",
+      "release": "solar-reviewed-corrections-v3",
+      "pv_m2": 27464.71041329179,
+      "observed_roof_m2": 62515915.90408986,
+      "coverage_fraction": 0.00043932349092393316,
+      "coverage_percent": 0.04393234909239332,
+      "coverage_display": "0.044%",
+      "districts": 18,
+      "denominator_en": "Current Philadelphia footprints intersected with 2018 land-cover roof class 5 and valid 2018 RGB; nearest-neighbor resampling to the image grid",
+      "source": {
+        "imagery": "Philadelphia aerial imagery 2018",
+        "imagery_url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2018/MapServer",
+        "product": "solar-reviewed-corrections-v3"
+      },
+      "measurement_role": "Mapped rooftop PV after targeted image review"
+    },
+    {
+      "city": "san-francisco",
+      "year": "2022",
+      "release": "solar-reviewed-corrections-v1",
+      "pv_m2": 228506.50862592045,
+      "observed_roof_m2": 32038840.611874767,
+      "coverage_fraction": 0.007132171584923943,
+      "coverage_percent": 0.7132171584923943,
+      "coverage_display": "0.713%",
+      "districts": 11,
+      "denominator_en": "Observed image pixels within building footprints and 2018 administrative city limits.",
+      "source": {
+        "imagery": "City and County of San Francisco 2022 orthophotography",
+        "imagery_url": "https://tile.sf.gov/api/tiles/p2022_rgb8cm/{z}/{x}/{y}",
+        "product": "solar-reviewed-corrections-v1"
+      },
+      "measurement_role": "Mapped rooftop PV after targeted image review"
+    },
+    {
+      "city": "dallas-fort-worth",
+      "year": "2015",
+      "release": "solar-citywide-2015-v2",
+      "pv_m2": 88420.05,
+      "observed_roof_m2": 188705319.39,
+      "coverage_fraction": 0.0004685615131879828,
+      "coverage_percent": 0.046856151318798285,
+      "coverage_display": "0.047%",
+      "districts": 24,
+      "denominator_en": "Native 0.30 m pixels inside mapped building footprints within the 2018 Dallas and Fort Worth city limits, counted only where 2015 imagery exists.",
+      "source": {
+        "imagery": "StratMap 2015 DFW orthophotography (TxGIO)",
+        "imagery_url": "https://data.geographic.texas.gov/collection/?c=1849447b-4f62-4318-81d3-9fef9c31482c",
+        "product": "solar-citywide-2015-v2"
+      },
+      "measurement_role": "Model-predicted mapped rooftop PV"
+    }
+  ],
+  "dfw_test_comparison": {
+    "sites": 12,
+    "reference_positive_sites": 5,
+    "reference_negative_sites": 7,
+    "valid_native_pixels": 7076727,
+    "reference_pv_pixels": 7206,
+    "unit": "Native scored pixels aggregated across the same 12 held-out DFW sites",
+    "same_input_recipe": "bilinear1024_pool2",
+    "series": [
+      {
+        "label": "Shared baseline, epoch 0",
+        "threshold": 0.13,
+        "precision": 0.8381804623415362,
+        "recall": 0.311962253677491,
+        "iou": 0.2942408376963351,
+        "confusion": {
+          "tp": 2248,
+          "fp": 434,
+          "fn": 4958,
+          "tn": 7069087
+        }
+      },
+      {
+        "label": "DFW model, epoch 3",
+        "threshold": 0.77,
+        "precision": 0.8930914704747202,
+        "recall": 0.6422425756314183,
+        "iou": 0.5963917525773196,
+        "confusion": {
+          "tp": 4628,
+          "fp": 554,
+          "fn": 2578,
+          "tn": 7068967
+        }
+      }
+    ],
+    "train_sites": 24,
+    "validation_sites": 12,
+    "selection": "Epoch 3 and threshold 0.77 were fixed on validation before the test arrays were opened.",
+    "test_used_for_selection": false,
+    "caption_en": "On the same 12 held-out DFW sites, precision rose from 83.8% to 89.3%, recall from 31.2% to 64.2%, and IoU from 29.4% to 59.6%.",
+    "baseline_checkpoint_sha256": "949c89d56c5976fd250b4cfa350befa55dc3be74fab21b2aad64313a7a9b5faa",
+    "selected_checkpoint_sha256": "0bbd1d08f4e2cbf4671637fa2eb103dba1bfda3eb1bdc4254d8cf73e84d61fc6"
+  },
+  "philadelphia_before_after": {
+    "image_case": "phl-partial-array",
+    "v1": {
+      "name": "V1 · Queens-trained baseline",
+      "mask_key": "v1_mask",
+      "overlay_key": "v1_overlay",
+      "threshold": 0.97,
+      "checkpoint_sha256": "3dbaa0c83c8fcc152af2fc3546cbfc2dfafaaf8f9cf8508ab94bfe7cc5e6c3b0"
+    },
+    "v2": {
+      "name": "V2 · Philadelphia fine-tune with Queens replay",
+      "mask_key": "v2_mask",
+      "overlay_key": "v2_overlay",
+      "threshold": 0.96,
+      "checkpoint_sha256": "ef95153446a712d25ec59c77d5754d1659ede5e17c15fd03e916c6bb9db59742"
+    },
+    "scope": "The pictures compare two Philadelphia model outputs on one development test core. The numerical chart uses the separate DFW experiment and all of its held-out sites."
+  },
+  "label_protocol": {
+    "original_reviewed_candidates": 408,
+    "human_rereviewed_uncertain_objects": 82,
+    "object_label_counts": {
+      "non_pv_visible": 336,
+      "pv_visible": 71,
+      "uncertain": 1
+    },
+    "user_round": {
+      "pv": 1,
+      "non_pv": 80,
+      "uncertain": 1
+    },
+    "rank_404": "User-confirmed PV. Its building group was assigned to training. AI-assisted tracing supplied the pixel mask.",
+    "rank_337": "Still uncertain. Its assigned development test group provided no supervised pixels for this object.",
+    "hard_negative": "Rank 2. User changed uncertain to non-PV. Only the original flagged pixels are scored background.",
+    "spatial_split": "Shared buildings and sites within 500 feet were grouped before splitting. Validation and test groups were withheld from gradient updates.",
+    "split_uses": {
+      "train": "Model weights were fitted on scored pixels.",
+      "valid": "Used to select epoch and threshold.",
+      "test": "Development holdout scored after selection. The source images had been visually inspected during project development.",
+      "excluded": "Uncertain objects supplied no supervised class."
+    },
+    "scored_chips_by_split": {
+      "test": 62,
+      "train": 243,
+      "valid": 90
+    },
+    "mask_roles": "A reviewer identified the material of an object. Explicit panel interiors and selected background pixels were traced separately, including AI assistance. Unscored pixels stay ignored."
+  },
+  "vlm_pilot": {
+    "cases": 32,
+    "human_reference_cases": 5,
+    "ai_interpreted_reference_cases": 27,
+    "exact_matches": 13,
+    "escalated": 20,
+    "clear_non_pv_accepted_as_pv": 3,
+    "changed_labels": false,
+    "changed_city_results": false,
+    "scope": "Previously reviewed, deliberately selected development examples. The reference combined five prior user decisions with 27 AI image interpretations.",
+    "case": "vlm-glass",
+    "caption_en": "A separate 32-case pilot tested whether a vision–language model could review difficult objects. It sent 20 cases to review and called three reference non-PV targets PV."
+  },
+  "units": {
+    "coverage_percent": "Mapped PV area divided by observed reference roof area, multiplied by 100. Imagery years and footprint definitions differ by city.",
+    "area": "Square metres on the analysis grid. These areas describe mapped surfaces; they do not estimate capacity, electricity output or a count of installations."
+  },
+  "colors": {
+    "teal": "Model prediction or released rooftop map",
+    "gold": "Image-interpreted PV reference or target callout, as identified with each asset",
+    "orange": "Reviewed false-positive pixels used as background"
+  }
+}

@@ -1,60 +1,248 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-30T03:03:57.668288+00:00",
-  "title": "Design System: Green Transition Atlas",
+  "generatedAt": "2026-12-01T04:09:30.765374+00:00",
+  "title": "Design System: American Green Index",
   "extensions": {
     "colorMeta": {
       "harmony-green": {
         "role": "primary",
-        "displayName": "Harmony Green"
+        "displayName": "Harmony Green",
+        "canonical": "#8bebaa",
+        "tonalRamp": [
+          "oklch(15.00% 0.12925 153.30)",
+          "oklch(26.43% 0.12925 153.30)",
+          "oklch(37.86% 0.12925 153.30)",
+          "oklch(49.29% 0.12925 153.30)",
+          "oklch(60.71% 0.12925 153.30)",
+          "oklch(72.14% 0.12925 153.30)",
+          "oklch(83.57% 0.12925 153.30)",
+          "oklch(95.00% 0.12925 153.30)"
+        ]
       },
-      "ink-green": {
+      "blue-charcoal": {
         "role": "neutral",
-        "displayName": "Ink Green"
+        "displayName": "Blue Charcoal",
+        "canonical": "#080e16",
+        "tonalRamp": [
+          "oklch(15.00% 0.01964 255.33)",
+          "oklch(26.43% 0.01964 255.33)",
+          "oklch(37.86% 0.01964 255.33)",
+          "oklch(49.29% 0.01964 255.33)",
+          "oklch(60.71% 0.01964 255.33)",
+          "oklch(72.14% 0.01964 255.33)",
+          "oklch(83.57% 0.01964 255.33)",
+          "oklch(95.00% 0.01964 255.33)"
+        ]
       },
       "silver-ink": {
         "role": "neutral",
-        "displayName": "Silver Ink"
+        "displayName": "Silver Ink",
+        "canonical": "#ecf2fa",
+        "tonalRamp": [
+          "oklch(15.00% 0.01252 255.51)",
+          "oklch(26.43% 0.01252 255.51)",
+          "oklch(37.86% 0.01252 255.51)",
+          "oklch(49.29% 0.01252 255.51)",
+          "oklch(60.71% 0.01252 255.51)",
+          "oklch(72.14% 0.01252 255.51)",
+          "oklch(83.57% 0.01252 255.51)",
+          "oklch(95.00% 0.01252 255.51)"
+        ]
       },
-      "muted-sage": {
+      "muted-silver": {
         "role": "neutral",
-        "displayName": "Muted Sage"
+        "displayName": "Muted Silver",
+        "canonical": "#b2b8bf",
+        "tonalRamp": [
+          "oklch(15.00% 0.01199 252.11)",
+          "oklch(26.43% 0.01199 252.11)",
+          "oklch(37.86% 0.01199 252.11)",
+          "oklch(49.29% 0.01199 252.11)",
+          "oklch(60.71% 0.01199 252.11)",
+          "oklch(72.14% 0.01199 252.11)",
+          "oklch(83.57% 0.01199 252.11)",
+          "oklch(95.00% 0.01199 252.11)"
+        ]
       },
       "fine-line": {
         "role": "neutral",
-        "displayName": "Fine Line"
+        "displayName": "Fine Line",
+        "canonical": "#e4eaf21c",
+        "tonalRamp": [
+          "oklch(15.00% 0.01260 255.51 / 0.1098)",
+          "oklch(26.43% 0.01260 255.51 / 0.1098)",
+          "oklch(37.86% 0.01260 255.51 / 0.1098)",
+          "oklch(49.29% 0.01260 255.51 / 0.1098)",
+          "oklch(60.71% 0.01260 255.51 / 0.1098)",
+          "oklch(72.14% 0.01260 255.51 / 0.1098)",
+          "oklch(83.57% 0.01260 255.51 / 0.1098)",
+          "oklch(95.00% 0.01260 255.51 / 0.1098)"
+        ]
+      },
+      "dossier-green": {
+        "role": "primary",
+        "displayName": "Dossier Green",
+        "canonical": "#1f6235",
+        "tonalRamp": [
+          "oklch(15.00% 0.09928 150.87)",
+          "oklch(26.43% 0.09928 150.87)",
+          "oklch(37.86% 0.09928 150.87)",
+          "oklch(49.29% 0.09928 150.87)",
+          "oklch(60.71% 0.09928 150.87)",
+          "oklch(72.14% 0.09928 150.87)",
+          "oklch(83.57% 0.09928 150.87)",
+          "oklch(95.00% 0.09928 150.87)"
+        ]
+      },
+      "pill-ink": {
+        "role": "primary",
+        "displayName": "Pill Ink",
+        "canonical": "#0b2416",
+        "tonalRamp": [
+          "oklch(15.00% 0.04146 156.56)",
+          "oklch(26.43% 0.04146 156.56)",
+          "oklch(37.86% 0.04146 156.56)",
+          "oklch(49.29% 0.04146 156.56)",
+          "oklch(60.71% 0.04146 156.56)",
+          "oklch(72.14% 0.04146 156.56)",
+          "oklch(83.57% 0.04146 156.56)",
+          "oklch(95.00% 0.04146 156.56)"
+        ]
       },
       "action-mint": {
         "role": "primary",
-        "displayName": "Action Mint"
+        "displayName": "Action Mint",
+        "canonical": "#bce4c5",
+        "tonalRamp": [
+          "oklch(15.00% 0.05948 151.79)",
+          "oklch(26.43% 0.05948 151.79)",
+          "oklch(37.86% 0.05948 151.79)",
+          "oklch(49.29% 0.05948 151.79)",
+          "oklch(60.71% 0.05948 151.79)",
+          "oklch(72.14% 0.05948 151.79)",
+          "oklch(83.57% 0.05948 151.79)",
+          "oklch(95.00% 0.05948 151.79)"
+        ]
       },
       "action-ink": {
         "role": "primary",
-        "displayName": "Action Ink"
+        "displayName": "Action Ink",
+        "canonical": "#173720",
+        "tonalRamp": [
+          "oklch(15.00% 0.05628 150.96)",
+          "oklch(26.43% 0.05628 150.96)",
+          "oklch(37.86% 0.05628 150.96)",
+          "oklch(49.29% 0.05628 150.96)",
+          "oklch(60.71% 0.05628 150.96)",
+          "oklch(72.14% 0.05628 150.96)",
+          "oklch(83.57% 0.05628 150.96)",
+          "oklch(95.00% 0.05628 150.96)"
+        ]
       },
       "round-action-mint": {
         "role": "primary",
-        "displayName": "Round Action Mint"
+        "displayName": "Round Action Mint",
+        "canonical": "#bfeacc",
+        "tonalRamp": [
+          "oklch(15.00% 0.06049 154.60)",
+          "oklch(26.43% 0.06049 154.60)",
+          "oklch(37.86% 0.06049 154.60)",
+          "oklch(49.29% 0.06049 154.60)",
+          "oklch(60.71% 0.06049 154.60)",
+          "oklch(72.14% 0.06049 154.60)",
+          "oklch(83.57% 0.06049 154.60)",
+          "oklch(95.00% 0.06049 154.60)"
+        ]
       },
       "round-action-ink": {
         "role": "primary",
-        "displayName": "Round Action Ink"
+        "displayName": "Round Action Ink",
+        "canonical": "#173a25",
+        "tonalRamp": [
+          "oklch(15.00% 0.05579 155.06)",
+          "oklch(26.43% 0.05579 155.06)",
+          "oklch(37.86% 0.05579 155.06)",
+          "oklch(49.29% 0.05579 155.06)",
+          "oklch(60.71% 0.05579 155.06)",
+          "oklch(72.14% 0.05579 155.06)",
+          "oklch(83.57% 0.05579 155.06)",
+          "oklch(95.00% 0.05579 155.06)"
+        ]
       },
       "satellite": {
         "role": "neutral",
-        "displayName": "Satellite"
+        "displayName": "Satellite",
+        "canonical": "#e2e9e3",
+        "tonalRamp": [
+          "oklch(15.00% 0.01095 149.85)",
+          "oklch(26.43% 0.01095 149.85)",
+          "oklch(37.86% 0.01095 149.85)",
+          "oklch(49.29% 0.01095 149.85)",
+          "oklch(60.71% 0.01095 149.85)",
+          "oklch(72.14% 0.01095 149.85)",
+          "oklch(83.57% 0.01095 149.85)",
+          "oklch(95.00% 0.01095 149.85)"
+        ]
       },
       "solar": {
         "role": "secondary",
-        "displayName": "Solar"
+        "displayName": "Solar",
+        "canonical": "#f4cc75",
+        "tonalRamp": [
+          "oklch(15.00% 0.11521 85.29)",
+          "oklch(26.43% 0.11521 85.29)",
+          "oklch(37.86% 0.11521 85.29)",
+          "oklch(49.29% 0.11521 85.29)",
+          "oklch(60.71% 0.11521 85.29)",
+          "oklch(72.14% 0.11521 85.29)",
+          "oklch(83.57% 0.11521 85.29)",
+          "oklch(95.00% 0.11521 85.29)"
+        ]
       },
       "buildings": {
         "role": "secondary",
-        "displayName": "Buildings"
+        "displayName": "Buildings",
+        "canonical": "#b3bfdc",
+        "tonalRamp": [
+          "oklch(15.00% 0.04313 267.60)",
+          "oklch(26.43% 0.04313 267.60)",
+          "oklch(37.86% 0.04313 267.60)",
+          "oklch(49.29% 0.04313 267.60)",
+          "oklch(60.71% 0.04313 267.60)",
+          "oklch(72.14% 0.04313 267.60)",
+          "oklch(83.57% 0.04313 267.60)",
+          "oklch(95.00% 0.04313 267.60)"
+        ]
+      },
+      "pv-cell": {
+        "role": "neutral",
+        "displayName": "PV Cell",
+        "canonical": "#203040",
+        "tonalRamp": [
+          "oklch(15.00% 0.03611 249.10)",
+          "oklch(26.43% 0.03611 249.10)",
+          "oklch(37.86% 0.03611 249.10)",
+          "oklch(49.29% 0.03611 249.10)",
+          "oklch(60.71% 0.03611 249.10)",
+          "oklch(72.14% 0.03611 249.10)",
+          "oklch(83.57% 0.03611 249.10)",
+          "oklch(95.00% 0.03611 249.10)"
+        ]
       },
       "vegetation": {
         "role": "secondary",
-        "displayName": "Vegetation"
+        "displayName": "Vegetation",
+        "canonical": "#a8dbaf",
+        "tonalRamp": [
+          "oklch(15.00% 0.08057 148.54)",
+          "oklch(26.43% 0.08057 148.54)",
+          "oklch(37.86% 0.08057 148.54)",
+          "oklch(49.29% 0.08057 148.54)",
+          "oklch(60.71% 0.08057 148.54)",
+          "oklch(72.14% 0.08057 148.54)",
+          "oklch(83.57% 0.08057 148.54)",
+          "oklch(95.00% 0.08057 148.54)"
+        ]
       }
     },
     "typographyMeta": {
@@ -68,11 +256,11 @@
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Archive section title."
+        "purpose": "Archive, ranking and research section headings."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "City insight title."
+        "purpose": "City and card titles."
       },
       "body": {
         "displayName": "Body",
@@ -80,67 +268,78 @@
       },
       "reading": {
         "displayName": "Reading",
-        "purpose": "Source and methodology reading copy."
+        "purpose": "Data and Methodology reading copy."
       },
       "label": {
         "displayName": "Label",
         "purpose": "Main navigation and compact controls."
       },
+      "fine": {
+        "displayName": "Fine",
+        "purpose": "Attribution, tooltips and chart axes."
+      },
       "metric": {
         "displayName": "Metric",
-        "purpose": "City research metric value; tabular figures."
+        "purpose": "Research values with tabular figures."
       }
     },
     "shadows": [
       {
         "name": "glass-rim",
-        "value": "inset 0 1px 0 #e4fff043,inset 1px 0 0 #e4fff019,inset 0 -1px 0 #e4fff016",
-        "purpose": "The shared directional lit edge on glass surfaces."
+        "value": "inset 0 1px 0 #f2f8ff43,inset 1px 0 0 #f2f8ff19,inset 0 -1px 0 #f2f8ff16",
+        "purpose": "Cool directional lit edges on the shared glass."
       },
       {
         "name": "glass-ambient",
         "value": "0 14px 38px #0004",
-        "purpose": "Soft depth beneath the common glass material."
+        "purpose": "Soft ambient depth beneath glass controls."
       },
       {
-        "name": "file-face",
-        "value": "inset 0 1px 1px #f2fff6b0,inset 1px 0 1px #f0fff46b,8px 16px 32px #0004",
-        "purpose": "The physical edge and diffuse cast shadow on the DOM archive fallback."
+        "name": "research-rim",
+        "value": "inset 0 1px 0 #d9dee626,inset 0 -1px 0 #d9dee616",
+        "purpose": "Quiet top and bottom rims on research figures, ranking and the selected-city dossier."
       }
     ],
     "motion": [
       {
         "name": "ease",
         "value": "cubic-bezier(.16,1,.3,1)",
-        "purpose": "Shared control, drawer and fallback-file easing."
+        "purpose": "Shared control-state easing."
       },
       {
-        "name": "file-transform",
-        "value": ".72s",
-        "purpose": "Settling duration for DOM fallback file transforms."
+        "name": "deck-ease",
+        "value": "cubic-bezier(.22,.7,.2,1)",
+        "purpose": "Figure crossfades and text movement in the homepage Deck."
+      },
+      {
+        "name": "deck-figure",
+        "value": "1s in; .9s out",
+        "purpose": "Research figures crossfade in place."
+      },
+      {
+        "name": "deck-text",
+        "value": ".9s rise in; .4s fade out",
+        "purpose": "Research text enters when its text key changes; ranking chart/table text stays still."
       },
       {
         "name": "rack-settling",
         "value": "exponential settling: 1 - exp(-delta * 13)",
-        "purpose": "WebGL rack settling; immediate under reduced motion or drag."
-      },
-      {
-        "name": "drawer-entry",
-        "value": ".45s; translateX(32px) to 0; opacity .6 to 1",
-        "purpose": "Source and methodology drawer entrance."
-      },
-      {
-        "name": "route-exit",
-        "value": ".24s ease; opacity 0; blur(5px); scale(.99)",
-        "purpose": "Outgoing page transition."
-      },
-      {
-        "name": "route-entry",
-        "value": ".55s; opacity 0 to 1; blur(5px) to 0; scale(1.025) to 1",
-        "purpose": "Incoming page transition with the shared easing curve."
+        "purpose": "Shared WebGL and projected fallback rack; immediate while dragging or under reduced motion."
       }
     ],
     "breakpoints": [
+      {
+        "name": "brand-mark-only-max",
+        "value": "350px"
+      },
+      {
+        "name": "wrapped-brand-max",
+        "value": "480px"
+      },
+      {
+        "name": "fine-pointer-webgl-min",
+        "value": "560px"
+      },
       {
         "name": "narrow-fallback-max",
         "value": "760px"
@@ -165,91 +364,87 @@
   },
   "components": [
     {
-      "name": "Catalog download",
-      "kind": "button",
-      "refersTo": "button-primary",
-      "description": "The filled action from the source drawer.",
-      "html": "<button class=\"ds-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3\"/></svg>Download city catalog</button>",
-      "css": ".ds-primary{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:16px;background:#bce4c5;color:#173720;border:0;border-radius:999px;font:14px Urbanist,sans-serif;cursor:pointer}.ds-primary:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}.ds-primary:disabled{opacity:.45;cursor:default}"
+      "name": "Leaf / PV brand mark",
+      "kind": "custom",
+      "description": "The approved flat leaf with slate photovoltaic cells; desktop header geometry, also adapted in the vector favicon.",
+      "html": "<span class=\"ds-brand-symbol\"><svg class=\"ds-brand-mark\" viewBox=\"0 0 32 32\" role=\"img\" aria-label=\"American Green Index leaf and photovoltaic module\"><defs><clipPath id=\"ds-agi-leaf\"><path d=\"M5 27C5 12 12 5 27 5C27 20 20 27 5 27Z\"/></clipPath></defs><path d=\"M5 27C5 12 12 5 27 5C27 20 20 27 5 27Z\" fill=\"#8bebaa\"/><g clip-path=\"url(#ds-agi-leaf)\"><path d=\"M0 32L32 0V32Z\" fill=\"#203040\"/><path d=\"M12 20l12 12M20 12l12 12M8 30L30 8\" stroke=\"#b3bfdc\" stroke-width=\"1.1\" fill=\"none\"/></g><path d=\"M5 27C5 12 12 5 27 5C27 20 20 27 5 27Z\" fill=\"none\" stroke=\"#8bebaa\" stroke-width=\"1.1\"/><path d=\"M5.2 26.8L2.5 29.5\" stroke=\"#8bebaa\" stroke-width=\"1.9\" stroke-linecap=\"round\"/></svg></span>",
+      "css": ".ds-brand-symbol{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:linear-gradient(145deg,#d5dbe226,#d1d7de08);box-shadow:inset 0 1px 1px #f1f7ff35,0 6px 12px #0004}.ds-brand-mark{width:27px;height:27px;stroke:none;fill:none}",
+      "refersTo": "brand-mark"
     },
     {
       "name": "Glass catalog action",
       "kind": "button",
-      "refersTo": "button-glass",
-      "description": "A light glass action with count, as used above the archive.",
-      "html": "<button class=\"ds-catalog\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.55 6a2 2 0 0 1-1.94 1.5H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/></svg>All cities<span>20</span></button>",
-      "css": ".ds-catalog{background:var(--glass,linear-gradient(125deg,#e2f4e91c,#829f8f0a 38%,#111e18c9 85%));box-shadow:var(--rim,inset 0 1px 0 #e4fff043,inset 1px 0 0 #e4fff019,inset 0 -1px 0 #e4fff016),var(--shadow,0 14px 38px #0004);backdrop-filter:blur(24px) saturate(120%);-webkit-backdrop-filter:blur(24px) saturate(120%);border-radius:16px;display:flex;align-items:center;gap:11px;font:13px Urbanist,sans-serif;color:var(--ink,#edf3f0);padding:13px 19px;border:0;border-radius:999px;cursor:pointer}.ds-catalog span{color:#adcfb9;padding-left:8px;border-left:1px solid #cfe9d52b}.ds-catalog:hover{background:#c8efd91f}.ds-catalog:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}"
+      "description": "Archive action with the current 16-region count.",
+      "html": "<button class=\"ds-catalog\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.55 6a2 2 0 0 1-1.94 1.5H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/></svg>All cities<span>16</span></button>",
+      "css": ".ds-catalog{background:var(--glass,linear-gradient(125deg,#e9eff71c,#92979e0a 38%,#141b24c9 85%));box-shadow:var(--rim,inset 0 1px 0 #f2f8ff43,inset 1px 0 0 #f2f8ff19,inset 0 -1px 0 #f2f8ff16),var(--shadow,0 14px 38px #0004);backdrop-filter:blur(24px) saturate(120%);-webkit-backdrop-filter:blur(24px) saturate(120%);border-radius:16px;display:flex;align-items:center;gap:11px;font-size:var(--fs-sm,14px);padding:13px 19px;border-radius:999px;backdrop-filter:none;-webkit-backdrop-filter:none;font-family:Urbanist,sans-serif;border:0;color:var(--ink,#ecf2fa);cursor:pointer}.ds-catalog>span{color:#c0c6cd;padding-left:8px;border-left:1px solid #dce2e92b}.ds-catalog:hover{background:#dfe5ec1f}.ds-catalog:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}",
+      "refersTo": "button-glass"
     },
     {
-      "name": "Round map entry",
+      "name": "Catalog download",
       "kind": "button",
-      "refersTo": "button-round",
-      "description": "The dossier action that opens the selected city.",
-      "html": "<button class=\"ds-round\" aria-label=\"Explore city map\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10M7 17 17 7\"/></svg></button>",
-      "css": ".ds-round{width:47px;height:47px;border:0;border-radius:50%;display:grid;place-items:center;background:#bfeacc;color:#173a25;cursor:pointer;transition:transform .3s var(--ease,cubic-bezier(.16,1,.3,1))}.ds-round:hover{transform:rotate(45deg)}.ds-round:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-round{transition:none}.ds-round:hover{transform:none}}"
+      "description": "The Data toolbar download action; the JSON contains accepted feed values, product status and source paths.",
+      "html": "<button class=\"ds-download\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3\"/></svg>Catalog (JSON)</button>",
+      "css": ".ds-download{display:flex;align-items:center;gap:10px;margin-left:auto;padding:12px 18px;border-radius:999px;background:linear-gradient(135deg,#ecf2fa24,#ecf2fa0d);box-shadow:inset 0 1px 0 #ffffff40;font-size:var(--fs-sm,14px);font-family:Urbanist,sans-serif;color:var(--ink,#ecf2fa);border:0;cursor:pointer}.ds-download:hover{background:#ecf2fa2e}.ds-download:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}"
     },
     {
       "name": "Recessed navigation",
       "kind": "nav",
-      "refersTo": "navigation",
-      "description": "Three pill items with a brighter selected surface.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"#/\" aria-current=\"page\">Atlas</a><button>Data collection</button><button>Methodology</button></nav>",
-      "css": ".ds-nav{display:flex;align-items:center;gap:3px;padding:5px;border-radius:999px;background:#d4eadd06;box-shadow:inset 0 1px 1px #d9eee51b,inset 0 -1px 1px #e9fff509;font:13px Urbanist,sans-serif}.ds-nav a,.ds-nav button{font:inherit;display:flex;align-items:center;justify-content:center;padding:12px 19px;color:#b4c8bd;border:0;border-radius:999px;background:none;text-decoration:none;cursor:pointer;transition:color .2s,background .2s}.ds-nav [aria-current]{background:linear-gradient(135deg,#c9e6d21f,#a6c5b40c);color:#eefcf3;box-shadow:inset 0 1px 1px #d3eddd30,0 4px 9px #0003}.ds-nav a:hover,.ds-nav button:hover{color:var(--ink,#edf3f0);background:#e4f6eb0b}.ds-nav a:focus-visible,.ds-nav button:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-nav a,.ds-nav button{transition:none}}"
+      "description": "Atlas, Data and Methodology links with the active glass pill.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"#/\" aria-current=\"page\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20M12 2a17 17 0 0 1 0 20 17 17 0 0 1 0-20\"/></svg>Atlas</a><a href=\"#/data\">Data</a><a href=\"#/method\">Methodology</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:3px;padding:5px;border-radius:999px;background:#dee4ec06;box-shadow:inset 0 1px 1px #e3e9f01b,inset 0 -1px 1px #f4f9ff09;font-size:var(--fs-sm,14px);font-family:Urbanist,sans-serif}.ds-nav a{display:flex;gap:8px;align-items:center;justify-content:center;padding:12px 19px;color:#bdc3ca;border-radius:999px;transition:color .2s,background .2s;text-decoration:none}.ds-nav [aria-current]{background:linear-gradient(135deg,#d8dee51f,#b7bdc40c);color:#f3f8ff;box-shadow:inset 0 1px 1px #e0e6ee30,0 4px 9px #0003}.ds-nav a:hover{color:var(--ink,#ecf2fa);background:#ebf1f90b}.ds-nav a:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-nav a{transition:none}}",
+      "refersTo": "navigation"
     },
     {
       "name": "City search",
       "kind": "input",
-      "refersTo": "search-input",
-      "description": "The inset field used to filter the city catalog.",
-      "html": "<label class=\"ds-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input aria-label=\"Find a city or MSA code\" placeholder=\"Find a city or MSA code\"/></label>",
-      "css": ".ds-search{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:#afdab90d;box-shadow:inset 0 1px 1px #0003,inset 0 -1px 0 #a7c5b329;color:#bfdcc9}.ds-search input{font:14px Urbanist,sans-serif;background:none;border:0;color:#eef9f1;width:100%;min-width:0;caret-color:var(--green,#8bebaa)}.ds-search input::placeholder{color:#9fbeab}.ds-search input:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}"
+      "description": "The inset field, including the Data toolbar radius and fill override.",
+      "html": "<div class=\"ds-toolbar\"><label class=\"ds-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input aria-label=\"Find a city or MSA code\" placeholder=\"Find a city or MSA code\"/></label></div>",
+      "css": ".ds-search{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:#c8ced50d;box-shadow:inset 0 1px 1px #0003,inset 0 -1px 0 #b7bdc429;color:#ced4db;font-family:Urbanist,sans-serif}.ds-toolbar .ds-search{flex:0 1 340px;border-radius:14px;background:#ffffff0d}.ds-search input{font-size:var(--fs-sm,14px);background:none;border:0;color:#f0f6fe;width:100%;min-width:0;font-family:Urbanist,sans-serif;caret-color:var(--green,#8bebaa)}.ds-search input::placeholder{color:#b0b6bd}.ds-search input:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}",
+      "refersTo": "search-input"
     },
     {
-      "name": "Research status",
+      "name": "Region filter chips",
       "kind": "chip",
-      "refersTo": "status-chip",
-      "description": "A contextual status action; the green dot does not mean a validated result.",
-      "html": "<button class=\"ds-status\"><span></span>Research preview<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10M7 17 17 7\"/></svg></button>",
-      "css": ".ds-status{background:var(--glass,linear-gradient(125deg,#e2f4e91c,#829f8f0a 38%,#111e18c9 85%));box-shadow:var(--rim,inset 0 1px 0 #e4fff043,inset 1px 0 0 #e4fff019,inset 0 -1px 0 #e4fff016),var(--shadow,0 14px 38px #0004);backdrop-filter:blur(24px) saturate(120%);-webkit-backdrop-filter:blur(24px) saturate(120%);border-radius:16px;display:flex;align-items:center;gap:10px;font:12px Urbanist,sans-serif;color:var(--ink,#edf3f0);padding:12px 16px;border:0;border-radius:999px;background:#183021a6;cursor:pointer}.ds-status>span{width:5px;height:5px;border-radius:50%;background:var(--green,#8bebaa)}.ds-status svg{width:14px;height:14px}.ds-status:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}"
+      "description": "Green selection indicates the chosen Census-region filter, not a performance score.",
+      "html": "<div class=\"ds-chips\" role=\"group\" aria-label=\"Filter by Census region\"><button aria-pressed=\"true\">All<span>16</span></button><button aria-pressed=\"false\">Northeast<span>3</span></button><button aria-pressed=\"false\">Midwest<span>2</span></button></div>",
+      "css": ".ds-chips{display:flex;gap:4px;padding:4px;border-radius:999px;background:#ffffff0a;box-shadow:inset 0 1px 1px #0004;font-family:Urbanist,sans-serif}.ds-chips button{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-size:var(--fs-sm,14px);color:#cdd3db;transition:background .2s,color .2s;font-family:inherit;background:none;border:0;cursor:pointer}.ds-chips button span{color:var(--muted,#b2b8bf);font-variant-numeric:tabular-nums}.ds-chips button:hover{color:var(--ink,#ecf2fa);background:#e4eaf215}.ds-chips button[aria-pressed=true]{background:var(--green,#8bebaa);color:#0b2416;box-shadow:inset 0 1px 0 #ffffff80,0 4px 10px #0004}.ds-chips button[aria-pressed=true] span{color:#0b2416b3}.ds-chips button:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-chips button{transition:none}}"
     },
     {
-      "name": "Glass detail panel",
+      "name": "City-panel filled action",
+      "kind": "button",
+      "description": "The pale-mint retry and show-more action used inside city result panels; local spacing comes from the city stylesheet.",
+      "html": "<button class=\"ds-city-action\">Try again</button>",
+      "css": ".ds-city-action{display:block;margin-top:18px;padding:10px 16px;background:#bce4c5;color:#173720;border-radius:999px;font:inherit;font-family:Urbanist,sans-serif;border:0;cursor:pointer}.ds-city-action:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}.ds-city-action:disabled{opacity:.45;cursor:default}"
+    },
+    {
+      "name": "Paired figure selector",
+      "kind": "custom",
+      "description": "The six-place solar figure uses Imagery / PV overlay; the legend identifies mapped or predicted PV.",
+      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"Show\"><button aria-pressed=\"false\">Imagery</button><button class=\"ds-on\" aria-pressed=\"true\">PV overlay</button></div>",
+      "css": ".ds-seg{display:inline-flex;padding:3px;border-radius:999px;background:#c8ced50d;box-shadow:inset 0 1px 1px #0003,inset 0 -1px 0 #b7bdc429;font-family:Urbanist,sans-serif}.ds-seg button{font-size:var(--fs-xs,12px);padding:6px 13px;border-radius:999px;color:#c3c9d0;transition:background .25s,color .25s;font-family:inherit;border:0;background:none;cursor:pointer}.ds-seg button.ds-on{background:#e2e8f01f;color:var(--ink,#ecf2fa);box-shadow:inset 0 1px 0 #e7ecf439}.ds-seg button:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-seg button{transition:none}}"
+    },
+    {
+      "name": "Research figure surface",
       "kind": "card",
-      "refersTo": "glass-panel",
-      "description": "A feature detail surface extracted from the city map.",
-      "html": "<article class=\"ds-detail\"><h3>Contextual map feature</h3><p>Research metrics are not yet attached.</p></article>",
-      "css": ".ds-detail{background:var(--glass,linear-gradient(125deg,#e2f4e91c,#829f8f0a 38%,#111e18c9 85%));box-shadow:var(--rim,inset 0 1px 0 #e4fff043,inset 1px 0 0 #e4fff019,inset 0 -1px 0 #e4fff016),var(--shadow,0 14px 38px #0004);backdrop-filter:blur(24px) saturate(120%);-webkit-backdrop-filter:blur(24px) saturate(120%);border-radius:16px;width:260px;padding:24px;color:var(--ink,#edf3f0);background:linear-gradient(125deg,#c2e9cd35,#153a24db);font-family:Urbanist,sans-serif}.ds-detail h3{font-size:18px;font-weight:500;margin:12px 0 8px}.ds-detail p{font-size:13px;line-height:1.6;color:#c0dcc9;margin:0}"
+      "description": "The quiet glass container used around registered research figures; imagery is supplied by the manifests.",
+      "html": "<figure class=\"ds-figure\"><figcaption>Imagery / PV overlay</figcaption></figure>",
+      "css": ".ds-figure{background:var(--glass,linear-gradient(125deg,#e9eff71c,#92979e0a 38%,#141b24c9 85%));box-shadow:var(--rim,inset 0 1px 0 #f2f8ff43,inset 1px 0 0 #f2f8ff19,inset 0 -1px 0 #f2f8ff16),var(--shadow,0 14px 38px #0004);backdrop-filter:blur(24px) saturate(120%);-webkit-backdrop-filter:blur(24px) saturate(120%);border-radius:16px;margin:0;padding:20px 22px;min-width:0;backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(140deg,#e2e7ef0d,#1a212a18);box-shadow:inset 0 1px 0 #d9dee626,inset 0 -1px 0 #d9dee616;font:14px Urbanist,sans-serif;color:var(--ink,#ecf2fa)}",
+      "refersTo": "glass-panel"
     },
     {
       "name": "City lens rail",
       "kind": "nav",
-      "refersTo": "layer-rail",
-      "description": "Horizontal lens controls with a brighter active segment.",
-      "html": "<nav class=\"ds-lenses\" aria-label=\"Map layers\"><a href=\"#/city/miami/satellite\">Satellite</a><a href=\"#/city/miami/solar\" aria-current=\"page\">Solar PV</a><a href=\"#/city/miami/buildings\">Buildings</a><a href=\"#/city/miami/vegetation\">Vegetation</a></nav>",
-      "css": ".ds-lenses{background:var(--glass,linear-gradient(125deg,#e2f4e91c,#829f8f0a 38%,#111e18c9 85%));box-shadow:var(--rim,inset 0 1px 0 #e4fff043,inset 1px 0 0 #e4fff019,inset 0 -1px 0 #e4fff016),var(--shadow,0 14px 38px #0004);backdrop-filter:blur(24px) saturate(120%);-webkit-backdrop-filter:blur(24px) saturate(120%);border-radius:16px;display:flex;align-items:center;gap:3px;padding:7px;border-radius:999px;background:linear-gradient(130deg,#d6ecde24,#102519c9 70%);box-shadow:var(--rim,inset 0 1px 0 #e4fff043,inset 1px 0 0 #e4fff019,inset 0 -1px 0 #e4fff016),0 12px 32px #0004}.ds-lenses a{font:14px Urbanist,sans-serif;display:flex;align-items:center;gap:9px;border-radius:999px;padding:14px 18px;color:#c8dfd0;text-decoration:none;white-space:nowrap;transition:background .35s var(--ease,cubic-bezier(.16,1,.3,1)),color .35s}.ds-lenses [aria-current]{background:linear-gradient(135deg,#d4ecdb38,#b6dcc623);color:#f2fff6;box-shadow:inset 0 1px 1px #d8ffe45c,0 5px 12px #0002}.ds-lenses a:hover{color:#effff5;background:#b4d8c51c}.ds-lenses a:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-lenses a{transition:none}}"
-    },
-    {
-      "name": "Satellite switch",
-      "kind": "input",
-      "refersTo": "switch",
-      "description": "Off and on track states for the satellite basemap.",
-      "html": "<button class=\"ds-switch\" role=\"switch\" aria-label=\"Satellite basemap\" aria-checked=\"true\"><span></span></button>",
-      "css": ".ds-switch{width:32px;height:19px;border:0;border-radius:99px;padding:3px;background:#445f4d;cursor:pointer}.ds-switch span{display:block;height:13px;width:13px;background:#e2f5e6;border-radius:50%;transition:transform .25s var(--ease,cubic-bezier(.16,1,.3,1))}.ds-switch[aria-checked=true]{background:#78b38c}.ds-switch[aria-checked=true] span{transform:translateX(13px)}.ds-switch:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-switch span{transition:none}}"
-    },
-    {
-      "name": "Archive file fallback",
-      "kind": "custom",
-      "refersTo": "archive-file",
-      "description": "The selected DOM fallback face; the physical rack is rendered by the application scene.",
-      "html": "<button class=\"ds-file\" aria-label=\"Open New York city archive\"><span class=\"ds-file-front\"><span class=\"ds-file-top\">MSA 35620<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10M7 17 17 7\"/></svg></span><span class=\"ds-file-image\"><span>NYC</span></span><span class=\"ds-file-city\">New York</span><span class=\"ds-file-meta\">NY · NJ</span><span class=\"ds-file-metric\"><span>Metropolitan population</span><span>20.11<small>million residents</small></span></span></span></button>",
-      "css": ".ds-file{position:relative;width:240px;height:326px;padding:0;border:0;background:none;color:var(--ink,#edf3f0);font-family:Urbanist,sans-serif;text-align:left;cursor:pointer}.ds-file-front{position:absolute;inset:0;display:flex;flex-direction:column;padding:22px;overflow:hidden;border-radius:13px;background:linear-gradient(125deg,#b3faca82,#22a55788 45%,#183f2beb);box-shadow:inset 0 1px 1px #f2fff6b0,inset 1px 0 1px #f0fff46b,8px 16px 32px #0004;backdrop-filter:blur(8px)}.ds-file-top{display:flex;justify-content:space-between;font-size:10px;color:#e5f4e8}.ds-file-top svg{width:17px;height:17px}.ds-file-image{position:relative;display:block;height:130px;margin:20px -22px 16px;overflow:hidden;flex-shrink:0}.ds-file-image span{position:absolute;right:12px;bottom:4px;font-size:50px;color:#e0ffe965}.ds-file-city{font-size:24px;letter-spacing:-.02em}.ds-file-meta{font-size:9px;color:#cae9d3;margin-top:5px}.ds-file-metric{display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid #cde9d633;font-size:10px}.ds-file-metric>span:last-child{font-size:18px}.ds-file-metric small{font-size:10px;margin-left:4px}.ds-file:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}"
+      "description": "Satellite and Vegetation are universal; this Philadelphia example includes Solar PV because it has a solar product.",
+      "html": "<nav class=\"ds-lenses\" aria-label=\"Map layers\"><a href=\"#/city/philadelphia/satellite\">Satellite</a><a href=\"#/city/philadelphia/solar\" aria-current=\"page\">Solar PV</a><a href=\"#/city/philadelphia/vegetation\">Vegetation</a></nav>",
+      "css": ".ds-lenses{display:flex;align-items:center;gap:3px;padding:7px;border-radius:999px;background:linear-gradient(130deg,#e0e6ee24,#192029c9 70%);box-shadow:var(--rim,inset 0 1px 0 #f2f8ff43,inset 1px 0 0 #f2f8ff19,inset 0 -1px 0 #f2f8ff16),0 12px 32px #0004;font-family:Urbanist,sans-serif}.ds-lenses a{display:flex;align-items:center;gap:9px;border-radius:999px;padding:14px 18px;font-size:var(--fs-sm,14px);white-space:nowrap;color:#d3d9e0;transition:background .35s var(--ease,cubic-bezier(.16,1,.3,1)),color .35s;text-decoration:none}.ds-lenses [aria-current]{background:linear-gradient(135deg,#e0e5ed38,#ccd2d923);color:#f6fcff;box-shadow:inset 0 1px 1px #eef4fc5c,0 5px 12px #0002}.ds-lenses a:hover{color:#f5fbff;background:#c9cfd61c}.ds-lenses a:focus-visible{outline:2px solid var(--green,#8bebaa);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-lenses a{transition:none}}",
+      "refersTo": "layer-rail"
     }
   ],
   "narrative": {
     "northStar": "A spatial atlas of living cities",
-    "overview": "The ClauseOS-inspired world pairs ink-black green with silver transparent glass, geometric Urbanist lettering and luminous green selection. Geographic imagery remains visible through and around the controls. The Green Transition Atlas identity and English interface carry across the national atlas, city maps and source drawers.\n\nDepth comes from translucent material, fine lit rims and a physical archive rack. Active objects gain color and face the visitor; quiet controls use recessed pills and slender line icons. The interface supports an immersive desktop presentation while keeping labels, research status and keyboard controls explicit.",
+    "overview": "The ClauseOS-inspired world pairs a blue-charcoal ground with silver transparent glass, geometric Urbanist lettering and luminous green selection. Geographic imagery remains visible through and around the controls. The American Green Index identity and English interface carry across the national atlas, city maps and Data and Methodology pages.\n\nDepth comes from translucent material, fine lit rims and a physical archive rack. Active objects gain color and face the visitor; quiet controls use recessed pills and slender line icons. The interface supports an immersive desktop presentation while keeping labels, research status and keyboard controls explicit.",
     "keyCharacteristics": [
-      "Ink-green ground, silver text and Harmony Green interaction cues.",
+      "Blue-charcoal ground, silver text and Harmony Green interaction cues; one large saturated green surface per screen.",
       "Transparent glass with directional light, soft ambient shadows and fine rims.",
       "Urbanist throughout, with light display weights and compact operational labels.",
       "A cyclic archive rack whose selected file turns toward the viewer."
@@ -257,7 +452,7 @@
     "rules": [
       {
         "name": "The Selection Rule",
-        "body": "Use Harmony Green and the green file material to identify interaction and selection; they do not certify environmental performance.",
+        "body": "Use Harmony Green and the green file material to identify interaction and selection; they do not certify environmental performance. Data availability uses shape instead: a hollow ring is pending, a filled dot is attached data.",
         "section": "colors"
       },
       {
@@ -267,10 +462,10 @@
       }
     ],
     "dos": [
-      "Do preserve the ink-green, silver-glass and Harmony Green world chosen from ClauseOS.",
+      "Do preserve the blue-charcoal, silver-glass and Harmony Green world chosen from ClauseOS.",
       "Do retain Urbanist, outlined vector icons, visible keyboard focus and reduced-motion behavior.",
-      "Do keep all 20 metropolitan areas reachable through the map, cyclic archive and searchable catalog.",
-      "Do label population and research values by their actual meaning; retain pending research states.",
+      "Do keep all 16 study areas reachable through the map, cyclic archive and searchable catalog.",
+      "Do label population and research values by their actual meaning; publish values only when accepted, and mark preliminary products as Preliminary.",
       "Do keep geographic imagery and provider attribution visible in the map experience."
     ],
     "donts": [

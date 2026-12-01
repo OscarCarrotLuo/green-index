@@ -7,10 +7,18 @@ An interactive urban atlas for the MUSA 6950 final project. [Hosted website](htt
 - Sixteen selected municipal study regions, a U.S. overview and draggable glass city archive.
 - Vegetation and tree-canopy maps, official district comparisons and pixel-level model results for every region.
 - A greenery ranking based on four equal-weight measures, with raw values and economic context.
-- Three completed rooftop solar maps plus separately labelled preliminary results where available.
+- Three accepted rooftop solar maps (Philadelphia, San Francisco and Dallas–Fort Worth), plus preliminary products for New York, Los Angeles and Chicago.
 - Schematic 3D vegetation generated from each city's canopy classification near the map view.
 
 The study uses administrative city boundaries, with Dallas + Fort Worth combined. Metropolitan population ranks are navigation context. Vegetation scores are relative to these 16 regions; solar comparisons use their own three-region reference group. Income is context only.
+
+## Research story
+
+The homepage has 15 fullscreen steps. The national atlas, city archive, vegetation ranking and ranked table lead into image-to-district classification, side-by-side cities, validation and the existing 3D tour. The solar chapter follows with accepted results, six places, error cases, review and labels, and before/after comparisons. Efficiency and the human-and-agent workflow close the story.
+
+Figures use registered research imagery and paired exports. The label workflow separates human object decisions and pixel labels from the retrospective 32-case vision–language model pilot; that pilot changed no labels or maps. Future review routing is marked as proposed. Detailed definitions, sensitivity analysis, validation tables and case galleries are in the 12-section Methodology page. Data combines the searchable 16-region catalog with accepted metrics, product status, downloads and sources.
+
+The shared header and favicon use the approved flat leaf/PV mark. The existing Urbanist type, blue-charcoal background, silver glass and green selection remain the visual system. [DESIGN.md](DESIGN.md), [.impeccable/design.json](.impeccable/design.json) and the [homepage surface brief](.impeccable/surfaces/src-home-tsx.md) record the implementation.
 
 ## Local development
 
@@ -43,12 +51,15 @@ The production output is `dist/`. Routes use URL hashes and the Vite base is `/g
 | `src/` | Homepage, archive, ranking, data/method pages and research maps |
 | `src/cityResearch/` | Shared city-data parsing, vegetation and solar views |
 | `src/philadelphia/` | Philadelphia view and shared scientific/3D helpers |
+| `src/story/` and `src/method/` | Homepage research steps and detailed Methodology sections |
+| `public/data/home-story/` | Registered story manifests, solar case assets, workflow and efficiency evidence |
 | `public/data/<city>/research.json` | Active versioned layers for each city |
 | `public/data/municipal_scores.json` | Accepted 16-region metrics and greenery ranking |
 | `public/data/<city>/<version>/` | Current map tiles, summaries, evaluation and download files |
 | `scripts/` | Data adapters and publication scripts |
 | `tests/` | Scientific-data adapters, routing and rendering logic checks |
 | `../outputs/website_release_2026-11-30/` | Integration, performance and release receipts |
+| `../outputs/homepage_story_2026-11-30/` | Story review, bounded fix verdict, screenshots and raster provenance |
 | `../archive/website-release-2026-11-30/` | Superseded files preserved outside the web bundle |
 
 Some inherited SF candidate images retain their original `solar-local-v3/candidates/` URLs because the current reviewed release references them. These are active assets, not an alternative citywide result. Raw imagery, training checkpoints, machine caches and private run directories are kept outside this repository.

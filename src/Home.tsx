@@ -8,8 +8,14 @@ import {useScoreFeed,countWord} from './useScoreFeed';
 import {SOLAR_STATES} from './solarAvailability';
 import {Deck} from './Deck';
 import {useAutoAdvance} from './useAutoAdvance';
+import {STORY_STEPS} from './story/storyModel';
+import type {StoryStepName} from './story';
 const HeroMap=memo(NationalMap);
 const TourDemo=lazy(()=>import('./TourDemo'));
+const StoryStep=lazy(()=>import('./story'));
+const LABELS=STORY_STEPS.map(s=>s.label),TEXT_KEYS=STORY_STEPS.map(s=>s.text);
+/** A research-story step from the lazily loaded story chunk; until it arrives, an empty step holds its place. */
+const Story=({name}:{name:StoryStepName})=><Suspense fallback={<section className="story" aria-busy="true"/>}><StoryStep name={name}/></Suspense>;
 const PRELIM_SOLAR=Object.values(SOLAR_STATES).filter(s=>s==='preliminary').length;
 
 export default function Home({selected,setSelected,onSelect,onCatalog}:{selected:number;setSelected:Dispatch<SetStateAction<number>>;onSelect:(city:City)=>void;onCatalog:()=>void}){
@@ -26,10 +32,11 @@ export default function Home({selected,setSelected,onSelect,onCatalog}:{selected
  const feed=useScoreFeed(),counts=feed.state==='ready'?{veg:feed.scores.measured,solar:feed.scores.solar.length}:null;
  // The homepage is a step deck (see Deck): each section is one full-screen step.
  const goRef=useRef<(i:number)=>void>(()=>{});
- // The ranking chart and the ranking table share their text, so that text stays put while the chart turns into the table.
- return <Deck labels={['Atlas','City archives','Vegetation ranking','Ranking table','Vegetation in 3D']} textKeys={['hero','archives','ranking','ranking','tour']} api={g=>{goRef.current=g}}>
+ // Fifteen steps (STORY_STEPS): the atlas, the card rack and the ranking, then the research story. The ranking chart and the ranking table
+ // share their text, so that text stays put while the chart turns into the table.
+ return <Deck labels={LABELS} textKeys={TEXT_KEYS} api={g=>{goRef.current=g}}>
   <section ref={hero} className="hero" aria-label="United States metropolitan atlas">
-   <div className="hero-copy"><h1>The green <br/>transition,<br/><em>mapped.</em></h1><p className="two-tone">Sixteen selected U.S. study areas <strong>on one shared map.</strong>{counts&&<> Measured so far: <strong>urban vegetation in {countWord(counts.veg)}, rooftop solar in {countWord(counts.solar)}{PRELIM_SOLAR>0&&<>, with preliminary solar maps in {countWord(PRELIM_SOLAR)} more</>}.</strong></>}</p>
+   <div className="hero-copy"><h1>The green <br/>transition,<br/><em>mapped.</em></h1><p className="two-tone">Sixteen U.S. study areas <strong>on one map.</strong>{counts&&<> Vegetation in {countWord(counts.veg)}; <strong>rooftop solar in {countWord(counts.solar)}{PRELIM_SOLAR>0&&<>, preliminary in {countWord(PRELIM_SOLAR)} more</>}.</strong></>}</p>
     <a className="explore-action" href="#/1" onClick={e=>{e.preventDefault();goRef.current(1)}}>Explore the atlas <span><ArrowDown size={18}/></span></a></div>
    <div className="national-map"><HeroMap selected={shown} onSelect={onSelect} onPreview={setHovered}/></div>
    <div className="map-selection glass"><span className="locator-icon"><MapPin size={19}/></span><div key={city.id} className="locator-copy"><strong>{city.name}</strong><span>{city.region} <i/> MSA {city.msaCode}</span></div><button onClick={()=>onSelect(city)} aria-label={`Open ${city.name} map`}><ArrowUpRight size={20}/></button></div>
@@ -37,7 +44,17 @@ export default function Home({selected,setSelected,onSelect,onCatalog}:{selected
   <CityArchive selected={selected} setSelected={setSelected} onSelect={onSelect} onCatalog={onCatalog}/>
   <CityRanking onSelect={onSelect}/>
   <VegetationTable onSelect={onSelect}/>
+  <Story name="image-to-district"/>
+  <Story name="cities"/>
+  <Story name="validation"/>
   <TourSection/>
+  <Story name="solar"/>
+  <Story name="places"/>
+  <Story name="errors"/>
+  <Story name="labels"/>
+  <Story name="before-after"/>
+  <Story name="efficiency"/>
+  <Story name="agents"/>
  </Deck>;
 }
 
@@ -51,7 +68,7 @@ function TourSection(){
   <div className="tour-head"><h2>Vegetation in 3D</h2><p>Philadelphia · Center City and University City</p><a className="tour-open" href="#/city/philadelphia/vegetation">Open Philadelphia</a></div>
   <div className="tour-stage glass">
    {seen?<Suspense fallback={<div className="map-loading">Loading 3D tour…</div>}><TourDemo active={visible}/></Suspense>:<div className="map-loading">3D tour</div>}
-   <p className="tour-note">Schematic trees placed inside the U-Net tree canopy (they show extent, not single trees or heights) · building heights from city footprints · NAIP 2017 classes on the ground</p>
+   <p className="tour-note">Schematic trees in the U-Net canopy · building heights from city footprints · NAIP 2017 classes on the ground</p>
   </div>
  </section>;
 }

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "title": "Use the right computation",
+  "current_practice": [
+    {
+      "stage": "Prepare",
+      "detail": "Cache and align source imagery; define independent land/roof masks and spatial splits."
+    },
+    {
+      "stage": "Map at scale",
+      "detail": "Run segmentation in native-grid tiles; stream results and use the RTX 5070 for large jobs."
+    },
+    {
+      "stage": "Inspect difficult cases",
+      "detail": "Review selected crops with vision models and people; record positive, negative and uncertain decisions."
+    },
+    {
+      "stage": "Evaluate and release",
+      "detail": "Select with validation, check held-out sites and publish accepted native area counts."
+    }
+  ],
+  "measured_batch": {
+    "regions": 10,
+    "native_blocks": 999,
+    "XYZ_tiles": 23897,
+    "elapsed_seconds": 8632.275,
+    "elapsed_label": "2 h 24 min",
+    "scope": "Elapsed window from first citywide native launch to final export; imagery/reference preparation and model training are separate stages.",
+    "device": "RTX 5070 laptop"
+  },
+  "next_step": {
+    "label": "Next step",
+    "stages": [
+      {
+        "id": "segment",
+        "label": "Batch segmentation",
+        "detail": "A consistent model pass covers the city."
+      },
+      {
+        "id": "route",
+        "label": "Prioritize review",
+        "detail": "Route uncertainty, disagreements and candidate omissions to a focused queue."
+      },
+      {
+        "id": "review",
+        "label": "Vision model + human review",
+        "detail": "Inspect high-value crops and keep unresolved cases explicit."
+      },
+      {
+        "id": "update",
+        "label": "Targeted labels and update",
+        "detail": "Use new local labels, then evaluate before adopting a model."
+      }
+    ],
+    "evaluate": [
+      "Precision and recall",
+      "Time per square kilometre",
+      "Review time and API cost per accepted correction"
+    ]
+  },
+  "claims_note": "No automatic whole-city VLM routing or measured dollar savings are claimed."
+}

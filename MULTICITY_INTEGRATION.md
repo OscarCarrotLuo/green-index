@@ -36,6 +36,8 @@ Keep loads, decoded tiles and GPU instances bounded to the viewport. Release res
 
 ## Loading and deployment
 
+The homepage research story and Methodology page read `public/data/home-story/vegetation/story.json`, `solar/story.json`, `agents/workflow.json`, `agents/efficiency.json` and `methodology/index.json`. Solar case rasters are bundled under `home-story/solar/`; vegetation and Methodology galleries also reference the existing city exports. These presentation manifests retain the accepted metrics and registered imagery. They do not publish new scientific results. Data downloads continue to use `municipal_scores.json` and the active products listed by each city's `research.json`.
+
 - Versioned data and parsed results can be reused between visits; dynamic source registration remains separate.
 - SF solar display outlines use viewport-loaded gzip partitions. The original downloadable `detections.geojson` remains available, and each original feature is preserved unchanged in the partitions.
 - Original NAIP registration is renewed at runtime when needed; a failed original-image service must not hide accepted local classification data.
@@ -45,5 +47,7 @@ Keep loads, decoded tiles and GPU instances bounded to the viewport. Release res
 ## Verification and release records
 
 The current intake, display-geometry checks, original/published file manifests, performance measurements, screenshots and deployment receipts live in `../outputs/website_release_2026-11-30/`. Scientific acceptance for the 16-region vegetation feed is in `../outputs/vegetation_expansion_2026-11-30/`.
+
+The 15-step homepage extension, Data/Methodology refinement and flat leaf/PV identity have separate records in `../outputs/homepage_story_2026-11-30/`: `HOMEPAGE_STORY_FEEDBACK.json`, `FIX_BATCH_RESULT.json`, `INDEPENDENT_FIX_VERDICT.json`, `RASTER_PROVENANCE.json`, the final/fix-batch screenshots and `DOCUMENTATION_REPORT.json`. The independent verdict resolves F01–F04 at that bounded scope; it is not a hosted-deployment receipt.
 
 The score-sync tests run against committed data and bundled contracts, using temporary acceptance fixtures. Actual publishing still requires the private producer's matching acceptance receipt. GitHub Actions installs the Python test requirements, runs the tests and builds the site before deploying Pages.

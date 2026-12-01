@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "title": "One More Thing",
+  "subtitle": "A research workflow across people, agents and two machines",
+  "devices": [
+    {
+      "id": "mac",
+      "name": "Mac · Apple M1 Pro",
+      "role": "Data preparation, local model checks, source review and website previews"
+    },
+    {
+      "id": "gpu",
+      "name": "Windows laptop · RTX 5070 · 8 GB",
+      "role": "Training and citywide inference; one GPU job at a time"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "human",
+      "group": "judgment",
+      "label": "Human researcher",
+      "detail": "Sets the study scope and priorities; resolves difficult visual cases and accepts the final presentation."
+    },
+    {
+      "id": "codex",
+      "group": "coordination",
+      "label": "Codex · coordinator",
+      "detail": "Divides the work, records data contracts, checks outputs and integrates the accepted release."
+    },
+    {
+      "id": "sources",
+      "group": "parallel_windows",
+      "label": "Sources & boundaries",
+      "detail": "Finds imagery, checks source year and coverage, and prepares municipal and district boundaries."
+    },
+    {
+      "id": "labels",
+      "group": "parallel_windows",
+      "label": "Labels & local models",
+      "detail": "Builds spatial splits and local reference sets; prepares correction labels and evaluates selected models."
+    },
+    {
+      "id": "metrics",
+      "group": "parallel_windows",
+      "label": "Metrics & validation",
+      "detail": "Reconciles native area counts and denominators, verifies the score feed and checks returned files."
+    },
+    {
+      "id": "gpu_worker",
+      "group": "parallel_windows",
+      "label": "GPU & transfer worker",
+      "detail": "Runs the frozen job on the RTX 5070, exports results and returns versioned packages through OneDrive."
+    },
+    {
+      "id": "subagents",
+      "group": "subagents",
+      "label": "Focused sub-agents",
+      "detail": "NYC and LA annotation batches, label-fidelity review, GPU handoff review and interface review/documentation."
+    },
+    {
+      "id": "claude_ui",
+      "group": "claude",
+      "label": "Claude · interface",
+      "detail": "Implements the web atlas and presentation pages; one frontend owner edits the shared UI."
+    },
+    {
+      "id": "claude_review",
+      "group": "review",
+      "label": "Claude · independent review",
+      "detail": "Separate conversations inspect labels and blinded visual comparisons, and perform interface/performance checks."
+    },
+    {
+      "id": "release",
+      "group": "output",
+      "label": "Verified maps & website",
+      "detail": "Versioned data, reproducible metrics and a tested web release."
+    }
+  ],
+  "edges": [
+    {
+      "from": "human",
+      "to": "codex",
+      "label": "scope and priorities"
+    },
+    {
+      "from": "codex",
+      "to": "sources"
+    },
+    {
+      "from": "codex",
+      "to": "labels"
+    },
+    {
+      "from": "codex",
+      "to": "metrics"
+    },
+    {
+      "from": "codex",
+      "to": "gpu_worker"
+    },
+    {
+      "from": "labels",
+      "to": "subagents",
+      "label": "focused tasks"
+    },
+    {
+      "from": "sources",
+      "to": "gpu_worker",
+      "label": "frozen inputs"
+    },
+    {
+      "from": "labels",
+      "to": "gpu_worker",
+      "label": "accepted labels and settings"
+    },
+    {
+      "from": "gpu_worker",
+      "to": "metrics",
+      "label": "versioned results"
+    },
+    {
+      "from": "labels",
+      "to": "claude_review",
+      "label": "separate review packet"
+    },
+    {
+      "from": "claude_review",
+      "to": "human",
+      "label": "difficult cases"
+    },
+    {
+      "from": "metrics",
+      "to": "claude_ui",
+      "label": "accepted data contract"
+    },
+    {
+      "from": "claude_ui",
+      "to": "release"
+    },
+    {
+      "from": "metrics",
+      "to": "release"
+    }
+  ],
+  "working_rules": [
+    "Parallelize independent preparation tasks.",
+    "Use one GPU queue and one frontend owner.",
+    "Keep labeling, review and model selection roles separate.",
+    "Return explicit files, checksums and a clear acceptance state.",
+    "Keep human judgment in the loop for ambiguous materials."
+  ],
+  "scope_note": "A record of the project collaboration across stages; these roles were not all active simultaneously."
+}
