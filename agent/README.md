@@ -54,7 +54,7 @@ Solar comparisons use the three completed citywide products; New York, Los Angel
 GitHub Pages serves presets and the browser query logic directly. Those answers work without an API server.
 To enable model interpretation online, run agent/server.mjs on an HTTPS-capable Node service, set OPENAI_API_KEY as its server secret, set ATLAS_HOST=0.0.0.0 as required by the host, and permit the website origin with ATLAS_ALLOWED_ORIGINS.
 Build the frontend with VITE_ATLAS_AGENT_URL pointing to that service's /api/atlas endpoint. This variable is a public URL only.
-The API has bounded request sizes, timeouts, concurrency and per-address request limits. Production deployment is separate from the local verified integration.
+The API has bounded request sizes, timeouts, concurrency and per-address request limits. A persisted daily limit defaults to 1000 model attempts per UTC day; presets and local queries do not consume it. Windows hosting uses the launcher and checks in windows/README.md. Production deployment is separate from local verification.
 
 ## Ownership
 

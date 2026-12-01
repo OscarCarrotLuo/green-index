@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "Ask Atlas Windows runtime",
+  "release": "ask-atlas-windows-20261201-r1",
+  "node_minimum": "24",
+  "files": {
+    "agent/server.mjs": "4e0550efd16d360469169fc17a0c0cdc7725ae281fac2f92c56c036ad1c33c3b",
+    "agent/query.mjs": "b16bc2c919b0c07fab82e8a6f760fc07cec94639cfde1172f093e8de8eff2606",
+    "agent/budget.mjs": "dc5a7a6f885e40a8ce5314ca04c4177798a8312ec3b7d7c817879fb759dd796d",
+    "agent/windows/supervisor.mjs": "fb67299e3897a39dcdcdd11843596e10a04224a878d042cd2555c0a32ff249ce",
+    "agent/windows/smoke.mjs": "ffd85bee609d1f7dcb4a2ebdafe080078fcafbf9835c35b4801b2ea4d65b9200",
+    "public/data/agent/knowledge.json": "4d0fa6735dcb0e0fee928da60ce0d9593b6187fa43b6fcb05f82b5a815dab9f8",
+    "agent/.env.example": "3adddeb19a57e4b809748a5b97a6c881d0d324fee3f6eed22199cdad11ec3860",
+    "agent/README.md": "0bb4cd3bb8c538e6c7bf5cd843c3c1809c37f9865fcdd20d81f110edc15f9431",
+    "agent/windows/README.md": "ecadbda7b93e6ee0108c25099829027a491ac7d6ecb6f5fe4a4195f7f15f2b99"
+  }
+}

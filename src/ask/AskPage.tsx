@@ -13,6 +13,8 @@ const ERROR:Record<NonNullable<Turn['error']>,string>={
  model:'This question needs the language model, which is not set up on this server. Try a suggested question:',
  timeout:'Ask Atlas took too long to answer. Ask again, or try a suggested question:',
  empty:'Ask Atlas could not form an answer to that. Try a suggested question:',
+ busy:'Ask Atlas is busy. Try again shortly, or choose a suggested question:',
+ limited:'Today’s model limit has been reached. Suggested questions and common data queries still work:',
 };
 let handledFocus=0;
 const patch=(id:number,p:Partial<Turn>)=>updateSession(s=>({...s,turns:s.turns.map(t=>t.id===id?{...t,...p}:t)}));

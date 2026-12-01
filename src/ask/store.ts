@@ -18,7 +18,7 @@ export const useFocusTick=()=>useSyncExternalStore(subscribe,()=>focusTick);
 /** The header field's entry: open #/ask (unless already there) and focus the page's question field, keeping what was typed. */
 export function enterAsk(){requestAskFocus();if(!/^#\/(ask|agent)\b/.test(location.hash))location.hash='/ask'}
 
-export type Turn={id:number;text:string;status:'loading'|'done'|'error';answer?:Answer;error?:'offline'|'model'|'timeout'|'empty'};
+export type Turn={id:number;text:string;status:'loading'|'done'|'error';answer?:Answer;error?:'offline'|'model'|'timeout'|'empty'|'busy'|'limited'};
 export type Session={turns:Turn[];context?:Context};
 let session:Session={turns:[]};
 export const useSession=()=>useSyncExternalStore(subscribe,()=>session);

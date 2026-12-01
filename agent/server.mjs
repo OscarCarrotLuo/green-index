@@ -4,6 +4,7 @@ import {existsSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {answerQuestion,resolveQuery,findCities,QUERY_INTENTS,QUERY_METRICS} from './query.mjs';
+import {createModelBudget} from './budget.mjs';
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 export function loadConfig(){
  const vars={};const file=resolve(ROOT,'.env.agent.local');
@@ -13,7 +14,9 @@ export function loadConfig(){
  }
  const get=(key,fallback)=>vars[key]||process.env[key]||fallback;
  return {key:get('OPENAI_API_KEY',''),model:get('OPENAI_MODEL','gpt-6-luna'),port:Number(get('ATLAS_PORT','8769')),
- host:get('ATLAS_HOST','127.0.0.1'),origins:get('ATLAS_ALLOWED_ORIGINS','https://oscarcarrotluo.github.io').split(',').map(x=>x.trim())};
+ host:get('ATLAS_HOST','127.0.0.1'),origins:get('ATLAS_ALLOWED_ORIGINS','https://oscarcarrotluo.github.io').split(',').map(x=>x.trim()),
+ dailyLimit:Math.max(0,Number.parseInt(get('ATLAS_DAILY_MODEL_LIMIT','1000'),10)||0),
+ usageFile:resolve(ROOT,get('ATLAS_USAGE_FILE','.atlas-state/model-usage.json')),release:get('ATLAS_RELEASE','local')};
 }
 function validInput(raw){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('invalid_input');
@@ -67,6 +70,7 @@ export async function routeWithModel(k,input,config,fetcher=fetch){
 }
 export async function createAtlasServer(options={}){
  const k=options.knowledge??JSON.parse(await readFile(resolve(ROOT,'public/data/agent/knowledge.json'),'utf8'));
+ const initial=options.config??loadConfig(),budget=options.budget??createModelBudget({file:initial.usageFile});
  const rates=new Map();let inFlight=0;
  const server=http.createServer(async(req,res)=>{
   const cfg=options.config??loadConfig(),origin=req.headers.origin;
@@ -75,7 +79,7 @@ export async function createAtlasServer(options={}){
   if(!allowed){send(403,{error:'origin_not_allowed'});return}
   if(req.method==='OPTIONS'){res.writeHead(204,{'Access-Control-Allow-Origin':origin??'*','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type',Vary:'Origin'});res.end();return}
   const path=(req.url??'').split('?')[0].replace(/\/$/,'');
-  if(req.method==='GET'&&path==='/api/atlas/health'){send(200,{ok:true,modelEnabled:!!cfg.key});return}
+  if(req.method==='GET'&&path==='/api/atlas/health'){send(200,{ok:true,modelEnabled:!!cfg.key,release:cfg.release??'local'});return}
   if(req.method!=='POST'||path!=='/api/atlas/ask'){send(404,{error:'not_found'});return}
   const ip=req.socket.remoteAddress??'local',now=Date.now(),rate=rates.get(ip);
   if(!rate||rate.reset<now)rates.set(ip,{count:1,reset:now+60000});else if(++rate.count>40){send(429,{error:'too_many_requests'});return}
@@ -86,6 +90,7 @@ export async function createAtlasServer(options={}){
    const input=validInput(raw),local=answerQuestion(k,input);
    if(local){send(200,local);return}
    if(inFlight>=3){send(429,{error:'busy'});return}
+   if(cfg.key&&!budget.reserve(cfg.dailyLimit??1000)){send(429,{error:'daily_model_limit'});return}
    inFlight++;
    try{const result=await routeWithModel(k,input,cfg,options.fetcher);send(200,result)}finally{inFlight--}
   }catch(e){

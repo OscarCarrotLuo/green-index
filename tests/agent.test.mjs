@@ -1,9 +1,33 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync,existsSync,mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {once} from 'node:events';
 import {answerQuestion,resolveQuery,PRESET_DEFINITIONS} from '../agent/query.mjs';
 import {createAtlasServer,routeWithModel} from '../agent/server.mjs';
+import {createModelBudget} from '../agent/budget.mjs';
+test('model budget survives restart and resets on the next UTC day',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ask-budget-')),file=join(dir,'usage.json');
+ let now=new Date('2026-12-01T12:00:00Z');const clock=()=>now;
+ try{
+  const a=createModelBudget({file,clock});assert.equal(a.reserve(1),true);assert.equal(a.reserve(1),false);
+  const b=createModelBudget({file,clock});assert.equal(b.reserve(1),false);
+  now=new Date('2026-12-02T00:00:00Z');assert.equal(b.reserve(1),true);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+test('daily cap stops model calls while source-backed presets stay available',async()=>{
+ let calls=0;
+ const fake=async()=>{calls++;return {ok:true,json:async()=>({output:[{type:'function_call',name:'query_atlas',arguments:JSON.stringify({intent:'rank_cities',cities:[],districts:[],metric:'green_m2_per_resident',limit:3,sort:'desc',language:'en'})}]})}};
+ const server=await createAtlasServer({knowledge:k,config:{key:'test-only',model:'test',origins:[],dailyLimit:1},fetcher:fake});
+ server.listen(0,'127.0.0.1');await once(server,'listening');const base='http://127.0.0.1:'+server.address().port;
+ const post=body=>fetch(base+'/api/atlas/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ try{
+  const first=await post({question:'Which locality offers leaves to inhabitants proportionately?'});assert.equal(first.status,200);
+  const second=await post({question:'Which locality offers leaves to inhabitants proportionately?'});assert.equal(second.status,429);assert.equal((await second.json()).error,'daily_model_limit');
+  const preset=await post({presetId:'greenest-cities'});assert.equal(preset.status,200);assert.equal(calls,1);
+ }finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve))}
+});
 const k=JSON.parse(readFileSync(new URL('../public/data/agent/knowledge.json',import.meta.url),'utf8'));
 test('all published preset answers are bilingual, finite and source-linked',()=>{
  for(const p of PRESET_DEFINITIONS)for(const language of ['en','zh']){

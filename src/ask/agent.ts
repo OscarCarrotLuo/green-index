@@ -14,7 +14,7 @@ const loadKnowledge=()=>knowledge??=json('data/agent/knowledge.json');
 const loadQuery=()=>query??=(Object.values(QUERY)[0]?.().catch(()=>null)??Promise.resolve(null));
 
 export type HistoryTurn={role:'user'|'assistant';content:string};
-export type Result={answer:Answer}|{error:'offline'|'model'|'timeout'|'empty'};
+export type Result={answer:Answer}|{error:'offline'|'model'|'timeout'|'empty'|'busy'|'limited'};
 /** One question: a preset id answers from the published preset; a typed question is answered locally when the data can, else by the API. */
 export async function ask({question,presetId,language,context,history,signal}:{question?:string;presetId?:string;language:Lang;context?:Context;history:HistoryTurn[];signal:AbortSignal}):Promise<Result>{
  if(presetId){const p=(await loadPresets())?.items.find(x=>x.id===presetId);if(p)return {answer:p.answers[language]}}
@@ -24,6 +24,7 @@ export async function ask({question,presetId,language,context,history,signal}:{q
  const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort('timeout'),20000),stop=()=>ctrl.abort('cancel');signal.addEventListener('abort',stop);
  try{
   const r=await fetch(`${ENDPOINT}/ask`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question,presetId,language,context,history:history.slice(-6)}),signal:ctrl.signal});
+  if(r.status===429){const error=await r.json().catch(()=>({}));return {error:error.error==='daily_model_limit'?'limited':'busy'}}
   if(r.status===503)return {error:'model'};if(!r.ok)return {error:'offline'};
   const a=asAnswer(await r.json().catch(()=>null));return a?{answer:a}:{error:'empty'};
  }catch{return {error:ctrl.signal.reason==='timeout'?'timeout':'offline'}}
