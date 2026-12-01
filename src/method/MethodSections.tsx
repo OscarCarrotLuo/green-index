@@ -6,6 +6,7 @@ import {useScoreFeed} from '../useScoreFeed';
 import {BASE,useEfficiency,useSolarStory,useVegStory,useWorkflow} from '../story/useStory';
 import {int,solarAsset,vegAsset,type Asset,type SolarCase} from '../story/storyModel';
 import {Compare,Pair,Seg,Still} from '../story/parts';
+import {undot} from '../text';
 
 // Methodology sections: the detailed layer behind each homepage step. Every number is read from a published export or story manifest
 // (the same files the homepage uses), so the two pages cannot disagree.
@@ -52,13 +53,13 @@ export function IndexSection(){
   {sens&&<><h3>Weight sensitivity</h3>
    <p className="m-text">Each measure doubled to 40% or set to 0%, with the others rescaled, then ranked again from the accepted feed. This tests the weighting choice; the measured values stay fixed.</p>
    <div className="m-split">
-    <div className="m-table-wrap"><table className="m-table"><thead><tr><th>Scenario</th><th>Weights G · T · U · R</th><th>Spearman ρ vs equal</th><th>Top three</th></tr></thead>
-     <tbody>{Object.entries(sens.scenarios as Record<string,any>).map(([k,v])=><tr key={k}><td>{scenarioName(k)}</td><td>{['green_cover_pct','tree_cover_pct','urban_green_cover_pct','green_m2_per_resident'].map(m=>Math.round(v.weights[m]*100)).join(' · ')}</td><td>{v.spearman_vs_equal.toFixed(3)}</td><td>{Object.entries(v.ranks as Record<string,number>).sort((a,b)=>a[1]-b[1]).slice(0,3).map(([c])=>cities.find(x=>x.id===c)?.short??c).join(', ')}</td></tr>)}</tbody></table></div>
+    <div className="m-table-wrap"><table className="m-table"><thead><tr><th>Scenario</th><th>Weights G, T, U, R</th><th>Spearman ρ vs equal</th><th>Top three</th></tr></thead>
+     <tbody>{Object.entries(sens.scenarios as Record<string,any>).map(([k,v])=><tr key={k}><td>{scenarioName(k)}</td><td>{['green_cover_pct','tree_cover_pct','urban_green_cover_pct','green_m2_per_resident'].map(m=>Math.round(v.weights[m]*100)).join(', ')}</td><td>{v.spearman_vs_equal.toFixed(3)}</td><td>{Object.entries(v.ranks as Record<string,number>).sort((a,b)=>a[1]-b[1]).slice(0,3).map(([c])=>cities.find(x=>x.id===c)?.short??c).join(', ')}</td></tr>)}</tbody></table></div>
     <div className="m-table-wrap"><table className="m-table"><thead><tr><th>Study area</th><th>Equal-weight rank</th><th>Range over 8 scenarios</th><th>Largest shift</th></tr></thead>
      <tbody>{order.map(id=>{const r=sens.city_rank_range[id];return <tr key={id}><td>{nameOf(id)}</td><td>{r.equal_rank}</td><td><span className="m-range"><i style={{left:`${(r.best_rank-1)/15*100}%`,width:`${Math.max(2,(r.worst_rank-r.best_rank)/15*100)}%`}}/></span>{r.best_rank}–{r.worst_rank}</td><td>{r.maximum_absolute_rank_shift}</td></tr>})}</tbody></table></div>
    </div>
    <Facts items={Object.entries(sens.component_correlations as Record<string,number>).map(([k,v])=>{const [a,b]=k.split('__');return [`${MEASURE[a]} × ${MEASURE[b]}`,`ρ ${v.toFixed(2)}`] as [string,ReactNode]})}/>
-   <p className="m-note">G green cover · T tree canopy · U urban green · R green m² per resident. Correlations are Spearman ρ between component percentiles across the 16 areas.</p></>}
+   <p className="m-note">G green cover, T tree canopy, U urban green, R green m² per resident. Correlations are Spearman ρ between component percentiles across the 16 areas.</p></>}
  </Section>;
 }
 
@@ -89,11 +90,11 @@ export function ValidationSection(){
  return <Section id="validation" title="Validation against the official reference" lead={t&&<>{t.test_patches} test patches in {t.test_spatial_blocks} held-out spatial blocks; every model is scored on the same 1 m pixels against Philadelphia's 2018 land cover, a product derived from NAIP and LiDAR.</>}>
   {c&&<div className="m-gallery">
    <div className="m-gallery-panels">{([['rgb','NAIP 2017'],['reference','Reference 2018'],['unet','U-Net'],['random_forest','Random Forest']] as const).map(([k,l])=>{const x=c.assets[k];return <figure key={k}><Still src={vegAsset(BASE,x)} alt={`${l}, held-out block ${c.spatial_block}`} width={x.width} height={x.height} pixel={k!=='rgb'}/><figcaption>{l}</figcaption></figure>})}</div>
-   <div className="m-picker" role="group" aria-label="Held-out scene">{v!.cases.map((x,k)=><button key={x.id} type="button" aria-pressed={k===i} className={k===i?'on':''} onClick={()=>setI(k)} aria-label={`Held-out block ${x.spatial_block}`}><Still src={vegAsset(BASE,x.assets.rgb)} alt="" width={256} height={256}/></button>)}<span className="m-note">Test split · block {c.spatial_block} · {c.alignment??'Same 256 × 256 m window in every panel'}</span></div>
+   <div className="m-picker" role="group" aria-label="Held-out scene">{v!.cases.map((x,k)=><button key={x.id} type="button" aria-pressed={k===i} className={k===i?'on':''} onClick={()=>setI(k)} aria-label={`Held-out block ${x.spatial_block}`}><Still src={vegAsset(BASE,x.assets.rgb)} alt="" width={256} height={256}/></button>)}<span className="m-note">Test split, block {c.spatial_block}, {c.alignment??'Same 256 × 256 m window in every panel'}</span></div>
   </div>}
   {m&&<div className="m-split">
-   <div className="m-table-wrap"><table className="m-table"><caption>Vegetation vs other land</caption><thead><tr><th>Model</th><th>IoU</th><th>F1</th><th>Area error (MAE · bias)</th></tr></thead>
-    <tbody>{([['U-Net',m.unet,a.unet],['NDVI',t.ndvi,a.ndvi],['Random Forest',m.random_forest,a.random_forest]] as [string,any,any][]).map(([n,x,ae])=><tr key={n} className={n==='NDVI'?'m-best':''}><td>{n}</td><td>{f4(x.vegetation_iou)}</td><td>{f4(x.vegetation_f1)}</td><td>{ae.vegetation_error_pp.mae_pp.toFixed(2)} pp · {ae.vegetation_error_pp.bias_pp>=0?'+':''}{ae.vegetation_error_pp.bias_pp.toFixed(2)}</td></tr>)}</tbody></table></div>
+   <div className="m-table-wrap"><table className="m-table"><caption>Vegetation vs other land</caption><thead><tr><th>Model</th><th>IoU</th><th>F1</th><th>Area error (MAE, bias)</th></tr></thead>
+    <tbody>{([['U-Net',m.unet,a.unet],['NDVI',t.ndvi,a.ndvi],['Random Forest',m.random_forest,a.random_forest]] as [string,any,any][]).map(([n,x,ae])=><tr key={n} className={n==='NDVI'?'m-best':''}><td>{n}</td><td>{f4(x.vegetation_iou)}</td><td>{f4(x.vegetation_f1)}</td><td>{ae.vegetation_error_pp.mae_pp.toFixed(2)} pp, {ae.vegetation_error_pp.bias_pp>=0?'+':''}{ae.vegetation_error_pp.bias_pp.toFixed(2)}</td></tr>)}</tbody></table></div>
    <div className="m-table-wrap"><table className="m-table"><caption>Four classes</caption><thead><tr><th>Model</th><th>Mean IoU</th><th>Accuracy</th><th>Tree</th><th>Grass / shrub</th><th>Other</th><th>Water</th></tr></thead>
     <tbody>{([['U-Net',m.unet],['Random Forest',m.random_forest]] as [string,any][]).map(([n,x])=><tr key={n} className={n==='U-Net'?'m-best':''}><td>{n}</td><td>{f4(x.mean_iou)}</td><td>{f4(x.accuracy)}</td><td>{f4(x.class_iou['Tree canopy'])}</td><td>{f4(x.class_iou['Grass / shrub'])}</td><td>{f4(x.class_iou['Other land'])}</td><td>{f4(x.class_iou.Water)}</td></tr>)}</tbody></table></div>
   </div>}
@@ -120,16 +121,16 @@ export function CitiesSection(){
    <tbody>{cities.map(c=>{const r=rows.find(x=>x.city===c.id),s=sums[c.id],ev=s?.evaluation,phl=c.id==='philadelphia';
     return <tr key={c.id}><td><a href={`#/city/${c.id}/vegetation`}>{c.name}</a></td><td>NAIP {r?.imageryYear??s?.imagery?.period??'—'}</td>
      <td>{phl?'18 planning districts':s?`${s.division?.official_count??s.totals?.districts} ${String(s.division?.label??'districts').toLowerCase()}`:'…'}</td>
-     <td>{phl?'Trained on the official reference':s?.model?.training==='locally fine-tuned validated'?`Fine-tuned locally · epoch ${s.model.chosen_epoch}`:s?.model?.training??'…'}</td>
+     <td>{phl?'Trained on the official reference':s?.model?.training==='locally fine-tuned validated'?`Fine-tuned locally, epoch ${s.model.chosen_epoch}`:s?.model?.training??'…'}</td>
      <td title={ev?.scope}>{phl?'Official land cover 2018':ev?(ev.reference_kind==='local_raster'?'Local reference raster':'Interpreted points'):'…'}</td>
-     <td>{phl?(q?`${q.test_spatial_blocks} blocks · ${q.test_patches} patches`:'…'):ev?[ev.test_sites!=null&&`${ev.test_sites} sites`,ev.test_points!=null&&`${ev.test_points} points`].filter(Boolean).join(' · '):'…'}</td>
+     <td>{phl?(q?`${q.test_spatial_blocks} blocks, ${q.test_patches} patches`:'…'):ev?[ev.test_sites!=null&&`${ev.test_sites} sites`,ev.test_points!=null&&`${ev.test_points} points`].filter(Boolean).join(', '):'…'}</td>
      <td>{phl?f4(q?.binary_vegetation_iou.find(x=>x.name==='U-Net')?.value):f4(ev?.vegetation_iou)}</td>
      <td>{phl?f4(q?.four_class_mean_iou.find(x=>x.name==='U-Net')?.value):f4(ev?.mean_iou)}</td>
      <td>{p1(r?.measures.green_cover_pct)}</td><td>{r?.rank??'—'}</td></tr>})}</tbody>
   </table><p className="m-note">Local reference raster: a city land-cover product scored on held-out sites. Interpreted points: AI visual interpretation of held-out NAIP points, uncertain points excluded. Mean IoU uses each city's published class set; hover a reference cell for its full scope.</p></div>
   <div className="m-browser">
    <div className="m-browser-bar"><label className="m-select"><span>City</span><select value={city} onChange={e=>setCity(e.target.value)}>{cities.filter(c=>c.id!=='philadelphia').map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
-    <Seg label="Show" value={mode} onChange={setMode} options={[['rgb','Imagery'],['veg','Vegetation']]}/><span className="m-note">{sel?`${sel.examples?.length??0} local samples · ${sel.imagery?.label??''}`:''}</span></div>
+    <Seg label="Show" value={mode} onChange={setMode} options={[['rgb','Imagery'],['veg','Vegetation']]}/><span className="m-note">{sel?`${sel.examples?.length??0} local samples, ${sel.imagery?.label??''}`:''}</span></div>
    {sel&&<ol className="m-samples">{(sel.examples??[]).map((x:any)=>{const base=`data/${city}/vegetation-districts-v1/`;const a={path:`${base}${x.rgb}`,width:384,height:384},b={path:`${base}${x.prediction}`,width:384,height:384};
     return <li key={x.id}><Pair base={{src:vegAsset(BASE,a),alt:`${nameOf(city)} sample ${x.id}`,width:384,height:384}} over={{src:vegAsset(BASE,b),alt:'Vegetation classes',width:384,height:384,pixel:true}} top={mode==='veg'}/></li>})}</ol>}
   </div>
@@ -158,7 +159,7 @@ export function RoutesSection(){
   <p className="m-text">Vegetation and the Philadelphia and San Francisco solar maps use the Lab 8 course U-Net; both solar models start from our own Queens-trained U-Net, without external pretrained weights. Dallas–Fort Worth solar follows the Lab 7 transfer-learning route: a ResNet-18 encoder initialised from ImageNet with a U-Net decoder, trained on Queens and Philadelphia, then refined through shared multi-city training and Dallas–Fort Worth fine-tuning.</p>
   {prelim.length>0&&<div className="m-table-wrap"><table className="m-table">
    <thead><tr><th>Preliminary product</th><th>Scope</th><th>Model</th><th>Threshold</th><th>Imagery</th></tr></thead>
-   <tbody>{prelim.map(c=>{const m=(c as any).model;return <tr key={c.id}><td><a href={`#/city/${c.city}/solar`}>{nameOf(c.city)}</a></td><td>{c.city_scope_en}</td><td>{m?.name}</td><td>{m?.threshold}</td><td>{ext(c.source.imagery_url??'#',c.source.imagery)}</td></tr>})}</tbody>
+   <tbody>{prelim.map(c=>{const m=(c as any).model;return <tr key={c.id}><td><a href={`#/city/${c.city}/solar`}>{nameOf(c.city)}</a></td><td>{undot(c.city_scope_en)}</td><td>{undot(m?.name)}</td><td>{m?.threshold}</td><td>{ext(c.source.imagery_url??'#',c.source.imagery)}</td></tr>})}</tbody>
   </table><p className="m-note">Preliminary maps show model candidates and sample predictions; citywide coverage is published for the three accepted maps.</p></div>}
  </Section>;
 }
@@ -174,11 +175,11 @@ function RouteTable(){
 
 /* ---------- Case browser (errors and labels) ---------- */
 /** Short role labels for the 14 registered solar cases, and the groups the gallery offers. */
-const CASE_ROLE:Record<string,string>={'phl-measured-array':'Released map example','sf-measured-array':'Released map example','dfw-measured-array':'Released map example · part of one held-out site',
+const CASE_ROLE:Record<string,string>={'phl-measured-array':'Released map example','sf-measured-array':'Released map example','dfw-measured-array':'Released map example, part of one held-out site',
  'nyc-candidate':'Preliminary citywide candidate','la-control':'Preliminary control block','chi-test-site':'Preliminary held-out test site',
- 'phl-blue-cover':'False positive · development test','phl-glass':'False positive · validation','sf-missed-array':'Missed extent · map edit with unchanged model weights',
- 'phl-confirmed-404':'Training positive · user decision','phl-uncertain-337':'Uncertain · left unscored','phl-hard-negative':'Hard negative · training background',
- 'phl-partial-array':'Before/after · development test','vlm-glass':'VLM review · mistaken material decision in a curated 32-case pilot'};
+ 'phl-blue-cover':'False positive, development test','phl-glass':'False positive, validation','sf-missed-array':'Missed extent, map edit with unchanged model weights',
+ 'phl-confirmed-404':'Training positive, user decision','phl-uncertain-337':'Uncertain, left unscored','phl-hard-negative':'Hard negative, training background',
+ 'phl-partial-array':'Before/after, development test','vlm-glass':'VLM review, mistaken material decision in a curated 32-case pilot'};
 export const CASE_GROUPS:[string,string[]][]=[['Released results',['phl-measured-array','sf-measured-array','dfw-measured-array']],['Preliminary samples',['nyc-candidate','la-control','chi-test-site']],
  ['False positives and missed extent',['phl-blue-cover','phl-glass','sf-missed-array']],['Labelling',['phl-confirmed-404','phl-uncertain-337','phl-hard-negative']],['Before and after',['phl-partial-array']],['VLM review',['vlm-glass']]];
 function CaseGallery({groups}:{groups:[string,string[]][]}){
@@ -192,12 +193,12 @@ function CaseBrowser({ids,initial}:{ids:string[];initial?:string}){
  const c=s.story.cases.get(id)!,assets=ASSET_ORDER.filter(k=>c.assets[k]).map(k=>[k,c.assets[k]] as [string,Asset]);
  const uniq=assets.filter(([k,a],i)=>assets.findIndex(([,b])=>b.path===a.path)===i&&!(k==='overlay'&&assets.some(([k2,b])=>k2!=='overlay'&&b.sha256===a.sha256)));
  return <div className="m-cases">
-  <div className="m-case-tabs" role="tablist">{ids.map(x=>{const cc=s.story.cases.get(x)!;return <button key={x} type="button" role="tab" aria-selected={x===id} className={x===id?'on':''} onClick={()=>setId(x)}>{cc.title_en??x}</button>})}</div>
+  <div className="m-case-tabs" role="tablist">{ids.map(x=>{const cc=s.story.cases.get(x)!;return <button key={x} type="button" role="tab" aria-selected={x===id} className={x===id?'on':''} onClick={()=>setId(x)}>{undot(cc.title_en)||x}</button>})}</div>
   <div className="m-case">
    <div className="m-case-assets">{uniq.map(([k,a])=><figure key={k}><Still src={solarAsset(BASE,a)} alt={a.role??k} width={a.width} height={a.height} className={k==='detail'?'contain':''}/><figcaption>{a.role??k}</figcaption></figure>)}</div>
    <div className="m-case-text"><span className="m-role">{CASE_ROLE[c.id]??c.role.replace(/_/g,' ')}</span><p>{c.caption_en}</p>
-    <Facts items={([['City',`${nameOf(c.city)} · ${c.year}`],['Role',c.split.replace(/_/g,' ')],c.review_rank!=null&&['Review rank',String(c.review_rank)],c.object_decision&&['Decision',c.object_decision.replace(/_/g,' ').replace('non pv','not PV').replace('pv visible','PV visible')],c.reviewer&&['Reviewer',c.reviewer],
-     c.v1_positive_pixels!=null&&['V1 / V2 pixels',`${int(c.v1_positive_pixels)} / ${int(c.v2_positive_pixels??0)}`],c.supervision&&['Scored pixels',`${int(c.supervision.positive_px)} PV · ${int(c.supervision.background_px)} background · ${int(c.supervision.ignored_px)} ignored`],
+    <Facts items={([['City',`${nameOf(c.city)}, ${c.year}`],['Role',c.split.replace(/_/g,' ')],c.review_rank!=null&&['Review rank',String(c.review_rank)],c.object_decision&&['Decision',c.object_decision.replace(/_/g,' ').replace('non pv','not PV').replace('pv visible','PV visible')],c.reviewer&&['Reviewer',c.reviewer],
+     c.v1_positive_pixels!=null&&['V1 / V2 pixels',`${int(c.v1_positive_pixels)} / ${int(c.v2_positive_pixels??0)}`],c.supervision&&['Scored pixels',`${int(c.supervision.positive_px)} PV, ${int(c.supervision.background_px)} background, ${int(c.supervision.ignored_px)} ignored`],
      ['Imagery',ext(c.source.imagery_url??'#',c.source.imagery)],['Product',c.source.product]] as ([string,ReactNode]|false|undefined|'')[]).filter(Boolean) as [string,ReactNode][]}/></div>
   </div>
  </div>;
@@ -209,12 +210,18 @@ export function ErrorsSection(){
  </Section>;
 }
 export function LabelsSection(){
- const s=useSolarStory(),l=s.state==='ready'?s.story.labels:null,v=s.state==='ready'?s.story.vlm:null,raw=useJSON<any>('data/home-story/solar/story.json');
+ const s=useSolarStory(),l=s.state==='ready'?s.story.labels:null,raw=useJSON<any>('data/home-story/solar/story.json');
  return <Section id="labels" title="Labels and review">
-  {l&&<Facts items={[['Candidates reviewed',int(l.original_reviewed_candidates)],['Re-reviewed by the user',String(l.human_rereviewed_uncertain_objects)],['Object labels',`${l.object_label_counts.pv_visible} PV · ${l.object_label_counts.non_pv_visible} not PV · ${l.object_label_counts.uncertain} uncertain`],['Scored chips',`${l.scored_chips_by_split.train} train · ${l.scored_chips_by_split.valid} validation · ${l.scored_chips_by_split.test} test`]]}/>}
+  {l&&<Facts items={[['Candidates reviewed',int(l.original_reviewed_candidates)],['Re-reviewed by the user',String(l.human_rereviewed_uncertain_objects)],['Object labels',`${l.object_label_counts.pv_visible} PV, ${l.object_label_counts.non_pv_visible} not PV, ${l.object_label_counts.uncertain} uncertain`],['Scored chips',`${l.scored_chips_by_split.train} train, ${l.scored_chips_by_split.valid} validation, ${l.scored_chips_by_split.test} test`]]}/>}
   {raw?.label_protocol&&<dl className="m-defs"><div><dt>Spatial split</dt><dd>{raw.label_protocol.spatial_split}</dd></div>{Object.entries(raw.label_protocol.split_uses as Record<string,string>).map(([k,x])=><div key={k}><dt>{k[0].toUpperCase()+k.slice(1)}</dt><dd>{x}</dd></div>)}<div><dt>Masks</dt><dd>{raw.label_protocol.mask_roles}</dd></div></dl>}
-  <CaseGallery groups={CASE_GROUPS.filter(([l])=>l==='Labelling'||l==='VLM review')}/>
-  {v&&<><h3>Vision–language model pilot</h3><Facts items={[['Cases',`${v.cases} (${v.human_reference_cases} with a prior user decision, ${v.ai_interpreted_reference_cases} AI-interpreted)`],['Exact matches',String(v.exact_matches)],['Sent to review',String(v.escalated)],['Non-PV targets called PV',String(v.clear_non_pv_accepted_as_pv)],['Labels or maps changed',v.changed_labels||v.changed_city_results?'Yes':'No']]}/><p className="m-text">{(raw?.vlm_pilot?.scope)??''}</p></>}
+  <CaseGallery groups={CASE_GROUPS.filter(([l])=>l==='Labelling')}/>
+ </Section>;
+}
+export function VlmSection(){
+ const s=useSolarStory(),v=s.state==='ready'?s.story.vlm:null,raw=useJSON<any>('data/home-story/solar/story.json');
+ return <Section id="vlm" title="Vision–language model pilot" lead={raw?.vlm_pilot?.scope}>
+  {v&&<Facts items={[['Cases',`${v.cases} (${v.human_reference_cases} with a prior user decision, ${v.ai_interpreted_reference_cases} AI-interpreted)`],['Exact matches',String(v.exact_matches)],['Sent to review',String(v.escalated)],['Non-PV targets called PV',String(v.clear_non_pv_accepted_as_pv)],['Labels or maps changed',v.changed_labels||v.changed_city_results?'Yes':'No']]}/>}
+  <CaseGallery groups={CASE_GROUPS.filter(([l])=>l==='VLM review')}/>
  </Section>;
 }
 
@@ -225,32 +232,36 @@ export function BeforeAfterSection(){
  const im=(a:Asset,alt:string)=>({src:solarAsset(BASE,a),alt,width:a.width,height:a.height});
  return <Section id="before-after" title="Before and after">
   <div className="m-ba">
-   <div><h3>Philadelphia development example</h3><Compare name="Philadelphia V1 and V2" labels={['V1','V2']} a={im(c.assets.v1_overlay,b.v1.name)} b={im(c.assets.v2_overlay,b.v2.name)}/>
-    <Facts items={[[b.v1.name,`threshold ${b.v1.threshold} · ${int(c.v1_positive_pixels??0)} px`],[b.v2.name,`threshold ${b.v2.threshold} · ${int(c.v2_positive_pixels??0)} px`],['Reference',`${int(c.supervision?.positive_px??0)} AI-traced PV px`],['Chip role','Development test image, inspected during development']]}/>
+   <div><h3>Philadelphia development example</h3><Compare name="Philadelphia V1 and V2" labels={['V1','V2']} a={im(c.assets.v1_overlay,undot(b.v1.name))} b={im(c.assets.v2_overlay,undot(b.v2.name))}/>
+    <Facts items={[[undot(b.v1.name),`threshold ${b.v1.threshold}, ${int(c.v1_positive_pixels??0)} px`],[undot(b.v2.name),`threshold ${b.v2.threshold}, ${int(c.v2_positive_pixels??0)} px`],['Reference',`${int(c.supervision?.positive_px??0)} AI-traced PV px`],['Chip role','Development test image, inspected during development']]}/>
     <p className="m-note">{b.scope}</p></div>
    <div><h3>Dallas–Fort Worth held-out benchmark</h3><div className="m-table-wrap"><table className="m-table">
     <thead><tr><th>{d.sites} held-out sites</th><th>Precision</th><th>Recall</th><th>IoU</th><th>TP</th><th>FP</th><th>FN</th></tr></thead>
-    <tbody>{raw.series.map((x:any)=><tr key={x.label}><td>{x.label} · t {x.threshold}</td><td>{(x.precision*100).toFixed(2)}%</td><td>{(x.recall*100).toFixed(2)}%</td><td>{(x.iou*100).toFixed(2)}%</td><td>{int(x.confusion.tp)}</td><td>{int(x.confusion.fp)}</td><td>{int(x.confusion.fn)}</td></tr>)}</tbody>
+    <tbody>{raw.series.map((x:any)=><tr key={x.label}><td>{x.label}, t {x.threshold}</td><td>{(x.precision*100).toFixed(2)}%</td><td>{(x.recall*100).toFixed(2)}%</td><td>{(x.iou*100).toFixed(2)}%</td><td>{int(x.confusion.tp)}</td><td>{int(x.confusion.fp)}</td><td>{int(x.confusion.fn)}</td></tr>)}</tbody>
    </table></div>
-   <Facts items={[['Sites',`${d.train_sites} train · ${d.validation_sites} validation · ${d.sites} test (${d.reference_positive_sites} with PV)`],['Selection',d.selection],['Unit',raw.unit],['Attribution','The gain reflects the combined local workflow: local labels, local fine-tuning and a validation-chosen threshold. It is not an isolated effect of the vision–language model.']]}/></div>
+   <Facts items={[['Sites',`${d.train_sites} train, ${d.validation_sites} validation, ${d.sites} test (${d.reference_positive_sites} with PV)`],['Selection',d.selection],['Unit',raw.unit],['Attribution','The gain reflects the combined local workflow: local labels, local fine-tuning and a validation-chosen threshold. It is not an isolated effect of the vision–language model.']]}/></div>
   </div>
  </Section>;
 }
 
 /* ---------- Sources ---------- */
-export function SourcesSection(){
+export function SourcesSection({kind}:{kind:'green'|'solar'}){
  const s=useSolarStory(),units=useJSON<any>('data/home-story/solar/story.json')?.units;
  const solar=s.state==='ready'?[...s.story.cases.values()].filter((c,i,a)=>a.findIndex(x=>(x.source.imagery_url??x.source.imagery)===(c.source.imagery_url??c.source.imagery))===i):[];
+ if(kind==='solar')return <Section id="solar-sources" title="Solar sources and denominators">
+  <dl className="m-defs">
+   {units&&<><div><dt>Solar coverage</dt><dd>{units.coverage_percent}</dd></div><div><dt>Solar area</dt><dd>{units.area}</dd></div></>}
+   {solar.map(c=><div key={c.source.imagery}><dt>{nameOf(c.city)} solar imagery</dt><dd>{ext(c.source.imagery_url??'#',c.source.imagery)}</dd></div>)}
+  </dl>
+ </Section>;
  return <Section id="sources" title="Sources and denominators">
   <dl className="m-defs">
    <div><dt>Population and rank</dt><dd>U.S. Census Bureau, Vintage 2025 MSA estimates; ACS 2014–2018 municipal residents for per-resident measures.</dd></div>
-   <div><dt>Vegetation imagery</dt><dd>{ext('https://planetarycomputer.microsoft.com/dataset/naip','USDA NAIP via Microsoft Planetary Computer')} · each city's own year (2016–2018).</dd></div>
+   <div><dt>Vegetation imagery</dt><dd>{ext('https://planetarycomputer.microsoft.com/dataset/naip','USDA NAIP via Microsoft Planetary Computer')}, each city's own year (2016–2018).</dd></div>
    <div><dt>Philadelphia reference</dt><dd>{ext('https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1587','2018 land cover (PASDA)')}, derived from NAIP and LiDAR.</dd></div>
    <div><dt>Boundaries</dt><dd>{ext('https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2018.html','TIGER/Line 2018')} municipal limits and area water; official district layers per city (listed on the Data page).</dd></div>
    <div><dt>Urban footprint</dt><dd>2020 Census urban areas clipped to 2018 city limits.</dd></div>
    <div><dt>Vegetation denominator</dt><dd>Observed 1 m municipal land after 2018 TIGER area-water exclusion.</dd></div>
-   {units&&<><div><dt>Solar coverage</dt><dd>{units.coverage_percent}</dd></div><div><dt>Solar area</dt><dd>{units.area}</dd></div></>}
-   {solar.map(c=><div key={c.source.imagery}><dt>{nameOf(c.city)} solar imagery</dt><dd>{ext(c.source.imagery_url??'#',c.source.imagery)}</dd></div>)}
   </dl>
  </Section>;
 }
@@ -260,17 +271,17 @@ export function EfficiencySection(){
  const e=useEfficiency();if(e.state!=='ready')return null;const x=e.story,b=x.measured_batch;
  return <Section id="efficiency" title="Efficiency and future use">
   <ol className="m-steps">{x.current_practice.map(p=><li key={p.stage}><b>{p.stage}</b><span>{p.detail}</span></li>)}</ol>
-  <Facts items={[['Measured batch',`${b.elapsed_label} · ${b.regions} regions · ${int(b.native_blocks)} native blocks · ${int(b.XYZ_tiles)} web-map tiles · ${b.device}`],['Batch scope',b.scope]]}/>
-  <h3>{x.next_step.label}: proposed</h3>
+  <Facts items={[['Measured batch',`${b.elapsed_label}, ${b.regions} regions, ${int(b.native_blocks)} native blocks, ${int(b.XYZ_tiles)} web-map tiles, ${b.device}`],['Batch scope',b.scope]]}/>
+  <h3>{x.next_step.label}</h3>
   <ol className="m-steps">{x.next_step.stages.map(p=><li key={p.id}><b>{p.label}</b><span>{p.detail}</span></li>)}</ol>
-  <Facts items={[['Would be judged by',x.next_step.evaluate.join(' · ')]]}/>
+  <Facts items={[['Would be judged by',x.next_step.evaluate.join(', ')]]}/>
  </Section>;
 }
 export function WorkflowSection(){
- const w=useWorkflow();if(w.state!=='ready')return null;const x=w.story,label=(id:string)=>x.nodes.find(n=>n.id===id)?.label??id;
+ const w=useWorkflow();if(w.state!=='ready')return null;const x=w.story,label=(id:string)=>undot(x.nodes.find(n=>n.id===id)?.label??id);
  return <Section id="workflow" title="Workflow" lead={`${x.subtitle}. ${x.scope_note}`}>
-  <dl className="m-defs">{x.nodes.map(n=><div key={n.id}><dt>{n.label}</dt><dd>{n.detail}<small className="m-edges">{x.edges.filter(e=>e.from===n.id).map(e=>`→ ${label(e.to)}${e.label?` (${e.label})`:''}`).join(' · ')}</small></dd></div>)}
-   {x.devices.map(d=><div key={d.id}><dt>{d.name}</dt><dd>{d.role}</dd></div>)}</dl>
+  <dl className="m-defs">{x.nodes.map(n=><div key={n.id}><dt>{undot(n.label)}</dt><dd>{n.detail}<small className="m-edges">{x.edges.filter(e=>e.from===n.id).map(e=>`→ ${label(e.to)}${e.label?` (${e.label})`:''}`).join(', ')}</small></dd></div>)}
+   {x.devices.map(d=><div key={d.id}><dt>{undot(d.name)}</dt><dd>{d.role}</dd></div>)}</dl>
   <ul className="m-list">{x.working_rules.map(r=><li key={r}>{r}</li>)}</ul>
  </Section>;
 }

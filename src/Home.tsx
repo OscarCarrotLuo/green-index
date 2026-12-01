@@ -9,6 +9,7 @@ import {SOLAR_STATES} from './solarAvailability';
 import {Deck} from './Deck';
 import {useAutoAdvance} from './useAutoAdvance';
 import {STORY_STEPS} from './story/storyModel';
+import {undot} from './text';
 import type {StoryStepName} from './story';
 const HeroMap=memo(NationalMap);
 const TourDemo=lazy(()=>import('./TourDemo'));
@@ -32,14 +33,14 @@ export default function Home({selected,setSelected,onSelect,onCatalog}:{selected
  const feed=useScoreFeed(),counts=feed.state==='ready'?{veg:feed.scores.measured,solar:feed.scores.solar.length}:null;
  // The homepage is a step deck (see Deck): each section is one full-screen step.
  const goRef=useRef<(i:number)=>void>(()=>{});
- // Fifteen steps (STORY_STEPS): the atlas, the card rack and the ranking, then the research story. The ranking chart and the ranking table
+ // Sixteen steps (STORY_STEPS): the atlas, the card rack and the ranking, then the research story. The ranking chart and the ranking table
  // share their text, so that text stays put while the chart turns into the table.
  return <Deck labels={LABELS} textKeys={TEXT_KEYS} api={g=>{goRef.current=g}}>
   <section ref={hero} className="hero" aria-label="United States metropolitan atlas">
    <div className="hero-copy"><h1>The green <br/>transition,<br/><em>mapped.</em></h1><p className="two-tone">Sixteen U.S. study areas <strong>on one map.</strong>{counts&&<> Vegetation in {countWord(counts.veg)}; <strong>rooftop solar in {countWord(counts.solar)}{PRELIM_SOLAR>0&&<>, preliminary in {countWord(PRELIM_SOLAR)} more</>}.</strong></>}</p>
     <a className="explore-action" href="#/1" onClick={e=>{e.preventDefault();goRef.current(1)}}>Explore the atlas <span><ArrowDown size={18}/></span></a></div>
    <div className="national-map"><HeroMap selected={shown} onSelect={onSelect} onPreview={setHovered}/></div>
-   <div className="map-selection glass"><span className="locator-icon"><MapPin size={19}/></span><div key={city.id} className="locator-copy"><strong>{city.name}</strong><span>{city.region} <i/> MSA {city.msaCode}</span></div><button onClick={()=>onSelect(city)} aria-label={`Open ${city.name} map`}><ArrowUpRight size={20}/></button></div>
+   <div className="map-selection glass"><span className="locator-icon"><MapPin size={19}/></span><div key={city.id} className="locator-copy"><strong>{city.name}</strong><span>{undot(city.region)}</span></div><button onClick={()=>onSelect(city)} aria-label={`Open ${city.name} map`}><ArrowUpRight size={20}/></button></div>
   </section>
   <CityArchive selected={selected} setSelected={setSelected} onSelect={onSelect} onCatalog={onCatalog}/>
   <CityRanking onSelect={onSelect}/>
@@ -52,6 +53,7 @@ export default function Home({selected,setSelected,onSelect,onCatalog}:{selected
   <Story name="places"/>
   <Story name="errors"/>
   <Story name="labels"/>
+  <Story name="vlm"/>
   <Story name="before-after"/>
   <Story name="efficiency"/>
   <Story name="agents"/>
@@ -59,16 +61,15 @@ export default function Home({selected,setSelected,onSelect,onCatalog}:{selected
 }
 
 /** A looping 3D tour of Philadelphia's Center City and University City: the map loads only when this section is reached, and the camera moves
- *  only while it is on screen. */
+ *  only while it is on screen. The button opens Philadelphia's vegetation map straight in its 3D view. */
 function TourSection(){
  const ref=useRef<HTMLElement>(null),[seen,setSeen]=useState(false),[visible,setVisible]=useState(false);
  useEffect(()=>{const el=ref.current;if(!el||typeof IntersectionObserver==='undefined'){setSeen(true);setVisible(true);return}
   const io=new IntersectionObserver(([e])=>{setVisible(e.isIntersecting);if(e.isIntersecting)setSeen(true)},{threshold:.15});io.observe(el);return()=>io.disconnect()},[]);
  return <section ref={ref} className="tour-3d" aria-label="Vegetation in 3D">
-  <div className="tour-head"><h2>Vegetation in 3D</h2><p>Philadelphia · Center City and University City</p><a className="tour-open" href="#/city/philadelphia/vegetation">Open Philadelphia</a></div>
+  <div className="tour-head"><h2>Vegetation in 3D</h2><a className="tour-open" href="#/city/philadelphia/vegetation/3d">Open Philadelphia</a></div>
   <div className="tour-stage glass">
    {seen?<Suspense fallback={<div className="map-loading">Loading 3D tour…</div>}><TourDemo active={visible}/></Suspense>:<div className="map-loading">3D tour</div>}
-   <p className="tour-note">Schematic trees in the U-Net canopy · building heights from city footprints · NAIP 2017 classes on the ground</p>
   </div>
  </section>;
 }

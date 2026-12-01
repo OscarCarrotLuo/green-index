@@ -42,7 +42,7 @@ export function parseCityVeg3d(raw:unknown,city:string,resolve:(path:string)=>st
  if(b?.source!=='openstreetmap')return null;
  const text=(k:string)=>typeof h?.[k]==='string'?h[k] as string:'';
  return {name:typeof r.name==='string'&&r.name?r.name:city,center:r.center,bbox:r.bbox,view:{zoom:v.zoom,pitch:v.pitch,bearing:v.bearing},
-  buildings:{kind:'osm',attribution:'Buildings: © OpenStreetMap contributors · OpenFreeMap'},
+  buildings:{kind:'osm',attribution:'Buildings: © OpenStreetMap contributors, OpenFreeMap'},
   classes:{tiles:resolve(c.tiles),zoom:c.zoom as number,tree:c.tree_rgb},heights:{buildings:text('buildings'),tree:text('tree'),low:text('low')}};
 }
 

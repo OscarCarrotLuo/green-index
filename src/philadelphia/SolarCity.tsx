@@ -102,11 +102,11 @@ export function SolarCityLegend({c,zoomed,imagery,rt}:{c:SolarCityState;zoomed:b
  const version=rt?mapModel(rt,c.summary.model.checkpoint_sha256):null;
  const scale=c.unit==='grid'&&c.gridScale?c.gridScale:c.areaScale;
  return <div className="phl-legend">{zoomed?<>
-  <p>2018 imagery · {version?`${version} model`:'model'} prediction</p>
+  <p>2018 imagery, {version?`${version} model`:'model'} prediction</p>
   <div className="phl-legend-classes"><span><i style={{background:PV_COLOR}}/>Predicted PV</span><span><i className="sol-outline" style={{'--c':FOOTPRINT_COLOR} as React.CSSProperties}/>Building footprints</span></div>
   <p className="research-legend-hint" role="status">{imagery==='loading'?'Loading 2018 imagery…':imagery==='error'?'Some 2018 imagery did not load; blank areas have none':'2018 imagery from PASDA'}</p>
  </>:<>
-  <p>Predicted PV coverage · {c.unit==='grid'?'grid blocks':'districts'}</p>
+  <p>Predicted PV coverage, {c.unit==='grid'?'grid blocks':'districts'}</p>
   {scale.cuts.length>0&&<div className="sol-scale"><Scale palette={scale.palette} cuts={scale.cuts} labels={pvShare}/></div>}
   <div className="phl-legend-classes">{scale.hasZero&&<span><i style={{background:ZERO}}/>0%</span>}<span><i className="sol-dot" style={{background:PV_COLOR}}/>Predicted PV</span></div>
   
@@ -119,14 +119,14 @@ export function SolarCityPanel({c,rt,legend,onDistrict,onChip,onData}:{c:SolarCi
  // The card follows the narrowest selection: building, then block or district, then the city.
  const clear=()=>{if(b)c.setBuilding(null);else if(g)c.setCell('');else onDistrict('')};
  let head:[string,string],body;
- if(b){const det=b.detection,name=det?.area??c.districtOf(b.district)?.name;head=[`Building ${b.id}`,name?`${name} · building footprint`:'Building footprint'];
+ if(b){const det=b.detection,name=det?.area??c.districtOf(b.district)?.name;head=[`Building ${b.id}`,name?`${name}, building footprint`:'Building footprint'];
   body=<><RoofFacts r={c.roof(b.id)}/>{det?.district_parts&&det.district_parts.length>1&&<p className="sol-raw">PV across {det.district_parts.length} districts; counted in {name}</p>}</>}
  else if(g){head=[`Grid block ${g.id}`,`${fmt(g.city_km2,2)} km² of city`];
   body=g.coverage==null?<strong className="research-na">No observed roof</strong>:<><strong>{pvShare(g.coverage)}<small>{VALUE}</small></strong><p>PV {m2(g.pv_m2)} of {m2(g.roof_m2)} observed roof</p></>}
- else{const x:DistrictProps|null=d;head=x?[x.name,`${fmt(x.area_km2,1)} km² · ${fmt(x.buildings)} buildings with observed roof`]:['Citywide',`${fmt(t.areas)} districts · ${fmt(t.mapped_km2,1)} km² · ${fmt(t.buildings)} buildings with observed roof`];
+ else{const x:DistrictProps|null=d;head=x?[x.name,`${fmt(x.area_km2,1)} km², ${fmt(x.buildings)} buildings with observed roof`]:['Citywide',`${fmt(t.areas)} districts, ${fmt(t.mapped_km2,1)} km², ${fmt(t.buildings)} buildings with observed roof`];
   const v=x??t;body=<><strong>{pvShare(v.coverage)}<small>{VALUE}</small></strong><p>PV {m2(v.pv_m2)} of {m2(v.roof_m2)} observed roof</p><p className="sol-raw">{fmt(v.pv_buildings)} buildings with ≥ 1 m² predicted PV</p></>}
  return <>
-  <header className="veg-head"><h2>Rooftop solar</h2><p>Predicted PV / observed roof · {s.period}{s.review_revision&&' · reviewed map'}</p></header>
+  <header className="veg-head"><h2>Rooftop solar</h2><p>Predicted PV / observed roof, {s.period}{s.review_revision&&', reviewed map'}</p></header>
   {c.grid&&<Segmented label="Map" value={c.unit} options={{districts:'Districts',grid:'Grid'}} onChange={c.setUnit}/>}
   {legend}
   <section className="veg-figure" aria-live="polite">
@@ -147,7 +147,7 @@ function DistrictList({c,onDistrict,onData}:{c:SolarCityState;onDistrict:(id:str
  return <>
   <h3 className="veg-h">Predicted PV coverage by district</h3>
   <ol className="veg-bars sol-bars" aria-label="Predicted PV coverage by district">{c.ranked.map(a=><li key={a.id}><button aria-pressed={!grid&&c.district===a.id} className={!grid&&c.hovered===a.id?'hover':''} onMouseEnter={()=>!grid&&c.setHovered(a.id)} onMouseLeave={()=>!grid&&c.setHovered('')} onFocus={()=>!grid&&c.setHovered(a.id)} onBlur={()=>!grid&&c.setHovered('')} onClick={()=>onDistrict(c.district===a.id?'':a.id)}>
-   <span className="veg-bar-name">{a.name}<small>{m2(a.pv_m2)} · {fmt(a.pv_buildings)} {a.pv_buildings===1?'building':'buildings'} with PV</small></span>
+   <span className="veg-bar-name">{a.name}<small>{m2(a.pv_m2)}, {fmt(a.pv_buildings)} {a.pv_buildings===1?'building':'buildings'} with PV</small></span>
    <span className="veg-bar"><i style={{width:`${(a.coverage??0)/top*100}%`,background:c.areaScale.palette.at(-1)}}/></span>
    <b>{pvShare(a.coverage)}</b></button></li>)}</ol>
   <div className="veg-links">
@@ -168,12 +168,12 @@ function Chips({c,chips,rule,onChip,onReview}:{c:SolarCityState;chips:Chip[];rul
  const where=(x:Chip)=>c.districtOf(x.area_id??undefined)?.name??x.area_id??'';
  return <>
   {rule&&<p className="veg-note">{rule}</p>}
-  <div className="veg-thumbs sol-thumbs">{chips.slice(0,shown).map((x,i)=><button key={x.id} aria-pressed={index===i} aria-label={`${where(x)}, PV ${m2(x.pv_m2)}`} onClick={()=>setIndex(i)}><img src={`${c.base}/${x.rgb}`} alt="" loading="lazy"/><small>{m2(x.pv_m2)}{x.review_rank!=null&&<em> · #{x.review_rank}</em>}</small></button>)}</div>
-  {shown<chips.length&&<button className="veg-action sol-more" onClick={()=>setShown(n=>n+PAGE)}>Show {fmt(Math.min(PAGE,chips.length-shown))} more · {fmt(chips.length-shown)} left</button>}
+  <div className="veg-thumbs sol-thumbs">{chips.slice(0,shown).map((x,i)=><button key={x.id} aria-pressed={index===i} aria-label={`${where(x)}, PV ${m2(x.pv_m2)}`} onClick={()=>setIndex(i)}><img src={`${c.base}/${x.rgb}`} alt="" loading="lazy"/><small>{m2(x.pv_m2)}{x.review_rank!=null&&<em>, #{x.review_rank}</em>}</small></button>)}</div>
+  {shown<chips.length&&<button className="veg-action sol-more" onClick={()=>setShown(n=>n+PAGE)}>Show {fmt(Math.min(PAGE,chips.length-shown))} more ({fmt(chips.length-shown)} left)</button>}
   <Segmented label="Overlay" value={overlay} options={{prediction:'Prediction',none:'Image only'}} onChange={setOverlay}/>
   <figure className="veg-diff"><div><img src={`${c.base}/${current.rgb}`} alt={`Detection ${index+1} of ${chips.length}, ${where(current)}`}/>{overlay==='prediction'&&<img src={`${c.base}/${current.prediction}`} alt=""/>}</div>
-   <figcaption><span><i style={{background:PV_COLOR}}/>Predicted PV</span><b>{[where(current),`PV ${m2(current.pv_m2)}`,current.peak!=null?`peak p ${score(current.peak)}`:null].filter(Boolean).join(' · ')}</b></figcaption></figure>
-  <div className="veg-links"><button onClick={()=>onChip(current)}><MapPin size={13}/>Show on map</button>{onReview&&current.review_rank!=null&&<button onClick={()=>onReview(current.review_rank!)}>Review #{current.review_rank}{current.review_source?` · ${current.review_source==='user'?'author':'AI'}`:''}<ArrowUpRight size={13}/></button>}</div>
+   <figcaption><span><i style={{background:PV_COLOR}}/>Predicted PV</span><b>{[where(current),`PV ${m2(current.pv_m2)}`,current.peak!=null?`peak p ${score(current.peak)}`:null].filter(Boolean).join(', ')}</b></figcaption></figure>
+  <div className="veg-links"><button onClick={()=>onChip(current)}><MapPin size={13}/>Show on map</button>{onReview&&current.review_rank!=null&&<button onClick={()=>onReview(current.review_rank!)}>Review #{current.review_rank}{current.review_source?`, ${current.review_source==='user'?'author':'AI'}`:''}<ArrowUpRight size={13}/></button>}</div>
  </>;
 }
 
@@ -185,27 +185,27 @@ function CityModelCheck({c,rt,onChip}:{c:SolarCityState;rt:Retraining;onChip:(x:
  // and the map model's own checks (Queens test, eleven-site transfer) stay labelled as v1.
  if(rt.summary&&rt.data)return <>
   <RetrainComparison r={rt} checkpoint={s.model.checkpoint_sha256} overlap={v2&&fitted!=null&&!s.review_revision?{pv_m2:fitted,total_m2:s.totals.pv_m2}:undefined} reviewed={!!s.review_revision}/>
-  {v2&&chips&&<><h3 className="veg-h">v2 citywide detections · {fmt(chips.length)} chips</h3>
+  {v2&&chips&&<><h3 className="veg-h">v2 citywide detections, {fmt(chips.length)} chips</h3>
    <Chips c={c} chips={chips} rule={`Largest first${s.review_revision?'; model prediction with targeted corrections':', not reviewed'}. # marks one of the 408 reviewed v1 detections.`} onChip={onChip} onReview={rank=>setReview(x=>({rank,n:(x?.n??0)+1}))}/></>}
   <ReviewGallery r={rt} where={a=>c.districtOf(a??undefined)?.name??a??''} onShow={onChip} request={review}/>
   {/* The v1 map's own checks belong to the v1 export; a v2 map is compared with v1 above and does not mix in v1 files. */}
-  {!v2&&<details className="sol-earlier"><summary>v1 map model · original checks</summary>
+  {!v2&&<details className="sol-earlier"><summary>v1 map model, original checks</summary>
    <EvaluationCheck evaluation={c.model.evaluation} base={c.base} pvColor={PV_COLOR} architecture={s.model.architecture}/></details>}
  </>;
  return <>
   {rt.error&&<p className="veg-note first" role="status">{rt.error}</p>}
   {verdict?.title&&<div className="sol-verdict" role="note"><b>{verdict.title}</b>{verdict.message&&<p>{verdict.message}</p>}</div>}
-  {chips&&<><h3 className="veg-h">Citywide detections · {fmt(chips.length)} chips</h3><Chips c={c} chips={chips} rule={c.model.candidates?.selection} onChip={onChip}/></>}
-  {c.model.baseline&&<h3 className="veg-h">Baseline model check · before review corrections</h3>}
+  {chips&&<><h3 className="veg-h">Citywide detections, {fmt(chips.length)} chips</h3><Chips c={c} chips={chips} rule={c.model.candidates?.selection} onChip={onChip}/></>}
+  {c.model.baseline&&<h3 className="veg-h">Baseline model check, before review corrections</h3>}
   <EvaluationCheck evaluation={c.model.evaluation} base={c.base} pvColor={PV_COLOR} architecture={s.model.architecture}/>
  </>;
 }
 
 function CityParameters({c,version,onData}:{c:SolarCityState;version:string|null;onData:()=>void}){
  const s=c.summary!,m=s.model,years=yearRows(s.years),processing=processingRows(s.processing);
- const rows=([['Map model',version==='v1'?'v1 · Queens-trained (a retrained v2 is in Model check)':version==='v2'?'v2 · Philadelphia-tuned':null],['Model',m.architecture],['Initialization',m.initialization],['Pretrained',m.initialization?(m.external_pretrained===false||m.pretrained===false?'No external pretrained weights':pretrainedLabel(m.pretrained)):pretrainedLabel(m.pretrained)],['Trained on',m.trained_on],['Input',m.input],['Selection',m.selected_by],['Selected epoch',m.best_epoch!=null?fmt(m.best_epoch):null],
+ const rows=([['Map model',version==='v1'?'v1, Queens-trained (a retrained v2 is in Model check)':version==='v2'?'v2, Philadelphia-tuned':null],['Model',m.architecture],['Initialization',m.initialization],['Pretrained',m.initialization?(m.external_pretrained===false||m.pretrained===false?'No external pretrained weights':pretrainedLabel(m.pretrained)):pretrainedLabel(m.pretrained)],['Trained on',m.trained_on],['Input',m.input],['Selection',m.selected_by],['Selected epoch',m.best_epoch!=null?fmt(m.best_epoch):null],
   ['Probability threshold',m.threshold!=null?fmt(m.threshold,2):null],['Post-processing',m.post],['Checkpoint',shortSha(m.checkpoint_sha256)],
-  ['Imagery',[s.imagery.label,s.imagery.resolution_m!=null?`${fmt(s.imagery.resolution_m,4)} m analysis grid`:null].filter(Boolean).join(' · ')]] as [string,string|null|undefined][]).filter((x):x is [string,string]=>!!x[1]);
+  ['Imagery',[s.imagery.label,s.imagery.resolution_m!=null?`${fmt(s.imagery.resolution_m,4)} m analysis grid`:null].filter(Boolean).join(', ')]] as [string,string|null|undefined][]).filter((x):x is [string,string]=>!!x[1]);
  return <>
   <div className="research-formula"><span>S</span>= predicted PV area / observed roof area</div>
   <p className="veg-note">Observed roof: building footprints within the 2018 roof class, where imagery is valid. Each building counts once, in the district holding most of its roof.</p>

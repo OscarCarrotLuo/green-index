@@ -7,6 +7,7 @@ import {solarState} from './solarAvailability';
 import {useAutoAdvance} from './useAutoAdvance';
 import {useScoreFeed} from './useScoreFeed';
 import type {CardFacts} from './archiveFace';
+import {undot} from './text';
 const count=cities.length;
 const ArchiveScene=lazy(()=>import('./ArchiveScene'));
 class SceneBoundary extends Component<{children:ReactNode;onFailure:()=>void},{failed:boolean}>{
@@ -101,9 +102,9 @@ export default memo(function CityArchive({selected,setSelected,onSelect,onCatalo
     <div className="archive-footer"><ArchiveRuler selected={selected} onPick={setSelected}/></div>
     {/* The selected city's own numbers, from the published score feed; the whole bar opens its map. */}
     <button className="archive-dossier" onClick={()=>onSelect(city)} aria-label={`Explore ${city.name} map`}>
-      <span className="dossier-city" key={city.id}><span className="dossier-code">{city.short}</span><span><b>{city.name}</b><small>{city.region} · MSA {city.msaCode}</small></span></span>
+      <span className="dossier-city" key={city.id}><span className="dossier-code">{city.short}</span><span><b>{city.name}</b><small>{undot(city.region)}</small></span></span>
       <span className="dossier-stats" key={`${city.id}-stats`}>
-        <span><small>Vegetation index</small><b>{facts?.score!=null?facts.score.toFixed(1):'—'}{facts?.rank!=null&&<em> · rank {facts.rank} of {facts.of}</em>}</b></span>
+        <span><small>Vegetation index</small><b>{facts?.score!=null?facts.score.toFixed(1):'—'}{facts?.rank!=null&&<em> rank {facts.rank} of {facts.of}</em>}</b></span>
         <span><small>Green cover</small><b>{pct(facts?.green)}</b></span>
         <span><small>Tree canopy</small><b>{pct(facts?.tree)}</b></span>
         <span><small>Rooftop solar</small><b>{solar}</b></span>

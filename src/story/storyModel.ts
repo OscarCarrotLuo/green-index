@@ -2,7 +2,7 @@
 // Both manifests are prepared and checked by root; the site only reads them. Solar asset paths are relative to the solar story.json,
 // vegetation asset paths are relative to the site base (they point at existing public exports).
 
-/** The fifteen homepage steps, in order: short dot labels (also the accessible names) and the text key of each step. Steps that share a
+/** The sixteen homepage steps, in order: short dot labels (also the accessible names) and the text key of each step. Steps that share a
  *  key keep their text still while the figure changes (the ranking chart and the ranking table). */
 export const STORY_STEPS=[
  {label:'Atlas',text:'hero'},
@@ -17,6 +17,7 @@ export const STORY_STEPS=[
  {label:'Solar places',text:'places'},
  {label:'Error cases',text:'errors'},
  {label:'Review and labels',text:'labels'},
+ {label:'Vision model pilot',text:'vlm'},
  {label:'Before and after',text:'before-after'},
  {label:'Efficiency',text:'efficiency'},
  {label:'Agent workflow',text:'agents'},

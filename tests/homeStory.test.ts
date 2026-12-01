@@ -14,19 +14,20 @@ const sha=(p:string)=>createHash('sha256').update(readFileSync(pub(p))).digest('
 /** The published file behind a story asset exists and is byte-identical to the manifest's checksum. */
 const checkAsset=(url:string,a:Asset)=>{const p=url.replace(/^\//,'');assert.ok(existsSync(pub(p)),p);if(a.sha256)assert.equal(sha(p),a.sha256,p)};
 
-test('the homepage has fifteen steps with short unique labels; only the ranking chart and table share their text',()=>{
- assert.equal(STORY_STEPS.length,15);
- assert.equal(new Set(STORY_STEPS.map(s=>s.label)).size,15);
+test('the homepage has sixteen steps with short unique labels; only the ranking chart and table share their text',()=>{
+ assert.equal(STORY_STEPS.length,16);
+ assert.equal(new Set(STORY_STEPS.map(s=>s.label)).size,16);
  assert.ok(STORY_STEPS.every(s=>s.label.length<=20));
  const keys=STORY_STEPS.map(s=>s.text);
  assert.deepEqual(keys.map((k,i)=>keys.indexOf(k)!==i?i:-1).filter(i=>i>=0),[3]);assert.equal(keys[2],keys[3]);
  assert.equal(STORY_STEPS[7].label,'Vegetation in 3D');
+ assert.deepEqual(STORY_STEPS.slice(11,13).map(s=>s.label),['Review and labels','Vision model pilot']);
 });
 
 test('Home renders the steps in the story order, with the one 3D tour after validation',()=>{
  const src=readFileSync(new URL('../src/Home.tsx',import.meta.url),'utf8');
  const order=['<section ref={hero}','<CityArchive','<CityRanking','<VegetationTable','<Story name="image-to-district"','<Story name="cities"','<Story name="validation"','<TourSection/>',
-  '<Story name="solar"','<Story name="places"','<Story name="errors"','<Story name="labels"','<Story name="before-after"','<Story name="efficiency"','<Story name="agents"'];
+  '<Story name="solar"','<Story name="places"','<Story name="errors"','<Story name="labels"','<Story name="vlm"','<Story name="before-after"','<Story name="efficiency"','<Story name="agents"'];
  const at=order.map(s=>src.indexOf(s));
  assert.ok(at.every(i=>i>0),String(at));assert.deepEqual([...at].sort((a,b)=>a-b),at);
  assert.equal(src.split('<TourSection/>').length,2,'one tour');
@@ -109,13 +110,38 @@ test('the published weight-sensitivity file matches the accepted score feed',()=
  assert.deepEqual(ix.weights,{green_cover_pct:.25,tree_cover_pct:.25,urban_green_cover_pct:.25,green_m2_per_resident:.25});
 });
 
-test('step 12 draws the actual label chain apart from the VLM pilot; step 10 names its overlay accurately',()=>{
+test('step 12 draws the actual label chain; the VLM pilot is its own step 13; step 10 names its overlay accurately',()=>{
  const src=readFileSync(new URL('../src/story/SolarSteps.tsx',import.meta.url),'utf8');
  const chain=/aria-label="Label chain">([\s\S]*?)<\/ol>/.exec(src)?.[1]??'';
  assert.match(chain,/U-Net candidate[\s\S]*Object decision[\s\S]*Pixel label[\s\S]*Local training and evaluation/);
  assert.doesNotMatch(chain,/language model|VLM/i,'the pilot is not a step of the label chain');
- assert.match(src,/Separate pilot · vision–language model/);
+ const labels=src.slice(src.indexOf('export const SolarLabels'),src.indexOf('function SolarLabelsText'));
+ assert.doesNotMatch(labels,/vlm-|Model said/,'step 12 holds no pilot');
+ const pilot=src.slice(src.indexOf('export const SolarVlm'),src.indexOf('function SolarVlmText'));
+ assert.match(pilot,/Labels and maps unchanged/);assert.match(pilot,/v\.exact_matches[\s\S]*v\.escalated[\s\S]*v\.clear_non_pv_accepted_as_pv/);
  assert.doesNotMatch(src,/'Model output'/);assert.match(src,/\['out','PV overlay'\]/);
  // The pilot changed no labels or maps, as the manifest records.
  const s=json(SOLAR_STORY_PATH);assert.equal(s.vlm_pilot.changed_labels,false);assert.equal(s.vlm_pilot.changed_city_results,false);
+});
+
+test('the homepage agent steps name roles and stages, not AI models, machines or storage',async()=>{
+ const {mergedFlow,roles,ROLE}=await import('../src/story/agentModel.ts');
+ const w=parseWorkflow(json(WORKFLOW_PATH))!,e=parseEfficiency(json(EFFICIENCY_PATH))!;
+ const brand=/Codex|Claude|GPT|Gemini|Luna|RTX|Apple|M1 Pro|Windows|laptop|OneDrive|\bMac\b/i;
+ for(const n of w.nodes)assert.ok(ROLE[n.id],`generic role for ${n.id}`);
+ for(const r of roles(w))assert.doesNotMatch(`${r.label} ${r.detail}`,brand,r.id);
+ const flow=mergedFlow(e);
+ assert.deepEqual(flow.map(x=>x.label),['Prepare','Map at scale','Prioritize review','Inspect difficult cases','Targeted labels and update','Evaluate and release']);
+ assert.deepEqual(flow.filter(x=>x.next).map(x=>x.n),[3,5]);assert.equal(flow[4].loop,2);
+ for(const x of flow)assert.doesNotMatch(x.detail,brand,x.label);
+});
+
+test('site text joins parts without middle dots and shows no MSA codes',()=>{
+ const files=['Home.tsx','CityArchive.tsx','CityRanking.tsx','DataPage.tsx','MethodPage.tsx','method/MethodSections.tsx','story/VegetationSteps.tsx','story/SolarSteps.tsx','story/AgentSteps.tsx',
+  'cityResearch/Panels.tsx','cityResearch/PrelimSolarPanel.tsx','philadelphia/Vegetation.tsx','philadelphia/Solar.tsx','philadelphia/SolarCity.tsx','philadelphia/SolarRetrain.tsx','archiveFace.ts','Workspace.tsx'];
+ for(const f of files){
+  const code=readFileSync(new URL(`../src/${f}`,import.meta.url),'utf8').split('\n').filter(l=>!/^\s*(\/\/|\/\*|\*)/.test(l)&&!/split\(' · '\)|\\s\*·\\s\*/.test(l)).join('\n');
+  assert.doesNotMatch(code,/·/,`${f} joins text with a middle dot`);
+  assert.doesNotMatch(code,/MSA \{|MSA \$\{/,`${f} shows an MSA code`);
+ }
 });

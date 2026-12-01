@@ -54,7 +54,7 @@ export function usage(x:ReviewChip):Usage{
  if(!x.pixel_annotated)return 'object_only';
  return x.split==='train'?'fit':x.split==='valid'?'selection':'test';
 }
-export const USAGE_LABEL:Record<Usage,string>={fit:'Trained on',selection:'Used to select v2',test:'Development test',object_only:'Not trained on · no pixel labels',excluded:'Excluded from training'};
+export const USAGE_LABEL:Record<Usage,string>={fit:'Trained on',selection:'Used to select v2',test:'Development test',object_only:'Not trained on (no pixel labels)',excluded:'Excluded from training'};
 export function usageCounts(chips:ReviewChip[]){
  const n=(u:Usage)=>chips.filter(x=>usage(x)===u).length;
  return {fit:n('fit'),selection:n('selection'),test:n('test'),object_only:n('object_only'),excluded:n('excluded')};

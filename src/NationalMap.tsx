@@ -54,7 +54,7 @@ export default function NationalMap({selected,onSelect,onPreview}:{selected:numb
     {places(compact,selected).map(({city,x,y,lx,ly,left,column,named},i)=>{
       const active=selected===i,leader=named&&column&&COLUMN_X-x>GAP+6;
       return <a key={city.id} href={`#/city/${city.id}`} aria-label={`Explore ${city.name}, national metro population rank ${city.populationRank}`} onMouseEnter={()=>onPreview?.(i)} onMouseLeave={()=>onPreview?.(null)} onFocus={()=>onPreview?.(i)} onBlur={()=>onPreview?.(null)} onClick={e=>{e.preventDefault();onSelect(city)}} className={`map-city ${active?'active':''}`}>
-        <title>{city.msaName} · {city.population.toLocaleString('en-US')} residents</title>
+        <title>{`${city.msaName}\n${city.population.toLocaleString('en-US')} residents`}</title>
         {leader&&<path d={`M${x+9},${y} L${COLUMN_X-5},${ly}`} className="marker-leader"/>}
         <circle cx={x} cy={y} r="13" className="marker-aura"/><circle cx={x} cy={y} r="6.5" className="marker-ring"/><circle cx={x} cy={y} r="2.6" className="marker-core"/>
         <circle cx={x} cy={y} r="12" fill="transparent" pointerEvents="all"/>

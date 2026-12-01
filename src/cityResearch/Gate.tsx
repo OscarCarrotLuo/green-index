@@ -9,6 +9,6 @@ export default function ResearchGate({fallback,...props}:{city:City;lens:Lens;ba
  const r=useCityResearch(props.city.id);
  if(r.state==='loading')return <main className="workspace"><div className="map-loading">Opening {props.city.name}…</div></main>;
  if(r.state==='missing')return fallback;
- if(r.state==='error')return <>{fallback}<div className="cr-export-error glass" role="alert">Research export could not be read · {r.message}</div></>;
+ if(r.state==='error')return <>{fallback}<div className="cr-export-error glass" role="alert">Research export could not be read, {r.message}</div></>;
  return <CityResearchWorkspace research={r.research} {...props}/>;
 }

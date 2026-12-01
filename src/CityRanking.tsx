@@ -3,6 +3,7 @@ import {cities,type City} from './data';
 import {pctLabel,GREEN_MEASURES,type Scores,type GreenRow,type GreenMeasure} from './municipalScores';
 import {useScoreFeed} from './useScoreFeed';
 import {useAutoAdvance} from './useAutoAdvance';
+import {ArrowUpRight} from 'lucide-react';
 
 const GRID=[100,75,50,25,0];
 const N=cities.length;
@@ -25,7 +26,6 @@ export default memo(function CityRanking({onSelect}:{onSelect:(city:City)=>void}
  return <section ref={section} className="city-ranking" aria-label="Vegetation ranking">
   <RankingText l={l}/>
   {s&&(s.ready?<figure className="ranking-chart glass">
-    <figcaption className="chart-head"><span>{N} study areas, ranked</span><span>Index / 100</span></figcaption>
     <div className="chart-plot" onMouseLeave={()=>setHover(null)}>
      {GRID.map(value=><span key={value} className={`chart-grid ${value===0?'base':''}`} style={{bottom:`${value}%`}}><i>{value}</i></span>)}
      <ol className="chart-bars">{ranked.map((r,i)=>{const city=cities.find(c=>c.id===r.city)!,score=r.score!;return <li key={city.id} className={i===shown?'focus':''}><button onClick={()=>onSelect(city)} onMouseEnter={()=>setHover(i)} onFocus={()=>setHover(i)} onBlur={()=>setHover(null)} aria-label={`${city.name}, rank ${r.rank}, vegetation score ${score.toFixed(1)}. Explore city`} style={{'--score':`${score}%`} as React.CSSProperties}><span className="chart-bar"/><span className="chart-label">{city.short}</span></button></li>})}</ol>
@@ -41,17 +41,17 @@ export default memo(function CityRanking({onSelect}:{onSelect:(city:City)=>void}
 /** The ranking steps' text, identical on the chart and the table steps so it stays still while the figure changes. */
 function RankingText({l}:{l:ReturnType<typeof useScoreFeed>}){
  const s=l.state==='ready'?l.scores:null;
- const status=l.state==='loading'?'Loading scores…':l.state==='error'?'Scores unavailable':s!.ready?`${N} study areas · vegetation only`:`${s!.measured} of ${N} study areas measured · ranking pending`;
- return <div className="ranking-title"><h2>Vegetation ranking</h2><span className="ranking-status"><span className={`status-dot ${s?.ready?'filled':''}`}/>{status}</span>
+ const status=l.state==='loading'?'Loading scores…':l.state==='error'?'Scores unavailable':!s!.ready?`${s!.measured} of ${N} study areas measured, ranking pending`:null;
+ return <div className="ranking-title"><h2>Vegetation ranking</h2>{status&&<span className="ranking-status"><span className="status-dot"/>{status}</span>}
   {l.state==='error'&&<p className="ranking-note">The score feed could not be read ({l.message}).</p>}
   {s&&!s.ready&&<p className="ranking-note">Ranks appear only when all {N} study areas have four accepted measures; nothing is estimated in the meantime.</p>}
-  {s?.ready&&<p className="ranking-note">Four vegetation measures, 25% each, as percentiles within the {N} study areas. <a href="#/method/index">Methodology</a></p>}
+  {s?.ready&&<a className="story-more" href="#/method/index">Methodology<ArrowUpRight size={14}/></a>}
  </div>;
 }
 /** The focused city's measures, one line under the chart. */
 function FocusBar({row}:{row:GreenRow}){
  return <div className="ranking-focus" aria-live="polite" key={row.city}>
-  <span className="focus-city"><b>{nameOf(row.city)}</b><small>Rank {row.rank} · index {row.score!.toFixed(1)}{row.imageryYear!=null&&` · ${row.imageryYear}`}</small></span>
+  <span className="focus-city"><b>{nameOf(row.city)}</b><small>Rank {row.rank}, index {row.score!.toFixed(1)}{row.imageryYear!=null&&`, ${row.imageryYear} imagery`}</small></span>
   {GREEN_MEASURES.map(k=><span key={k} className="focus-measure"><small>{LABEL[k]}</small><b>{measure(k,row.measures[k])}</b></span>)}
  </div>;
 }
@@ -64,7 +64,7 @@ export const VegetationTable=memo(function VegetationTable({onSelect}:{onSelect:
  const s=l.scores,rows=s.ready?byRank(s):s.rows;
  return <section className="city-ranking ranking-table-page" aria-label="Vegetation ranking table">
   <RankingText l={l}/>
-  <figure className="ranking-chart glass table-panel"><figcaption className="chart-head"><span>{N} study areas{s.ready?', ranked':''}</span><span>Index / 100</span></figcaption>
+  <figure className="ranking-chart glass table-panel">
    <div className="score-scroll"><table className="veg-table">
     <thead><tr>{s.ready&&<th>Rank</th>}<th>Study area</th><th>Imagery</th>{GREEN_MEASURES.map(k=><th key={k}>{LABEL[k]}</th>)}{s.ready&&<th>Index</th>}</tr></thead>
     <tbody>{rows.map(r=>{const city=cities.find(c=>c.id===r.city)!;return <tr key={r.city} onClick={()=>onSelect(city)} title={`Explore ${city.name}`}>
@@ -79,6 +79,6 @@ function Measures({rows}:{rows:GreenRow[]}){
  return <div className="score-scroll"><ol className="score-list">
   <li className="score-row score-head" aria-hidden="true"><span>Study area</span>{GREEN_MEASURES.map(k=><span key={k}>{LABEL[k]}</span>)}</li>
   {rows.map(r=><li key={r.city}><details className="score-item"><summary className="score-row"><span>{nameOf(r.city)}{r.imageryYear!==null&&<small>{r.imageryYear}</small>}</span>{GREEN_MEASURES.map(k=><span key={k} aria-label={`${LABEL[k]} ${measure(k,r.measures[k])}`}>{measure(k,r.measures[k])}</span>)}</summary>
-   <p className="score-context">{fmt(r.context.population)} residents (ACS 2014–2018) · {fmt(r.context.landM2/1e6,1)} km² land · 2020 urban footprint {fmt(r.context.urbanFootprintKm2,1)} km² · {fmt(r.context.densityPerKm2)} residents/km² · income ${fmt(r.context.incomeUsd)} per resident (context only)</p></details></li>)}
+   <p className="score-context">{fmt(r.context.population)} residents (ACS 2014–2018), {fmt(r.context.landM2/1e6,1)} km² land, 2020 urban footprint {fmt(r.context.urbanFootprintKm2,1)} km², {fmt(r.context.densityPerKm2)} residents/km², income ${fmt(r.context.incomeUsd)} per resident (context only)</p></details></li>)}
  </ol></div>;
 }

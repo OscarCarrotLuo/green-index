@@ -41,7 +41,7 @@ test('tile URLs follow the declared format, PNG by default',()=>{
 test('metrics, years and pretraining labels',()=>{
  assert.equal(hasMetrics({iou:null,precision:null}),false);assert.equal(hasMetrics({iou:0}),true);
  assert.deepEqual(yearRows({imagery:2018,footprints:'2026-11-06',roof_reference:2018,empty:''}),[['Philadelphia imagery','2018'],['Building footprints','2026-11-06'],['Roof reference','2018']]);
- assert.equal(pretrainedLabel(false),'None · trained from scratch');assert.equal(pretrainedLabel(undefined),null);
+ assert.equal(pretrainedLabel(false),'None, trained from scratch');assert.equal(pretrainedLabel(undefined),null);
 });
 test('an assessment with coverage_ready false turns coverage off; transfer splits name the earlier experiment',()=>{
  const s=parseSolarSummary(summary);

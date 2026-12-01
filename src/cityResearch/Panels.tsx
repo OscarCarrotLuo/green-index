@@ -51,14 +51,14 @@ export function LoadState({error,onRetry,label}:{error:string;onRetry:()=>void;l
 /** `naipShown`: the source-year NAIP is actually drawn; otherwise the legend names no imagery year (context imagery is credited on the map). */
 export function VegetationLegend({v,naipShown=false}:{v:VegetationExport;naipShown?:boolean}){
  if(!v.summary)return null;
- if(v.pixels)return <div className="phl-legend"><p>U-Net classes · 1 m{naipShown&&v.summary.imagery?` · ${v.summary.imagery.label}`:''}</p><div className="phl-legend-classes">{v.summary.classes.map(c=><span key={c.label}><i style={{background:c.color}}/>{c.label}</span>)}</div></div>;
+ if(v.pixels)return <div className="phl-legend"><p>U-Net classes, 1 m{naipShown&&v.summary.imagery?`, ${v.summary.imagery.label}`:''}</p><div className="phl-legend-classes">{v.summary.classes.map(c=><span key={c.label}><i style={{background:c.color}}/>{c.label}</span>)}</div></div>;
  if(!v.scale)return null;
- return <div className="phl-legend"><p>{METRICS[v.metric]} · % of land</p>{v.scale.cuts.length>0&&<Scale palette={v.scale.palette} cuts={v.scale.cuts} labels={c=>String(c)}/>}</div>;
+ return <div className="phl-legend"><p>{METRICS[v.metric]}, % of land</p>{v.scale.cuts.length>0&&<Scale palette={v.scale.palette} cuts={v.scale.cuts} labels={c=>String(c)}/>}</div>;
 }
 export function AreaTooltip({v,properties}:{v:VegetationExport;properties:Record<string,unknown>}){
  const p=v.areas?.features.find(f=>f.properties.id===String(properties.id))?.properties;if(!p)return null;
  const value=areaValue(p,v.metric);
- return <><b>{p.name}</b><span>{km2(p.observed_land_m2)} observed land</span>{value==null?<strong className="research-na">No observed land</strong>:<><strong>{pct(value)}<small>%</small></strong><em>{METRICS[v.metric]} · U-Net prediction</em></>}</>;
+ return <><b>{p.name}</b><span>{km2(p.observed_land_m2)} observed land</span>{value==null?<strong className="research-na">No observed land</strong>:<><strong>{pct(value)}<small>%</small></strong><em>{METRICS[v.metric]}, U-Net prediction</em></>}</>;
 }
 /** Districts (or wards) as the export names them; an export without a declared division shows citywide values and 1 m pixels only. */
 export function VegetationPanel({v,legend,onArea,onExample,onData}:{v:VegetationExport;legend:ReactNode;onArea:(id:string)=>void;onExample:(x:VegExample)=>void;onData:()=>void}){
@@ -68,17 +68,17 @@ export function VegetationPanel({v,legend,onArea,onExample,onData}:{v:Vegetation
  const tabs:Record<string,string>=div?{areas:div.label,model:'Model',examples:'Examples'}:{model:'Model',examples:'Examples'};
  const tab=div||v.tab!=='areas'?v.tab:'model';
  return <>
-  <header className="veg-head"><h2>{VEG_TITLE}</h2><p>{VEG_MEASURE}{s.period&&` · ${s.period}`}</p></header>
+  <header className="veg-head"><h2>{VEG_TITLE}</h2><p>{VEG_MEASURE}{s.period&&`, ${s.period}`}</p></header>
   {(!v.pixels||!div)&&<Segmented label="Measure" value={v.metric} options={METRICS} onChange={v.setMetric}/>}
   {div&&<Segmented label="Map" value={v.pixels?'pixels':'areas'} options={{areas:div.label,pixels:'1 m pixels'}} onChange={mode=>{if(mode==='pixels')v.setMetric('vegetation');v.setPixels(mode==='pixels')}}/>}
   {legend}
   <section className="veg-figure" aria-live="polite">
-   <div className="veg-figure-top"><div><b>{p?p.name:'Citywide'}</b><span>{p?`${km2(p.observed_land_m2)} observed land`:[div&&count!=null?`${fmt(count)} ${div.label.toLowerCase()}`:null,`${km2(t.observed_land_m2)} observed land`].filter(Boolean).join(' · ')}</span></div>{p&&<button aria-label="Back to citywide" onClick={()=>onArea('')}><X size={16}/></button>}</div>
+   <div className="veg-figure-top"><div><b>{p?p.name:'Citywide'}</b><span>{p?`${km2(p.observed_land_m2)} observed land`:[div&&count!=null?`${fmt(count)} ${div.label.toLowerCase()}`:null,`${km2(t.observed_land_m2)} observed land`].filter(Boolean).join(', ')}</span></div>{p&&<button aria-label="Back to citywide" onClick={()=>onArea('')}><X size={16}/></button>}</div>
    {value==null?<strong className="research-na">No observed land</strong>:<strong>{pct(value)}<small>%</small></strong>}
   </section>
   {/* The collapsed card keeps the value, its land denominator and year; the model/test line opens with the details. */}
   <details className="city-analysis" onToggle={settleClosed}><summary>{div?`${div.label}, model and examples`:'Model and examples'}</summary>
-   <div className="cr-extra"><p className="veg-note">{METRICS[metric]} · {s.model.name} prediction · {testNote(s.evaluation)}</p></div>
+   <div className="cr-extra"><p className="veg-note">{METRICS[metric]}, {s.model.name} prediction, {testNote(s.evaluation)}</p></div>
    <Tabs id="crveg" label="Vegetation results" tabs={tabs} value={tab} onChange={k=>v.setTab(k as typeof v.tab)}/>
    <div id="crveg-panel" role="tabpanel" aria-labelledby={`crveg-${tab}`} className="veg-tabpanel">
     {tab==='areas'&&div?<AreaList v={v} label={div.label} csv={div.csv} features={div.features} metric={metric} onArea={onArea}/>:tab==='examples'?<Examples v={v} onExample={onExample}/>:<VegModel v={v} onData={onData}/>}
@@ -95,9 +95,9 @@ function AreaList({v,label,csv,features,metric,onArea}:{v:VegetationExport;label
    <span className="veg-bar"><i style={{width:`${(value??0)/top*100}%`,background:v.scale?.colorOf(value)}}/></span>
    <b>{pct(value)}</b></button></li>};
  return <>
-  <h3 className="veg-h">{METRICS[metric]} · {label.toLowerCase()}, highest first</h3>
+  <h3 className="veg-h">{METRICS[metric]}, {label.toLowerCase()}, highest first</h3>
   <ol className="veg-bars" aria-label={`${METRICS[metric]} by ${label.toLowerCase()}`}>{v.ranked.slice(0,shown).map(row)}</ol>
-  {shown<v.ranked.length&&<button className="veg-action sol-more" onClick={()=>setShown(n=>n+PAGE*2)}>Show {fmt(Math.min(PAGE*2,v.ranked.length-shown))} more · {fmt(v.ranked.length-shown)} left</button>}
+  {shown<v.ranked.length&&<button className="veg-action sol-more" onClick={()=>setShown(n=>n+PAGE*2)}>Show {fmt(Math.min(PAGE*2,v.ranked.length-shown))} more ({fmt(v.ranked.length-shown)} left)</button>}
   <div className="veg-links">
    {csv&&<a href={joinPath(v.base,csv)} download><Download size={14}/>{label} (CSV)</a>}
    <a href={joinPath(v.base,features)} download><Download size={14}/>{label} (GeoJSON)</a>
@@ -113,7 +113,7 @@ function LocalTest({e}:{e:VegEvaluation}){
  // A point check reports the land-class IoU (other land, canopy, grass/shrub): small point sets may hold no water points, so their four-class mean is not comparable.
  const bars:[string,number|null][]=points?[['Vegetation IoU',e.vegetation_iou],['Land-class IoU',e.land_mean_iou],...e.class_iou]:[['Vegetation IoU',e.vegetation_iou],['Mean IoU',e.mean_iou],...e.class_iou];
  const rows=(points?[['Test points',e.test_points!=null?fmt(e.test_points):null],['Annotation source',e.annotation_source],['Annotation status',e.annotation_status]]
-  :[['Held-out test',[e.test_sites!=null?`${fmt(e.test_sites)} sites`:null,e.test_patches!=null?`${fmt(e.test_patches)} patches`:null].filter(Boolean).join(' · ')]]).filter((r):r is [string,string]=>!!r[1]);
+  :[['Held-out test',[e.test_sites!=null?`${fmt(e.test_sites)} sites`:null,e.test_patches!=null?`${fmt(e.test_patches)} patches`:null].filter(Boolean).join(', ')]]).filter((r):r is [string,string]=>!!r[1]);
  return <>
   <h3 className="veg-h first-h">{points?'Image-interpreted point check':'Local held-out test'}</h3>
   <ul className="research-probs">{bars.filter(([,x])=>x!=null).map(([k,x],i)=><li key={k} className={i<2?'top':''}><span>{k}</span><span className="research-prob"><i style={{width:`${(x??0)*100}%`,background:'var(--lens-color)'}}/></span><b>{iou(x)}</b></li>)}</ul>
@@ -146,7 +146,7 @@ function VegModel({v,onData}:{v:VegetationExport;onData:()=>void}){
   <div className="veg-links">
    <a href={`${v.base}/provenance.json`} download><Download size={14}/>Provenance (JSON)</a>
    {s.evaluation&&<a href={`${v.base}/evaluation.json`} download><Download size={14}/>Evaluation (JSON)</a>}
-   {fromPhiladelphia&&<a href="#/method/philadelphia">Philadelphia benchmark · source model<ArrowUpRight size={13}/></a>}
+   {fromPhiladelphia&&<a href="#/method/philadelphia">Philadelphia benchmark, source model<ArrowUpRight size={13}/></a>}
    <button onClick={onData}>All data sources<ArrowUpRight size={13}/></button>
   </div>
  </>;
@@ -179,11 +179,11 @@ export function SolarLegend({s,zoomed,source=true,sourceAvailable=true,inPanel=f
  if(!s.summary)return null;
  const pg=s.summary.pv_geometry,scale=s.unit==='grid'&&s.gridScale?s.gridScale:s.areaScale,outlines=s.summary.pv_outlines||!!pg,period=s.summary.period;
  // Without the export's own imagery (a hosted page and a local-preview service) the context basemap is named as current imagery, never as the source year.
- if(zoomed)return <div className="phl-legend"><p>{source?s.summary.imagery.label||'Imagery':!sourceAvailable?`Current context imagery${period?`, not the ${period} source imagery`:''}`:`Current context imagery${period?` · ${period} imagery closer in`:''}`}{outlines?' · model prediction':''}</p>
+ if(zoomed)return <div className="phl-legend"><p>{source?s.summary.imagery.label||'Imagery':!sourceAvailable?`Current context imagery${period?`, not the ${period} source imagery`:''}`:`Current context imagery${period?`, ${period} imagery closer in`:''}`}{outlines?', model prediction':''}</p>
   <div className="phl-legend-classes"><span>{outlines?<i style={{background:PV_COLOR}}/>:<i className="sol-dot" style={{background:PV_COLOR}}/>}{outlines?'Predicted PV':'Footprint with predicted PV'}</span>
    {pg?.candidates&&<span><i style={{background:`${CANDIDATE_COLOR}33`,boxShadow:'none',outline:`1.5px dashed ${CANDIDATE_COLOR}`,outlineOffset:-1.5}}/>Candidate off footprints</span>}
    {pg?.unknown&&<span><i style={{background:'repeating-linear-gradient(135deg,#c8ced5d0 0 1.5px,transparent 1.5px 4.5px)'}}/>No {period||'source'} imagery</span>}</div></div>;
- return <div className="phl-legend">{!inPanel&&<p>Predicted PV coverage · {s.unit==='grid'||!s.division?'grid blocks':s.division.label.toLowerCase()}</p>}
+ return <div className="phl-legend">{!inPanel&&<p>Predicted PV coverage, {s.unit==='grid'||!s.division?'grid blocks':s.division.label.toLowerCase()}</p>}
   {scale.cuts.length>0&&<div className="sol-scale"><Scale palette={scale.palette} cuts={scale.cuts} labels={pvShare}/></div>}
   <div className="phl-legend-classes">{scale.hasZero&&<span><i style={{background:ZERO}}/>0%</span>}<span><i className="sol-dot" style={{background:PV_COLOR}}/>Predicted PV</span></div></div>;
 }
@@ -217,15 +217,15 @@ export function SolarPanel({s,legend,onArea,onData}:{s:SolarExport;legend:ReactN
  if(g){head=[`Grid block ${g.id}`,`${fmt(g.city_km2,2)} km² of city`];
   body=g.coverage==null?<strong className="research-na">{noValue(d.none,g.roof_observed_fraction,sum.period)}</strong>:<><strong>{pvShare(g.coverage)}<small>{SOLAR_VALUE}</small></strong><p>PV {m2(g.pv_m2)} of {m2(g.roof_m2)} {d.area}</p>{partlyObserved(g.roof_observed_fraction)&&<p className="sol-raw">{unknownNote(g.roof_observed_fraction)}</p>}</>}
  else{const x=a??t,count=div?div.count??s.areas!.features.length:null;
-  head=a?[a.name,a.buildings!=null?`${fmt(a.buildings)} ${d.buildings}`:'']:['Citywide',[div&&count!=null?`${fmt(count)} ${div.label.toLowerCase()}`:null,`${fmt(t.buildings)} ${d.buildings}`].filter(Boolean).join(' · ')];
+  head=a?[a.name,a.buildings!=null?`${fmt(a.buildings)} ${d.buildings}`:'']:['Citywide',[div&&count!=null?`${fmt(count)} ${div.label.toLowerCase()}`:null,`${fmt(t.buildings)} ${d.buildings}`].filter(Boolean).join(', ')];
   // Unknown source coverage is said, never shown as zero; off-footprint candidates stay a separate line outside the coverage.
   const cover=a?a.roof_observed_fraction:sum.source_coverage?.observed_fraction,towns=!a&&sum.municipalities.length>1?sum.municipalities:[];
   body=x.coverage==null?<strong className="research-na">{noValue(d.none,cover,sum.period)}</strong>:<><strong>{pvShare(x.coverage)}<small>{SOLAR_VALUE}</small></strong><p>PV {m2(x.pv_m2)} of {m2(x.roof_m2)} {d.area}</p>{partlyObserved(cover)&&<p className="sol-raw">{unknownNote(cover)}</p>}</>;
-  if(x.coverage!=null)extra=[x.buildings!=null?`${fmt(x.pv_buildings)} ${x.pv_buildings===1?d.pvOne:d.pvMany} with ≥ 1 m² predicted PV`:'',towns.map(m=>`${m.name} ${pvShare(m.coverage)}`).join(' · '),
+  if(x.coverage!=null)extra=[x.buildings!=null?`${fmt(x.pv_buildings)} ${x.pv_buildings===1?d.pvOne:d.pvMany} with ≥ 1 m² predicted PV`:'',towns.map(m=>`${m.name} ${pvShare(m.coverage)}`).join(', '),
    !a?sum.assessment?.message??'':'',!a&&sum.review?.supplemental_m2!=null&&sum.review.supplemental_m2>0?`Reviewed PV outside mapped roofs: ${fmt(sum.review.supplemental_m2,1)} m²`:'',
    !a&&sum.outside_candidates_m2!=null&&sum.outside_candidates_m2>0?`PV candidates outside mapped footprints: ${m2(sum.outside_candidates_m2)}, not counted`:''].filter(Boolean)}
  return <>
-  <header className="veg-head"><h2>{SOLAR_TITLE}</h2><p>Predicted PV / {d.area}{sum.period&&` · ${sum.period}`}</p></header>
+  <header className="veg-head"><h2>{SOLAR_TITLE}</h2><p>Predicted PV / {d.area}{sum.period&&`, ${sum.period}`}</p></header>
   {div&&s.grid&&<Segmented label="Map" value={s.unit} options={{districts:div.label,grid:'Grid'}} onChange={s.setUnit}/>}
   {legend}
   <section className="veg-figure" aria-live="polite">
@@ -247,12 +247,12 @@ function SolarAreas({s,label,csv,features,onArea}:{s:SolarExport;label:string;cs
  const [shown,setShown]=useState(PAGE),grid=s.unit==='grid',d=solarDenominator(s.summary!);
  const top=Math.max(...s.ranked.map(a=>a.coverage??0),1e-12);
  return <>
-  <h3 className="veg-h">Predicted PV coverage · {label.toLowerCase()}, highest first</h3>
+  <h3 className="veg-h">Predicted PV coverage, {label.toLowerCase()}, highest first</h3>
   <ol className="veg-bars sol-bars" aria-label={`Predicted PV coverage by ${label.toLowerCase()}`}>{s.ranked.slice(0,shown).map(a=><li key={a.id}><button aria-pressed={!grid&&s.area===a.id} className={!grid&&s.hovered===a.id?'hover':''} onMouseEnter={()=>!grid&&s.setHovered(a.id)} onMouseLeave={()=>!grid&&s.setHovered('')} onFocus={()=>!grid&&s.setHovered(a.id)} onBlur={()=>!grid&&s.setHovered('')} onClick={()=>onArea(s.area===a.id?'':a.id)}>
-   <span className="veg-bar-name">{a.name}<small>PV {m2(a.pv_m2)} of {m2(a.roof_m2)}{a.buildings!=null&&` · ${fmt(a.pv_buildings)} ${a.pv_buildings===1?d.pvOne:d.pvMany} with PV`}</small></span>
+   <span className="veg-bar-name">{a.name}<small>PV {m2(a.pv_m2)} of {m2(a.roof_m2)}{a.buildings!=null&&`, ${fmt(a.pv_buildings)} ${a.pv_buildings===1?d.pvOne:d.pvMany} with PV`}</small></span>
    <span className="veg-bar"><i style={{width:`${(a.coverage??0)/top*100}%`,background:s.areaScale.palette.at(-1)}}/></span>
    <b>{pvShare(a.coverage)}</b></button></li>)}</ol>
-  {shown<s.ranked.length&&<button className="veg-action sol-more" onClick={()=>setShown(n=>n+PAGE*2)}>Show {fmt(Math.min(PAGE*2,s.ranked.length-shown))} more · {fmt(s.ranked.length-shown)} left</button>}
+  {shown<s.ranked.length&&<button className="veg-action sol-more" onClick={()=>setShown(n=>n+PAGE*2)}>Show {fmt(Math.min(PAGE*2,s.ranked.length-shown))} more ({fmt(s.ranked.length-shown)} left)</button>}
   <div className="veg-links">
    {csv&&<a href={joinPath(s.base,csv)} download><Download size={14}/>{label} (CSV)</a>}
    <a href={joinPath(s.base,features)} download><Download size={14}/>{label} (GeoJSON)</a>
@@ -267,10 +267,10 @@ const shortReference=(r:string|null)=>r&&r.split(/[;,]\s*not\s/i)[0].replace(/,\
  *  corrections; its heading carries that, so its scope and the not-evaluated note stay in the downloadable JSON instead of on the page. */
 function SolarTest({e,baseline=false}:{e:SolarEvaluation;baseline?:boolean}){
  const bars:[string,number|null][]=[['PV IoU',e.iou],['Precision',e.precision],['Recall',e.recall]];
- const rows=([['Held-out test',[e.test_sites!=null?`${fmt(e.test_sites)} sites`:null,e.test_patches!=null?`${fmt(e.test_patches)} patches`:null].filter(Boolean).join(' · ')],
+ const rows=([['Held-out test',[e.test_sites!=null?`${fmt(e.test_sites)} sites`:null,e.test_patches!=null?`${fmt(e.test_patches)} patches`:null].filter(Boolean).join(', ')],
   ['PV area bias',e.bias!=null?`${e.bias>0?'+':''}${pct(e.bias*100,1)}% vs reference`:null],['Reference',shortReference(e.reference)]] as [string,string|null][]).filter((r):r is [string,string]=>!!r[1]);
  return <>
-  <h3 className="veg-h">{baseline?'Baseline model check · before review corrections':'Image-interpreted polygon check'}</h3>
+  <h3 className="veg-h">{baseline?'Baseline model check, before review corrections':'Image-interpreted polygon check'}</h3>
   <ul className="research-probs">{bars.filter(([,x])=>x!=null).map(([k,x],i)=><li key={k} className={i<1?'top':''}><span>{k}</span><span className="research-prob"><i style={{width:`${(x??0)*100}%`,background:'var(--lens-color)'}}/></span><b>{iou(x)}</b></li>)}</ul>
   {rows.length>0&&<dl className="phl-facts research-model">{rows.map(([k,x])=><div key={k}><dt>{k}</dt><dd>{x}</dd></div>)}</dl>}
   {!baseline&&e.scope&&<p className="veg-note">{e.scope}</p>}
@@ -280,7 +280,7 @@ function SolarParameters({s,onData}:{s:SolarExport;onData:()=>void}){
  const sum=s.summary!,m=sum.model,d=solarDenominator(sum),res=sum.imagery.resolution_m;
  // Initialization only when the export states a lineage (a pretrained encoder); course U-Net exports leave the row out.
  const rows=([['Model',m.architecture],['Initialization',m.initialization],['Trained on',m.trained_on],['Selection',m.selected_by],['Input',m.input],['Probability threshold',m.threshold!=null?fmt(m.threshold,2):null],['Post-processing',m.post],['Checkpoint',shortSha(m.checkpoint_sha256)],
-  ['Imagery',[sum.imagery.label,res!=null?(res<1?`${fmt(res*100,0)} cm`:`${fmt(res,1)} m`):null].filter(Boolean).join(' · ')]] as [string,string|null|undefined][]).filter((r):r is [string,string]=>!!r[1]);
+  ['Imagery',[sum.imagery.label,res!=null?(res<1?`${fmt(res*100,0)} cm`:`${fmt(res,1)} m`):null].filter(Boolean).join(', ')]] as [string,string|null|undefined][]).filter((r):r is [string,string]=>!!r[1]);
  return <>
   {sum.assessment?.title&&<div className="sol-verdict" role="note"><b>{sum.assessment.title}</b>{sum.assessment.message&&<p>{sum.assessment.message}</p>}</div>}
   <div className="research-formula"><span>S</span>= predicted PV area / {d.area}</div>

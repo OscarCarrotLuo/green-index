@@ -55,7 +55,7 @@ export function parsePrelimSolar(raw:unknown,city:string):PrelimSolar{
  const m=obj(raw.map)?raw.map:{};
  // A short scope from the export's own counts: candidate groups and scanned blocks, test sites, or sample blocks.
  const cv=obj(raw.coverage)?raw.coverage:{},n=(k:string)=>num(cv[k])?cv[k] as number:null,f=(x:number)=>x.toLocaleString('en-US'),plural=(x:number,one:string)=>`${f(x)} ${one}${x===1?'':'s'}`;
- const headline=n('native_candidate_groups')!=null?[plural(n('native_candidate_groups')!,'candidate group'),n('completed_blocks')!=null?plural(n('completed_blocks')!,'scanned block'):null].filter(Boolean).join(' · ')
+ const headline=n('native_candidate_groups')!=null?[plural(n('native_candidate_groups')!,'candidate group'),n('completed_blocks')!=null?plural(n('completed_blocks')!,'scanned block'):null].filter(Boolean).join(', ')
   :n('site_count')!=null?plural(n('site_count')!,'test site'):n('control_blocks')!=null?plural(n('control_blocks')!,'sample block'):'';
  const mt=obj(raw.metrics)?raw.metrics:null,share=(v:unknown)=>num(v)&&v>=0&&v<=1?v:null,pv=obj(raw.preview)&&safePath(raw.preview.path)?raw.preview:null;
  return {city,status:str(raw.status)?raw.status:'preliminary',label:raw.label,scopeLabel:raw.scope_label,imageryYear:num(raw.imagery_year)?raw.imagery_year:null,

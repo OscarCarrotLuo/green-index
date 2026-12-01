@@ -84,8 +84,8 @@ export type VegetationState=ReturnType<typeof useVegetation>;
 function context(v:VegetationState,p?:DistrictProps){
  const value=p?v.valueOf(p):v.cityValue,what=v.metric==='vegetation'?'vegetation':names[v.metric].toLowerCase();
  if(v.source==='difference')return value==null?'':Math.abs(value)<.05?'U-Net matches the official map':`U-Net finds ${fmt(Math.abs(value))} pp ${value<0?'less':'more'} ${what} than the official map`;
- if(!p)return v.source==='official'?'Official land cover · 2017 imagery + 2018 LiDAR':'U-Net estimate · 2017 NAIP at 1 m';
- return `Citywide ${fmt(v.cityValue)}% · ${ordinal(v.ranked.findIndex(f=>f.properties.id===p.id)+1)} of ${v.ranked.length} districts`;
+ if(!p)return v.source==='official'?'Official land cover, 2017 imagery + 2018 LiDAR':'U-Net estimate, 2017 NAIP at 1 m';
+ return `Citywide ${fmt(v.cityValue)}%, ${ordinal(v.ranked.findIndex(f=>f.properties.id===p.id)+1)} of ${v.ranked.length} districts`;
 }
 const shown=(v:VegetationState,value:number|null)=>v.source==='difference'?signed(value):fmt(value);
 const unit=(v:VegetationState)=>v.source==='difference'?'pp':'%';
@@ -99,15 +99,15 @@ export function DistrictTooltip({v,properties}:{v:VegetationState;properties:Rec
 /** The schematic 3D view's legend, shared by every study area: buildings are Philadelphia's official heights or OpenStreetMap context. */
 export function Veg3dLegend({pilot}:{pilot:{summary:Veg3dSummary|null;error:string}}){
  const s=pilot.summary;
- return <div className="phl-legend"><p>{s?`3D view · ${s.name} · loads the area in view`:pilot.error||'Loading 3D view…'}</p>
+ return <div className="phl-legend"><p>{s?`3D view, ${s.name}, loads the area in view`:pilot.error||'Loading 3D view…'}</p>
   {s&&<><div className="phl-legend-classes">{([['Trees',VEG3D_COLORS.tree],['Grass / shrub',VEG3D_COLORS.low],['Buildings',VEG3D_COLORS.building]] as const).map(([label,color])=><span key={label}><i style={{background:color}}/>{label}</span>)}</div>
    <small className="phl-legend-note">Trees are schematic: placed inside the U-Net canopy (dark green on the ground), which maps extent, not single trees or height. {s.buildings.kind==='local'?'Building heights from city footprints.':'Buildings are OpenStreetMap context.'} Buildings and trees draw from zoom 14; drag with the right mouse button or two fingers to turn the view.</small></>}</div>;
 }
 export function VegetationLegend({v,pilot=null,naipShown=false}:{v:VegetationState;pilot?:{summary:Veg3dSummary|null;error:string}|null;naipShown?:boolean}){
  if(pilot)return <Veg3dLegend pilot={pilot}/>;
- if(v.pixels)return <div className="phl-legend"><p>U-Net classes · 1 m{naipShown&&v.imagery&&` · ${v.imagery.label}`}</p><div className="phl-legend-classes">{CLASSES.slice(1,3).map(([label,color])=><span key={label}><i style={{background:color}}/>{label}</span>)}</div></div>;
+ if(v.pixels)return <div className="phl-legend"><p>U-Net classes, 1 m{naipShown&&v.imagery&&`, ${v.imagery.label}`}</p><div className="phl-legend-classes">{CLASSES.slice(1,3).map(([label,color])=><span key={label}><i style={{background:color}}/>{label}</span>)}</div></div>;
  const n=v.palette.length,diff=v.source==='difference';
- return <div className="phl-legend"><p>{diff?`U-Net − official · ${names[v.metric]}, pp`:`${names[v.metric]} · % of land`}</p>
+ return <div className="phl-legend"><p>{diff?`U-Net − official, ${names[v.metric]}, pp`:`${names[v.metric]}, % of land`}</p>
   <div className="phl-legend-scale"><div>{v.palette.map((color,i)=><i key={i} style={{background:color}}/>)}</div>
    <div>{v.cuts.map((b,i)=><span key={i} style={{left:`${(i+1)/n*100}%`}}>{diff?signed(b,b%1?1:0):b}</span>)}</div></div>
   {diff&&<div className="phl-legend-ends"><span>U-Net lower</span><span>U-Net higher</span></div>}</div>;
@@ -121,7 +121,7 @@ export function VegetationPanel({v,legend,onDistrict,onExample,onData}:{v:Vegeta
  if(!v.districts)return <div className="phl-empty" role="status">{v.error||'Loading vegetation results…'}{v.error&&<button className="veg-action" onClick={()=>v.setRetry(n=>n+1)}>Try again</button>}</div>;
  const p=v.district?.properties,tabs:Record<Tab,string>={districts:'Districts',model:'Model check',examples:'Examples'};
  return <>
-  <header className="veg-head"><h2>Vegetation & tree canopy</h2><p>Share of observed non-water land{v.summary&&` · ${v.summary.period}`}</p></header>
+  <header className="veg-head"><h2>Vegetation & tree canopy</h2><p>Share of observed non-water land{v.summary&&`, ${v.summary.period}`}</p></header>
   {!v.pixels&&<Segmented label="Measure" value={v.metric} options={names} onChange={v.setMetric}/>}
   <Segmented<Source|'pixels'> label="Map" value={v.pixels?'pixels':v.source} options={v.summary?{...sources,pixels:'1 m pixels'}:sources} onChange={mode=>{
    if(mode==='pixels'){v.setMetric('vegetation');v.changeSource('model');v.setPixels(true)}
@@ -179,7 +179,7 @@ function ModelCheck({v,onDistrict}:{v:VegetationState;onDistrict:(id:string)=>vo
   </svg>
   <div className="veg-axes"><span>Official land cover, %</span><span>U-Net, % ↑</span></div>
   <p className="veg-note">Each dot is a district. Below the diagonal, U-Net finds less {v.metric==='vegetation'?'vegetation':names[v.metric].toLowerCase()} than the official map{gaps.length?`; the largest gaps are ${gaps.map(g=>`${g.name} (${signed(g.y-g.x)} pp)`).join(' and ')}`:''}.{v.metric==='vegetation'&&agreement?` Across all ${agreement.tracts} tracts the mean absolute gap is ${fmt(agreement.mean_abs_pp)} pp, and ${fmt(agreement.within_5pp_share*100,0)}% are within 5 pp.`:''}</p>
-  <h3 className="veg-h">Held-out test · {s.test_patches} patches, {s.test_blocks} spatial blocks</h3>
+  <h3 className="veg-h">Held-out test, {s.test_patches} patches, {s.test_blocks} spatial blocks</h3>
   <div className="veg-models">
    <div className="veg-models-head"><span/><span>Vegetation IoU</span><span>4-class mIoU</span></div>
    {s.models.map(m=><div key={m.id} className={m.id==='unet'?'chosen':''}><span>{m.label}{m.id==='unet'&&<small>Selected on validation</small>}</span>
@@ -189,7 +189,7 @@ function ModelCheck({v,onDistrict}:{v:VegetationState;onDistrict:(id:string)=>vo
   <p className="veg-note">NDVI separates vegetation from other land but cannot tell trees from grass, so it has no four-class score. Patches in different splits are at least {s.minimum_gap_m} m apart.</p>
   {cm&&<><h3 className="veg-h">Where U-Net confuses classes</h3>
    <div className="veg-matrix" role="table" aria-label="U-Net confusion matrix, share of each official class">
-    <div role="row"><span role="columnheader">Official ↓ · U-Net →</span>{CLASSES.map(([label])=><span key={label} role="columnheader">{label}</span>)}</div>
+    <div role="row"><span role="columnheader">Official ↓ / U-Net →</span>{CLASSES.map(([label])=><span key={label} role="columnheader">{label}</span>)}</div>
     {cm.map((row,i)=>{const total=row.reduce((a,b)=>a+b,0);return <div role="row" key={i}><span role="rowheader">{CLASSES[i][0]}</span>{row.map((n,j)=>{const share=total?n/total:0;return <span role="cell" key={j} className={i===j?'hit':''} style={{background:`rgba(${i===j?'127,197,129':'236,242,250'},${(.08+share*.62).toFixed(3)})`}}>{fmt(share*100,0)}%</span>})}</div>})}
    </div>
    <p className="veg-note">Each row is an official class and sums to 100%. The largest confusions are {misses.map(x=>`${x.from.toLowerCase()} read as ${x.to.toLowerCase()} (${fmt(x.share*100,0)}%)`).join(' and ')}.</p></>}

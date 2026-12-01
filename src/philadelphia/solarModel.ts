@@ -85,5 +85,5 @@ const YEARS:Record<string,string>={imagery:'Philadelphia imagery',queens:'Queens
 /** metadata-style years as label/value rows, in export order. */
 export const yearRows=(years:unknown)=>years&&typeof years==='object'?Object.entries(years as Record<string,unknown>).filter(([,v])=>v!=null&&v!=='')
  .map(([k,v])=>[YEARS[k]??k.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase()),String(v)] as [string,string]):[];
-export const pretrainedLabel=(p:boolean|undefined)=>p===false?'None · trained from scratch':p===true?'Yes':null;
+export const pretrainedLabel=(p:boolean|undefined)=>p===false?'None, trained from scratch':p===true?'Yes':null;
 export const areaOf=(areas:SolarAreas|null,id:string):Feature<Geometry,AreaProps>|undefined=>areas?.features.find(f=>f.properties.id===id);

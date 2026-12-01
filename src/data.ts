@@ -256,9 +256,9 @@ export const cities: City[] = [
   }
 ];
 export const lenses = {
-  satellite:{name:'Satellite',label:'The city, from above', description:'Explore the urban landscape in satellite imagery.',color:'#e2e9e3',metric:'American Green Index',unit:'/ 100',legend:['Satellite imagery','Geographic context'],source:'Esri World Imagery · contextual basemap'},
-  solar:{name:'Solar PV',label:'The rooftop opportunity', description:'Explore rooftop photovoltaic coverage and the solar detection layer.',color:'#f4cc75',metric:'Solar coverage',unit:'% of observed roof',legend:['Rooftop PV samples','Illustrative locations'],source:'Illustrative PV polygons · no model output connected'},
-  vegetation:{name:'Vegetation',label:'Make room for green', description:'Explore the mapped green landscape, from neighborhood parks to urban woodland.',color:'#a8dbaf',metric:'Vegetation coverage',unit:'% of observed land',legend:['Mapped green areas','Context only · not model results'],source:'OpenStreetMap land cover via OpenFreeMap · contextual polygons'}
+  satellite:{name:'Satellite',label:'The city, from above', description:'Explore the urban landscape in satellite imagery.',color:'#e2e9e3',metric:'American Green Index',unit:'/ 100',legend:['Satellite imagery','Geographic context'],source:'Esri World Imagery, contextual basemap'},
+  solar:{name:'Solar PV',label:'The rooftop opportunity', description:'Explore rooftop photovoltaic coverage and the solar detection layer.',color:'#f4cc75',metric:'Solar coverage',unit:'% of observed roof',legend:['Rooftop PV samples','Illustrative locations'],source:'Illustrative PV polygons, no model output connected'},
+  vegetation:{name:'Vegetation',label:'Make room for green', description:'Explore the mapped green landscape, from neighborhood parks to urban woodland.',color:'#a8dbaf',metric:'Vegetation coverage',unit:'% of observed land',legend:['Mapped green areas','Context only, not model results'],source:'OpenStreetMap land cover via OpenFreeMap, contextual polygons'}
 } as const;
 export function satelliteThumbnail(city:City){
   const [x,y]=city.center;

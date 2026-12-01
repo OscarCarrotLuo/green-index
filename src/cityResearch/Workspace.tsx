@@ -55,7 +55,7 @@ export default function CityResearchWorkspace({city,research,lens,back,onData}:{
  const vegLive=lens==='vegetation'&&!!v.summary,solarLive=lens==='solar'&&!!s.summary;
  const vegLayer:VegLayer={live:vegLive,tracts:vegLive?v.areas:null,fill:v.scale?.fill??null,pixels:v.pixels,selected:v.selected,hovered:v.hovered,
   tiles:v.summary&&v.tileUrl?{url:v.tileUrl,minzoom:v.summary.tiles.minzoom,maxzoom:v.summary.tiles.maxzoom,bounds:v.summary.tiles.bounds}:null,
-  attribution:v.summary?(v.summary.imagery||!v.summary.period?'U-Net classes':`U-Net classes · ${v.summary.period} NAIP`):'',
+  attribution:v.summary?(v.summary.imagery||!v.summary.period?'U-Net classes':`U-Net classes, ${v.summary.period} NAIP`):'',
   // The NAIP mosaic inference read, beneath classes and districts, so the prediction sits on its own source year.
   imagery:v.summary?.imagery?{...v.summary.imagery,bounds:v.summary.tiles.bounds}:null};
  // On a hosted page a local-preview imagery service is not drawn: the solar results stay on the current context imagery, labelled as such.

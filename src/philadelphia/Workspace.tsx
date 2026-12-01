@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
 import {useWide} from '../useWide';
 import {ArrowLeft,Plus,Minus,Maximize2} from 'lucide-react';
 import {lenses,type Lens} from '../data';
@@ -23,7 +23,7 @@ const titles:Record<Lens,string>={satellite:'Philadelphia research',vegetation:'
 
 // The results panel is docked beside the map for every lens; there is no
 // separate summary bar or launcher, so each value appears in one place.
-export default function PhiladelphiaWorkspace({lens,back,onData}:{lens:Lens;back:Back;onData:()=>void}){
+export default function PhiladelphiaWorkspace({lens,back,onData,view3d=false}:{lens:Lens;back:Back;onData:()=>void;view3d?:boolean}){
  const opacity=80,wide=useWide();
  const [zoomed,setZoomed]=useState(false),[cityImagery,setCityImagery]=useState<CityImagery>('off'),[naipState,setNaipState]=useState<NaipState>('off');
  // Roof polygons wait until the solar map is close enough to draw them and the roof layer is on.
@@ -35,7 +35,9 @@ export default function PhiladelphiaWorkspace({lens,back,onData}:{lens:Lens;back
  const {data,error,retry}=usePhiladelphia(lens==='solar'&&c.missing),v=useVegetation(lens==='vegetation'||lens==='satellite'),footprints=useSolarFootprints(city);
  const [site,setSite]=useState('phl_04'),[command,setCommand]=useState<MapCommand>({id:0,action:'reset'});
  // The vegetation lens has a schematic 3D pilot; its data loads the first time 3D is opened.
- const [threeD,setThreeD]=useState(false),v3=useVegetation3d(lens==='vegetation'&&threeD);
+ // #/city/philadelphia/vegetation/3d opens straight in 3D (the homepage tour links there); the address follows the view.
+ const [threeD,setThreeD]=useState(view3d&&lens==='vegetation'),v3=useVegetation3d(lens==='vegetation'&&threeD);
+ useEffect(()=>{if(lens!=='vegetation'||!location.hash.startsWith('#/city/philadelphia/vegetation'))return;const want=`#/city/philadelphia/vegetation${threeD?'/3d':''}`;if(location.hash!==want)history.replaceState(history.state,'',want)},[threeD,lens]);
  // One map serves every lens, so a lens change returns to the whole city in 2D.
  const [shownLens,setShownLens]=useState(lens);
  if(shownLens!==lens){setShownLens(lens);setThreeD(false);v.setPixels(false);c.setDistrict('');c.setCell('');c.setBuilding(null);setCommand(c=>({id:c.id+1,action:'reset'}))}
