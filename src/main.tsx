@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react';
+import {useCallback,useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import Home from './Home';
@@ -26,7 +26,6 @@ function App(){
  const parts=route.split('/');
  const city=cities.find(c=>parts[1]===c.id);
  const lens=(parts[2] in lenses?parts[2]:'satellite') as Lens;
- const navigate=(c:City)=>{location.hash=`/city/${c.id}`};
  // The route stores the city at segment 2; retain direct-link compatibility.
  const activeCity=parts[1]==='city'?cities.find(c=>parts[2]===c.id):city;
  const askedLens=(parts[3] in lenses?parts[3]:lens) as Lens;
@@ -35,11 +34,13 @@ function App(){
  useEffect(()=>{if(activeCity&&activeLens!==askedLens)history.replaceState(history.state,'',`#/city/${activeCity.id}/${activeLens}`)},[activeCity,activeLens,askedLens]);
  // Data and methodology are pages of their own: #/data[/city|find] and #/method[/philadelphia].
  const page=parts[1]==='data'?'data':parts[1]==='method'?'method':activeCity?'city':'atlas';
- const openCity=(c:City)=>{setSelected(cities.indexOf(c));navigate(c)};
+ // Stable callbacks: flipping a homepage card changes `selected` only, so memoized sections (the ranking) do not re-render with it.
+ const openCity=useCallback((c:City)=>{setSelected(cities.indexOf(c));location.hash=`/city/${c.id}`},[]);
+ const openCatalog=useCallback(()=>{location.hash='/data'},[]);
  useEffect(()=>{document.title=activeCity?`${activeCity.name} · American Green Index`:page==='data'?'Data · American Green Index':page==='method'?'Methodology · American Green Index':'American Green Index'},[activeCity,page]);
  const current=(p:string)=>p===page||(page==='city'&&p===section)?{className:'current','aria-current':'page' as const}:{};
  return <><header className={`site-header ${page==='city'?'over-map':''}`}><a href="#/" className="brand" aria-label="American Green Index home"><span className="brand-symbol"><Mark/></span><span>American Green<span className="brand-atlas">Index</span></span></a><nav aria-label="Main navigation"><a href="#/" {...current('atlas')}><Globe2 size={15}/>Atlas</a><a href="#/data" {...current('data')}>Data</a><a href="#/method" {...current('method')}>Methodology</a></nav><a href="#/data/find" className="catalog-action" aria-label="Find a city"><Search size={16}/><span>Find a city</span></a></header>
- {page==='data'?<DataPage focus={parts[2]??''}/>:page==='method'?<MethodPage focus={parts[2]??''}/>:activeCity?<Workspace key={activeCity.id} city={activeCity} lens={activeLens} back={section==='data'?{href:`#/data/${activeCity.id}`,label:'Back to data'}:{href:'#/',label:'Back to atlas'}} onData={()=>{location.hash=`/data/${activeCity.id}`}}/>:<Home selected={selected} setSelected={setSelected} onSelect={openCity} onCatalog={()=>{location.hash='/data'}}/>}
+ {page==='data'?<DataPage focus={parts[2]??''}/>:page==='method'?<MethodPage focus={parts[2]??''}/>:activeCity?<Workspace key={activeCity.id} city={activeCity} lens={activeLens} back={section==='data'?{href:`#/data/${activeCity.id}`,label:'Back to data'}:{href:'#/',label:'Back to atlas'}} onData={()=>{location.hash=`/data/${activeCity.id}`}}/>:<Home selected={selected} setSelected={setSelected} onSelect={openCity} onCatalog={openCatalog}/>}
  </>;
 }
 // Routes manage their own scroll position (top, or a focused card or section).

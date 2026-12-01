@@ -63,3 +63,28 @@
 .score-context,.score-note{font-size:var(--fs-xs);line-height:1.55;color:var(--muted)}
 .score-context{padding:6px 0 10px;border-bottom:1px solid var(--line)}.score-note{margin-top:10px}
 .score-all>summary{cursor:pointer;list-style:none}.score-all>summary::-webkit-details-marker{display:none}
+/* Homepage redesign (Dec 2026): title and subtitle, neutral city bar, ranking focus, data table, 3D tour. */
+.hero h1{font-size:clamp(52px,4.6vw,var(--fs-2xl))}.hero-subtitle{font-size:var(--fs-md);line-height:1.55;color:var(--ink);margin-top:22px;max-width:420px}.hero-meta{font-size:var(--fs-sm);line-height:1.6;color:var(--muted);margin-top:12px;max-width:420px}
+.archive-dossier{width:100%;text-align:left;cursor:pointer;border:0;border-radius:16px;color:var(--ink);background:linear-gradient(140deg,#e2e7ef0d,#1a212a18);box-shadow:inset 0 1px 0 #d9dee626,inset 0 -1px 0 #d9dee616;transition:background .25s}
+.archive-dossier:hover,.archive-dossier:focus-visible{background:linear-gradient(140deg,#e2e7ef17,#1a212a22)}
+.archive-dossier .dossier-code{color:#c9d2dc}.dossier-city>span:last-child{display:flex;flex-direction:column}.dossier-city b{font-weight:500;font-size:var(--fs-lg);letter-spacing:-.02em}.dossier-city small{font-size:var(--fs-sm);color:var(--muted);margin-top:5px}
+.dossier-stats{display:flex;flex:1;min-width:0;animation:resolve .5s var(--ease)}.dossier-stats>span{display:flex;flex-direction:column;gap:6px;flex:1;padding:4px 20px;border-left:1px solid var(--line)}
+.dossier-stats small{font-size:var(--fs-xs);color:var(--muted)}.dossier-stats b{font-size:var(--fs-lg);font-weight:400;font-variant-numeric:tabular-nums}.dossier-stats em{font-style:normal;font-size:var(--fs-sm);color:var(--muted)}
+.chart-bars button:hover .chart-bar,.chart-bars button:focus-visible .chart-bar,.chart-bars li.focus .chart-bar{background:#9cddb1}.chart-bars li.focus .chart-label{color:var(--ink)}
+.ranking-focus{display:flex;align-items:center;gap:0;margin-top:4px;padding-top:14px;border-top:1px solid var(--line);animation:resolve .35s var(--ease)}.ranking-focus>span{display:flex;flex-direction:column;gap:4px;flex:1;padding:0 14px;border-left:1px solid var(--line)}.ranking-focus>span:first-child{border-left:0;padding-left:0;flex:1.4}
+.ranking-focus small{font-size:var(--fs-xs);color:var(--muted)}.ranking-focus b{font-size:var(--fs-md);font-weight:500;font-variant-numeric:tabular-nums}.focus-city b{font-size:var(--fs-lg);font-weight:450;color:#c6efd2}
+.city-ranking{align-content:center}.ranking-title{align-self:center}
+.vegetation-table,.tour-3d{max-width:1680px;margin:0 auto;padding:24px var(--page-pad) 40px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.table-head,.tour-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap}.table-head h2,.tour-head h2{font-size:var(--fs-xl);font-weight:450;letter-spacing:-.025em}.table-head p,.tour-head p{font-size:var(--fs-sm);color:var(--muted)}
+.ranking-table-page .table-panel{padding-bottom:10px}.ranking-table-page .veg-table{min-width:640px}.ranking-table-page .veg-table td{padding:6px 10px}
+.veg-table{width:100%;min-width:760px;border-collapse:collapse;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}.veg-table th{font-weight:400;font-size:var(--fs-xs);color:var(--muted);text-align:right;padding:10px 10px;border-bottom:1px solid var(--line)}.veg-table th:nth-child(-n+2){text-align:left}
+.veg-table td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--line);color:#d4dae2}.veg-table td:nth-child(-n+2){text-align:left}.veg-table tbody tr{cursor:pointer;transition:background .2s}.veg-table tbody tr:hover{background:#9cddb114}.veg-table-name{color:var(--ink)!important}.veg-table-index{color:#c6efd2!important}
+.solar-reference{margin:0}
+.tour-stage{position:relative;height:min(64vh,620px);border-radius:16px;overflow:hidden;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;background:#1b222b}.tour-stage .tour-map{position:absolute;inset:0;width:100%;height:100%}
+.tour-note{position:absolute;left:18px;top:16px;max-width:min(560px,70%);font-size:var(--fs-xs);line-height:1.5;color:#d4dae2;background:#0e151dcc;padding:9px 12px;border-radius:10px}
+.tour-head p{margin-left:auto}.tour-open{font-size:var(--fs-sm);padding:9px 16px;border-radius:999px;background:#e2e8f008;box-shadow:inset 0 1px 0 #e7ecf439,inset 0 -1px 0 #e7ecf41a;color:var(--ink)}.tour-open:hover{background:#dee4ec1c}
+.tour-stage .maplibregl-ctrl-attrib{background:#0e151dcc}.tour-stage .maplibregl-ctrl-bottom-left{bottom:8px}.tour-stage .maplibregl-ctrl-bottom-right{right:auto;left:10px}
+@media(max-width:760px){.hero-subtitle{font-size:var(--fs-sm);margin-top:16px}.dossier-stats{flex-wrap:wrap;width:100%}.dossier-stats>span{flex:1 1 45%;padding:8px 10px}.dossier-stats b{font-size:var(--fs-md)}
+ .ranking-focus{flex-wrap:wrap;row-gap:10px}.ranking-focus>span{flex:1 1 40%;padding:0 8px}.ranking-focus>span:first-child{flex-basis:100%}
+ .table-head h2,.tour-head h2{font-size:var(--fs-lg)}.table-panel{padding:6px 12px}.tour-stage{height:62vh}.tour-note{right:18px;max-width:none;top:12px}.tour-head p{margin-left:0;flex-basis:100%}
+ .archive-dossier{flex-direction:column;align-items:stretch;gap:14px}.dossier-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}.dossier-stats>span{border-left:0;padding:0}.dossier-city b{font-size:var(--fs-md)}}

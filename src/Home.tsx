@@ -1,25 +1,54 @@
-import {useState,type Dispatch,type SetStateAction} from 'react';
+import {lazy,memo,Suspense,useDeferredValue,useEffect,useRef,useState,type Dispatch,type SetStateAction} from 'react';
 import {ArrowDown,ArrowUpRight,MapPin} from 'lucide-react';
 import NationalMap from './NationalMap';
 import CityArchive from './CityArchive';
-import CityRanking from './CityRanking';
+import CityRanking,{VegetationTable} from './CityRanking';
 import {cities,type City} from './data';
 import {useScoreFeed,countWord} from './useScoreFeed';
 import {SOLAR_STATES} from './solarAvailability';
+import {useAutoAdvance} from './useAutoAdvance';
+const HeroMap=memo(NationalMap);
+const TourDemo=lazy(()=>import('./TourDemo'));
 const PRELIM_SOLAR=Object.values(SOLAR_STATES).filter(s=>s==='preliminary').length;
 
 export default function Home({selected,setSelected,onSelect,onCatalog}:{selected:number;setSelected:Dispatch<SetStateAction<number>>;onSelect:(city:City)=>void;onCatalog:()=>void}){
  const [hovered,setHovered]=useState<number|null>(null);
- const city=cities[hovered??selected];
- // Measured counts come from the published score feed, so they advance as accepted cities arrive.
+ // Left alone, the hero lights the study areas one after another and its city card follows. It cycles its own index, so the card rack below
+ // never animates while the map is on screen; a choice in the rack still moves the hero to that city.
+ const [heroIndex,setHeroIndex]=useState(selected);
+ useEffect(()=>{setHeroIndex(selected)},[selected]);
+ const hero=useRef<HTMLElement>(null);
+ useAutoAdvance(hero,()=>setHeroIndex(i=>(i+1)%cities.length),{ms:2600,idleMs:6000,enabled:hovered===null});
+ // The map follows at low priority, so the card change never waits for the map to re-render.
+ const shown=useDeferredValue(hovered??heroIndex);
+ const city=cities[shown];
  const feed=useScoreFeed(),counts=feed.state==='ready'?{veg:feed.scores.measured,solar:feed.scores.solar.length}:null;
  return <main className="home">
-  <section className="hero" aria-label="United States metropolitan atlas">
-   <div className="hero-copy"><h1>The green <br/>transition,<br/><em>mapped.</em></h1><p className="two-tone">Sixteen selected U.S. study areas <strong>on one shared map.</strong>{counts&&<> Measured so far: <strong>urban vegetation in {countWord(counts.veg)}, rooftop solar in {countWord(counts.solar)}{PRELIM_SOLAR>0&&<>, with preliminary solar maps in {countWord(PRELIM_SOLAR)} more</>}.</strong></>}</p><a className="explore-action" href="#city-archives" onClick={e=>{e.preventDefault();document.getElementById('city-archives')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}}>Explore the atlas <span><ArrowDown size={18}/></span></a></div>
-   <div className="national-map"><NationalMap selected={hovered??selected} onSelect={onSelect} onPreview={setHovered}/></div>
+  <section ref={hero} className="hero" aria-label="United States metropolitan atlas">
+   <div className="hero-copy"><h1>American <em>Green</em><br/>Index</h1><p className="hero-subtitle">Mapping Urban Vegetation and Rooftop Solar across U.S. Cities</p>
+    {counts&&<p className="hero-meta">{countWord(cities.length)[0].toUpperCase()+countWord(cities.length).slice(1)} study areas · urban vegetation in {countWord(counts.veg)} · rooftop solar in {countWord(counts.solar)}{PRELIM_SOLAR>0&&<>, preliminary in {countWord(PRELIM_SOLAR)}</>}</p>}
+    <a className="explore-action" href="#city-archives" onClick={e=>{e.preventDefault();document.getElementById('city-archives')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}}>Explore the atlas <span><ArrowDown size={18}/></span></a></div>
+   <div className="national-map"><HeroMap selected={shown} onSelect={onSelect} onPreview={setHovered}/></div>
    <div className="map-selection glass"><span className="locator-icon"><MapPin size={19}/></span><div key={city.id} className="locator-copy"><strong>{city.name}</strong><span>{city.region} <i/> MSA {city.msaCode}</span></div><button onClick={()=>onSelect(city)} aria-label={`Open ${city.name} map`}><ArrowUpRight size={20}/></button></div>
   </section>
   <CityArchive selected={selected} setSelected={setSelected} onSelect={onSelect} onCatalog={onCatalog}/>
   <CityRanking onSelect={onSelect}/>
+  <VegetationTable onSelect={onSelect}/>
+  <TourSection/>
  </main>;
+}
+
+/** A looping 3D tour of Philadelphia's Center City and University City: the map loads only when this section is reached, and the camera moves
+ *  only while it is on screen. */
+function TourSection(){
+ const ref=useRef<HTMLElement>(null),[seen,setSeen]=useState(false),[visible,setVisible]=useState(false);
+ useEffect(()=>{const el=ref.current;if(!el||typeof IntersectionObserver==='undefined'){setSeen(true);setVisible(true);return}
+  const io=new IntersectionObserver(([e])=>{setVisible(e.isIntersecting);if(e.isIntersecting)setSeen(true)},{threshold:.15});io.observe(el);return()=>io.disconnect()},[]);
+ return <section ref={ref} className="tour-3d" aria-label="Vegetation in 3D">
+  <div className="tour-head"><h2>Vegetation in 3D</h2><p>Philadelphia · Center City and University City</p><a className="tour-open" href="#/city/philadelphia/vegetation">Open Philadelphia</a></div>
+  <div className="tour-stage glass">
+   {seen?<Suspense fallback={<div className="map-loading">Loading 3D tour…</div>}><TourDemo active={visible}/></Suspense>:<div className="map-loading">3D tour</div>}
+   <p className="tour-note">Schematic trees placed inside the U-Net tree canopy (they show extent, not single trees or heights) · building heights from city footprints · NAIP 2017 classes on the ground</p>
+  </div>
+ </section>;
 }

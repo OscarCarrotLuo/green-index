@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
-import {parseCityVeg3d,thinTrees,TREE_BUDGET} from '../src/philadelphia/vegetation3dModel.ts';
+import {parseCityVeg3d,thinTrees,absoluteTemplate,TREE_BUDGET} from '../src/philadelphia/vegetation3dModel.ts';
 import {parsePrelimSolar,parseTileIndex,groupsInView,prelimFrame,safePath} from '../src/cityResearch/preliminarySolar.ts';
 import {SOLAR_STATES,solarState,cityLenses,shownLens} from '../src/solarAvailability.ts';
 
@@ -79,4 +79,11 @@ test('Solar options follow the published exports: measured where research.json i
  assert.deepEqual(Object.keys(SOLAR_STATES).sort(),['chicago','dallas-fort-worth','los-angeles','new-york','philadelphia','san-francisco']);
  assert.equal(shownLens('atlanta','solar'),'vegetation');assert.equal(shownLens('san-francisco','solar'),'solar');
  for(const removed of ['tampa','minneapolis','riverside','phoenix'])assert.equal(solarState(removed),'none');
+});
+
+test('tile templates keep their {z}/{x}/{y} placeholders when made absolute (Philadelphia buildings and class tiles)',()=>{
+ const t=absoluteTemplate('/green-index/data/philadelphia/vegetation-3d/buildings/{z}/{x}/{y}.pbf','https://example.github.io/green-index/#/');
+ assert.equal(t,'https://example.github.io/green-index/data/philadelphia/vegetation-3d/buildings/{z}/{x}/{y}.pbf');
+ assert.ok(!/%7B|%7D/i.test(t));
+ assert.equal(absoluteTemplate('data/x/{z}/{x}/{y}.png','http://127.0.0.1:5173/green-index/'),'http://127.0.0.1:5173/green-index/data/x/{z}/{x}/{y}.png');
 });

@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react';
 import maplibregl,{type Map} from 'maplibre-gl';
 import {researchAsset} from './assets';
-import {parseVeg3d,parseCityVeg3d,treesFromTile,tilesNear,thinTrees,VEG3D_COLORS,type Veg3dSummary} from './vegetation3dModel';
+import {parseVeg3d,parseCityVeg3d,treesFromTile,tilesNear,thinTrees,absoluteTemplate,TREE_BUDGET,VEG3D_COLORS,type Veg3dSummary} from './vegetation3dModel';
 import {TreeLayer} from './treeLayer';
 export {nearPilot,VEG3D_COLORS,type Veg3dSummary} from './vegetation3dModel';
 
@@ -12,6 +12,8 @@ export const veg3dBase=researchAsset('data/philadelphia/vegetation-3d');
 /** Buildings and trees appear from this zoom; below it the view is too wide to draw them usefully. */
 export const VEG3D_MIN_ZOOM=14;
 const OSM_TILES='https://tiles.openfreemap.org/planet';
+/** An absolute tile template for this page (see absoluteTemplate). */
+export const tileTemplate=(path:string)=>absoluteTemplate(path,location.href);
 
 /** One summary per study area, loaded on first use and kept for the session (a failure is retried on the next request). */
 const summaries=new globalThis.Map<string,Promise<Veg3dSummary>>();
@@ -50,13 +52,15 @@ const CACHE_TILES=48;
 class TreeTiles{
  private cache=new globalThis.Map<string,Float64Array>();private loading=new globalThis.Map<string,AbortController>();
  private wanted:{key:string;near:boolean}[]=[];private active=false;private timer:ReturnType<typeof setTimeout>|undefined;
- constructor(private map:Map,private layer:TreeLayer,private s:Veg3dSummary){this.update=this.update.bind(this)}
+ /** The tile set last drawn; a camera move that keeps it (every frame of a tour) uploads nothing. */
+ private drawn='';
+ constructor(private map:Map,private layer:TreeLayer,private s:Veg3dSummary,private budget=TREE_BUDGET){this.update=this.update.bind(this)}
  setActive(on:boolean){if(on===this.active)return;this.active=on;
-  if(on){this.map.on('moveend',this.update);this.update()}else{this.map.off('moveend',this.update);this.cancel(()=>true);this.wanted=[];this.layer.setTrees(new Float64Array(0))}}
+  if(on){this.map.on('moveend',this.update);this.update()}else{this.map.off('moveend',this.update);this.cancel(()=>true);this.wanted=[];this.drawn='';this.layer.setTrees(new Float64Array(0))}}
  private cancel(stale:(key:string)=>boolean){for(const [k,a] of this.loading)if(stale(k)){a.abort();this.loading.delete(k)}}
  private update(){
   const m=this.map,z=this.s.classes.zoom;
-  if(m.getZoom()<VEG3D_MIN_ZOOM){this.wanted=[];this.cancel(()=>true);this.layer.setTrees(new Float64Array(0));return}
+  if(m.getZoom()<VEG3D_MIN_ZOOM){this.wanted=[];this.drawn='';this.cancel(()=>true);this.layer.setTrees(new Float64Array(0));return}
   // Close in, a ring of one tile (about 2.8 km square) is enough; further out, two (about 4.7 km).
   const c=maplibregl.MercatorCoordinate.fromLngLat(m.getCenter()),ring=m.getZoom()>=16?1:2,[w,so,e,n]=this.s.bbox,v=m.getBounds();
   const n2=2**z,lat=(t:number)=>Math.atan(Math.sinh(Math.PI-2*Math.PI*t/n2))*180/Math.PI;
@@ -67,7 +71,8 @@ class TreeTiles{
   const keys=new Set(this.wanted.map(t=>t.key));
   this.cancel(k=>!keys.has(k));
   for(const {key} of this.wanted)if(!this.cache.has(key)&&!this.loading.has(key))this.load(key);
-  this.publish();
+  const drawn=this.wanted.map(t=>`${t.key}${t.near?'n':''}${this.cache.has(t.key)?'':'?'}`).join();
+  if(drawn!==this.drawn)this.publish();
  }
  /** Tiles finishing together upload once: the combined instance list is rebuilt at most every 120 ms while tiles arrive. */
  private soon(){if(this.timer===undefined)this.timer=setTimeout(()=>{this.timer=undefined;if(this.active)this.publish()},120)}
@@ -79,9 +84,10 @@ class TreeTiles{
    if(this.cache.size>CACHE_TILES){const keep=new Set(this.wanted.map(t=>t.key));for(const old of this.cache.keys()){if(!keep.has(old)){this.cache.delete(old);if(this.cache.size<=CACHE_TILES)break}}}
   }).catch(()=>{}).finally(()=>{if(this.loading.get(k)===abort)this.loading.delete(k);if(this.active&&!abort.signal.aborted)this.soon()});
  }
- private publish(){
+  private publish(){
+  this.drawn=this.wanted.map(t=>`${t.key}${t.near?'n':''}${this.cache.has(t.key)?'':'?'}`).join();
   const pick=(near:boolean)=>this.wanted.filter(t=>t.near===near).map(t=>this.cache.get(t.key)).filter((t):t is Float64Array=>!!t);
-  this.layer.setTrees(thinTrees(pick(true),pick(false)));
+  this.layer.setTrees(thinTrees(pick(true),pick(false),this.budget));
   const el=this.map.getContainer();el.dataset.veg3dTrees=String(this.layer.count);el.dataset.veg3dTiles=`${this.wanted.filter(t=>this.cache.has(t.key)).length}/${this.wanted.length}`;
  }
  dispose(){clearTimeout(this.timer);this.timer=undefined;this.setActive(false);this.cache.clear()}
@@ -90,11 +96,12 @@ class TreeTiles{
 const managers=new WeakMap<Map,TreeTiles>(),treeLayers=new WeakMap<Map,TreeLayer>();
 
 /** Sources and layers are added once per map; the vegetation lens toggles them. */
-export function addVeg3d(m:Map,s:Veg3dSummary){
+/** `budget` caps the drawn tree instances (the homepage tour, which redraws every frame, uses a smaller one). */
+export function addVeg3d(m:Map,s:Veg3dSummary,budget=TREE_BUDGET){
  if(m.getSource('veg3d-buildings'))return;
  const b=s.buildings;
  if(b.kind==='local'){
-  m.addSource('veg3d-buildings',{type:'vector',tiles:[new URL(b.tiles,location.href).href],minzoom:b.minzoom,maxzoom:b.maxzoom,bounds:s.bbox,attribution:b.attribution});
+  m.addSource('veg3d-buildings',{type:'vector',tiles:[tileTemplate(b.tiles)],minzoom:b.minzoom,maxzoom:b.maxzoom,bounds:s.bbox,attribution:b.attribution});
   m.addLayer({id:'veg3d-buildings',type:'fill-extrusion',source:'veg3d-buildings','source-layer':b.layer,minzoom:VEG3D_MIN_ZOOM,layout:{visibility:'none'},
    paint:{'fill-extrusion-color':VEG3D_COLORS.building,'fill-extrusion-base':0,'fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.86,'fill-extrusion-vertical-gradient':true}});
  }else{
@@ -104,7 +111,7 @@ export function addVeg3d(m:Map,s:Veg3dSummary){
    paint:{'fill-extrusion-color':VEG3D_COLORS.building,'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-opacity':.8,'fill-extrusion-vertical-gradient':true}});
  }
  const layer=new TreeLayer('veg3d-trees');m.addLayer(layer);treeLayers.set(m,layer);
- const manager=new TreeTiles(m,layer,s);managers.set(m,manager);m.once('remove',()=>manager.dispose());
+ const manager=new TreeTiles(m,layer,s,budget);managers.set(m,manager);m.once('remove',()=>manager.dispose());
 }
 
 export function showVeg3d(m:Map,on:boolean){

@@ -6,9 +6,11 @@ const pct=(v:number)=>`${v.toFixed(1)}%`;
 /** Rooftop PV shares are small: two decimals below 1%. */
 const pvPct=(v:number)=>`${v.toFixed(v<1?2:1)}%`;
 
-export function drawFile(city:City,active:boolean,facts:CardFacts|null,image?:HTMLImageElement,existing?:HTMLCanvasElement){
-  const canvas=existing??document.createElement('canvas');canvas.width=512;canvas.height=700;
-  const c=canvas.getContext('2d')!;c.scale(2/3,2/3);
+/** `scale` sets the canvas size against the 768 × 1050 drawing: 2/3 (512 × 700) for the DOM rack, 1/2 (384 × 525) for WebGL faces, which are shown at most
+ *  about 330 CSS px tall at DPR 1.5, so the smaller face loses no visible detail and uploads several times faster. */
+export function drawFile(city:City,active:boolean,facts:CardFacts|null,image?:HTMLImageElement,existing?:HTMLCanvasElement,scale=2/3){
+  const canvas=existing??document.createElement('canvas');canvas.width=Math.round(768*scale);canvas.height=Math.round(1050*scale);
+  const c=canvas.getContext('2d')!;c.scale(scale,scale);
   c.beginPath();c.roundRect(3,3,762,1044,39);c.clip();
   const glass=c.createLinearGradient(0,0,768,1050);
   if(active){glass.addColorStop(0,'rgba(206,255,221,.76)');glass.addColorStop(.35,'rgba(64,186,100,.72)');glass.addColorStop(1,'rgba(17,75,44,.93)')}

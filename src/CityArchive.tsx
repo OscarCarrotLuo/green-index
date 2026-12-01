@@ -1,9 +1,10 @@
 import {Component,Suspense,lazy,memo,useCallback,useEffect,useMemo,useRef,useState,type ReactNode,type Dispatch,type SetStateAction,type CSSProperties} from 'react';
-import {ArrowUpRight,Sun,Leaf,FolderOpen} from 'lucide-react';
+import {FolderOpen} from 'lucide-react';
 import {cities,type City} from './data';
 import {rack,rackSlot,cityAtSlot,censusRegion} from './regions';
 import {ArchiveFallback} from './ArchiveFallback';
-import {hasSolar,solarState} from './solarAvailability';
+import {solarState} from './solarAvailability';
+import {useAutoAdvance} from './useAutoAdvance';
 import {useScoreFeed} from './useScoreFeed';
 import type {CardFacts} from './archiveFace';
 const count=cities.length;
@@ -15,7 +16,7 @@ class SceneBoundary extends Component<{children:ReactNode;onFailure:()=>void},{f
   render(){return this.state.failed?null:this.props.children}
 }
 export default memo(function CityArchive({selected,setSelected,onSelect,onCatalog}:{selected:number;setSelected:Dispatch<SetStateAction<number>>;onSelect:(city:City)=>void;onCatalog:()=>void}){
-  const deck=useRef<HTMLDivElement>(null);
+  const deck=useRef<HTMLDivElement>(null),section=useRef<HTMLElement>(null);
   const drag=useRef({x:0,until:0,pointer:-1,step:174,moved:false});
   const [dragPosition,setDragPosition]=useState(0),[dragging,setDragging]=useState(false);
   const [desktop,setDesktop]=useState(false),[sceneReady,setSceneReady]=useState(false);
@@ -39,6 +40,8 @@ export default memo(function CityArchive({selected,setSelected,onSelect,onCatalo
   // `selected` indexes `cities`; the rack and ruler are ordered by region.
   const city=cities[selected],slot=rackSlot(selected);
   const move=(step:number)=>setSelected(value=>cityAtSlot(rackSlot(value)+step));
+  // Left alone, the rack turns to the next file every few seconds; any pointer, key or wheel use in the section pauses it.
+  useAutoAdvance(section,()=>move(1),{ms:4500,idleMs:8000,enabled:!dragging});
   useEffect(()=>{
     const element=deck.current;
     if(!element)return;
@@ -65,7 +68,9 @@ export default memo(function CityArchive({selected,setSelected,onSelect,onCatalo
         const offset=((index-slot+count*1.5)%count)-count/2;
         if(offset===0)onSelect(rack[index]);else move(offset);
       };
-  return <section className="archives" id="city-archives" aria-label="City archives">
+  const facts=factsOf(city),pct=(v:number|null|undefined)=>v==null?'—':`${v.toFixed(1)}%`;
+  const solar=facts?.solar==='measured'?(facts.solarPct!=null?`${facts.solarPct.toFixed(facts.solarPct<1?2:1)}%`:'Measured'):facts?.solar==='preliminary'?'Preliminary':'—';
+  return <section ref={section} className="archives" id="city-archives" aria-label="City archives">
     <div className="archive-heading"><div><h2>A city. A living system.</h2></div><button className="archive-catalog glass" onClick={onCatalog}><FolderOpen size={16}/>All cities<span>{count}</span></button></div>
     <div ref={deck} className={`archive-deck ${sceneReady?'scene-ready':''} ${dragging?'dragging':''}`} tabIndex={0} aria-label={`City carousel. ${city.name} selected. Use left and right arrow keys to switch cities, and Enter to open.`} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.currentTarget.focus();move(e.key==='ArrowRight'?1:-1)}else if(e.key==='Enter'&&e.target===e.currentTarget){e.preventDefault();onSelect(city)}}} onPointerDown={e=>{if(e.button!==0)return;drag.current={x:e.clientX,until:0,pointer:e.pointerId,step:stride(),moved:false}}} onPointerMove={e=>{
         if(drag.current.pointer!==e.pointerId)return;
@@ -92,7 +97,16 @@ export default memo(function CityArchive({selected,setSelected,onSelect,onCatalo
       </div>
     </div>
     <div className="archive-footer"><ArchiveRuler selected={selected} onPick={setSelected}/></div>
-    <div className="archive-dossier glass"><div className="dossier-city" key={city.id}><span className="dossier-code">{city.short}</span><div><h3>{city.name}</h3><p>{city.region} · MSA {city.msaCode}</p></div></div><div className="dossier-lenses">{hasSolar(city.id)&&<a href={`#/city/${city.id}/solar`}><Sun size={20}/><span>Solar PV</span><ArrowUpRight size={15}/></a>}<a href={`#/city/${city.id}/vegetation`}><Leaf size={20}/><span>Vegetation</span><ArrowUpRight size={15}/></a></div><button className="dossier-open" onClick={()=>onSelect(city)} aria-label={`Explore ${city.name} map`}><ArrowUpRight size={23}/></button></div>
+    {/* The selected city's own numbers, from the published score feed; the whole bar opens its map. */}
+    <button className="archive-dossier" onClick={()=>onSelect(city)} aria-label={`Explore ${city.name} map`}>
+      <span className="dossier-city" key={city.id}><span className="dossier-code">{city.short}</span><span><b>{city.name}</b><small>{city.region} · MSA {city.msaCode}</small></span></span>
+      <span className="dossier-stats" key={`${city.id}-stats`}>
+        <span><small>Vegetation index</small><b>{facts?.score!=null?facts.score.toFixed(1):'—'}{facts?.rank!=null&&<em> · rank {facts.rank} of {facts.of}</em>}</b></span>
+        <span><small>Green cover</small><b>{pct(facts?.green)}</b></span>
+        <span><small>Tree canopy</small><b>{pct(facts?.tree)}</b></span>
+        <span><small>Rooftop solar</small><b>{solar}</b></span>
+      </span>
+    </button>
   </section>;
 });
 // One evenly spaced tick per city, in archive order. Drag along the ruler,

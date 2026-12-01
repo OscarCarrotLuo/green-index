@@ -46,6 +46,10 @@ export function parseCityVeg3d(raw:unknown,city:string,resolve:(path:string)=>st
   classes:{tiles:resolve(c.tiles),zoom:c.zoom as number,tree:c.tree_rgb},heights:{buildings:text('buildings'),tree:text('tree'),low:text('low')}};
 }
 
+/** An absolute tile template resolved against `base`. `new URL` alone percent-encodes the {z}/{x}/{y} placeholders, and MapLibre would then never
+ *  fill them in (no tile would load); the placeholders are restored after resolving. */
+export const absoluteTemplate=(path:string,base:string)=>new URL(path,base).href.replace(/%7B/gi,'{').replace(/%7D/gi,'}');
+
 /** Instances drawn at once. Close tiles keep every tree; the outer ring is thinned evenly so the total stays within the budget. */
 export const TREE_BUDGET=60000;
 export function thinTrees(near:Float64Array[],far:Float64Array[],budget=TREE_BUDGET):Float64Array{
